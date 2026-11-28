@@ -131,7 +131,7 @@ Da leggere all'inizio di ogni nuova sessione di lavoro, insieme a `PRE-LANCIO.md
   `scegliAccountPocket` in tag-logic.js); con un solo account dopo il salvataggio c'è «Salva anche in un altro account».
   Nel Pocket le linguette scelgono quale Pocket guardare; «Scollega» toglie l'account solo dal telefono; uscendo dal
   principale si scollegano tutti. Nessuna tabella o funzione nuova (RLS della tabella `pocket`). Prova:
-  `test/pocket-account.e2e.mjs` (15). Lista e riquadri del Pocket ora scorrono insieme (`.area-scorrevole`).
+  `test/pocket-account.e2e.mjs` (15). Lista e riquadri del Pocket ora scorrono insieme (`.area-scorrevole`). **Provato dal titolare sul telefono il 28/11: salva su entrambi gli account.**
 - **Domande frequenti nella Identity Console (28/11/2026, idea del titolare):** 12 domande a fisarmonica in
   `dashboard.html` (`#faq`): modifica, nome con punteggiatura, installazione, condivisione, Pocket e più account,
   contatti e statistiche, dopo i 3 mesi, più tag, QuickGift, email/password, eliminazione, contatti. Se cambia una
