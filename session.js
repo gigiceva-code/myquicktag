@@ -135,7 +135,89 @@
             return data && data.session ? { sb: sb, uid: data.session.user.id } : null;
         } catch (e) { return null; }
     }
+    // ============================================================
+    // ALTRI ACCOUNT SU QUESTO TELEFONO (28/11/2026, richiesta del titolare: ha un account personale e quello di
+    // @myquicktag e voleva salvare le tag nel Pocket dell'uno, dell'altro o di tutti e due). Come il cambio account di
+    // Instagram: l'account principale resta quello di sempre (sb-…-auth-token); gli altri hanno ciascuno la propria
+    // sessione Supabase in una chiave separata (mqt-altro-N-auth, che chiaviSessione NON conta come principale).
+    // Servono solo al Pocket: le pagine del titolare e le API usano sempre l'account principale.
+    // ============================================================
+    const A_ELENCO = 'mqt_altri_account';
+    const clientAltri = {};
+    function elencoAltri() { const l = leggiJson(A_ELENCO, []); return Array.isArray(l) ? l.filter(x => x && x.id && x.email) : []; }
+    async function clientAltro(id) {
+        if (clientAltri[id]) return clientAltri[id];
+        await client(); // carica la libreria e la configurazione
+        const config = await leggiConfig();
+        clientAltri[id] = window.supabase.createClient(config.url, config.chiave, {
+            auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: false, storageKey: 'mqt-altro-' + id + '-auth' }
+        });
+        return clientAltri[id];
+    }
+    async function emailPrincipale() {
+        if (!haSessioneSalvata()) return '';
+        try { const sb = await client(); const { data } = await sb.auth.getSession(); return data && data.session ? String(data.session.user.email || '').toLowerCase() : ''; } catch (e) { return ''; }
+    }
+    function dimenticaAltro(id) {
+        scriviJson(A_ELENCO, elencoAltri().filter(x => x.id !== id));
+        try { localStorage.removeItem('mqt-altro-' + id + '-auth'); } catch (e) {}
+        delete clientAltri[id];
+    }
+    const altriAccount = {
+        elenco: elencoAltri,
+        // Collega un altro account con email e password (solo account già confermati). { ok } oppure { errore }
+        aggiungi: async function (email, password) {
+            email = String(email || '').trim().toLowerCase();
+            if (!haSessioneSalvata()) return { errore: 'Prima accedi con il tuo account principale.' };
+            if (email === await emailPrincipale()) return { errore: 'È già l\'account con cui sei entrato.' };
+            if (elencoAltri().some(x => x.email === email)) return { errore: 'Questo account è già collegato.' };
+            const id = Date.now().toString(36);
+            const sb = await clientAltro(id);
+            const { data, error } = await sb.auth.signInWithPassword({ email: email, password: password });
+            if (error || !data || !data.session) {
+                delete clientAltri[id]; try { localStorage.removeItem('mqt-altro-' + id + '-auth'); } catch (e) {}
+                const m = error ? String(error.message || '') : '';
+                return { errore: /confirm/i.test(m) ? 'Questo account non ha ancora confermato l\'email.' : (/rate|many/i.test(m) ? 'Troppi tentativi: riprova tra qualche minuto.' : 'Email o password non corretti.') };
+            }
+            scriviJson(A_ELENCO, elencoAltri().concat([{ id: id, email: email }]));
+            return { ok: true, id: id };
+        },
+        // Scollega da questo telefono (l'account e il suo Pocket restano: si esce solo qui)
+        togli: async function (id) {
+            try { const sb = await clientAltro(id); await sb.auth.signOut({ scope: 'local' }); } catch (e) {}
+            dimenticaAltro(id);
+        },
+        // Sessione valida di un altro account, oppure null (accesso scaduto: va ricollegato)
+        sessione: async function (id) {
+            try { const sb = await clientAltro(id); const { data } = await sb.auth.getSession(); return data && data.session ? { sb: sb, uid: data.session.user.id } : null; } catch (e) { return null; }
+        },
+        emailPrincipale: emailPrincipale,
+        dimenticaTutti: function () { elencoAltri().forEach(x => dimenticaAltro(x.id)); }
+    };
+
     const pocket = {
+        // Salva in un altro account collegato. true = salvata
+        aggiungiIn: async function (id, voce) {
+            if (!voce || !nomeValido(voce.username)) return false;
+            const s = await altriAccount.sessione(id);
+            if (!s) return false;
+            const { error } = await s.sb.from('pocket').upsert(riga(voce), { onConflict: 'utente,username' });
+            return !error;
+        },
+        // Elenco del Pocket di un altro account (null se l'accesso è scaduto)
+        elencoDi: async function (id) {
+            const s = await altriAccount.sessione(id);
+            if (!s) return null;
+            const { data, error } = await s.sb.from('pocket').select('username,nome,salvata_il').order('salvata_il', { ascending: true });
+            if (error || !Array.isArray(data)) return null;
+            return data.map(r => ({ username: r.username, nome: r.nome || '@' + r.username, url: location.origin + '/u/' + r.username, dataSalvataggio: r.salvata_il }));
+        },
+        togliDa: async function (id, username) {
+            const s = await altriAccount.sessione(id);
+            if (!s) return false;
+            const { error } = await s.sb.from('pocket').delete().eq('username', username);
+            return !error;
+        },
         locale: function () { const l = leggiJson(P_LISTA, []); return Array.isArray(l) ? l : []; },
         // Salva la tag: subito in questo browser e, se c'è un account, nell'account. true = è nell'account
         aggiungi: async function (voce) {
@@ -187,6 +269,7 @@
 
     window.mqtSessione = {
         pocket: pocket,
+        altriAccount: altriAccount,
         client: client,
         tokenAccount: tokenAccount,
         haAccount: haSessioneSalvata,
@@ -241,6 +324,8 @@
                 localStorage.removeItem('mqt_logged_user');
                 // Il Pocket già unito all'account resta nell'account: su questo browser non si lascia una copia
                 if (localStorage.getItem(P_UNITO)) [P_LISTA, P_ATTESA, P_TOLTE, P_UNITO].forEach(function (k) { localStorage.removeItem(k); });
+                // Uscendo dall'account principale si scollegano anche gli altri account di questo telefono
+                altriAccount.dimenticaTutti();
             } catch (e) {}
         },
 
