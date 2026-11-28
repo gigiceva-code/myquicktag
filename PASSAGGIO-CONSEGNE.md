@@ -123,6 +123,19 @@ Da leggere all'inizio di ogni nuova sessione di lavoro, insieme a `PRE-LANCIO.md
   nuovo» se la sessione è scaduta/la lista non arriva). I salvataggi nell'account funzionavano (verificato nel database).
   Sotto il titolo «Tag salvate nell'account g•••@gmail.com» (email in parte nascosta): il Pocket è **dell'account**, non
   della tag; chi ha due account (come il titolare: personale e @myquicktag) ha due Pocket diversi, ed è giusto così.
+  **Più account sullo stesso telefono (28/11/2026, richiesta del titolare):** nel Pocket «Account su questo telefono»
+  collega altri account (email + password). Ognuno ha la sua sessione Supabase in una chiave separata
+  (`mqt-altro-N-auth`, elenco in `mqt_altri_account`; `session.js` → `mqtSessione.altriAccount`, `pocket.aggiungiIn` /
+  `elencoDi` / `togliDa`): servono solo al Pocket, pagine del titolare e API usano sempre l'account principale.
+  Con più account «Salva questa tag» chiede **dove salvare** (caselle per account + «Tutti gli account»,
+  `scegliAccountPocket` in tag-logic.js); con un solo account dopo il salvataggio c'è «Salva anche in un altro account».
+  Nel Pocket le linguette scelgono quale Pocket guardare; «Scollega» toglie l'account solo dal telefono; uscendo dal
+  principale si scollegano tutti. Nessuna tabella o funzione nuova (RLS della tabella `pocket`). Prova:
+  `test/pocket-account.e2e.mjs` (15). Lista e riquadri del Pocket ora scorrono insieme (`.area-scorrevole`).
+- **Domande frequenti nella Identity Console (28/11/2026, idea del titolare):** 12 domande a fisarmonica in
+  `dashboard.html` (`#faq`): modifica, nome con punteggiatura, installazione, condivisione, Pocket e più account,
+  contatti e statistiche, dopo i 3 mesi, più tag, QuickGift, email/password, eliminazione, contatti. Se cambia una
+  funzione, aggiornare anche la risposta (es. QuickGift da togliere se il legale lo sconsiglia).
 - **Navigazione dashboard (01/11/2026, segnalato dal titolare dopo la prova di Martina):** le dashboard sono due:
   `dashboard.html` = **"Identity Console"** (account, nuova; nome scelto dal titolare l'01/11) e `profile.html` =
   **"Gestione tag"** della singola tag (piano, rinnovo, bozza, QR; grafica vecchia). Tutti i "torna alla dashboard" portano all'Identity Console: editor dopo "Salva in dashboard",
@@ -383,7 +396,8 @@ Da leggere all'inizio di ogni nuova sessione di lavoro, insieme a `PRE-LANCIO.md
 - `test/quickpass.e2e.mjs` → 42 prove nel browser di QuickGift: dal link alla cassa, uso online e configurazione guidata nell'editor (istruzioni in testa al file).
 - `test/attivazione.e2e.mjs` → 14 prove nel browser: tag vuota → attivazione → account, «in preparazione», «Completa la tua tag»,
   cancellazione di tag e account.
-- `test/pocket.e2e.mjs` → 8 prove del Pocket nell'account (tag salvata in un browser, ritrovata in un altro).
+- `test/pocket-account.e2e.mjs` → 15 prove: più account sullo stesso telefono, scelta del Pocket in cui salvare.
+- `test/pocket.e2e.mjs` → 11 prove del Pocket nell'account (tag salvata in un browser, ritrovata in un altro).
 - `test/piano.e2e.mjs` → 7 prove nel browser del piano effettivo (modello C) e del VIP Vault verificato sul server.
 - `test/condividi.e2e.mjs` → 12 prove nel browser di CONDIVIDI e dei link alle sezioni (istruzioni in testa al file).
 - `test/xss-tag.e2e.mjs` → prova nel browser che la tag pubblica non esegua codice nascosto
