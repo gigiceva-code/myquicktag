@@ -136,6 +136,24 @@
         /* TOAST NOTIFICA */
         .toast { position: fixed; bottom: 40px; left: 50%; transform: translateX(-50%) translateY(50px); background: #ffffff; color: #000000; padding: 12px 24px; border-radius: 30px; font-size: 0.8rem; font-weight: 600; box-shadow: 0 10px 30px rgba(255,255,255,0.2); transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1); opacity: 0; z-index: 10000; pointer-events: none; }
         .toast.mostra { transform: translateX(-50%) translateY(0); opacity: 1; }
+        .area-scorrevole { flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; scrollbar-width: none; }
+        .area-scorrevole::-webkit-scrollbar { display: none; }
+        .area-scorrevole .pocket-list { flex: 0 0 auto; overflow: visible; mask-image: none; -webkit-mask-image: none; }
+        /* Più account (28/11/2026) */
+        .scegli-pocket { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; margin: -8px 0 16px; }
+        .scegli-pocket[hidden], .gestione-account[hidden] { display: none !important; }
+        .scegli-pocket button { padding: 8px 12px; border-radius: 20px; border: 1px solid rgba(255,255,255,0.15); background: transparent; color: var(--text-sec); font: inherit; font-size: 0.72rem; cursor: pointer; }
+        .scegli-pocket button[aria-selected="true"] { border-color: #10b981; color: #fff; background: rgba(16,185,129,0.12); }
+        .gestione-account { flex-shrink: 0; margin: 10px 0 6px; border: 1px solid rgba(255,255,255,0.1); border-radius: 16px; padding: 12px 14px; }
+        .gestione-account summary { cursor: pointer; font-size: 0.8rem; color: #fff; font-weight: 600; }
+        .nota-account { font-size: 0.75rem; color: var(--text-sec); line-height: 1.5; margin: 10px 0; }
+        .riga-account { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 10px 0; border-top: 1px solid rgba(255,255,255,0.07); font-size: 0.8rem; color: #fff; }
+        .riga-account button { background: none; border: none; color: #ff8a8a; font: inherit; font-size: 0.72rem; cursor: pointer; text-decoration: underline; }
+        #f-altro-account input { width: 100%; box-sizing: border-box; margin-top: 8px; padding: 12px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.12); background: rgba(255,255,255,0.04); color: #fff; font: inherit; font-size: 0.85rem; }
+        #f-altro-account button { width: 100%; margin-top: 10px; padding: 12px; border: none; border-radius: 10px; background: #10b981; color: #000; font: inherit; font-weight: 700; font-size: 0.85rem; cursor: pointer; }
+        .messaggio-account { font-size: 0.75rem; margin-top: 8px; min-height: 1em; }
+        .messaggio-account.ko { color: #ff8a8a; } .messaggio-account.ok { color: #10b981; }
+        .link-piccolo { display: inline-block; margin-top: 6px; font-size: 0.72rem; color: var(--text-sec); }
     </style>
 </head>
 <body>
@@ -149,6 +167,8 @@
             </div>
             <!-- Di quale account è questo Pocket (28/11/2026): chi ha due account capisce perché le liste sono diverse -->
             <p id="pocket-account" hidden style="margin: -14px 0 18px; text-align: center; font-size: 0.72rem; color: var(--text-sec); letter-spacing: 0.3px;"></p>
+            <!-- Più account sul telefono (28/11/2026): quale Pocket guardare -->
+            <div id="scegli-pocket" class="scegli-pocket" hidden role="tablist" aria-label="Pocket di quale account"></div>
             <div class="search-wrapper">
                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="position: absolute; left: 0; top: 50%; transform: translateY(-50%); color: var(--text-sec);"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg> 
                 <input type="text" class="search-input" id="cerca-contatto" placeholder="Cerca un contatto..." autocomplete="off">
@@ -179,6 +199,8 @@
             <a href="/accesso.html?torna=%2Fpocket.html">Accedi al tuo account</a>
         </div>
 
+        <!-- Lista, Pocket vuoto e account collegati scorrono insieme (28/11/2026): prima scorreva solo la lista -->
+        <div class="area-scorrevole">
         <div class="pocket-list" id="lista-pocket">
             </div>
 
@@ -186,6 +208,22 @@
             <i class="far fa-bookmark"></i>
             <p>Il tuo Pocket<br>è vuoto</p>
             <p style="text-transform: none; letter-spacing: 0.5px; margin-top: 14px; font-size: 0.8rem;">Su una tag apri il menu ⋯ e premi "Salva questa tag" per ritrovarla qui.</p>
+        </div>
+
+        <!-- ACCOUNT SU QUESTO TELEFONO (28/11/2026): collegare un altro account per salvare anche nel suo Pocket -->
+        <details class="gestione-account" id="gestione-account" hidden>
+            <summary>Account su questo telefono</summary>
+            <p class="nota-account">Hai più account (per esempio uno personale e uno della tua attività)? Collegali qui: quando salvi una tag scegli in quale Pocket metterla, o in tutti.</p>
+            <div id="elenco-account"></div>
+            <form id="f-altro-account" autocomplete="on">
+                <p class="nota-account" id="nota-salva-dopo" hidden></p>
+                <input type="email" id="aa-email" placeholder="Email dell'altro account" autocomplete="username" required>
+                <input type="password" id="aa-pwd" placeholder="Password" autocomplete="current-password" required>
+                <button type="submit">Collega questo account</button>
+                <div class="messaggio-account" id="aa-msg" role="status"></div>
+                <p class="nota-account" style="margin-bottom: 0;">Password dimenticata? Recuperala con «Password dimenticata» nella pagina di accesso, da un altro browser o dopo essere uscito.</p>
+            </form>
+        </details>
         </div>
 
         <div class="bottom-bar">
@@ -204,7 +242,7 @@
         mostraAppenaSalvata();
         // Con un account: la lista si allinea a quella dell'account (le tag salvate da altri browser o telefoni)
         if (window.mqtSessione && mqtSessione.haAccount()) mqtSessione.pocket.sincronizza().then(lista => {
-            if (lista) { caricaPocket(); mostraAccountPocket(); }
+            if (lista) { caricaPocket(); mostraAccountPocket(); preparaPiuAccount(); }
             else mostraInvitoAccesso(true); // sessione scaduta o rete assente: la lista dell'account non è arrivata
         });
         else mostraInvitoAccesso(false);
@@ -213,6 +251,85 @@
         // "CHIUDI" torna alla tag da cui si arriva; aperto dalla schermata Home non ha dove tornare
         const daQuestoSito = document.referrer && document.referrer.indexOf(location.origin) === 0;
         if (!(history.length > 1 && daQuestoSito)) document.getElementById('btn-chiudi').style.display = 'none';
+    });
+// ============================================================
+// PIÙ ACCOUNT SU QUESTO TELEFONO (28/11/2026): quale Pocket guardare e collegamento di altri account
+// ============================================================
+let accountVisto = 'p', listaAltro = null, salvaDopo = '';
+async function preparaPiuAccount() {
+        if (!(window.mqtSessione && mqtSessione.altriAccount)) return;
+        const gestione = document.getElementById('gestione-account');
+        gestione.hidden = false;
+        const principale = await mqtSessione.altriAccount.emailPrincipale();
+        const altri = mqtSessione.altriAccount.elenco();
+        // Elenco degli account collegati, con "Scollega"
+        const elenco = document.getElementById('elenco-account');
+        elenco.textContent = '';
+        const riga = (testo, id) => {
+            const r = document.createElement('div'); r.className = 'riga-account';
+            const t = document.createElement('span'); t.textContent = testo; r.appendChild(t);
+            if (id) {
+                const b = document.createElement('button'); b.type = 'button'; b.textContent = 'Scollega';
+                b.addEventListener('click', async () => { await mqtSessione.altriAccount.togli(id); if (accountVisto === id) { accountVisto = 'p'; caricaPocket(); mostraAccountPocket(); } preparaPiuAccount(); mostraToast('Account scollegato da questo telefono'); });
+                r.appendChild(b);
+            }
+            elenco.appendChild(r);
+        };
+        riga(mascheraEmail(principale) + ' · principale', null);
+        altri.forEach(a => riga(mascheraEmail(a.email), a.id));
+        // Linguette per scegliere quale Pocket guardare
+        const scegli = document.getElementById('scegli-pocket');
+        scegli.textContent = '';
+        scegli.hidden = !altri.length;
+        [{ id: 'p', email: principale }].concat(altri).forEach(a => {
+            const b = document.createElement('button'); b.type = 'button'; b.setAttribute('role', 'tab');
+            b.textContent = mascheraEmail(a.email);
+            b.setAttribute('aria-selected', String(accountVisto === a.id));
+            b.addEventListener('click', () => vediPocket(a.id, a.email));
+            scegli.appendChild(b);
+        });
+        if (salvaDopo) {
+            const n = document.getElementById('nota-salva-dopo');
+            n.textContent = 'Collega l\'altro account: @' + salvaDopo + ' verrà salvata anche nel suo Pocket.';
+            n.hidden = false;
+            const link = document.createElement('a'); link.href = '#gestione-account'; link.id = 'salva-altro-account';
+            link.textContent = 'Salva anche in un altro account'; link.style.marginRight = '18px';
+            link.addEventListener('click', e => { e.preventDefault(); gestione.open = true; gestione.scrollIntoView({ behavior: 'smooth', block: 'center' }); document.getElementById('aa-email').focus(); });
+            const torna = document.getElementById('salvata-torna');
+            if (!document.getElementById('salva-altro-account')) torna.parentNode.insertBefore(link, torna);
+        }
+    }
+async function vediPocket(id, email) {
+        accountVisto = id;
+        document.querySelectorAll('#scegli-pocket button').forEach(b => b.setAttribute('aria-selected', String(b.textContent === mascheraEmail(email))));
+        const el = document.getElementById('pocket-account');
+        el.textContent = 'Tag salvate nell\'account ' + mascheraEmail(email); el.hidden = false;
+        if (id === 'p') { listaAltro = null; caricaPocket(); return; }
+        listaAltro = await mqtSessione.pocket.elencoDi(id);
+        if (listaAltro === null) { listaAltro = []; mostraToast('Accesso scaduto: scollega e ricollega questo account'); }
+        caricaPocket();
+    }
+document.addEventListener('DOMContentLoaded', () => {
+        const f = document.getElementById('f-altro-account');
+        if (!f) return;
+        f.addEventListener('submit', async e => {
+            e.preventDefault();
+            const m = document.getElementById('aa-msg'), btn = f.querySelector('button');
+            btn.disabled = true; m.className = 'messaggio-account'; m.textContent = 'Collegamento…';
+            const r = await mqtSessione.altriAccount.aggiungi(document.getElementById('aa-email').value, document.getElementById('aa-pwd').value);
+            btn.disabled = false;
+            if (r.errore) { m.className = 'messaggio-account ko'; m.textContent = r.errore; return; }
+            let testo = 'Account collegato ✓ Quando salvi una tag potrai scegliere il Pocket.';
+            if (salvaDopo) {
+                const nota = mqtSessione.pocket.locale().find(x => x.username === salvaDopo);
+                const ok = await mqtSessione.pocket.aggiungiIn(r.id, { username: salvaDopo, nome: (nota && nota.nome) || '@' + salvaDopo, dataSalvataggio: new Date().toISOString() });
+                testo = ok ? 'Account collegato ✓ @' + salvaDopo + ' è anche nel suo Pocket.' : 'Account collegato ✓ (non sono riuscito a salvare @' + salvaDopo + ': riprova dalla tag)';
+                salvaDopo = ''; document.getElementById('nota-salva-dopo').hidden = true;
+                const l = document.getElementById('salva-altro-account'); if (l) l.remove();
+            }
+            f.reset(); m.className = 'messaggio-account ok'; m.textContent = testo;
+            preparaPiuAccount();
+        });
     });
 // Email dell'account in parte nascosta (g•••@gmail.com): basta per riconoscerlo, non la espone a chi guarda lo schermo
 function mascheraEmail(email) {
@@ -255,6 +372,17 @@ function mostraAppenaSalvata() {
             ? (nellAccount ? 'È salvata nel tuo account: la ritrovi qui, nella tua Identity Console e su ogni telefono o browser in cui accedi.' : 'È salvata su questo telefono: passerà nel tuo account appena la connessione torna disponibile.')
             : 'È salvata su questo telefono, senza bisogno di registrarti. Con un account myquicktag la ritrovi su tutti i tuoi dispositivi.';
         if (!conAccount) document.getElementById('salvata-accedi').style.display = 'inline-block';
+        // Salvata scegliendo tra più account (tag-logic.js → scegliAccountPocket)
+        if (p.has('dove')) {
+            const dove = String(p.get('dove') || '').split(',').filter(Boolean), scelti = String(p.get('scelti') || '').split(',').filter(Boolean);
+            const nomi = ids => ids.map(id => id === 'p' ? 'principale' : ((mqtSessione.altriAccount.elenco().find(x => x.id === id) || {}).email || '')).filter(Boolean);
+            const mancate = scelti.filter(x => !dove.includes(x));
+            document.getElementById('salvata-titolo').textContent = dove.length ? mostrato + ' è nel tuo Pocket ✓' : mostrato + ' non è stata salvata';
+            const testo = [];
+            if (dove.length) testo.push('Salvata ' + (dove.length > 1 ? 'negli account: ' : 'nell\'account ') + nomi(dove).map(e => e === 'principale' ? 'principale' : mascheraEmail(e)).join(', ') + '.');
+            if (mancate.length) testo.push('Non è stato possibile salvarla in ' + nomi(mancate).map(e => e === 'principale' ? 'account principale' : mascheraEmail(e)).join(', ') + ': ricollega quell\'account qui sotto e riprova.');
+            document.getElementById('salvata-testo').textContent = testo.join(' ');
+        } else if (conAccount && nellAccount) salvaDopo = nome; // "Salva anche in un altro account" la salva anche lì
         document.getElementById('salvata-torna').href = '/u/' + nome;
         document.getElementById('salvata-torna').textContent = '‹ Torna a ' + mostrato;
         document.getElementById('salvata-box').style.display = 'block';
@@ -267,7 +395,8 @@ function caricaPocket() {
         contenitoreLista.innerHTML = '';
         let contattiSalvati = [];
         
-        try {
+        if (accountVisto !== 'p') contattiSalvati = (listaAltro || []).slice();
+        else try {
             contattiSalvati = JSON.parse(localStorage.getItem('mqt_pocket') || '[]');
         } catch(e) {
             console.error("Errore lettura pocket:", e);
@@ -342,7 +471,8 @@ function caricaPocket() {
 
     function condividiInteroPocket() {
         let contattiSalvati = [];
-        try { contattiSalvati = JSON.parse(localStorage.getItem('mqt_pocket') || '[]'); } catch(e) {}
+        if (accountVisto !== 'p') contattiSalvati = (listaAltro || []).slice();
+        else try { contattiSalvati = JSON.parse(localStorage.getItem('mqt_pocket') || '[]'); } catch(e) {}
         
         if (contattiSalvati.length === 0) return;
 
@@ -415,8 +545,13 @@ function caricaPocket() {
         rigaContatto.style.transform = "translateX(-20px)";
         
      setTimeout(() => {
+            // Pocket di un altro account collegato: si toglie solo da quello
+            if (accountVisto !== 'p') {
+                listaAltro = (listaAltro || []).filter(c => c.username !== username);
+                mqtSessione.pocket.togliDa(accountVisto, username).catch(() => {});
+            }
             // Rimuovi dal telefono e, se c'è un account, anche dall'account (session.js)
-            if (window.mqtSessione && mqtSessione.pocket) mqtSessione.pocket.togli(username).catch(() => {});
+            else if (window.mqtSessione && mqtSessione.pocket) mqtSessione.pocket.togli(username).catch(() => {});
             else {
                 let pocketLocale = JSON.parse(localStorage.getItem('mqt_pocket') || '[]');
                 localStorage.setItem('mqt_pocket', JSON.stringify(pocketLocale.filter(c => c.username !== username)));

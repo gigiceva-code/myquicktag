@@ -1707,6 +1707,18 @@ async function salvaNelPocketCorrente() {
     const gia = pocket.some(item => item.username === usernameTag);
     const voce = { username: usernameTag, nome: nomeVisualizzato, url: `${window.location.origin}/u/${usernameTag}`, dataSalvataggio: new Date().toISOString() };
     let nellAccount = false;
+    // PIÙ ACCOUNT SU QUESTO TELEFONO (28/11/2026): si sceglie in quale Pocket salvarla, o in tutti
+    const altri = (window.mqtSessione && mqtSessione.altriAccount && mqtSessione.haAccount()) ? mqtSessione.altriAccount.elenco() : [];
+    if (altri.length) {
+        const scelta = await scegliAccountPocket(nomeVisualizzato, altri);
+        if (!scelta) return; // annullato
+        const dove = [];
+        const attesa = (p) => Promise.race([p, new Promise(r => setTimeout(() => r(false), 5000))]).catch(() => false);
+        if (scelta.includes('p') && await attesa(mqtSessione.pocket.aggiungi(voce))) dove.push('p');
+        for (const id of scelta.filter(x => x !== 'p')) if (await attesa(mqtSessione.pocket.aggiungiIn(id, voce))) dove.push(id);
+        window.location.href = `/pocket.html?salvata=${encodeURIComponent(usernameTag)}&dove=${encodeURIComponent(dove.join(','))}&scelti=${encodeURIComponent(scelta.join(','))}`;
+        return;
+    }
     if (window.mqtSessione && mqtSessione.pocket) {
         // Con l'account si aspetta il salvataggio (al massimo 4 secondi): se la rete non risponde resta nel browser
         try { nellAccount = await Promise.race([mqtSessione.pocket.aggiungi(voce), new Promise(r => setTimeout(() => r(false), 4000))]); } catch (e) { nellAccount = false; }
@@ -1719,6 +1731,56 @@ async function salvaNelPocketCorrente() {
     }
     // Si apre il Pocket, con la spiegazione (per chi ha un account e per chi no) e il ritorno a questa tag
     window.location.href = `/pocket.html?salvata=${encodeURIComponent(usernameTag)}${gia ? '&gia=1' : ''}${nellAccount ? '&account=1' : ''}`;
+}
+// Scelta del Pocket (più account sul telefono): una casella per account, "Tutti gli account", Salva / Annulla.
+// Restituisce gli account scelti ('p' = principale, altrimenti l'id dell'altro account) oppure null
+async function scegliAccountPocket(nome, altri) {
+    const maschera = e => { const [n, d] = String(e || '').split('@'); return n && d ? n.charAt(0) + '•••@' + d : e; };
+    const principale = await mqtSessione.altriAccount.emailPrincipale();
+    const voci = [{ id: 'p', email: principale }].concat(altri);
+    return new Promise(risolvi => {
+        const box = document.createElement('div');
+        box.id = 'scelta-pocket';
+        box.setAttribute('role', 'dialog'); box.setAttribute('aria-modal', 'true');
+        box.style.cssText = 'position: fixed; inset: 0; z-index: 99999; background: rgba(0,0,0,0.85); display: flex; align-items: flex-end; justify-content: center; padding: 16px; box-sizing: border-box;';
+        const card = document.createElement('div');
+        card.style.cssText = 'width: 100%; max-width: 420px; background: #111113; border: 1px solid rgba(255,255,255,0.12); border-radius: 22px; padding: 22px 20px calc(18px + env(safe-area-inset-bottom)); color: #fff; font-family: inherit;';
+        const titolo = document.createElement('h3');
+        titolo.style.cssText = 'margin: 0 0 6px; font-size: 1rem; font-weight: 600;';
+        titolo.textContent = 'Dove vuoi salvare @' + String(nome || '').replace(/^@+/, '') + '?';
+        const sotto = document.createElement('p');
+        sotto.style.cssText = 'margin: 0 0 14px; font-size: 0.8rem; color: #9a9aa0; line-height: 1.5;';
+        sotto.textContent = 'Su questo telefono hai più account: scegli in quale Pocket metterla.';
+        card.append(titolo, sotto);
+        const caselle = [];
+        const riga = (testo, valore, spuntata) => {
+            const l = document.createElement('label');
+            l.style.cssText = 'display: flex; align-items: center; gap: 12px; padding: 13px 4px; border-top: 1px solid rgba(255,255,255,0.07); font-size: 0.9rem; cursor: pointer;';
+            const c = document.createElement('input'); c.type = 'checkbox'; c.value = valore; c.checked = spuntata;
+            c.style.cssText = 'width: 20px; height: 20px; accent-color: #10b981;';
+            const t = document.createElement('span'); t.textContent = testo;
+            l.append(c, t); card.appendChild(l); return c;
+        };
+        const tutti = riga('Tutti gli account', 'tutti', false);
+        tutti.parentElement.style.fontWeight = '600';
+        voci.forEach(v => caselle.push(riga((v.id === 'p' ? 'Account principale · ' : '') + maschera(v.email), v.id, v.id === 'p')));
+        const allinea = () => { tutti.checked = caselle.every(c => c.checked); salva.disabled = !caselle.some(c => c.checked); salva.style.opacity = salva.disabled ? '0.4' : '1'; };
+        tutti.addEventListener('change', () => { caselle.forEach(c => { c.checked = tutti.checked; }); allinea(); });
+        caselle.forEach(c => c.addEventListener('change', allinea));
+        const salva = document.createElement('button');
+        salva.type = 'button'; salva.textContent = 'Salva';
+        salva.style.cssText = 'width: 100%; margin-top: 14px; padding: 15px; border: none; border-radius: 14px; background: #10b981; color: #000; font-weight: 700; font-size: 0.95rem; cursor: pointer;';
+        const annulla = document.createElement('button');
+        annulla.type = 'button'; annulla.textContent = 'Annulla';
+        annulla.style.cssText = 'width: 100%; margin-top: 8px; padding: 12px; border: none; background: none; color: #9a9aa0; font-size: 0.85rem; cursor: pointer;';
+        card.append(salva, annulla);
+        box.appendChild(card); document.body.appendChild(box);
+        const chiudi = v => { box.remove(); risolvi(v); };
+        salva.addEventListener('click', () => chiudi(caselle.filter(c => c.checked).map(c => c.value)));
+        annulla.addEventListener('click', () => chiudi(null));
+        box.addEventListener('click', e => { if (e.target === box) chiudi(null); });
+        allinea();
+    });
 }
 // MOTORE DELL'OVERLAY IMMERSIVO (Puro lusso fluttuante)
 // nome (facoltativo): la tag salvata, mostrata in evidenza all'inizio del messaggio
