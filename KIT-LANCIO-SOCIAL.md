@@ -237,3 +237,90 @@ meno, ma funziona.)*
 ## Cosa manca, appena hai i profili
 Mandami i link di Instagram, TikTok e LinkedIn: li metto in fondo alla home al posto di "I canali ufficiali sono in
 arrivo", e li aggiungi tu ai canali della tag @myquicktag.
+
+---
+
+## Parte 7 — Video per i professionisti (30/11/2026)
+
+**I file** (cartella `materiali-social/`):
+- `video-professionisti-9x16.mp4` (1080×1920, 38 s): **Instagram Reels, TikTok, Facebook Reels e Storie**.
+- `video-professionisti-4x5.mp4` (1080×1350, 38 s): **LinkedIn** e **post nel feed di Facebook** (nei gruppi si vede meglio).
+- `copertina-video-professionisti-9x16.png` e `copertina-video-professionisti-4x5.png`: la schermata finale, da scegliere
+  come copertina («Esiste un solo @tuonome · myquicktag.it»).
+
+**Cosa si vede:** il biglietto di carta con il numero vecchio cancellato → il QR → la tag che si apre → bio e contatti →
+la tag mandata in chat con l'anteprima (foto, nome, descrizione) → la tag sulla schermata Home → «Esiste un solo
+@tuonome · myquicktag.it · Gratis per sempre · primi 3 mesi tutto sbloccato».
+La tag è **di esempio** (Marco Rossi, dati finti, scritto sotto il telefono) e mostra **solo funzioni del piano Base**:
+nessuna promessa che dopo i 3 mesi sparisca.
+
+**Audio:** il video non ha musica. Aggiungila dall'app al momento di pubblicare: con un **profilo aziendale** Instagram,
+TikTok e Facebook mostrano solo la libreria musicale commerciale (scegli un brano strumentale, calmo, volume basso). Su
+LinkedIn va bene anche senza musica: lì quasi tutti guardano senza audio, e le scritte raccontano già tutto.
+
+**Orari:** Instagram, TikTok e Facebook tra le 19 e le 21; LinkedIn dal martedì al giovedì tra le 8 e le 9 o tra le 12 e le 13.
+Nella prima ora rispondi a ogni commento.
+
+### Instagram (Reel, `9x16`)
+> Ti chiedono il contatto. E tu cosa dai?
+>
+> Con myquicktag hai una pagina sola con il tuo @nome: chi sei, cosa fai, telefono, email, sito e social. Ti fai
+> inquadrare il QR oppure la mandi in chat con un clic, e arriva con foto, nome e descrizione.
+>
+> Esiste un solo @tuonome. Prendilo prima che lo faccia un altro.
+> Gratis per sempre. I primi 3 mesi con tutto sbloccato. Senza carta.
+>
+> Link in bio.
+>
+> #myquicktag #bigliettodavisitadigitale #liberiprofessionisti #personalbranding #presenzadigitale #madeinitaly
+
+Prima riga del Reel (se l'app la chiede come testo di copertina): **Il biglietto da visita che non finisce nel cassetto.**
+Dopo la pubblicazione: condividilo nelle **Storie** con l'adesivo «Link» verso `https://myquicktag.it`.
+
+### TikTok (`9x16`)
+> Il biglietto da visita che non finisce nel cassetto. Il tuo @nome è ancora libero? Link in bio.
+>
+> #myquicktag #liberiprofessionisti #bigliettodavisita #personalbranding #consigliperprofessionisti
+
+Su TikTok il testo breve funziona meglio: le scritte nel video fanno il resto. Se l'app propone «Aggiungi testo in
+sovrimpressione», non aggiungerne: il video ha già le sue scritte.
+
+### Facebook (Reel `9x16` sulla pagina; `4x5` nei gruppi)
+**Pagina myquicktag (Reel):**
+> Quante volte ti hanno chiesto «mi lasci il tuo contatto?» e hai cercato un biglietto in fondo alla borsa?
+>
+> Con myquicktag ti fai inquadrare il QR, oppure mandi il link in chat: si apre una pagina elegante con chi sei, cosa fai,
+> i tuoi contatti, il sito e i social. La aggiorni quando vuoi, il QR resta lo stesso.
+>
+> Esiste un solo @tuonome. Gratis per sempre, i primi 3 mesi con tutto sbloccato, senza carta.
+> Crealo su https://myquicktag.it
+
+**Gruppi della tua zona (video `4x5`, da persona, non da pubblicità):**
+> Ciao a tutti, ho creato uno strumento per professionisti e attività: una pagina con il tuo @nome che si apre da un QR o da
+> un link, con contatti, sito e social. È gratis e la state usando in pochi: mi date un parere sincero? Cosa vi servirebbe
+> che non c'è? https://myquicktag.it
+
+### LinkedIn (video `4x5`, dal tuo profilo personale)
+> Ti chiedono il contatto. Cosa dai?
+>
+> Un biglietto di carta con il numero vecchio cancellato a penna. Un «ti mando tutto su WhatsApp» che poi dimentichi.
+> Un profilo LinkedIn, uno Instagram e un sito che non si parlano.
+>
+> Per questo ho costruito myquicktag: una pagina con il tuo @nome che si apre da un QR o da un link, con chi sei, cosa fai,
+> i tuoi contatti, il sito e i social. Quando la mandi in chat arriva con foto, nome e descrizione. La aggiorni in un minuto,
+> il QR resta lo stesso.
+>
+> Su LinkedIn ci sono centinaia di persone con il tuo nome. Su myquicktag ce n'è una sola.
+>
+> Il link è nel primo commento.
+
+**Primo commento:**
+> https://myquicktag.it · Gratis per sempre, i primi 3 mesi con tutto sbloccato. Senza carta.
+
+**Hashtag (facoltativi, in fondo):** `#personalbranding #liberiprofessionisti #identitàdigitale`
+
+### Da non dire nei testi
+- Non dire che la tag di esempio è un cliente vero (è Marco Rossi, dati finti).
+- Non promettere «Salva in rubrica», pulsante principale in copertina, galleria, video, PDF, recensioni o raccolta
+  contatti come gratis per sempre: sono Premium o Gold (inclusi solo nei primi 3 mesi).
+- Non nominare QuickGift finché non c'è il parere legale.

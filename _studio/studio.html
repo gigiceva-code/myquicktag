@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="it"><head><meta charset="utf-8">
+<link href="/fonts/inter.css" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<style>
+:root { --verde: #50C878; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 1080px; height: 1920px; overflow: hidden; background: #000; font-family: 'Inter', sans-serif; color: #fff; }
+body.f45 { height: 1350px; }
+#sfondo { position: absolute; inset: 0; background: radial-gradient(ellipse 70% 45% at 50% 55%, rgba(80,200,120,0.16), transparent 70%), #000; }
+/* TESTI */
+#testo { position: absolute; left: 0; right: 0; top: 190px; text-align: center; padding: 0 80px; transition: opacity .5s, transform .5s; }
+body.f45 #testo { top: 70px; }
+#sopra { font-size: 26px; letter-spacing: 6px; color: var(--verde); font-weight: 700; text-transform: uppercase; min-height: 32px; }
+#titolo { margin-top: 14px; font-size: 64px; line-height: 1.12; font-weight: 400; letter-spacing: -1px; }
+#titolo b { font-weight: 800; }
+body.f45 #titolo { font-size: 54px; }
+.nascosto { opacity: 0 !important; transform: translateY(18px) !important; }
+/* TELEFONO */
+#telefono { position: absolute; left: 50%; top: 470px; width: 594px; height: 1252px; margin-left: -297px; border-radius: 74px; background: #0c0c0e; border: 2px solid #2a2a2e; padding: 14px; box-shadow: 0 40px 120px rgba(0,0,0,.9), 0 0 0 10px #111; transition: opacity .6s, transform .6s; overflow: hidden; }
+body.f45 #telefono { top: 290px; transform-origin: top center; transform: scale(0.78); }
+body.f45 #telefono.nascosto { transform: scale(0.78) translateY(18px) !important; }
+#schermo { position: relative; width: 566px; height: 1224px; border-radius: 60px; overflow: hidden; background: #000; }
+#schermo iframe { position: absolute; left: 0; top: 0; width: 390px; height: 844px; border: 0; transform: scale(1.45); transform-origin: 0 0; }
+.strato { position: absolute; inset: 0; transition: opacity .5s; }
+#etichetta { position: absolute; left: 0; right: 0; top: 1745px; text-align: center; font-size: 22px; color: rgba(255,255,255,.45); letter-spacing: 2px; transition: opacity .5s; }
+body.f45 #etichetta { top: 1288px; }
+/* tocco */
+#tocco { position: absolute; width: 90px; height: 90px; margin: -45px 0 0 -45px; border-radius: 50%; border: 3px solid rgba(255,255,255,.9); background: rgba(255,255,255,.18); opacity: 0; pointer-events: none; z-index: 50; }
+#tocco.via { animation: tocco .7s ease-out; }
+@keyframes tocco { 0% { opacity: 0; transform: scale(.4); } 30% { opacity: 1; transform: scale(.8); } 100% { opacity: 0; transform: scale(1.3); } }
+/* SCENA 1: biglietto */
+#biglietto { position: absolute; left: 50%; top: 820px; width: 620px; height: 360px; margin-left: -310px; border-radius: 18px; background: linear-gradient(135deg, #f1efe9, #dcd8ce); color: #222; padding: 48px 52px; box-shadow: 0 30px 80px rgba(0,0,0,.8); transition: transform 1.2s cubic-bezier(.5,0,.75,0), opacity 1.2s, filter 1.2s; }
+body.f45 #biglietto { top: 520px; }
+#biglietto .n { font-size: 40px; font-weight: 700; } #biglietto .r { font-size: 24px; color: #666; margin-top: 8px; }
+#biglietto .c { position: absolute; left: 52px; bottom: 48px; font-size: 22px; color: #555; line-height: 1.7; }
+#biglietto .c s { color: #b33; }
+#biglietto.via { transform: translateY(260px) rotate(-14deg) scale(.7); opacity: 0; filter: blur(6px); }
+/* SCENA 2: QR */
+#scena-qr { background: #0b0b0d; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 36px; }
+#qr { background: #fff; padding: 22px; border-radius: 20px; }
+#mirino { position: absolute; left: 50%; top: 50%; width: 360px; height: 360px; margin: -230px 0 0 -180px; pointer-events: none; }
+#mirino i { position: absolute; width: 70px; height: 70px; border: 6px solid var(--verde); }
+#mirino i:nth-child(1) { left: 0; top: 0; border-right: 0; border-bottom: 0; border-radius: 18px 0 0 0; }
+#mirino i:nth-child(2) { right: 0; top: 0; border-left: 0; border-bottom: 0; border-radius: 0 18px 0 0; }
+#mirino i:nth-child(3) { left: 0; bottom: 0; border-right: 0; border-top: 0; border-radius: 0 0 0 18px; }
+#mirino i:nth-child(4) { right: 0; bottom: 0; border-left: 0; border-top: 0; border-radius: 0 0 18px 0; }
+#mirino.pulsa { animation: pulsa 1s ease-in-out 2; }
+@keyframes pulsa { 50% { transform: scale(.9); } }
+#scena-qr p { font-size: 30px; color: #bbb; letter-spacing: 1px; }
+/* SCENA 5: chat */
+#scena-chat { background: #101114; display: flex; flex-direction: column; }
+#scena-chat .testa { height: 150px; padding: 72px 30px 0; background: #17181c; font-size: 30px; font-weight: 600; display: flex; align-items: center; gap: 18px; }
+#scena-chat .testa span { width: 54px; height: 54px; border-radius: 50%; background: #3a3f4a; display: inline-flex; align-items: center; justify-content: center; font-size: 24px; }
+#scena-chat .corpo { flex: 1; padding: 40px 26px; display: flex; flex-direction: column; justify-content: flex-end; gap: 16px; }
+.msg { align-self: flex-end; max-width: 86%; background: #2b5bd7; border-radius: 26px 26px 6px 26px; padding: 12px; font-size: 26px; transition: opacity .5s, transform .5s; }
+.msg.nascosto { transform: translateY(30px) !important; }
+.msg .ant { background: rgba(0,0,0,.25); border-radius: 18px; overflow: hidden; margin-bottom: 12px; }
+.msg .ant img { display: block; width: 100%; height: 300px; object-fit: cover; }
+.msg .ant div { padding: 16px 18px; }
+.msg .ant b { display: block; font-size: 27px; margin-bottom: 6px; }
+.msg .ant small { display: block; font-size: 21px; line-height: 1.35; color: rgba(255,255,255,.85); }
+.msg .ant em { display: block; font-style: normal; font-size: 19px; color: rgba(255,255,255,.6); margin-top: 8px; }
+.msg .t { padding: 0 8px 4px; line-height: 1.35; } .msg u { text-decoration: none; color: #cfe0ff; }
+/* SCENA 6: home */
+#scena-home { background: linear-gradient(160deg, #1d2b2a, #0d1114 60%); padding: 150px 40px 0; }
+#griglia { display: grid; grid-template-columns: repeat(4, 1fr); gap: 46px 26px; }
+#griglia div { display: flex; flex-direction: column; align-items: center; gap: 10px; font-size: 19px; color: #ddd; }
+#griglia div i { width: 92px; height: 92px; border-radius: 24px; background: rgba(255,255,255,.12); display: block; }
+#griglia div.app i { background: url(/_studio/avatar-esempio.png) center/cover; box-shadow: 0 0 0 3px var(--verde); }
+#griglia div.app { color: #fff; font-weight: 600; }
+/* SCENA 7: chiusura */
+#fine { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 26px; transition: opacity .7s; }
+#fine .chiocciola { font-size: 150px; font-weight: 800; color: var(--verde); line-height: 1; }
+#fine h2 { font-size: 72px; font-weight: 400; line-height: 1.15; letter-spacing: -1px; } #fine h2 b { font-weight: 800; }
+#fine .sito { font-size: 56px; font-weight: 800; margin-top: 20px; }
+#fine .nota { font-size: 30px; color: #a9a9ae; }
+#fine .btn { margin-top: 30px; background: var(--verde); color: #000; font-weight: 800; font-size: 34px; letter-spacing: 2px; padding: 30px 60px; border-radius: 22px; }
+body.f45 #fine { gap: 18px; } body.f45 #fine .chiocciola { font-size: 110px; } body.f45 #fine h2 { font-size: 60px; }
+</style></head>
+<body>
+<div id="sfondo"></div>
+<div id="testo" class="nascosto"><div id="sopra"></div><div id="titolo"></div></div>
+
+<div id="biglietto" class="nascosto"><div class="n">Marco Rossi</div><div class="r">Consulente</div>
+  <div class="c">Tel. <s>011 000 0000</s> 011 123 4567<br>marco.rossi@vecchiaemail.it</div></div>
+
+<div id="telefono" class="nascosto"><div id="schermo">
+  <iframe id="tag" src="/tag.html?u=marcorossi"></iframe>
+  <div id="scena-qr" class="strato" style="opacity:0"><div id="qr"></div><p>myquicktag.it/@marcorossi</p><div id="mirino"><i></i><i></i><i></i><i></i></div></div>
+  <div id="scena-chat" class="strato" style="opacity:0">
+    <div class="testa"><span>G</span>Giulia</div>
+    <div class="corpo">
+      <div class="msg nascosto" id="msg1"><div class="ant"><img src="/_studio/avatar-esempio.png" alt=""><div><b>@Marco Rossi</b><small>Aiuto piccole imprese e professionisti a gestire assunzioni, contratti e buste paga.</small><em>myquicktag.it</em></div></div>
+        <div class="t">@Marco Rossi: contatti, social e servizi in un solo clic.<br><u>myquicktag.it/@marcorossi</u></div></div>
+    </div>
+  </div>
+  <div id="scena-home" class="strato" style="opacity:0"><div id="griglia"></div></div>
+</div></div>
+<div id="etichetta" style="opacity:0">TAG DI ESEMPIO · DATI DIMOSTRATIVI</div>
+<div id="tocco"></div>
+
+<div id="fine" style="opacity:0">
+  <div class="chiocciola">@</div>
+  <h2>Esiste un solo<br><b>@tuonome</b>.</h2>
+  <div class="sito">myquicktag.it</div>
+  <div class="nota">Gratis per sempre · primi 3 mesi tutto sbloccato</div>
+  <div class="btn">CREA LA TUA TAG</div>
+</div>
+
+<script>
+const f45 = new URLSearchParams(location.search).get('formato') === '45';
+if (f45) document.body.classList.add('f45');
+const $ = id => document.getElementById(id);
+const attesa = ms => new Promise(r => setTimeout(r, ms));
+const T = () => $('tag').contentWindow;
+async function testo(sopra, titolo) {
+  $('testo').classList.add('nascosto'); await attesa(450);
+  $('sopra').textContent = sopra || ''; $('titolo').innerHTML = titolo;
+  $('testo').classList.remove('nascosto');
+}
+// Tocco su un elemento dentro la tag (coordinate dell'iframe × scala + posizione dello schermo)
+async function tocca(sel, dopo) {
+  const el = typeof sel === 'string' ? T().document.querySelector(sel) : sel;
+  const s = $('schermo').getBoundingClientRect(), r = el.getBoundingClientRect(), k = 1.45 * (f45 ? 0.78 : 1);
+  const t = $('tocco');
+  t.style.left = (s.left + (r.left + r.width / 2) * k) + 'px'; t.style.top = (s.top + (r.top + r.height / 2) * k) + 'px';
+  t.classList.remove('via'); void t.offsetWidth; t.classList.add('via');
+  await attesa(260); if (dopo) dopo(); await attesa(300);
+}
+function toccaPunto(x, y) { const t = $('tocco'); t.style.left = x + 'px'; t.style.top = y + 'px'; t.classList.remove('via'); void t.offsetWidth; t.classList.add('via'); }
+function strato(id, on) { $(id).style.opacity = on ? 1 : 0; }
+
+async function film() {
+  window.__inizio = Date.now();
+  // 1. Il problema (0 - 4 s)
+  await testo('', 'Ti chiedono<br>il contatto.'); $('biglietto').classList.remove('nascosto');
+  await attesa(1500);
+  await testo('', 'E tu dai<br><b>questo?</b>'); await attesa(1100);
+  $('biglietto').classList.add('via'); await attesa(900);
+  // 2. QR (4 - 8 s)
+  strato('scena-qr', true); $('telefono').classList.remove('nascosto'); $('etichetta').style.opacity = 1;
+  await testo('Con myquicktag', 'Ti inquadrano.<br><b>Si apre la tua tag.</b>');
+  await attesa(700); $('mirino').classList.add('pulsa'); await attesa(1800);
+  strato('scena-qr', false); await attesa(600);
+  // 3. Copertina (8 - 12 s)
+  await testo('In un colpo d\'occhio', 'Chi sei e<br><b>cosa fai.</b>'); await attesa(2600);
+  // 4. Identity e contatti (12 - 21 s)
+  await testo('Tutto al suo posto', 'Chi sei,<br><b>in due righe.</b>');
+  await tocca('#entrance-prompt', () => T().sbloccaTag()); await attesa(900);
+  await tocca('#room-identity', () => T().apriMacroArea('identity')); await attesa(900);
+  const bio = [...T().document.querySelectorAll('#corpoSezione .btn-social')].find(b => /BIO/i.test(b.textContent));
+  await tocca(bio, () => T().apriSezione('bio')); await attesa(2000);
+  await testo('Tutto al suo posto', 'Telefono, email,<br><b>sito e social.</b>');
+  T().chiudiSezione(); await attesa(500); T().chiudiSezione(); await attesa(700);
+  await tocca('#room-network', () => T().apriMacroArea('network')); await attesa(1300);
+  const cont = [...T().document.querySelectorAll('#corpoSezione .btn-social')].find(b => /CONTATTI|RUBRICA/i.test(b.textContent));
+  await tocca(cont, () => T().apriSezione('contatti')); await attesa(2300);
+  // 5. Condivisione (21 - 26 s)
+  T().chiudiSezione(); await attesa(400); T().chiudiSezione(); await attesa(400); T().bloccaTag(); await attesa(500);
+  await testo('Condividi in un clic', 'Mandala in chat.<br><b>Arriva così.</b>');
+  await tocca('#btn-condividi-top'); strato('scena-chat', true); await attesa(700);
+  $('msg1').classList.remove('nascosto'); await attesa(3300);
+  // 6. Sempre con te (26 - 30 s)
+  await testo('Sempre con te', 'Sul telefono,<br><b>come un\'app.</b>');
+  strato('scena-home', true); await attesa(300); strato('scena-chat', false); await attesa(1100);
+  const app = document.querySelector('#griglia .app i').getBoundingClientRect();
+  toccaPunto(app.left + app.width / 2, app.top + app.height / 2); await attesa(350);
+  strato('scena-home', false); await attesa(1900);
+  // 7. Chiusura (30 - 35 s)
+  $('testo').classList.add('nascosto'); $('telefono').classList.add('nascosto'); $('etichetta').style.opacity = 0; await attesa(600);
+  $('fine').style.opacity = 1; await attesa(4000);
+  window.__fine = Date.now();
+}
+// Griglia della schermata Home: icone neutre e la tag
+(function () {
+  const g = $('griglia'); const nomi = ['Meteo', 'Note', 'Foto', 'Mappe', 'Musica', 'Calendario', 'Posta', '', 'Orologio', 'Marco Rossi', 'Impostazioni', 'Contatti'];
+  nomi.forEach(n => { const d = document.createElement('div'); if (n === 'Marco Rossi') d.className = 'app'; d.innerHTML = '<i></i>'; const s = document.createElement('span'); s.textContent = n; d.appendChild(s); if (!n) d.style.visibility = 'hidden'; g.appendChild(d); });
+})();
+window.addEventListener('load', () => {
+  new QRCode($('qr'), { text: 'https://myquicktag.it/@marcorossi', width: 320, height: 320, colorDark: '#000', colorLight: '#fff' });
+  window.__pronto = true;
+});
+</script>
+</body></html>

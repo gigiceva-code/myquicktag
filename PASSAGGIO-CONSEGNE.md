@@ -451,8 +451,14 @@ Da leggere all'inizio di ogni nuova sessione di lavoro, insieme a `PRE-LANCIO.md
   Massimo: rombo in mezzo, foto più grande e caricamento rapido (dal container non si raggiungono il sito né Cloudinary).
 - **Idea aperta:** dominio personale (es. massimogiachino.it) come vantaggio del piano GOLD — il titolare non ha deciso.
   Proposto anche: istruzioni per la firma email Gmail con "@nome" cliccabile da dare ai clienti.
-- **Video:** pagina temporanea `_studio2.html` nella radice (mai committata) + Playwright `recordVideo` 1080×1920 +
-  ffmpeg; lo script è in `/tmp/claude-0/qp/video2.mjs` (si perde al riavvio del container).
+- **Video (dal 30/11/2026 gli strumenti restano nel progetto):** cartella `_studio/` (esclusa dal sito con
+  `.vercelignore`): `studio.html` (scene e scritte animate, telefono con la tag dentro un iframe, `?formato=45` per il 4:5),
+  `registra.mjs` (crea la tag di esempio @marcorossi nel finto server, registra con il Playwright di sistema
+  `/opt/node-tools`, che ha il suo ffmpeg) e `avatar-esempio.png`. Icone e QR vengono da npm
+  (`@fortawesome/fontawesome-free@6.4.0`, `qrcodejs@1.0.0`) perché cdnjs non è raggiungibile dal container. Poi ffmpeg:
+  `-ss <inizio> -t <durata>`, libx264 crf 18, yuv420p, 30 fps, traccia audio muta, `+faststart`.
+  Video dei professionisti: `materiali-social/video-professionisti-9x16.mp4` e `-4x5.mp4`, testi in `KIT-LANCIO-SOCIAL.md`
+  → Parte 7.
 
 **Lavoro da finire (17/11/2026), da ricordare al titolare finché non è chiuso:**
 - **Cancellazione automatica delle foto su Cloudinary** (rimandata dal titolare il 27/11, forse domenica): piano e cosa
