@@ -140,15 +140,17 @@
     function spritePini() {
         const o = document.createElement('canvas'); o.width = Math.round(W * dpr); o.height = Math.round(H * dpr);
         const c = o.getContext('2d'); c.scale(dpr, dpr); c.lineJoin = 'round'; c.lineCap = 'round';
-        const g = c.createLinearGradient(0, H * 0.75, 0, H); g.addColorStop(0, rgba(chiaro, 1)); g.addColorStop(1, rgba(colore, 0.5));
-        // fila dietro, più bassa e tenue
-        c.strokeStyle = rgba(colore, 0.35); c.lineWidth = 0.8;
-        for (const [x, h] of [[0.08, 0.08], [0.22, 0.1], [0.8, 0.085], [0.93, 0.095]]) // centro libero: lì c'è ESPLORA TAG pino(c, x * W, H - 14, h * H, h * H * 0.62);
+        // Pini bianchi (01/12/2026, scelta del titolare): neve sui rami; solo l'alone leggero prende il colore dello stile
+        const BIANCO = [255, 255, 255];
+        const g = c.createLinearGradient(0, H * 0.75, 0, H); g.addColorStop(0, rgba(BIANCO, 0.95)); g.addColorStop(1, rgba(BIANCO, 0.45));
+        // fila dietro, più bassa e tenue (centro libero: lì c'è ESPLORA TAG)
+        c.strokeStyle = rgba(BIANCO, 0.3); c.lineWidth = 0.8;
+        for (const [x, h] of [[0.08, 0.08], [0.22, 0.1], [0.8, 0.085], [0.93, 0.095]]) pino(c, x * W, H - 14, h * H, h * H * 0.62);
         // fila davanti
-        c.strokeStyle = g; c.lineWidth = 1.15; c.shadowColor = rgba(colore, 0.7); c.shadowBlur = 5;
+        c.strokeStyle = g; c.lineWidth = 1.15; c.shadowColor = rgba(colore, 0.55); c.shadowBlur = 5;
         for (const [x, h] of [[0.0, 0.12], [0.15, 0.17], [0.28, 0.1], [0.86, 0.14], [0.99, 0.11]]) pino(c, x * W, H - 8, h * H, h * H * 0.62);
         // linea di neve
-        c.shadowBlur = 0; c.strokeStyle = rgba(chiaro, 0.35); c.lineWidth = 0.8; c.beginPath(); c.moveTo(0, H - 8); c.quadraticCurveTo(W / 2, H - 16, W, H - 8); c.stroke();
+        c.shadowBlur = 0; c.strokeStyle = rgba(BIANCO, 0.4); c.lineWidth = 0.8; c.beginPath(); c.moveTo(0, H - 8); c.quadraticCurveTo(W / 2, H - 16, W, H - 8); c.stroke();
         return o;
     }
     function slitta(x, y, k, a) { // renne e slitta in silhouette, a linee
