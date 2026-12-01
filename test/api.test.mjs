@@ -450,7 +450,7 @@ delete process.env.RINNOVO_GRATUITO;
   const dir=new URL('../supabase/migrations/', import.meta.url);
   const sql=fs.readdirSync(dir).sort().map(f=>fs.readFileSync(new URL(f,dir),'utf8')).join('\n');
   const colonne=[...sql.split('create table public.tags (')[1].split(');')[0].matchAll(/^\s+([a-z_0-9]+)\s+/gm)].map(m=>m[1]);
-  const aggiunte=[...sql.matchAll(/alter table public\.tags\s+add column\s+([a-z_0-9]+)/g)].map(m=>m[1]);
+  const aggiunte=[...sql.matchAll(/alter table public\.tags\s+add column\s+(?:if not exists\s+)?([a-z_0-9]+)/g)].map(m=>m[1]);
   const tutte=[...colonne,...aggiunte];
   const classificate=new Set([...gp.CAMPI_PUBBLICI,...gp.CAMPI_PROPRIETARIO,...gp.CAMPI_MAI]);
   const nonClassificate=tutte.filter(c=>!classificate.has(c));
@@ -984,4 +984,18 @@ delete process.env.RINNOVO_GRATUITO;
   ok(riga('lagarage').username_display==='@La.Garage','nome mostrato: lettere diverse dal @nome rifiutate (resta il precedente)');
   const src=fs.readFileSync(new URL('../edit-logic.js', import.meta.url),'utf8');
   ok(/mqtNome\.canonico\(inputVal\)/.test(src) && !/sono ammessi unicamente gli spazi/.test(src),'editor: il nome mostrato usa la stessa regola del server (non più «solo spazi»)');
+}
+{
+  // TOCCO DELLE FESTE (01/12/2026): solo i valori previsti, visibile ai visitatori (lo mostra feste.js nel periodo)
+  rows.push({id:'fe1',username_system:'festetag',stato:'attivo',proprietario_id:anna.id,data_scadenza:'2099-01-01',created_at:new Date().toISOString()});
+  let r=await call('update-profile.js',{method:'POST',headers:conSessione(jwtAnna),body:{username_system:'festetag',tocco_feste:'filigrana'}});
+  ok(r.code===200 && riga('festetag').tocco_feste==='filigrana','tocco delle feste: «filigrana» salvato');
+  await call('update-profile.js',{method:'POST',headers:conSessione(jwtAnna),body:{username_system:'festetag',tocco_feste:'<script>'}});
+  await call('update-profile.js',{method:'POST',headers:conSessione(jwtAnna),body:{username_system:'festetag',tocco_feste:'cristalli'}});
+  ok(riga('festetag').tocco_feste==='filigrana','tocco delle feste: valori non previsti ignorati (anche i temi scartati)');
+  await call('update-profile.js',{method:'POST',headers:conSessione(jwtAnna),body:{username_system:'festetag',tocco_feste:'nessuno'}});
+  r=await call('get-profile.js',{query:{u:'festetag'}});
+  ok(riga('festetag').tocco_feste==='nessuno' && r.body.fields.tocco_feste==='nessuno','tocco delle feste: «nessuno» lo spegne e la tag pubblica lo riceve');
+  const fj=fs.readFileSync(new URL('../feste.js', import.meta.url),'utf8');
+  ok(/PERIODI: \[\{ nome: 'Natale', dal: '12-01', al: '12-26', temi: \['broccato', 'filigrana', 'notte'\] \}\]/.test(fj),'tocco delle feste: Natale dal 1° al 26 dicembre con i tre temi scelti');
 }

@@ -167,8 +167,9 @@ premio a chi condivide) può rientrare nelle "operazioni a premio"; verificare c
 ### Cancellazione e attivazione (26/11/2026)
 - [x] L'utente può eliminare una tag o l'account dalla Identity Console (migrazione `20261126000000_elimina_account.sql`,
       applicata a `myquicktag` il 27/11/2026 con l'ok del titolare).
-- [ ] Applicare la stessa migrazione a `myquicktag-prova` (il 27/11 il collegamento al database di prova andava in
-      timeout): finché manca, sul Preview «Elimina» dà errore.
+- [ ] Applicare a `myquicktag-prova` le migrazioni `20261126000000_elimina_account.sql` e `20261201000000_tocco_feste.sql`
+      (dal 27/11 il collegamento al database di prova va in timeout; in produzione sono già applicate): finché mancano,
+      sul Preview «Elimina» e il salvataggio dello «Stile festivo» danno errore.
 - [x] «Attiva gratis» porta sempre all'attivazione (prima l'account, poi la tag).
 - [ ] **LAVORO DA FARE (rimandato dal titolare il 27/11, forse domenica): cancellazione automatica delle foto su
       Cloudinary** quando si elimina una tag o un account (la privacy promette la rimozione entro 30 giorni; finché manca,
