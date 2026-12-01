@@ -17,7 +17,7 @@ await fetch(B + '/__seed', { method: 'POST', body: JSON.stringify({
   email: 'studio@esempio.it', sito_web: 'www.esempio.it',
   modulo_vcf: JSON.stringify({ telefono1: '011 123 4567' }),
   config_canali: JSON.stringify([{ nome: 'LinkedIn', url: 'https://www.linkedin.com/' }, { nome: 'Instagram', url: 'https://www.instagram.com/' }, { nome: 'Facebook', url: 'https://www.facebook.com/' }]),
-  avatar_url: '/_studio/avatar-esempio.png', digital_style: 'titanium', digital_layout: 'badge',
+  avatar_url: '/_studio/avatar-esempio.png', digital_style: process.env.STILE || 'titanium', digital_layout: 'badge',
   data_inizio: '2026-01-01', data_scadenza: '2026-04-01' // prova finita: la tag mostra solo il piano Base
 }) });
 
@@ -30,8 +30,13 @@ await ctx.route(/fonts\.googleapis|cdn\.jsdelivr/, r => r.abort());
 const tPagina = Date.now();
 const p = await ctx.newPage();
 p.on('pageerror', e => console.log('ERR', e.message));
-await p.goto(B + '/_studio/studio.html' + (f45 ? '?formato=45' : ''));
+await p.goto(B + '/_studio/' + (process.env.PAGINA || 'studio.html') + (f45 ? '?formato=45' : ''));
 await p.waitForFunction(() => window.__pronto && document.getElementById('tag').contentDocument?.querySelector('#profile-content.ready'), null, { timeout: 15000 });
+// Solo foto ferme (SCATTI=neve,luci,bokeh): una schermata per variante, niente film
+if (process.env.SCATTI) {
+  for (const k of process.env.SCATTI.split(',')) { await p.evaluate(k => scatto(k), k); await p.waitForTimeout(2500); await p.screenshot({ path: process.env.OUT + '/scatto-' + k + '.png' }); }
+  await ctx.close(); await browser.close(); process.exit(0);
+}
 await p.waitForTimeout(800);
 await p.evaluate(() => film());
 const { inizio, fine } = await p.evaluate(() => ({ inizio: window.__inizio, fine: window.__fine }));
