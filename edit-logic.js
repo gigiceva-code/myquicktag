@@ -694,6 +694,7 @@
             const displayVal = document.getElementById("field-username_display")?.value.trim() || "";
             const styleVal = document.querySelector('input[name="digital_style"]:checked')?.value || "black_dna";
             const layoutVal = document.querySelector('input[name="digital_layout"]:checked')?.value || "badge";
+            const toccoFeste = document.querySelector('input[name="tocco_feste"]:checked')?.value || "nessuno";
             const qaCopertina = document.getElementById('input-qa-copertina') ? document.getElementById('input-qa-copertina').checked : false;
 
             const vcfObject = {
@@ -717,7 +718,7 @@
             return { 
                 username_system: NOME_SISTEMA, 
                 username_display: displayVal ? '@' + displayVal.toUpperCase() : '@' + NOME_SISTEMA.toUpperCase(), 
-                digital_style: styleVal, digital_layout: layoutVal, 
+                digital_style: styleVal, digital_layout: layoutVal, tocco_feste: toccoFeste, 
                 sottotitolo: document.getElementById('field-sottotitolo')?.value.trim() || "",
                 bio: document.getElementById('field-bio')?.value.trim() || "", 
                 sito_web: document.getElementById('field-sito')?.value.trim() || "", 
@@ -906,8 +907,25 @@
             
             const fieldDisplay = document.getElementById('field-username_display');
             if(fieldDisplay && fieldDisplay.value.trim() !== '') formattaBadge(fieldDisplay.value);
+            aggiornaFesteEditor();
 
             aggiornaAnteprimaLive();
+        }
+
+        // TOCCO DELLE FESTE (01/12/2026, feste.js): la sezione compare solo nel periodo; l'anteprima segue la scelta
+        function aggiornaFesteEditor() {
+            if (!window.mqtFeste) return;
+            const periodo = mqtFeste.periodo();
+            const sezione = document.getElementById('sezione-feste');
+            if (sezione) sezione.hidden = !periodo;
+            const nota = document.getElementById('nota-feste');
+            if (nota && periodo) {
+                const fine = new Date('2000-' + periodo.al + 'T12:00:00').toLocaleDateString('it-IT', { day: 'numeric', month: 'long' });
+                nota.textContent = 'Un dettaglio elegante nel colore del tuo stile. Si vede fino al ' + fine + ', poi si spegne da solo.';
+            }
+            const scelta = document.querySelector('input[name="tocco_feste"]:checked')?.value || 'nessuno';
+            const contenitore = document.getElementById('profile-content');
+            if (contenitore) mqtFeste.applica(contenitore, scelta);
         }
 
        function formattaBadge(testoBruto) {
@@ -1019,6 +1037,7 @@ const response = await fetch(`/api/get-profile?u=${NOME_SISTEMA}&token=${encodeU
                     // Vecchi valori salvati in maiuscolo ("TITANIUM", "OBSIDIAN GOLD"): stesso nome dei pulsanti dell'editor
                     if (f.digital_style) { f.digital_style = String(f.digital_style).trim().toLowerCase().replace(/\s+/g, '_').replace(/^black$/, 'black_dna').replace(/^obsidian$/, 'obsidian_gold'); }
                     if (f.digital_style) { localStorage.setItem('mqt_theme_' + NOME_SISTEMA, f.digital_style); const radioTheme = document.querySelector(`input[name="digital_style"][value="${f.digital_style}"]`); if (radioTheme) radioTheme.checked = true; }
+                    if (f.tocco_feste) { const radioFeste = document.querySelector(`input[name="tocco_feste"][value="${f.tocco_feste}"]`); if (radioFeste) radioFeste.checked = true; }
                     if (f.digital_layout) { localStorage.setItem('mqt_layout_' + NOME_SISTEMA, f.digital_layout); const radioLayout = document.querySelector(`input[name="digital_layout"][value="${f.digital_layout}"]`); if (radioLayout) radioLayout.checked = true; }
 
                     const nomeDaMostrare = f.username_display || NOME_SISTEMA;

@@ -28,6 +28,8 @@ const CAMPI_SVUOTABILI = ['sottotitolo', 'bio', 'cv', 'email', 'sito_web', 'quic
   'review_url', 'review_contact', 'video_url', 'video_cta_text', 'video_cta_url',
   'lead_capture_titolo', 'shop_titolo', 'shop_prezzo', 'shop_link', 'shop_scadenza'];
 
+const TOCCHI_FESTE = ['nessuno', 'broccato', 'filigrana', 'notte'];
+
 // Campi che si possono scrivere da qui, letti da un oggetto (la richiesta o la bozza), ripuliti
 function estraiCampi(sorgente) {
   const fieldsToSave = {};
@@ -46,7 +48,8 @@ function estraiCampi(sorgente) {
     "video_url", "video_cta_text", "video_cta_url",
    "partners_data",
    "lead_capture_attivo", "lead_capture_titolo",
-    "shop_attivo", "shop_titolo", "shop_prezzo", "shop_link", "shop_scadenza"
+    "shop_attivo", "shop_titolo", "shop_prezzo", "shop_link", "shop_scadenza",
+    "tocco_feste"
   ];
   // Non sono qui di proposito: lead_capture_leads (api/add-lead.js), analytics_log
   // (api/track-click.js), analytics_data e views (api/track-view.js) li scrive solo il server.
@@ -72,6 +75,8 @@ function estraiCampi(sorgente) {
           if (f === "quick_action_tipo") valueClean = valueClean.toLowerCase();
           // Quick Pass: dove si usa il pass (vincolo del database); un valore diverso si ignora
           if (f === "quickpass_modo" && !["negozio", "online", "entrambi"].includes(valueClean)) return;
+          // Tocco delle feste (feste.js, 01/12/2026): solo i temi previsti, oppure "nessuno"
+          if (f === "tocco_feste" && !TOCCHI_FESTE.includes(valueClean)) return;
           if (f === "quickpass_contatto") valueClean = valueClean.slice(0, 120);
           if (f === "sottotitolo") valueClean = valueClean.replace(/\s+/g, " ").slice(0, 60);
           

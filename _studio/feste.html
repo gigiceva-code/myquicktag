@@ -95,10 +95,10 @@ async function testo(sopra, titolo) { $('testo').classList.add('nascosto'); awai
 function carica() { return new Promise(r => { const d = T().document; if (d.getElementById('feste-js')) return r(); const sc = d.createElement('script'); sc.id = 'feste-js'; sc.src = '/feste.js'; sc.onload = r; d.head.appendChild(sc); }); }
 function applica(chiave, stile) { const c = T().document.getElementById('profile-content'); c.setAttribute('data-theme', stile); T().mqtFeste.avvia(c, chiave); }
 async function variante(n, chiave, nome, stile, nomeStile) {
-  await testo('Natale · proposta ' + n + ' · ' + nomeStile, '<b>' + nome + '</b>');
+  await testo('Stile festivo · ' + nomeStile, '<b>' + nome + '</b>');
   $('numero').textContent = n + ' / 3';
   applica(chiave, stile);
-  await attesa(6500);
+  await attesa(n === 3 ? 9000 : 6500);
   T().sbloccaTag(); await attesa(800); T().apriMacroArea('network'); await attesa(2200);
   T().chiudiSezione(); await attesa(500); T().bloccaTag(); await attesa(1800);
 }
@@ -106,8 +106,8 @@ async function film() {
   window.__inizio = Date.now();
   await carica();
   await variante(1, 'broccato', 'Broccato di luce', 'satin_rose', 'Satin Rose');
-  await variante(2, 'inciso', 'Cristallo inciso', 'emerald', 'Emerald');
-  await variante(3, 'filigrana', 'Filigrana', 'obsidian_gold', 'Obsidian Gold');
+  await variante(2, 'filigrana', 'Filigrana', 'obsidian_gold', 'Obsidian Gold');
+  await variante(3, 'notte', 'Notte d\'inverno', 'emerald', 'Emerald');
   window.__fine = Date.now();
 }
 // Foto di confronto: una variante alla volta, ferma

@@ -339,6 +339,9 @@ function renderizzaTagCompleta(fields) {
         container.classList.add('ready');
         container.classList.add('locked');
     }
+    // Tocco delle feste (feste.js, 01/12/2026): solo nel periodo, nel colore dello stile. Dopo "ready": prima la cornice
+    // è nascosta e misurerebbe zero
+    if (window.mqtFeste && container) { try { mqtFeste.applica(container, fields.tocco_feste); } catch (e) {} }
     
     const urlParams = new URLSearchParams(window.location.search);
     // Invito a installare (subito dopo l'attivazione): il checkout lo chiede con un segno in sessionStorage,

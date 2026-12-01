@@ -1,11 +1,13 @@
 // ============================================================
-// TOCCO DELLE FESTE (01/12/2026, idea del titolare) — BOZZA DA SCEGLIERE, NON ANCORA COLLEGATA ALLA TAG
+// TOCCO DELLE FESTE (01/12/2026, idea del titolare): Broccato di luce, Filigrana, Notte d'inverno
 // ============================================================
 // Sfondo animato DENTRO la cornice della tag, sotto i contenuti, nel colore dello stile scelto (oro, rosa, smeraldo,
 // titanio…). Con la forma "divider" il rombo del nome diventa un ornamento che pulsa e sulla linea passa una scia di luce.
 // Solo grafica vettoriale disegnata al momento (canvas + SVG): niente immagini da scaricare.
 // Si ferma quando la pagina non è visibile; per chi riduce le animazioni resta un'immagine ferma.
-// Uso: mqtFeste.avvia(document.getElementById('profile-content'), 'cristalli' | 'boutique' | 'broccato'); mqtFeste.ferma()
+// Il titolare lo sceglie in Modifica la tag → Colori e stile (campo tocco_feste); si vede solo nel periodo (PERIODI),
+// poi si spegne da solo. Uso: mqtFeste.applica(contenitore, tocco) — avvia se il tocco è del periodo, altrimenti ferma.
+// (Nel file restano i disegni delle proposte scartate il 01/12 — cristalli, boutique, inciso — non selezionabili.)
 (function () {
     const ridotte = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     let tela = null, ctx = null, giro = 0, tema = '', W = 0, H = 0, dpr = 1, cose = [], t0 = 0, cont = null;
@@ -128,6 +130,42 @@
         return pLuce;
     }
 
+    // ---------- NOTTE D'INVERNO: pini a linee sottili, stelle e una slitta che passa ----------
+    function pino(c, x, base, h, w) { // abete stilizzato a tre balze, solo contorno
+        c.beginPath();
+        const balze = [[1, 0.42], [0.72, 0.62], [0.46, 0.82]];
+        for (const [k, lw] of balze) { const top = base - h * k, low = base - h * (k - 0.42); c.moveTo(x - w * lw / 2, low); c.lineTo(x, top); c.lineTo(x + w * lw / 2, low); }
+        c.moveTo(x, base); c.lineTo(x, base - h * 0.12); c.stroke();
+    }
+    function spritePini() {
+        const o = document.createElement('canvas'); o.width = Math.round(W * dpr); o.height = Math.round(H * dpr);
+        const c = o.getContext('2d'); c.scale(dpr, dpr); c.lineJoin = 'round'; c.lineCap = 'round';
+        const g = c.createLinearGradient(0, H * 0.75, 0, H); g.addColorStop(0, rgba(chiaro, 1)); g.addColorStop(1, rgba(colore, 0.5));
+        // fila dietro, più bassa e tenue
+        c.strokeStyle = rgba(colore, 0.35); c.lineWidth = 0.8;
+        for (const [x, h] of [[0.08, 0.08], [0.22, 0.1], [0.8, 0.085], [0.93, 0.095]]) // centro libero: lì c'è ESPLORA TAG pino(c, x * W, H - 14, h * H, h * H * 0.62);
+        // fila davanti
+        c.strokeStyle = g; c.lineWidth = 1.15; c.shadowColor = rgba(colore, 0.7); c.shadowBlur = 5;
+        for (const [x, h] of [[0.0, 0.12], [0.15, 0.17], [0.28, 0.1], [0.86, 0.14], [0.99, 0.11]]) pino(c, x * W, H - 8, h * H, h * H * 0.62);
+        // linea di neve
+        c.shadowBlur = 0; c.strokeStyle = rgba(chiaro, 0.35); c.lineWidth = 0.8; c.beginPath(); c.moveTo(0, H - 8); c.quadraticCurveTo(W / 2, H - 16, W, H - 8); c.stroke();
+        return o;
+    }
+    function slitta(x, y, k, a) { // renne e slitta in silhouette, a linee
+        ctx.save(); ctx.translate(x, y); ctx.scale(k, k); ctx.globalAlpha = a; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+        ctx.strokeStyle = rgba(chiaro, 1); ctx.fillStyle = rgba(chiaro, 1); ctx.lineWidth = 1.4; ctx.shadowColor = rgba(colore, 0.9); ctx.shadowBlur = 6;
+        const renna = (dx) => { ctx.beginPath(); ctx.ellipse(dx, 0, 6, 2.6, -0.1, 0, 6.283); ctx.fill();
+            ctx.beginPath(); ctx.moveTo(dx + 5, -1.5); ctx.lineTo(dx + 8.5, -5); ctx.stroke(); // collo
+            ctx.beginPath(); ctx.arc(dx + 9.5, -5.8, 1.6, 0, 6.283); ctx.fill(); // testa
+            ctx.beginPath(); ctx.moveTo(dx + 9, -7); ctx.lineTo(dx + 8, -11); ctx.moveTo(dx + 8.5, -9); ctx.lineTo(dx + 6.5, -10.5); ctx.moveTo(dx + 10, -7); ctx.lineTo(dx + 11.5, -10.5); ctx.stroke(); // corna
+            ctx.beginPath(); ctx.moveTo(dx - 4, 2); ctx.lineTo(dx - 7, 6); ctx.moveTo(dx - 2, 2); ctx.lineTo(dx - 1, 6.5); ctx.moveTo(dx + 3, 2); ctx.lineTo(dx + 6, 5.5); ctx.moveTo(dx + 4.5, 1.5); ctx.lineTo(dx + 8, 4); ctx.stroke(); }; // zampe al galoppo
+        renna(28); renna(12);
+        ctx.lineWidth = 0.7; ctx.beginPath(); ctx.moveTo(-6, 1); ctx.lineTo(18, -1); ctx.stroke(); // redini
+        ctx.lineWidth = 1.4; ctx.beginPath(); ctx.moveTo(-22, -4); ctx.quadraticCurveTo(-20, 4, -8, 4); ctx.lineTo(-4, 1); ctx.lineTo(-8, -3); ctx.closePath(); ctx.fill(); // slitta
+        ctx.beginPath(); ctx.moveTo(-25, 7); ctx.quadraticCurveTo(-14, 9, -3, 6); ctx.quadraticCurveTo(0, 5, -1, 2); ctx.stroke(); // pattino
+        ctx.restore();
+    }
+
     // I cristalli grandi stanno sui lati (la colonna centrale è di nome, testi e pulsanti), i piccoli ovunque
     function latoCristallo(r, i) {
         if (r < 30) return caso(0.1, 0.9) * W;
@@ -147,6 +185,8 @@
         if (tema === 'broccato') preparaTrama();
         if (tema === 'inciso') { const r = Math.min(W * 0.46, H * 0.3); sprite.inciso = spriteInciso(r); }
         if (tema === 'filigrana') { sprite.fil = preparaFiligrana(); sprite.inizio = -1; }
+        if (tema === 'notte') { sprite.pini = spritePini(); sprite.scia = [];
+            for (let i = 0; i < 26; i++) cose.push({ x: caso(0.04, 0.96) * W, y: caso(0.04, 0.55) * H, r: caso(0.4, 1.2), f: caso(0, 6.28), v: caso(0.6, 1.6) }); }
     }
 
     function disegna(dt, t) {
@@ -209,6 +249,20 @@
                 const d = Math.abs((px - bx) + (py - cy)) / Math.SQRT2; if (d < 60) scintilla(px, py, 9, 1 - d / 60); }
             const d0 = Math.abs((cx - bx)) / Math.SQRT2; if (d0 < 70) scintilla(cx, cy, 14, (1 - d0 / 70) * 0.8);
         }
+        if (tema === 'notte') {
+            const alone = ctx.createLinearGradient(0, H * 0.7, 0, H); alone.addColorStop(0, rgba(colore, 0)); alone.addColorStop(1, rgba(colore, 0.08));
+            ctx.fillStyle = alone; ctx.fillRect(0, H * 0.7, W, H * 0.3);
+            for (const st of cose) { ctx.fillStyle = rgba(chiaro, 0.25 + 0.4 * Math.pow(Math.max(0, Math.sin(t * st.v + st.f)), 3)); ctx.beginPath(); ctx.arc(st.x, st.y, st.r, 0, 6.283); ctx.fill(); }
+            ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.drawImage(sprite.pini, 0, 0); ctx.restore(); ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+            const cima = [0.15 * W, H - 8 - 0.17 * H], b = 0.5 + 0.5 * Math.sin(t * 1.6); scintilla(cima[0], cima[1] - 3, 7 + 3 * b, 0.55 + 0.45 * b);
+            // la slitta: un passaggio ogni 15 secondi, da sinistra a destra, lungo un arco alto
+            const ciclo = (t % 15) / 15;
+            if (ciclo < 0.45) { const u = ciclo / 0.45, x = -60 + u * (W + 120), y = H * 0.2 - Math.sin(u * Math.PI) * H * 0.06;
+                if (Math.random() < 0.7) sprite.scia.push({ x: x - 26, y: y + 6, v: 1 });
+                slitta(x, y, 1.05, Math.min(1, Math.sin(u * Math.PI) * 3)); }
+            for (const p of sprite.scia) { p.v -= dt * 0.7; p.y += dt * 6; if (p.v > 0) { ctx.fillStyle = rgba(chiaro, p.v * 0.8); ctx.beginPath(); ctx.arc(p.x, p.y, 0.6 + p.v, 0, 6.283); ctx.fill(); } }
+            sprite.scia = sprite.scia.filter(p => p.v > 0);
+        }
         if (tema === 'filigrana') {
             if (sprite.inizio < 0) sprite.inizio = t;
             const tt = t - sprite.inizio, quota = Math.min(1, tt / 3.2), S = Math.min(W * 0.36, 150);
@@ -264,7 +318,13 @@
     }
 
     window.mqtFeste = {
-        TEMI: { broccato: 'Broccato di luce', inciso: 'Cristallo inciso', filigrana: 'Filigrana', cristalli: 'Cristalli di ghiaccio (scartata)', boutique: 'Boutique (scartata)' },
+        TEMI: { broccato: 'Broccato di luce', filigrana: 'Filigrana', notte: 'Notte d\'inverno' },
+        // Periodi (mese-giorno, ora italiana). Capodanno ed Epifania si aggiungeranno qui con i loro temi.
+        PERIODI: [{ nome: 'Natale', dal: '12-01', al: '12-26', temi: ['broccato', 'filigrana', 'notte'] }],
+        oggi: function () { return window.__mqtOggi || new Date().toLocaleDateString('sv-SE', { timeZone: 'Europe/Rome' }); },
+        periodo: function () { const md = this.oggi().slice(5); return this.PERIODI.find(p => md >= p.dal && md <= p.al) || null; },
+        attivo: function (tocco) { const p = this.periodo(); return !!(p && p.temi.includes(tocco)); },
+        applica: function (contenitore, tocco) { if (this.attivo(tocco)) this.avvia(contenitore, tocco); else this.ferma(); },
         avvia: function (contenitore, nuovoTema) {
             this.ferma();
             if (!contenitore || !this.TEMI[nuovoTema]) return;

@@ -132,6 +132,17 @@ Da leggere all'inizio di ogni nuova sessione di lavoro, insieme a `PRE-LANCIO.md
   Nel Pocket le linguette scelgono quale Pocket guardare; «Scollega» toglie l'account solo dal telefono; uscendo dal
   principale si scollegano tutti. Nessuna tabella o funzione nuova (RLS della tabella `pocket`). Prova:
   `test/pocket-account.e2e.mjs` (15). Lista e riquadri del Pocket ora scorrono insieme (`.area-scorrevole`). **Provato dal titolare sul telefono il 28/11: salva su entrambi gli account.**
+- **Stile festivo (01/12/2026, idea del titolare):** sfondo animato dentro la cornice, sotto i contenuti, nel colore
+  dello stile (`--core-border`): **Broccato di luce** (lama di luce che rivela fiocchi in rilievo), **Filigrana** (angolari
+  che si disegnano e brillano), **Notte d'inverno** (pini a linee, stelle, slitta che passa ogni 15 s). Con la forma
+  divider il rombo diventa un cristallo che pulsa e sulla linea corre una scia. Codice: `feste.js` (canvas + SVG, nessuna
+  immagine; fermo per chi riduce le animazioni; restano nel file i disegni scartati: cristalli, boutique, inciso). Scelta in
+  Modifica la tag → Colori e stile → «Stile festivo» (visibile solo nel periodo), colonna `tocco_feste` (migrazione
+  `20261201000000_tocco_feste.sql`; valori ammessi in `api/update-profile.js` → `TOCCHI_FESTE`, pubblica in `get-profile`).
+  Periodi in `mqtFeste.PERIODI` (ora italiana): Natale 1–26 dicembre; **Capodanno ed Epifania da aggiungere**. Fuori
+  periodo la tag torna normale da sola. Disponibile in tutti i piani. Scartate dal titolare: Cristalli di ghiaccio,
+  Boutique, Cristallo inciso, e la prima serie (neve, filo di luci, luci dorate) «troppo home made». Anteprime: `_studio/feste.html`.
+  Prova: `test/feste.e2e.mjs` (10).
 - **Domande frequenti nella Identity Console (28/11/2026, idea del titolare):** 12 domande a fisarmonica in
   `dashboard.html` (`#faq`): modifica, nome con punteggiatura, installazione, condivisione, Pocket e più account,
   contatti e statistiche, dopo i 3 mesi, più tag, QuickGift, email/password, eliminazione, contatti. Se cambia una
