@@ -79,6 +79,55 @@
         trama = ctx.createPattern(o, 'repeat'); if (trama.setTransform) trama.setTransform(new DOMMatrix().scale(1 / dpr));
     }
 
+    // ---------- CRISTALLO INCISO: un solo grande fiocco molato dietro la foto ----------
+    function spriteInciso(r) {
+        const s = Math.ceil(r * 2 + 20), o = document.createElement('canvas'); o.width = o.height = s * dpr;
+        const c = o.getContext('2d'); c.scale(dpr, dpr); c.translate(s / 2, s / 2);
+        const disegno = (sp) => { cristallo(c, r, sp); c.save(); c.rotate(Math.PI / 6); cristallo(c, r * 0.5, sp * 0.8); c.restore();
+            for (const k of [0.28, 0.62]) { c.beginPath(); for (let i = 0; i <= 6; i++) { const a = i * Math.PI / 3; c.lineTo(Math.sin(a) * r * k, -Math.cos(a) * r * k); } c.stroke(); } };
+        c.save(); c.translate(0.9, 0.9); c.strokeStyle = 'rgba(0,0,0,0.85)'; disegno(1.4); c.restore(); // ombra dell'incisione
+        const g = c.createLinearGradient(-r, -r, r, r); g.addColorStop(0, rgba(chiaro, 1)); g.addColorStop(0.5, rgba(colore, 1)); g.addColorStop(1, rgba(chiaro, 1));
+        c.strokeStyle = g; disegno(1.1);
+        return { img: o, s };
+    }
+    // ---------- FILIGRANA: volute sottili agli angoli che si disegnano e poi brillano ----------
+    function bezier(p0, p1, p2, p3, n) { const out = []; for (let i = 0; i <= n; i++) { const t = i / n, u = 1 - t;
+        out.push([u*u*u*p0[0] + 3*u*u*t*p1[0] + 3*u*t*t*p2[0] + t*t*t*p3[0], u*u*u*p0[1] + 3*u*u*t*p1[1] + 3*u*t*t*p2[1] + t*t*t*p3[1]]); } return out; }
+    function tracciato(seg) { let pts = []; for (let i = 0; i < seg.length; i++) { const b = bezier(...seg[i], 26); pts = pts.concat(i ? b.slice(1) : b); } return pts; }
+    function preparaFiligrana() {
+        const base = [ // un angolo (in alto a sinistra), in unità della sua misura; la metà speculare si ottiene scambiando x e y
+            [[[0.05, 0.05], [0.30, 0.03], [0.55, 0.07], [0.80, 0.035]], [[0.80, 0.035], [0.90, 0.02], [0.92, 0.11], [0.85, 0.12]], [[0.85, 0.12], [0.80, 0.125], [0.80, 0.075], [0.835, 0.08]]],
+            [[[0.07, 0.07], [0.27, 0.12], [0.34, 0.31], [0.23, 0.37]], [[0.23, 0.37], [0.14, 0.42], [0.10, 0.30], [0.18, 0.275]], [[0.18, 0.275], [0.23, 0.26], [0.26, 0.32], [0.215, 0.335]]],
+            [[[0.30, 0.10], [0.40, 0.04], [0.49, 0.12], [0.43, 0.185]], [[0.43, 0.185], [0.37, 0.21], [0.32, 0.16], [0.30, 0.10]]]
+        ];
+        const linee = [];
+        // angolare classico: lati con ricciolo (e speculare), una foglia per lato, un piccolo rombo nell'angolo
+        for (const seg of [base[0], base[2]]) { const pts = tracciato(seg); linee.push(pts); linee.push(pts.map(([x, y]) => [y, x])); }
+        linee.push([[0.10, 0.155], [0.155, 0.10], [0.21, 0.155], [0.155, 0.21], [0.10, 0.155]]);
+        let tot = 0; const conLunghezza = linee.map(pts => { let l = 0; for (let i = 1; i < pts.length; i++) l += Math.hypot(pts[i][0] - pts[i-1][0], pts[i][1] - pts[i-1][1]); tot += l; return { pts, l }; });
+        return { linee: conLunghezza, tot, punti: [[0.155, 0.155], [0.55, 0.095], [0.095, 0.55], [0.24, 0.24]] };
+    }
+    function disegnaAngolo(fl, S, quota, luce) { // quota: quanta parte del disegno è già tracciata (0-1); luce: posizione del punto luminoso o -1
+        ctx.save(); ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+        const g = ctx.createLinearGradient(0, 0, S, S); g.addColorStop(0, rgba(chiaro, 0.95)); g.addColorStop(0.6, rgba(colore, 0.9)); g.addColorStop(1, rgba(colore, 0.4));
+        ctx.strokeStyle = g; ctx.lineWidth = 1.1; ctx.shadowColor = rgba(colore, 0.8); ctx.shadowBlur = 5;
+        let budget = quota * fl.tot, fatto = 0, pLuce = null;
+        for (const { pts, l } of fl.linee) {
+            if (budget <= 0) break;
+            ctx.beginPath(); ctx.moveTo(pts[0][0] * S, pts[0][1] * S); let usato = 0;
+            for (let i = 1; i < pts.length; i++) {
+                const d = Math.hypot(pts[i][0] - pts[i-1][0], pts[i][1] - pts[i-1][1]);
+                if (luce >= 0 && !pLuce && fatto + usato + d >= luce * fl.tot) pLuce = [pts[i][0] * S, pts[i][1] * S];
+                if (usato + d > budget) break; usato += d; ctx.lineTo(pts[i][0] * S, pts[i][1] * S);
+            }
+            ctx.stroke(); budget -= l; fatto += l;
+        }
+        ctx.shadowBlur = 0;
+        if (quota >= 1) for (const [x, y] of fl.punti) { ctx.fillStyle = rgba(chiaro, 0.9); ctx.beginPath(); ctx.arc(x * S, y * S, 1.5, 0, 6.283); ctx.fill(); }
+        ctx.restore();
+        return pLuce;
+    }
+
     // I cristalli grandi stanno sui lati (la colonna centrale è di nome, testi e pulsanti), i piccoli ovunque
     function latoCristallo(r, i) {
         if (r < 30) return caso(0.1, 0.9) * W;
@@ -96,10 +145,13 @@
             for (let i = 0; i < 22; i++) cose.push({ p: 1, x: caso(0, W), y: caso(0, H), r: caso(0.4, 1.1), f: caso(0, 6.28), v: caso(2, 5) });
         }
         if (tema === 'broccato') preparaTrama();
+        if (tema === 'inciso') { const r = Math.min(W * 0.46, H * 0.3); sprite.inciso = spriteInciso(r); }
+        if (tema === 'filigrana') { sprite.fil = preparaFiligrana(); sprite.inizio = -1; }
     }
 
     function disegna(dt, t) {
         ctx.clearRect(0, 0, W, H);
+        disegnaNuovi(dt, t);
         if (tema === 'cristalli') {
             const alone = ctx.createRadialGradient(W / 2, H * 0.42, 0, W / 2, H * 0.42, H * 0.6);
             alone.addColorStop(0, rgba(colore, 0.07)); alone.addColorStop(1, rgba(colore, 0)); ctx.fillStyle = alone; ctx.fillRect(0, 0, W, H);
@@ -135,6 +187,41 @@
             ctx.save(); ctx.globalCompositeOperation = 'lighter'; const g2 = ctx.createLinearGradient(cx - 110, cx - 110, cx + 110, cx + 110);
             g2.addColorStop(0, rgba(colore, 0)); g2.addColorStop(0.5, rgba(colore, 0.09)); g2.addColorStop(1, rgba(colore, 0));
             ctx.fillStyle = g2; ctx.fillRect(0, 0, W, H); ctx.restore();
+        }
+    }
+
+    function disegnaNuovi(dt, t) {
+        if (tema === 'inciso') {
+            const sp = sprite.inciso, cx = W / 2, cy = H * 0.4, rot = t * 0.012;
+            const ciclo = (t % 8) / 8, pos = -0.35 + ciclo * 1.7, bx = cx - W + pos * W * 2;
+            const disegnaCristallo = (a) => { ctx.save(); ctx.translate(cx, cy); ctx.rotate(rot); ctx.globalAlpha = a; ctx.drawImage(sp.img, -sp.s / 2, -sp.s / 2, sp.s, sp.s); ctx.restore(); };
+            disegnaCristallo(0.075); // inciso, quasi invisibile
+            const g = ctx.createLinearGradient(bx - 80, cy - 80, bx + 80, cy + 80);
+            g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(0.5, 'rgba(0,0,0,1)'); g.addColorStop(1, 'rgba(0,0,0,0)');
+            const tmp = sprite.tmp || (sprite.tmp = document.createElement('canvas')); tmp.width = tela.width; tmp.height = tela.height;
+            const c2 = tmp.getContext('2d'); c2.setTransform(dpr, 0, 0, dpr, 0, 0);
+            c2.save(); c2.translate(cx, cy); c2.rotate(rot); c2.drawImage(sp.img, -sp.s / 2, -sp.s / 2, sp.s, sp.s); c2.restore();
+            c2.globalCompositeOperation = 'destination-in'; c2.fillStyle = g; c2.fillRect(0, 0, W, H);
+            ctx.save(); ctx.globalAlpha = 0.9; ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.drawImage(tmp, 0, 0); ctx.restore(); ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+            // riflessi a stella sulle punte toccate dalla luce
+            const r = (sp.s - 20) / 2;
+            for (let i = 0; i < 6; i++) { const a = rot + i * Math.PI / 3, px = cx + Math.sin(a) * r, py = cy - Math.cos(a) * r;
+                const d = Math.abs((px - bx) + (py - cy)) / Math.SQRT2; if (d < 60) scintilla(px, py, 9, 1 - d / 60); }
+            const d0 = Math.abs((cx - bx)) / Math.SQRT2; if (d0 < 70) scintilla(cx, cy, 14, (1 - d0 / 70) * 0.8);
+        }
+        if (tema === 'filigrana') {
+            if (sprite.inizio < 0) sprite.inizio = t;
+            const tt = t - sprite.inizio, quota = Math.min(1, tt / 3.2), S = Math.min(W * 0.36, 150);
+            const ciclo = tt > 3.6 ? ((tt - 3.6) % 6) / 6 : -1, luce = ciclo >= 0 && ciclo < 0.55 ? ciclo / 0.55 : -1;
+            const angoli = [[12, 12, 1, 1, 0.7], [W - 12, 12, -1, 1, 0.7], [12, H - 12, 1, -1, 1], [W - 12, H - 12, -1, -1, 1]]; // in alto più piccoli: lì ci sono i pulsanti
+            for (const [x, y, sx, sy, k] of angoli) {
+                ctx.save(); ctx.translate(x, y); ctx.scale(sx, sy);
+                const p = disegnaAngolo(sprite.fil, S * k, quota, luce);
+                ctx.restore();
+                if (p) scintilla(x + p[0] * sx, y + p[1] * sy, 7, Math.sin(luce * Math.PI));
+            }
+            const alone = ctx.createRadialGradient(W / 2, H * 0.42, 0, W / 2, H * 0.42, H * 0.55);
+            alone.addColorStop(0, rgba(colore, 0.05)); alone.addColorStop(1, rgba(colore, 0)); ctx.fillStyle = alone; ctx.fillRect(0, 0, W, H);
         }
     }
 
@@ -177,7 +264,7 @@
     }
 
     window.mqtFeste = {
-        TEMI: { cristalli: 'Cristalli di ghiaccio', boutique: 'Boutique', broccato: 'Broccato di luce' },
+        TEMI: { broccato: 'Broccato di luce', inciso: 'Cristallo inciso', filigrana: 'Filigrana', cristalli: 'Cristalli di ghiaccio (scartata)', boutique: 'Boutique (scartata)' },
         avvia: function (contenitore, nuovoTema) {
             this.ferma();
             if (!contenitore || !this.TEMI[nuovoTema]) return;
