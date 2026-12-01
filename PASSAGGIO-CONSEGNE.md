@@ -132,6 +132,15 @@ Da leggere all'inizio di ogni nuova sessione di lavoro, insieme a `PRE-LANCIO.md
   Nel Pocket le linguette scelgono quale Pocket guardare; «Scollega» toglie l'account solo dal telefono; uscendo dal
   principale si scollegano tutti. Nessuna tabella o funzione nuova (RLS della tabella `pocket`). Prova:
   `test/pocket-account.e2e.mjs` (15). Lista e riquadri del Pocket ora scorrono insieme (`.area-scorrevole`). **Provato dal titolare sul telefono il 28/11: salva su entrambi gli account.**
+- **Controlli dell'editor prima di pubblicare (01/12/2026, dopo i «raggi X» della tag di @mariosap):**
+  `controlliPrimaDiPubblicare()` in edit-logic.js, chiamata da `salvaEDirigi` per «pubblica» e «checkout»:
+  1) pulsante dell'azione rapida con il testo ma senza numero/link → avviso e si apre il pannello (chi non l'ha mai toccata
+  non viene disturbato: la partenza di default è «WhatsApp, in copertina, vuoto», ed è il caso di Mario);
+  2) canale riservato (VIP Vault) senza PIN → blocco; in `aggiungiLinkSmart` il PIN (min. 4) è obbligatorio e c'è una
+  conferma che spiega il lucchetto, più una riga sotto l'interruttore (Mario aveva Instagram riservato, forse per sbaglio);
+  3) annuncio flash con parole di prova (test, prova, asdf, lorem, bozza…) → conferma «Vuoi pubblicarlo lo stesso?».
+  Nota per le analisi: `get-profile` non manda mai link e PIN dei canali VIP ai visitatori, quindi da fuori sembrano
+  vuoti; per controllarli serve il database. Prova: `test/controlli-editor.e2e.mjs` (12).
 - **Stile festivo (01/12/2026, idea del titolare):** sfondo animato dentro la cornice, sotto i contenuti, nel colore
   dello stile (`--core-border`): **Broccato di luce** (lama di luce che rivela fiocchi in rilievo), **Filigrana** (angolari
   che si disegnano e brillano), **Notte d'inverno** (pini a linee, stelle, slitta che passa ogni 15 s). Con la forma

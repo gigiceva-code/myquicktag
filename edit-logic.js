@@ -810,8 +810,37 @@
             }
         }
 
+        // CONTROLLI PRIMA DI PUBBLICARE (01/12/2026, raggi X di @mariosap): errori che l'editor prima lasciava passare
+        // senza dire niente. false = fermati (si apre il pannello da correggere).
+        function controlliPrimaDiPubblicare() {
+            const val = id => (document.getElementById(id)?.value || '').trim();
+            // 1. Azione rapida iniziata e lasciata a metà: con il testo ma senza numero/link il pulsante non compare
+            //    (chi non l'ha mai toccata non viene disturbato: la partenza di default è vuota)
+            if (val('field-qa-label') && !val('field-qa-url')) {
+                const tipo = document.getElementById('field-qa-tipo');
+                const cosa = tipo && ['whatsapp', 'calling'].includes(tipo.value) ? 'il numero' : (tipo && tipo.value === 'email' ? "l'indirizzo email" : 'il link');
+                alert("Manca " + cosa + " del pulsante\n\nIl pulsante «" + val('field-qa-label') + "» non ha ancora " + cosa + ": senza, sulla tag non compare. Aggiungilo oppure svuota il testo del pulsante.");
+                apriDrawer('drawer-quick'); setTimeout(() => document.getElementById('field-qa-url')?.focus(), 400);
+                return false;
+            }
+            // 2. Canali riservati senza PIN (salvati prima del controllo): nessuno riuscirebbe ad aprirli
+            const senzaPin = [...document.querySelectorAll('#social-internal-track .social-block-live')].filter(b => b.getAttribute('data-vip') === 'true' && String(b.getAttribute('data-pin') || '').trim().length < 4);
+            if (senzaPin.length) {
+                alert("Canale riservato senza PIN\n\n«" + senzaPin[0].getAttribute('data-nome') + "» è riservato ma non ha un PIN: nessuno potrebbe aprirlo. Toglilo e aggiungilo di nuovo, con il PIN oppure senza VIP Vault.");
+                apriDrawer('drawer-social');
+                return false;
+            }
+            // 3. Annuncio che sembra una prova ("Sconto test"): lo vede chiunque apra la tag
+            const flash = val('field-flash-text');
+            if (flash && /\b(test|testing|prova|provo|asdf|qwerty|xxx|lorem|bozza)\b/i.test(flash)) {
+                if (!confirm("L'annuncio sembra una prova\n\n«" + flash + "» comparirà sulla tag per 24 ore e lo vedrà chiunque la apra.\n\nVuoi pubblicarlo lo stesso?")) { apriDrawer('drawer-flash'); return false; }
+            }
+            return true;
+        }
+
         // 4. IL VERO MOTORE DI SALVATAGGIO API (Su comando manuale)
         async function salvaEDirigi(azione) {
+            if ((azione === 'pubblica' || azione === 'checkout') && !controlliPrimaDiPubblicare()) return;
             const payloadDati = raccogliDatiDalForm();
             
             // Chiudiamo graficamente i cassetti
@@ -1482,6 +1511,11 @@ function gestisciVIPSwitch(checkbox) {
             const vipPin = document.getElementById('smart-link-pin') ? document.getElementById('smart-link-pin').value : "";
 
             if(url === "") { alert("Inserire un URL valido."); return; }
+            // CANALE RISERVATO (01/12/2026, raggi X di @mariosap): mai senza PIN, e chi lo attiva sa che diventa chiuso per tutti
+            if (isVip) {
+                if (String(vipPin).trim().length < 4) { alert("Canale riservato senza PIN\n\nScegli un PIN di almeno 4 cifre: è quello che darai alle persone che vuoi far entrare. Se il canale deve essere visibile a tutti, spegni «VIP Vault»."); document.getElementById('smart-link-pin')?.focus(); return; }
+                if (!confirm("Canale riservato\n\nChi apre la tua tag vedrà «" + (nome || 'questo canale') + "» con un lucchetto e potrà aprirlo solo con il PIN.\n\nVuoi davvero renderlo riservato?")) return;
+            }
             const isOfficial = iconEl.getAttribute('data-official') === 'true';
 
             if (!isOfficial) {
