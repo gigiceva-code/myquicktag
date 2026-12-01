@@ -1,106 +1,175 @@
 // ============================================================
 // TOCCO DELLE FESTE (01/12/2026, idea del titolare) — BOZZA DA SCEGLIERE, NON ANCORA COLLEGATA ALLA TAG
 // ============================================================
-// Uno sfondo discreto e animato DENTRO la cornice della tag, sotto i contenuti: colori, nome, testi e pulsanti
-// restano quelli dello stile scelto (black luxury). Solo una tela (canvas) leggera, niente immagini da scaricare.
-// - Si ferma quando la pagina non è visibile e, per chi ha chiesto al telefono di ridurre le animazioni, resta ferma.
-// - Uso: mqtFeste.avvia(document.getElementById('profile-content'), 'neve' | 'luci' | 'bokeh')
-//        mqtFeste.ferma()
+// Sfondo animato DENTRO la cornice della tag, sotto i contenuti, nel colore dello stile scelto (oro, rosa, smeraldo,
+// titanio…). Con la forma "divider" il rombo del nome diventa un ornamento che pulsa e sulla linea passa una scia di luce.
+// Solo grafica vettoriale disegnata al momento (canvas + SVG): niente immagini da scaricare.
+// Si ferma quando la pagina non è visibile; per chi riduce le animazioni resta un'immagine ferma.
+// Uso: mqtFeste.avvia(document.getElementById('profile-content'), 'cristalli' | 'boutique' | 'broccato'); mqtFeste.ferma()
 (function () {
-    const ORO = [229, 193, 88], AMBRA = [255, 176, 92], CALDO = [255, 236, 200];
     const ridotte = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    let tela = null, ctx = null, giro = 0, tema = '', W = 0, H = 0, dpr = 1, cose = [], t0 = 0;
+    let tela = null, ctx = null, giro = 0, tema = '', W = 0, H = 0, dpr = 1, cose = [], t0 = 0, cont = null;
+    let colore = [229, 193, 88], chiaro = [255, 244, 214], sprite = {}, trama = null;
     const caso = (a, b) => a + Math.random() * (b - a);
-    const rgba = (c, a) => `rgba(${c[0]},${c[1]},${c[2]},${a})`;
+    const rgba = (c, a) => `rgba(${c[0]},${c[1]},${c[2]},${Math.max(0, Math.min(1, a))})`;
+    const mescola = (a, b, k) => a.map((v, i) => Math.round(v + (b[i] - v) * k));
 
-    function misura() {
-        if (!tela) return;
-        const r = tela.parentElement.getBoundingClientRect();
-        dpr = Math.min(2, window.devicePixelRatio || 1);
-        W = r.width; H = r.height;
-        tela.width = Math.round(W * dpr); tela.height = Math.round(H * dpr);
-        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-        prepara();
+    // Colore dello stile: --core-border della cornice (oro, rosa, smeraldo, titanio, bianco)
+    function leggiColore() {
+        const v = getComputedStyle(cont).getPropertyValue('--core-border').trim();
+        const m = v.match(/(\d+)\s*,\s*(\d+)\s*,\s*(\d+)/);
+        colore = m ? [+m[1], +m[2], +m[3]] : [229, 193, 88];
+        chiaro = mescola(colore, [255, 255, 255], 0.72);
     }
 
-    // ---------- 1. NEVE DORATA: fiocchi minuscoli che scendono piano, oro e bianco caldo ----------
-    function nuovoFiocco(inizio) {
-        return { x: caso(0, W), y: inizio ? caso(0, H) : caso(-20, -4), r: caso(0.6, 2.1), v: caso(9, 22), o: caso(0.25, 0.75),
-                 f: caso(0, 6.28), d: caso(6, 16), c: Math.random() < 0.6 ? ORO : CALDO };
-    }
-    // ---------- 2. FILO DI LUCI: un filo sottile lungo il bordo alto con lucine calde che brillano a turno ----------
-    function preparaLuci() {
-        const n = Math.max(9, Math.round(W / 34)), out = [];
-        for (let i = 0; i < n; i++) {
-            const x = 18 + (W - 36) * (i / (n - 1));
-            out.push({ x, y: filo(x), c: [ORO, AMBRA, CALDO][i % 3], f: caso(0, 6.28), v: caso(0.8, 1.6) });
+    // ---------- Disegni vettoriali ----------
+    function cristallo(c, r, spessore) { // fiocco di ghiaccio geometrico a 6 bracci
+        c.lineCap = 'round'; c.lineJoin = 'round'; c.lineWidth = spessore;
+        for (let i = 0; i < 6; i++) {
+            c.save(); c.rotate(i * Math.PI / 3);
+            c.beginPath(); c.moveTo(0, 0); c.lineTo(0, -r);
+            for (const [k, l] of [[0.32, 0.26], [0.55, 0.22], [0.76, 0.14]]) {
+                c.moveTo(0, -r * k); c.lineTo(-r * l, -r * k - r * l * 0.9);
+                c.moveTo(0, -r * k); c.lineTo(r * l, -r * k - r * l * 0.9);
+            }
+            c.moveTo(0, -r); c.lineTo(-r * 0.05, -r * 0.93); c.moveTo(0, -r); c.lineTo(r * 0.05, -r * 0.93);
+            c.stroke(); c.restore();
         }
-        return out;
+        c.beginPath(); for (let i = 0; i < 6; i++) { const a = i * Math.PI / 3 - Math.PI / 2; c.lineTo(Math.cos(a) * r * 0.16, Math.sin(a) * r * 0.16); } c.closePath(); c.stroke();
     }
-    function filo(x) { // due festoni leggeri appesi al bordo
-        const meta = W / 2, u = x < meta ? x / meta : (x - meta) / meta;
-        return 74 + Math.sin(u * Math.PI) * 24; // sotto i pulsanti in alto (CONDIVIDI, ⋯), sopra la foto
+    function spriteCristallo(r) { // pre-disegnato una volta, nitido e con un alone del colore dello stile
+        const s = Math.ceil(r * 2 + 30), o = document.createElement('canvas'); o.width = o.height = s * dpr;
+        const c = o.getContext('2d'); c.scale(dpr, dpr); c.translate(s / 2, s / 2);
+        const g = c.createLinearGradient(-r, -r, r, r); g.addColorStop(0, rgba(chiaro, 1)); g.addColorStop(0.5, rgba(colore, 1)); g.addColorStop(1, rgba(chiaro, 0.9));
+        c.strokeStyle = g; c.shadowColor = rgba(colore, 0.9); c.shadowBlur = 8; cristallo(c, r, 1.3);
+        c.shadowBlur = 0; c.strokeStyle = rgba([255, 255, 255], 0.55); cristallo(c, r, 0.5);
+        return { img: o, s };
     }
-    // ---------- 3. BOKEH DORATO: grandi luci sfocate che salgono lentissime ----------
-    function nuovaBolla(inizio) {
-        return { x: caso(0, W), y: inizio ? caso(0, H) : H + caso(20, 80), r: caso(24, 70), v: caso(4, 10), o: caso(0.05, 0.14),
-                 f: caso(0, 6.28), c: Math.random() < 0.7 ? ORO : AMBRA };
+    function scintilla(x, y, r, a) { // stella a 4 punte con alone
+        ctx.save(); ctx.translate(x, y); ctx.globalCompositeOperation = 'lighter';
+        const g = ctx.createRadialGradient(0, 0, 0, 0, 0, r * 1.6); g.addColorStop(0, rgba([255, 255, 255], 0.55 * a)); g.addColorStop(0.3, rgba(colore, 0.25 * a)); g.addColorStop(1, rgba(colore, 0));
+        ctx.fillStyle = g; ctx.beginPath(); ctx.arc(0, 0, r * 1.6, 0, 6.283); ctx.fill();
+        ctx.fillStyle = rgba([255, 255, 255], 0.95 * a);
+        for (const rot of [0, Math.PI / 2]) { ctx.save(); ctx.rotate(rot); ctx.beginPath(); ctx.moveTo(0, -r); ctx.quadraticCurveTo(r * 0.08, 0, 0, r); ctx.quadraticCurveTo(-r * 0.08, 0, 0, -r); ctx.fill(); ctx.restore(); }
+        ctx.restore();
+    }
+    function pallina(x, y, r, t, fase) { // pallina metallica nel colore dello stile, con riflesso che si muove
+        const scuro = mescola(colore, [0, 0, 0], 0.72);
+        const dx = Math.sin(t * 0.6 + fase) * r * 0.12;
+        const g = ctx.createRadialGradient(x - r * 0.35 + dx, y - r * 0.4, r * 0.05, x, y, r);
+        g.addColorStop(0, rgba([255, 255, 255], 0.95)); g.addColorStop(0.12, rgba(chiaro, 1)); g.addColorStop(0.45, rgba(colore, 1)); g.addColorStop(1, rgba(scuro, 1));
+        ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, r, 0, 6.283); ctx.fill();
+        // bordo di luce e fascia decorativa incisa
+        ctx.strokeStyle = rgba(chiaro, 0.35); ctx.lineWidth = 1; ctx.beginPath(); ctx.arc(x, y, r - 0.5, Math.PI * 0.15, Math.PI * 0.85); ctx.stroke();
+        ctx.save(); ctx.beginPath(); ctx.arc(x, y, r, 0, 6.283); ctx.clip();
+        ctx.strokeStyle = rgba(chiaro, 0.45); ctx.lineWidth = 0.8;
+        for (const k of [-0.08, 0.08]) { ctx.beginPath(); ctx.ellipse(x, y + r * k, r, r * 0.16, 0, 0, Math.PI); ctx.stroke(); }
+        for (let i = -3; i <= 3; i++) { ctx.fillStyle = rgba(chiaro, 0.6); ctx.beginPath(); ctx.arc(x + i * r * 0.26, y + r * 0.13 * Math.cos(i * 0.45), 1.1, 0, 6.283); ctx.fill(); }
+        ctx.restore();
+        // cappuccio
+        const cg = ctx.createLinearGradient(x - r * 0.18, 0, x + r * 0.18, 0); cg.addColorStop(0, rgba(scuro, 1)); cg.addColorStop(0.5, rgba(chiaro, 1)); cg.addColorStop(1, rgba(scuro, 1));
+        ctx.fillStyle = cg; ctx.fillRect(x - r * 0.17, y - r - r * 0.16, r * 0.34, r * 0.2);
+        ctx.strokeStyle = rgba(chiaro, 0.8); ctx.lineWidth = 1; ctx.beginPath(); ctx.arc(x, y - r - r * 0.2, r * 0.07, 0, 6.283); ctx.stroke();
+    }
+    function preparaTrama() { // motivo goffrato a piccoli fiocchi, ripetuto
+        const p = 92, o = document.createElement('canvas'); o.width = o.height = p * dpr;
+        const c = o.getContext('2d'); c.scale(dpr, dpr); c.strokeStyle = rgba(chiaro, 1);
+        c.save(); c.translate(p / 2, p / 2); cristallo(c, 11, 0.7); c.restore();
+        for (const [x, y] of [[0, 0], [p, 0], [0, p], [p, p]]) { c.save(); c.translate(x, y); c.rotate(Math.PI / 4); c.fillStyle = rgba(chiaro, 1); c.fillRect(-1.1, -1.1, 2.2, 2.2); c.restore(); }
+        trama = ctx.createPattern(o, 'repeat'); if (trama.setTransform) trama.setTransform(new DOMMatrix().scale(1 / dpr));
     }
 
+    // I cristalli grandi stanno sui lati (la colonna centrale è di nome, testi e pulsanti), i piccoli ovunque
+    function latoCristallo(r, i) {
+        if (r < 30) return caso(0.1, 0.9) * W;
+        return (i % 2 ? caso(0.72, 0.98) : caso(0.02, 0.28)) * W;
+    }
+    // ---------- Scene ----------
     function prepara() {
-        cose = [];
-        if (tema === 'neve') for (let i = 0; i < Math.round(W * H / 5200); i++) cose.push(nuovoFiocco(true));
-        if (tema === 'luci') cose = preparaLuci();
-        if (tema === 'bokeh') { for (let i = 0; i < 12; i++) cose.push(nuovaBolla(true)); for (let i = 0; i < 14; i++) cose.push({ s: 1, ...nuovoFiocco(true), r: caso(0.5, 1.2), v: caso(3, 8) }); }
+        cose = []; sprite = {};
+        if (tema === 'cristalli') {
+            const misure = [74, 56, 46, 38, 30, 24, 20];
+            misure.forEach((r, i) => { sprite[r] = spriteCristallo(r); cose.push({ r, x: latoCristallo(r, i), y: caso(0, 1) * H, v: 3 + (80 - r) * 0.06, rot: caso(0, 6.28), vr: caso(-0.05, 0.05), o: 0.12 + (r / 74) * 0.22, f: caso(0, 20), per: caso(6, 11) }); });
+        }
+        if (tema === 'boutique') {
+            cose = [{ x: 0.2, l: 0.13, r: 25, f: 0 }, { x: 0.8, l: 0.21, r: 31, f: 2.1 }, { x: 0.58, l: 0.07, r: 17, f: 4.2 }].map(b => ({ ...b, x: b.x * W, l: b.l * H, sc: caso(0, 9) }));
+            for (let i = 0; i < 22; i++) cose.push({ p: 1, x: caso(0, W), y: caso(0, H), r: caso(0.4, 1.1), f: caso(0, 6.28), v: caso(2, 5) });
+        }
+        if (tema === 'broccato') preparaTrama();
     }
 
     function disegna(dt, t) {
         ctx.clearRect(0, 0, W, H);
-        if (tema === 'neve') {
-            const alone = ctx.createLinearGradient(0, 0, 0, H * 0.35);
-            alone.addColorStop(0, rgba(ORO, 0.06)); alone.addColorStop(1, rgba(ORO, 0));
-            ctx.fillStyle = alone; ctx.fillRect(0, 0, W, H * 0.35);
-            for (const p of cose) {
-                p.y += p.v * dt; p.f += dt * 0.7;
-                const x = p.x + Math.sin(p.f) * p.d;
-                if (p.y > H + 6) Object.assign(p, nuovoFiocco(false));
-                ctx.beginPath(); ctx.arc(x, p.y, p.r, 0, 6.283); ctx.fillStyle = rgba(p.c, p.o); ctx.fill();
+        if (tema === 'cristalli') {
+            const alone = ctx.createRadialGradient(W / 2, H * 0.42, 0, W / 2, H * 0.42, H * 0.6);
+            alone.addColorStop(0, rgba(colore, 0.07)); alone.addColorStop(1, rgba(colore, 0)); ctx.fillStyle = alone; ctx.fillRect(0, 0, W, H);
+            for (const c of cose) {
+                c.y += c.v * dt; c.rot += c.vr * dt; if (c.y - c.r > H + 20) { c.y = -c.r - 20; c.x = latoCristallo(c.r, Math.round(caso(0, 6))); }
+                const ciclo = ((t + c.f) % c.per) / c.per, impulso = Math.pow(Math.max(0, Math.sin(ciclo * Math.PI)), 14);
+                const sp = sprite[c.r];
+                ctx.save(); ctx.translate(c.x, c.y); ctx.rotate(c.rot); ctx.globalAlpha = Math.min(1, c.o + impulso * 0.55);
+                ctx.drawImage(sp.img, -sp.s / 2, -sp.s / 2, sp.s, sp.s); ctx.restore();
+                if (impulso > 0.02) scintilla(c.x, c.y, c.r * 0.38, impulso);
             }
         }
-        if (tema === 'luci') {
-            ctx.beginPath(); ctx.moveTo(10, filo(10) - 2);
-            for (let x = 10; x <= W - 10; x += 4) ctx.lineTo(x, filo(x) - 2);
-            ctx.strokeStyle = 'rgba(255,255,255,0.14)'; ctx.lineWidth = 1; ctx.stroke();
-            for (const l of cose) {
-                const b = 0.55 + 0.45 * Math.sin(t * l.v + l.f);
-                const g = ctx.createRadialGradient(l.x, l.y + 4, 0, l.x, l.y + 4, 22);
-                g.addColorStop(0, rgba(l.c, 0.30 * b)); g.addColorStop(1, rgba(l.c, 0));
-                ctx.fillStyle = g; ctx.fillRect(l.x - 22, l.y - 18, 44, 44);
-                ctx.beginPath(); ctx.ellipse(l.x, l.y + 4, 2.6, 3.6, 0, 0, 6.283); ctx.fillStyle = rgba(l.c, 0.55 + 0.45 * b); ctx.fill();
+        if (tema === 'boutique') {
+            const alone = ctx.createLinearGradient(0, 0, 0, H * 0.45); alone.addColorStop(0, rgba(colore, 0.08)); alone.addColorStop(1, rgba(colore, 0));
+            ctx.fillStyle = alone; ctx.fillRect(0, 0, W, H * 0.45);
+            for (const b of cose) {
+                if (b.p) { b.y -= b.v * dt; if (b.y < -4) { b.y = H + 4; b.x = caso(0, W); } ctx.fillStyle = rgba(chiaro, 0.25 + 0.25 * Math.sin(t * 1.5 + b.f)); ctx.beginPath(); ctx.arc(b.x, b.y, b.r, 0, 6.283); ctx.fill(); continue; }
+                const ang = Math.sin(t * 0.7 + b.f) * 0.06, px = b.x, len = b.l, x = px + Math.sin(ang) * len, y = Math.cos(ang) * len;
+                ctx.strokeStyle = rgba(chiaro, 0.35); ctx.lineWidth = 0.7; ctx.beginPath(); ctx.moveTo(px, 0); ctx.lineTo(x, y - b.r * 1.15); ctx.stroke();
+                ctx.save(); ctx.translate(x, y); ctx.rotate(-ang); ctx.translate(-x, -y); pallina(x, y, b.r, t, b.f); ctx.restore();
+                const ciclo = ((t + b.sc) % 7) / 7, imp = Math.pow(Math.max(0, Math.sin(ciclo * Math.PI)), 18);
+                if (imp > 0.02) scintilla(x - b.r * 0.35, y - b.r * 0.4, b.r * 0.55, imp);
             }
-            // riflesso caldo che scende dal filo
-            const alone = ctx.createLinearGradient(0, 60, 0, H * 0.35);
-            alone.addColorStop(0, rgba(AMBRA, 0.05)); alone.addColorStop(1, rgba(AMBRA, 0));
-            ctx.fillStyle = alone; ctx.fillRect(0, 0, W, H * 0.3);
         }
-        if (tema === 'bokeh') {
-            for (const p of cose) {
-                if (p.s) { // scintille minuscole
-                    p.y += p.v * dt; p.f += dt;
-                    if (p.y > H + 4) Object.assign(p, { y: -4, x: caso(0, W) });
-                    ctx.beginPath(); ctx.arc(p.x + Math.sin(p.f) * 6, p.y, p.r, 0, 6.283); ctx.fillStyle = rgba(CALDO, 0.35 + 0.25 * Math.sin(t * 2 + p.f)); ctx.fill();
-                    continue;
-                }
-                p.y -= p.v * dt; p.f += dt * 0.25;
-                if (p.y < -p.r - 10) Object.assign(p, nuovaBolla(false));
-                const x = p.x + Math.sin(p.f) * 14;
-                const g = ctx.createRadialGradient(x, p.y, p.r * 0.15, x, p.y, p.r);
-                g.addColorStop(0, rgba(p.c, p.o)); g.addColorStop(0.7, rgba(p.c, p.o * 0.6)); g.addColorStop(1, rgba(p.c, 0));
-                ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, p.y, p.r, 0, 6.283); ctx.fill();
-            }
+        if (tema === 'broccato') {
+            ctx.save(); ctx.globalAlpha = 0.06; ctx.fillStyle = trama; ctx.fillRect(0, 0, W, H); ctx.restore();
+            // lama di luce in diagonale che rivela il motivo, ogni 8 secondi
+            const ciclo = (t % 9) / 9, pos = -0.3 + ciclo * 1.6, cx = pos * (W + H) * 0.6;
+            const g = ctx.createLinearGradient(cx - 70, cx - 70, cx + 70, cx + 70);
+            g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(0.5, 'rgba(0,0,0,1)'); g.addColorStop(1, 'rgba(0,0,0,0)');
+            ctx.save(); ctx.globalAlpha = 0.75; ctx.fillStyle = trama; ctx.fillRect(0, 0, W, H);
+            ctx.globalCompositeOperation = 'destination-in'; ctx.globalAlpha = 1; ctx.fillStyle = g; ctx.fillRect(0, 0, W, H); ctx.restore();
+            ctx.save(); ctx.globalCompositeOperation = 'lighter'; const g2 = ctx.createLinearGradient(cx - 110, cx - 110, cx + 110, cx + 110);
+            g2.addColorStop(0, rgba(colore, 0)); g2.addColorStop(0.5, rgba(colore, 0.09)); g2.addColorStop(1, rgba(colore, 0));
+            ctx.fillStyle = g2; ctx.fillRect(0, 0, W, H); ctx.restore();
         }
     }
 
+    // ---------- Ornamento del divider: il rombo diventa un cristallo che pulsa, sulla linea passa la luce ----------
+    const ORNAMENTO = '<svg viewBox="-12 -12 24 24" width="24" height="24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round">' +
+        [0, 60, 120, 180, 240, 300].map(a => `<g transform="rotate(${a})"><path d="M0 0V-10M0-4l-3-3M0-4l3-3M0-7l-2-2M0-7l2-2"/></g>`).join('') + '</g><circle r="1.6" fill="currentColor"/></svg>';
+    function stile() {
+        if (document.getElementById('mqt-feste-stile')) return;
+        const s = document.createElement('style'); s.id = 'mqt-feste-stile';
+        s.textContent = `
+#profile-content.feste-on[data-layout="divider"] .username-capsule-wrapper::before { content: '' !important; }
+.feste-ornamento { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); z-index: 4; color: var(--core-border, #e5c158); line-height: 0; pointer-events: none; animation: festeOrn 3.2s ease-in-out infinite; }
+.nome-corto > .feste-ornamento { top: auto; bottom: -5px; transform: translateX(-50%); }
+@keyframes festeOrn { 0%,100% { filter: drop-shadow(0 0 1px currentColor); opacity: .85; } 50% { filter: drop-shadow(0 0 7px currentColor) drop-shadow(0 0 2px #fff); opacity: 1; } }
+.feste-ornamento svg { animation: festeGira 24s linear infinite; } @keyframes festeGira { to { transform: rotate(360deg); } }
+.feste-scia { position: absolute; left: 0; width: 100%; height: 3px; top: 50%; transform: translateY(-50%); z-index: 2; pointer-events: none; overflow: hidden; }
+.nome-corto > .feste-scia { top: auto; bottom: 5px; transform: none; }
+.feste-scia::before { content: ''; position: absolute; top: 0; left: -30%; width: 30%; height: 100%; background: radial-gradient(ellipse at center, #fff 0%, var(--core-border, #e5c158) 35%, transparent 70%); animation: festeScia 5s ease-in-out infinite; }
+@keyframes festeScia { 0% { left: -30%; } 45%,100% { left: 100%; } }
+@media (prefers-reduced-motion: reduce) { .feste-ornamento, .feste-ornamento svg, .feste-scia::before { animation: none; } }`;
+        document.head.appendChild(s);
+    }
+    function decoraDivider() {
+        const w = cont.querySelector('.username-capsule-wrapper'); if (!w) return;
+        stile(); cont.classList.add('feste-on');
+        const o = document.createElement('span'); o.className = 'feste-ornamento'; o.innerHTML = ORNAMENTO; w.appendChild(o);
+        const s = document.createElement('span'); s.className = 'feste-scia'; w.appendChild(s);
+    }
+
+    function misura() {
+        if (!tela) return;
+        const r = cont.getBoundingClientRect(); dpr = Math.min(2, window.devicePixelRatio || 1); W = r.width; H = r.height;
+        tela.width = Math.round(W * dpr); tela.height = Math.round(H * dpr); ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        leggiColore(); prepara();
+    }
     function anima(ora) {
         const dt = Math.min(0.05, (ora - (t0 || ora)) / 1000); t0 = ora;
         if (!document.hidden) disegna(dt, ora / 1000);
@@ -108,25 +177,23 @@
     }
 
     window.mqtFeste = {
-        TEMI: { neve: 'Neve dorata', luci: 'Filo di luci', bokeh: 'Luci dorate' },
+        TEMI: { cristalli: 'Cristalli di ghiaccio', boutique: 'Boutique', broccato: 'Broccato di luce' },
         avvia: function (contenitore, nuovoTema) {
             this.ferma();
             if (!contenitore || !this.TEMI[nuovoTema]) return;
-            tema = nuovoTema;
-            tela = document.createElement('canvas');
-            tela.id = 'mqt-feste'; tela.setAttribute('aria-hidden', 'true');
-            // Dentro la cornice (che è un contesto di sovrapposizione): sopra lo sfondo, sotto tutti i contenuti
+            cont = contenitore; tema = nuovoTema;
+            tela = document.createElement('canvas'); tela.id = 'mqt-feste'; tela.setAttribute('aria-hidden', 'true');
             tela.style.cssText = 'position:absolute; inset:0; width:100%; height:100%; z-index:-1; pointer-events:none;';
-            contenitore.insertBefore(tela, contenitore.firstChild);
-            ctx = tela.getContext('2d');
-            misura();
-            window.addEventListener('resize', misura);
-            if (ridotte) { disegna(0, 1); return; } // immagine ferma per chi riduce le animazioni
+            cont.insertBefore(tela, cont.firstChild); ctx = tela.getContext('2d');
+            misura(); window.addEventListener('resize', misura);
+            if (cont.getAttribute('data-layout') === 'divider') decoraDivider();
+            if (ridotte) { disegna(0, 3); return; }
             t0 = 0; giro = requestAnimationFrame(anima);
         },
         ferma: function () {
             cancelAnimationFrame(giro); window.removeEventListener('resize', misura);
             if (tela) tela.remove(); tela = null; ctx = null; cose = []; tema = '';
+            if (cont) { cont.classList.remove('feste-on'); cont.querySelectorAll('.feste-ornamento, .feste-scia').forEach(e => e.remove()); }
         }
     };
 })();

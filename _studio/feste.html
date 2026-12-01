@@ -93,24 +93,25 @@ const attesa = ms => new Promise(r => setTimeout(r, ms));
 const T = () => $('tag').contentWindow;
 async function testo(sopra, titolo) { $('testo').classList.add('nascosto'); await attesa(450); $('sopra').textContent = sopra; $('titolo').innerHTML = titolo; $('testo').classList.remove('nascosto'); }
 function carica() { return new Promise(r => { const d = T().document; if (d.getElementById('feste-js')) return r(); const sc = d.createElement('script'); sc.id = 'feste-js'; sc.src = '/feste.js'; sc.onload = r; d.head.appendChild(sc); }); }
-async function variante(n, chiave, nome) {
-  await testo('Natale · variante ' + n, '<b>' + nome + '</b>');
+function applica(chiave, stile) { const c = T().document.getElementById('profile-content'); c.setAttribute('data-theme', stile); T().mqtFeste.avvia(c, chiave); }
+async function variante(n, chiave, nome, stile, nomeStile) {
+  await testo('Natale · proposta ' + n + ' · ' + nomeStile, '<b>' + nome + '</b>');
   $('numero').textContent = n + ' / 3';
-  T().mqtFeste.avvia(T().document.getElementById('profile-content'), chiave);
-  await attesa(3800);
-  T().sbloccaTag(); await attesa(800); T().apriMacroArea('network'); await attesa(2600);
-  T().chiudiSezione(); await attesa(500); T().bloccaTag(); await attesa(1600);
+  applica(chiave, stile);
+  await attesa(6500);
+  T().sbloccaTag(); await attesa(800); T().apriMacroArea('network'); await attesa(2200);
+  T().chiudiSezione(); await attesa(500); T().bloccaTag(); await attesa(1800);
 }
 async function film() {
   window.__inizio = Date.now();
   await carica();
-  await variante(1, 'neve', 'Neve dorata');
-  await variante(2, 'luci', 'Filo di luci');
-  await variante(3, 'bokeh', 'Luci dorate');
+  await variante(1, 'cristalli', 'Cristalli di ghiaccio', 'titanium', 'Titanium');
+  await variante(2, 'boutique', 'Boutique', 'obsidian_gold', 'Obsidian Gold');
+  await variante(3, 'broccato', 'Broccato di luce', 'satin_rose', 'Satin Rose');
   window.__fine = Date.now();
 }
 // Foto di confronto: una variante alla volta, ferma
-async function scatto(chiave) { await carica(); T().mqtFeste.avvia(T().document.getElementById('profile-content'), chiave); }
+async function scatto(k) { await carica(); const [chiave, stile] = k.split(':'); applica(chiave, stile || 'obsidian_gold'); }
 window.addEventListener('load', () => { window.__pronto = true; });
 </script>
 </body></html>
