@@ -313,9 +313,11 @@
         tela.width = Math.round(W * dpr); tela.height = Math.round(H * dpr); ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
         leggiColore(); prepara();
     }
+    let avvioMs = 0; // il tempo delle animazioni parte dall'apertura (02/12/2026): riflesso e slitta arrivano nei primi secondi
     function anima(ora) {
+        if (!avvioMs) avvioMs = ora;
         const dt = Math.min(0.05, (ora - (t0 || ora)) / 1000); t0 = ora;
-        if (!document.hidden) disegna(dt, ora / 1000);
+        if (!document.hidden) disegna(dt, (ora - avvioMs) / 1000 + 0.5);
         giro = requestAnimationFrame(anima);
     }
 
@@ -337,7 +339,7 @@
             misura(); window.addEventListener('resize', misura);
             if (cont.getAttribute('data-layout') === 'divider') decoraDivider();
             if (ridotte) { disegna(0, 3); return; }
-            t0 = 0; giro = requestAnimationFrame(anima);
+            t0 = 0; avvioMs = 0; giro = requestAnimationFrame(anima);
         },
         ferma: function () {
             cancelAnimationFrame(giro); window.removeEventListener('resize', misura);
