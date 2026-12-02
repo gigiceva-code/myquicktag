@@ -999,3 +999,18 @@ delete process.env.RINNOVO_GRATUITO;
   const fj=fs.readFileSync(new URL('../feste.js', import.meta.url),'utf8');
   ok(/PERIODI: \[\{ nome: 'Natale', dal: '12-01', al: '12-26', temi: \['broccato', 'filigrana', 'notte'\] \}\]/.test(fj),'tocco delle feste: Natale dal 1° al 26 dicembre con i tre temi scelti');
 }
+{
+  // STATISTICHE SENZA IL TITOLARE (02/12/2026): visite e clic del proprietario non si contano, anche se il telefono
+  // non lo riconosce (es. QR inquadrato con la fotocamera): basta la sessione del suo account
+  rows.push({id:'st1',username_system:'statpulite',stato:'attivo',proprietario_id:anna.id,views:0,data_scadenza:'2099-01-01',created_at:new Date().toISOString()});
+  let r=await call('track-view.js',{method:'POST',query:{u:'statpulite'},headers:conSessione(jwtAnna),ip:'10.9.9.1'});
+  ok(r.body.contata===false && r.body.titolare===true && (riga('statpulite').views||0)===0,'statistiche: la visita del titolare (con la sua sessione) non si conta');
+  r=await call('track-view.js',{method:'POST',query:{u:'statpulite'},headers:conSessione(jwtBruno),ip:'10.9.9.2'});
+  ok(r.code===200 && riga('statpulite').views===1,'statistiche: la visita di un altro account si conta');
+  r=await call('track-view.js',{method:'POST',query:{u:'statpulite'},ip:'10.9.9.3'});
+  ok(r.code===200 && riga('statpulite').views===2,'statistiche: la visita senza account si conta');
+  r=await call('track-click.js',{method:'POST',body:{u:'statpulite',sezione:'NETWORK'},headers:conSessione(jwtAnna),ip:'10.9.9.1'});
+  ok(r.body.titolare===true && !String(riga('statpulite').analytics_log||'').includes('NETWORK'),'statistiche: i clic del titolare non finiscono nel registro');
+  r=await call('track-click.js',{method:'POST',body:{u:'statpulite',sezione:'NETWORK'},ip:'10.9.9.4'});
+  ok(r.code===200 && String(riga('statpulite').analytics_log||'').includes('NETWORK'),'statistiche: i clic dei visitatori sì');
+}

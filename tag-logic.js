@@ -214,7 +214,7 @@ const response = await fetch(`/api/get-profile?u=${username}&_cb=${cacheBuster}$
         usernameCorrente = fields.username_system;
         // Il titolare (confermato dal server) al posto di SALVA vede GESTISCI: porta alla Identity Console.
         // Serve soprattutto dall'app installata, che si apre sulla tag (19/11/2026).
-        if (isOwner && data.fields.sei_proprietario) mostraTastoGestisci();
+        if (isOwner && data.fields.sei_proprietario) { mostraTastoGestisci(); try { mqtSessione.segnaMiaTag(username); } catch (e) {} }
         // Nell'app installata (soprattutto iPhone, che non condivide l'accesso con Safari e non ha la barra degli
         // indirizzi) chi non è entrato vede ACCEDI: dopo l'accesso torna qui e, se è il titolare, trova GESTISCI.
         else if (appInstallata()) mostraTastoAccedi();
@@ -237,7 +237,9 @@ const response = await fetch(`/api/get-profile?u=${username}&_cb=${cacheBuster}$
             // 📊 MOTORE TRACCIAMENTO VISITE (SILENZIOSO)
             // ============================================================
             // Se NON è il proprietario a guardare e NON siamo in modalità anteprima
-                        if (!isOwner) {
+                        // Il titolare non si conta mai: né qui (telefono che lo riconosce), né dove è stato riconosciuto prima
+                        // (memoria del telefono, anche dopo "Esci"), né sul server (sessione del proprietario)
+                        if (!isOwner && !(window.mqtSessione && mqtSessione.eMiaTag && mqtSessione.eMiaTag(username))) {
                 // Spara il ping al server in background senza usare await (Zero lag per l'utente)
                 fetch(`/api/track-view?u=${usernameCorrente}`, { method: 'POST' })
                     .catch(e => console.error("Tracking invisibile fallito:", e));
@@ -2516,6 +2518,7 @@ function tracciaClickSezione(nomeSezione) {
     // Evitiamo di tracciare il proprietario per non falsare le statistiche
     const utenteLoggato = localStorage.getItem('mqt_logged_user');
     if (utenteLoggato && utenteLoggato.toLowerCase() === usernameCorrente.toLowerCase()) return;
+    try { if (mqtSessione.eMiaTag(usernameCorrente)) return; } catch (e) {}
     if (usernameCorrente === "tuonome.it") return;
 
     try {
