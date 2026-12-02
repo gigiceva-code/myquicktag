@@ -298,6 +298,22 @@
         // Ricorda su questo dispositivo le tag dell'account (dashboard, login)
         ricordaTags: function (tags) {
             (tags || []).forEach(aggiungiChiave);
+            (tags || []).forEach(t => this.segnaMiaTag(t));
+        },
+        // TAG DEL TITOLARE SU QUESTO TELEFONO (02/12/2026): memoria che resta anche dopo "Esci", così le visite del
+        // titolare alla propria tag non si contano nelle statistiche nemmeno senza accesso. Solo sul telefono, mai inviata.
+        segnaMiaTag: function (tag) {
+            tag = normalizza(tag); if (!tag) return;
+            const l = leggiJson('mqt_mie_tag_dispositivo', []);
+            if (Array.isArray(l) && !l.includes(tag)) { l.push(tag); scriviJson('mqt_mie_tag_dispositivo', l.slice(-20)); }
+        },
+        eMiaTag: function (tag) {
+            const l = leggiJson('mqt_mie_tag_dispositivo', []);
+            return Array.isArray(l) && l.includes(normalizza(tag));
+        },
+        dimenticaMiaTag: function (tag) {
+            const l = leggiJson('mqt_mie_tag_dispositivo', []);
+            if (Array.isArray(l)) scriviJson('mqt_mie_tag_dispositivo', l.filter(x => x !== normalizza(tag)));
         },
         ricorda: aggiungiChiave,
 

@@ -132,6 +132,15 @@ Da leggere all'inizio di ogni nuova sessione di lavoro, insieme a `PRE-LANCIO.md
   Nel Pocket le linguette scelgono quale Pocket guardare; «Scollega» toglie l'account solo dal telefono; uscendo dal
   principale si scollegano tutti. Nessuna tabella o funzione nuova (RLS della tabella `pocket`). Prova:
   `test/pocket-account.e2e.mjs` (15). Lista e riquadri del Pocket ora scorrono insieme (`.area-scorrevole`). **Provato dal titolare sul telefono il 28/11: salva su entrambi gli account.**
+- **Statistiche senza il titolare (02/12/2026, dubbio del titolare, confermato):** prima il titolare era riconosciuto solo
+  dal telefono (`mqt_keys` + sessione), quindi le sue visite si contavano quando apriva la tag da un browser senza accesso
+  (QR dalla fotocamera, browser interni di Instagram/WhatsApp, app su iPhone, dopo «Esci»). Ora: 1) sul server
+  `track-view` e `track-click` non contano se la richiesta ha la sessione del proprietario (`richiestaDelTitolare` in
+  lib/sessione.js; i clic di condivisione del titolare restano solo nel contatore anonimo `tag_condivisa`); 2) sul telefono
+  `mqtSessione.segnaMiaTag` ricorda in `mqt_mie_tag_dispositivo` le tag del titolare **anche dopo «Esci»** (si cancella
+  eliminando la tag o l'account) e `tag-logic.js` non manda la visita né i clic. Le visite già contate prima non si possono
+  separare. Nelle prove nel browser serve uno user-agent da telefono vero: «HeadlessChrome» è scartato come robot.
+  Prove: `test/api.test.mjs` (+5), `test/statistiche.e2e.mjs` (3).
 - **Controlli dell'editor prima di pubblicare (01/12/2026, dopo i «raggi X» della tag di @mariosap):**
   `controlliPrimaDiPubblicare()` in edit-logic.js, chiamata da `salvaEDirigi` per «pubblica» e «checkout»:
   1) pulsante dell'azione rapida con il testo ma senza numero/link → avviso e si apre il pannello (chi non l'ha mai toccata

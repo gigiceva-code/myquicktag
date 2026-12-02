@@ -348,6 +348,7 @@
                 if (r.status === 401) { mqtSessione.scaduta(); return; }
                 const d = await r.json();
                 if (!d.success) return msg(m, d.error || 'Eliminazione non riuscita. Riprova.', false);
+                try { mqtSessione.dimenticaMiaTag(nome); } catch (e) {}
                 try { const k = JSON.parse(localStorage.getItem('mqt_keys') || '[]').filter(x => x !== nome); localStorage.setItem('mqt_keys', JSON.stringify(k)); localStorage.removeItem('mqt_draft_full_' + nome); if (localStorage.getItem('mqt_logged_user') === nome) localStorage.removeItem('mqt_logged_user'); } catch (e) {}
                 chiudiConferma();
                 const tags = await caricaTags(); if (tags) disegna(tags);
@@ -367,7 +368,7 @@
             const d = await r.json();
             if (!d.success) return msg(m, d.error || 'Eliminazione non riuscita. Riprova.', false);
             try { await mqtSessione.esci(false); } catch (e) {}
-            try { ['mqt_keys', 'mqt_session_tokens', 'mqt_logged_user', 'mqt_pocket'].forEach(k => localStorage.removeItem(k)); } catch (e) {}
+            try { ['mqt_keys', 'mqt_session_tokens', 'mqt_logged_user', 'mqt_pocket', 'mqt_mie_tag_dispositivo'].forEach(k => localStorage.removeItem(k)); } catch (e) {}
             location.replace('/?account=eliminato');
         }
     }));

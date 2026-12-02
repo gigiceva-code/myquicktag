@@ -2,6 +2,7 @@ import { trovaTag, aggiornaTag } from '../lib/db.js';
 import { contaEvento } from '../lib/contatori.js';
 import { nomeTag } from '../lib/nome-canonico.js';
 import { entroILimiti } from '../lib/limiti.js';
+import { richiestaDelTitolare } from '../lib/sessione.js';
 export default async function handler(req, res) {
   // Accetta solo richieste POST
   if (req.method !== 'POST') return res.status(405).send('Metodo non consentito');
@@ -70,10 +71,14 @@ export default async function handler(req, res) {
     // 2. RECUPERA I DATI ATTUALI DAL DATABASE
     // ====================================================
     // Leggiamo solo 'views' e 'analytics_data'
-    const record = await trovaTag(safeUsername, ['views', 'analytics_data']);
+    const record = await trovaTag(safeUsername, ['views', 'analytics_data', 'proprietario_id']);
 
     if (!record) {
         return res.status(404).json({ error: "Utente non trovato" });
+    }
+    // Il titolare che guarda la propria tag non è una visita (02/12/2026)
+    if (await richiestaDelTitolare(req, record.fields.proprietario_id)) {
+        return res.status(200).json({ success: true, contata: false, titolare: true });
     }
 
     const recordId = record.id;
