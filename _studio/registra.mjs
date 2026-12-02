@@ -10,7 +10,8 @@ const B = 'http://localhost:8788';
 const f45 = process.env.FORMATO === '45';
 const W = 1080, H = f45 ? 1350 : 1920;
 
-await fetch(B + '/__seed', { method: 'POST', body: JSON.stringify({
+if (process.env.SEED) await fetch(B + '/__seed', { method: 'POST', body: fs.readFileSync(process.env.SEED, 'utf8') }); // tag vera (dati pubblici)
+else await fetch(B + '/__seed', { method: 'POST', body: JSON.stringify({
   username_system: 'marcorossi', stato: 'attivo', username_display: 'Marco Rossi',
   sottotitolo: 'Consulente del lavoro · Torino',
   bio: 'Aiuto piccole imprese e professionisti a gestire assunzioni, contratti e buste paga.\n\nRisposte chiare, tempi certi. Studio a Torino, consulenze anche online.',

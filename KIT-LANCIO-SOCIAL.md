@@ -324,3 +324,76 @@ sovrimpressione», non aggiungerne: il video ha già le sue scritte.
 - Non promettere «Salva in rubrica», pulsante principale in copertina, galleria, video, PDF, recensioni o raccolta
   contatti come gratis per sempre: sono Premium o Gold (inclusi solo nei primi 3 mesi).
 - Non nominare QuickGift finché non c'è il parere legale.
+
+---
+
+## Parte 8 — Natale: «La tua tag si veste per le feste» (02/12/2026)
+
+**I file** (`materiali-social/natale/`):
+- `reel-stile-festivo-9x16.mp4` (34 s): **Instagram Reels, TikTok, Facebook Reels e Storie**. Copertina: `copertina-reel-9x16.png`.
+- `video-stile-festivo-4x5.mp4`: **LinkedIn** e **feed o gruppi di Facebook**.
+- `carosello-1.png` … `carosello-5.png` (1080×1350): **carosello di Instagram** (e post multi-foto su Facebook).
+
+**Cosa si vede:** la tag ufficiale @myquicktag senza decorazioni → Broccato di luce (Obsidian Gold) → Filigrana (Satin Rose)
+→ Notte d'inverno (Emerald) → il pannello «Stile festivo» in Modifica la tag → Colori e stile → «Fino al 26 dicembre ·
+Per tutte le tag, gratis · Poi torna com'era, da sola · myquicktag.it». È la tag vera, con i suoi dati pubblici; i colori
+cambiano nel video per far vedere che lo stile festivo prende il colore di ogni tag.
+
+**Audio:** come per gli altri video, aggiungi dall'app un brano strumentale natalizio ma elegante (pianoforte, archi,
+campanelle leggere) dalla libreria commerciale. Su LinkedIn va bene anche senza.
+
+**Prima di pubblicare:** metti sulla tag @myquicktag lo stile festivo che preferisci (oggi c'è il Broccato di luce): chi
+clicca il link in bio deve trovarlo davvero.
+
+### Instagram — Reel (`9x16`)
+> La tua tag si veste per le feste.
+>
+> Da oggi in Modifica la tag → Colori e stile trovi lo Stile festivo: Broccato di luce, Filigrana o Notte d'inverno.
+> Prende il colore del tuo stile, si vede fino al 26 dicembre e poi la tua tag torna com'era, da sola.
+>
+> Gratis, per tutte le tag. Il tuo @nome è ancora libero? Link in bio.
+>
+> #myquicktag #natale2026 #bigliettodavisitadigitale #personalbranding #presenzadigitale #madeinitaly
+
+### Instagram — Carosello (5 immagini)
+> Tre modi eleganti di dire «buone feste» a chi apre la tua tag. Scorri e scegli il tuo.
+>
+> 1. Broccato di luce · 2. Filigrana · 3. Notte d'inverno
+> Nel colore del tuo stile, fino al 26 dicembre. Poi torna com'era, da sola.
+>
+> Quale metti sulla tua? Scrivilo nei commenti. Link in bio.
+>
+> #myquicktag #natale2026 #personalbranding #presenzadigitale
+
+### Storie Instagram (dopo il Reel)
+Condividi il Reel nelle Storie con l'adesivo **Sondaggio**: «Quale sulla tua tag?» → «Broccato» / «Filigrana» (oppure
+l'adesivo Quiz con le tre opzioni) e l'adesivo **Link** verso `https://myquicktag.it`.
+
+### TikTok (`9x16`)
+> La tua tag si veste per le feste. Tre stili, nel colore della tua tag, fino al 26 dicembre. Link in bio.
+>
+> #myquicktag #natale #personalbranding #linkinbio
+
+### Facebook (Reel sulla pagina; `4x5` o carosello nei gruppi)
+> Per le feste la tua tag si veste a festa, senza perdere eleganza.
+>
+> In Modifica la tag → Colori e stile c'è lo Stile festivo: Broccato di luce, Filigrana o Notte d'inverno. Prende il colore
+> della tua tag, chi la apre lo vede fino al 26 dicembre e poi torna tutto com'era, senza che tu debba fare niente.
+>
+> È gratis, per tutti. Non hai ancora la tua tag? Il tuo @nome potrebbe essere libero: https://myquicktag.it
+
+### LinkedIn (video `4x5`, dal tuo profilo)
+> Un dettaglio fa la differenza, anche a Natale.
+>
+> Da oggi chi ha una tag myquicktag può darle un tocco festivo: un riflesso di luce, una cornice in filigrana o una notte
+> d'inverno, sempre nel colore del proprio stile. Chi apre la tag lo vede fino al 26 dicembre, poi torna tutto com'era, da solo.
+>
+> Niente da rifare a gennaio, niente decorazioni dimenticate a febbraio. Solo un modo elegante di dire «buone feste» a
+> clienti e contatti.
+>
+> Il link è nel primo commento.
+
+**Primo commento:** `https://myquicktag.it · Gratis per tutte le tag, fino al 26 dicembre.`
+
+**Orari:** Instagram, TikTok e Facebook tra le 19 e le 21 (il Reel stasera, il carosello domani); LinkedIn domani mattina
+tra le 8 e le 9.
