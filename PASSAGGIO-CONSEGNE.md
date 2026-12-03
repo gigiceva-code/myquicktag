@@ -36,6 +36,10 @@ Da leggere all'inizio di ogni nuova sessione di lavoro, insieme a `PRE-LANCIO.md
 
 - **Checkout senza pagamento** (`checkout.html`, rifatto il 23/10/2026: "Oggi paghi 0,00 €", "Nessuna carta richiesta",
   niente loghi delle carte): è il segnaposto del futuro pagamento con Stripe. Durante la prova l'attivazione resta gratuita. Va collegato a Stripe quando il titolare decide prezzi e aspetti fiscali.
+- **Nomi lunghi senza spazi nelle forme divider e pure** (03/12/2026, decisione del titolare): vanno a capo anche a metà
+  parola (es. «@AGRIMACELLERIALAGE / NUINACEVA»); solo l'esagono (badge) rimpicciolisce il nome. Non va «corretto»: il
+  titolare deve usare il campo «Come si scrive il tuo nome», che accetta spazi e punti e lo spiega
+  (es. «Agri Macelleria La Genuina Ceva», che con il divider va a capo tra le parole).
 - Se il titolare indica altre scelte volute, aggiungerle qui.
 
 ## Dove sta cosa
