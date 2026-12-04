@@ -36,6 +36,10 @@ Da leggere all'inizio di ogni nuova sessione di lavoro, insieme a `PRE-LANCIO.md
 
 - **Checkout senza pagamento** (`checkout.html`, rifatto il 23/10/2026: "Oggi paghi 0,00 €", "Nessuna carta richiesta",
   niente loghi delle carte): è il segnaposto del futuro pagamento con Stripe. Durante la prova l'attivazione resta gratuita. Va collegato a Stripe quando il titolare decide prezzi e aspetti fiscali.
+- **Nomi lunghi senza spazi nelle forme divider e pure** (03/12/2026, decisione del titolare): vanno a capo anche a metà
+  parola (es. «@AGRIMACELLERIALAGE / NUINACEVA»); solo l'esagono (badge) rimpicciolisce il nome. Non va «corretto»: il
+  titolare deve usare il campo «Come si scrive il tuo nome», che accetta spazi e punti e lo spiega
+  (es. «Agri Macelleria La Genuina Ceva», che con il divider va a capo tra le parole).
 - Se il titolare indica altre scelte volute, aggiungerle qui.
 
 ## Dove sta cosa
@@ -393,6 +397,11 @@ Da leggere all'inizio di ogni nuova sessione di lavoro, insieme a `PRE-LANCIO.md
   (Foto e nome) accetta maiuscole, spazi, punti, trattini e "_" purché le lettere restino quelle del @nome
   (`mqtNome.canonico`, stessa regola di `lib/nome-canonico.js` usata dal server). Prima l'editor ammetteva solo gli spazi.
   L'indirizzo resta solo lettere e numeri: «la.garage» e «lagarage» sono lo stesso nome (anti-imitazione, come Instagram).
+- **Copertina centrata sugli schermi bassi (04/12/2026, segnalato dal titolare: aperta da un QR nel browser la tag era
+  meno bella dell'app installata):** sotto i 761 px di altezza `centraCopertina()` (tag-logic.js) misura lo spazio tra i
+  pulsanti in alto e ESPLORA TAG e ci centra il blocco (variabile `--centra`, classe `centrata`), con la foto a 104 px
+  (classe `foto-media`) quando ci sta; se il blocco non ci sta valgono le vecchie regole a soglie di style.css. Sopra i
+  761 px non cambia niente. Provato da 560 a 800 px con e senza foto, pulsante in copertina e nome su due righe.
 - **Forma "divider" del @nome:** il rombo va sotto il nome se sta su una riga, esattamente tra le due righe se va a capo.
   Lo decide `session.js` → `mqtBadgeNome` contando le righe vere sullo schermo (`righeVere`, dal 25/11/2026: prima
   misurava il nome senza la "@" e con "@MASSIMO GIACHINO" il rombo finiva sotto). Nell'esagono il nome lungo si

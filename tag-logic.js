@@ -294,6 +294,33 @@ function mostraCompletaTag(nome) {
     document.body.appendChild(box);
 }
 
+// COPERTINA CENTRATA SUGLI SCHERMI BASSI (04/12/2026, segnalato dal titolare: aperta da un QR, nel browser con le sue
+// barre, la tag era meno bella che nell'app installata: foto piccola e blocco schiacciato in alto). Sotto i 761 px di
+// altezza la tag misura lo spazio tra i pulsanti in alto e ESPLORA TAG e ci centra foto, nome e pulsanti; la foto è più
+// grande (classe foto-media) quando ci sta. Sopra i 761 px resta tutto come prima (style.css, foto da 118 px).
+function centraCopertina() {
+    const c = document.getElementById('profile-content');
+    const blocco = c && c.querySelector('.header-monolith');
+    const esplora = document.getElementById('entrance-prompt');
+    if (!c || !blocco || !esplora) return;
+    const misura = () => {
+        const h = c.clientHeight, alto = 72; // sotto CONDIVIDI e ⋯
+        const basso = esplora.offsetTop - 18;
+        return { spazio: basso - alto, alto, alt: blocco.offsetHeight, top: blocco.offsetTop, h };
+    };
+    if (window.innerHeight >= 761 || getComputedStyle(esplora).display === 'none') {
+        c.classList.remove('centrata', 'foto-media'); c.style.removeProperty('--centra'); return;
+    }
+    c.classList.add('foto-media');
+    let m = misura();
+    if (m.alt > m.spazio) { c.classList.remove('foto-media'); m = misura(); }
+    if (m.alt > m.spazio + 8) { c.classList.remove('centrata'); c.style.removeProperty('--centra'); return; } // non ci sta: valgono le regole di prima
+    const sposta = Math.round(m.alto + (m.spazio - m.alt) / 2 - m.top);
+    c.style.setProperty('--centra', sposta + 'px');
+    c.classList.add('centrata');
+}
+window.addEventListener('resize', () => { clearTimeout(window.__centra); window.__centra = setTimeout(centraCopertina, 150); });
+
 function formattaBadge(testoBruto) {
     const el = document.getElementById('tag-username');
     if(!el) return;
@@ -341,6 +368,7 @@ function renderizzaTagCompleta(fields) {
         container.classList.add('ready');
         container.classList.add('locked');
     }
+    centraCopertina(); setTimeout(centraCopertina, 400); // dopo che foto e testi hanno preso la loro misura
     // Tocco delle feste (feste.js, 01/12/2026): solo nel periodo, nel colore dello stile. Dopo "ready": prima la cornice
     // è nascosta e misurerebbe zero
     if (window.mqtFeste && container) { try { mqtFeste.applica(container, fields.tocco_feste); } catch (e) {} }

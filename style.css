@@ -961,3 +961,12 @@ body[data-qr-theme="satin_rose"] #overlaySezione { border: 1px solid rgba(200, 1
        esattamente dov'erano (a 761-790 px di altezza altrimenti "Salva in rubrica" toccava ESPLORA TAG) */
     .app-container.locked.con-copertina .header-monolith { transform: translateY(calc(21vh - 34px)); }
 }
+
+/* COPERTINA CENTRATA SUGLI SCHERMI BASSI (04/12/2026, tag-logic.js → centraCopertina): nel browser, con le sue barre,
+   foto più grande e blocco al centro tra i pulsanti in alto e ESPLORA TAG, come nell'app installata */
+.app-container.locked.centrata .header-monolith,
+.app-container.locked.centrata.con-copertina .header-monolith { transform: translateY(var(--centra, 0px)) !important; }
+.app-container.foto-media .orbital-container { width: 104px; }
+.app-container.locked.foto-media .orbital-container { height: 104px !important; transform: none !important; margin-bottom: 26px !important; }
+.app-container.foto-media .orbital-sphere { width: 94px; height: 94px; border-radius: 25px !important; }
+.app-container.foto-media .orbital-ring { border-radius: 29px !important; }
