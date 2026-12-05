@@ -812,6 +812,12 @@
 
         // CONTROLLI PRIMA DI PUBBLICARE (01/12/2026, raggi X di @mariosap): errori che l'editor prima lasciava passare
         // senza dire niente. false = fermati (si apre il pannello da correggere).
+        function sitoSicuro() {
+            const c = document.getElementById('field-sito');
+            if (c && /^http:\/\//i.test(c.value.trim())) c.value = 'https://' + c.value.trim().slice(7);
+        }
+        document.addEventListener('change', e => { if (e.target && e.target.id === 'field-sito') sitoSicuro(); });
+
         function controlliPrimaDiPubblicare() {
             const val = id => (document.getElementById(id)?.value || '').trim();
             // 1. Azione rapida iniziata e lasciata a metà: con il testo ma senza numero/link il pulsante non compare
@@ -834,6 +840,16 @@
             const flash = val('field-flash-text');
             if (flash && /\b(test|testing|prova|provo|asdf|qwerty|xxx|lorem|bozza)\b/i.test(flash)) {
                 if (!confirm("L'annuncio sembra una prova\n\n«" + flash + "» comparirà sulla tag per 24 ore e lo vedrà chiunque la apra.\n\nVuoi pubblicarlo lo stesso?")) { apriDrawer('drawer-flash'); return false; }
+            }
+            // 4. Sito con http:// (05/12/2026, @zfcostruzioni): il telefono avvisa "sito non sicuro". Si corregge da solo.
+            sitoSicuro();
+            // 5. Secondo telefono uguale al primo (05/12/2026, @zfcostruzioni): in rubrica comparirebbe due volte
+            const cifre = s => s.replace(/\D/g, '').replace(/^(0039|39)(?=3\d{8,9}$|0\d{5,10}$)/, '');
+            const t1 = val('field-tel1'), t2 = val('field-tel2');
+            if (t1 && t2 && cifre(t1) && cifre(t1) === cifre(t2)) {
+                if (confirm("Il secondo telefono è uguale al primo\n\n" + t2 + " comparirebbe due volte. Lo tolgo?\n\nOK = toglilo e continua · Annulla = lo correggo io")) {
+                    document.getElementById('field-tel2').value = '';
+                } else { apriDrawer('drawer-contatti'); setTimeout(() => document.getElementById('field-tel2')?.focus(), 400); return false; }
             }
             return true;
         }

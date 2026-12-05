@@ -68,4 +68,22 @@ await p.evaluate(() => { document.getElementById('field-flash-text').value = 'Ap
 prima = dialoghi.length;
 ok(await p.evaluate(() => controlliPrimaDiPubblicare()) && dialoghi.length === prima, 'annuncio normale: nessun avviso');
 
+// 4. Sito con http:// → https:// da solo (sia uscendo dal campo sia al momento di pubblicare)
+await p.evaluate(() => { const c = document.getElementById('field-sito'); c.value = 'http://zfprova.it'; c.dispatchEvent(new Event('change', { bubbles: true })); });
+ok(await p.inputValue('#field-sito') === 'https://zfprova.it', 'sito con http://: diventa https:// appena lo scrivi');
+await p.evaluate(() => { document.getElementById('field-sito').value = 'HTTP://altro.it'; });
+prima = dialoghi.length;
+ok(await p.evaluate(() => controlliPrimaDiPubblicare()) && await p.inputValue('#field-sito') === 'https://altro.it' && dialoghi.length === prima, 'sito con http:// al momento di pubblicare: corretto senza disturbare');
+
+// 5. Secondo telefono uguale al primo (anche scritto in modo diverso)
+await p.evaluate(() => { document.getElementById('field-tel1').value = '+39 329 1234567'; document.getElementById('field-tel2').value = '3291234567'; });
+risposta = false; await p.evaluate(() => salvaEDirigi('pubblica')); await p.waitForTimeout(600);
+ok(/uguale al primo/.test(ultimo()) && await aperto('drawer-contatti') && await p.inputValue('#field-tel2') === '3291234567', 'telefono doppio, «Annulla»: si apre Contatti e non tocca niente');
+risposta = true;
+await p.evaluate(() => chiudiSenzaSalvare());
+ok(await p.evaluate(() => controlliPrimaDiPubblicare()) && await p.inputValue('#field-tel2') === '', 'telefono doppio, «OK»: il secondo viene tolto e si continua');
+await p.evaluate(() => { document.getElementById('field-tel2').value = '0174 123456'; });
+prima = dialoghi.length;
+ok(await p.evaluate(() => controlliPrimaDiPubblicare()) && dialoghi.length === prima, 'due telefoni diversi: nessun avviso');
+
 await browser.close();
