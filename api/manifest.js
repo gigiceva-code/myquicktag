@@ -60,6 +60,8 @@ async function anteprima(req, res, nome) {
     console.error('Anteprima tag:', e.dettagli || e.message);
   }
   const indirizzo = `${SITO}/u/${nome}${nomeSezione ? `?sezione=${encodeURIComponent(req.query.sezione)}` : ''}`;
+  // Niente <meta refresh> (05/12/2026): il programma di Facebook lo segue, finisce su tag.html (titolo
+  // "myquicktag", nessuna foto) e l'anteprima resta vuota. Chi è una persona viene spostato dallo script.
   const html = `<!DOCTYPE html>
 <html lang="it"><head><meta charset="utf-8">
 <title>${esc(titolo)}</title>
@@ -76,8 +78,8 @@ ${foto ? '<meta property="og:image:width" content="600">\n<meta property="og:ima
 <meta name="twitter:description" content="${esc(descrizione)}">
 <meta name="twitter:image" content="${esc(immagine)}">
 <link rel="canonical" href="${esc(indirizzo)}">
-<meta http-equiv="refresh" content="0;url=/tag.html?u=${esc(nome)}">
-</head><body><a href="/tag.html?u=${esc(nome)}">${esc(titolo)}</a></body></html>`;
+</head><body><a href="/tag.html?u=${esc(nome)}">${esc(titolo)}</a>
+<script>location.replace('/tag.html?u=' + encodeURIComponent(${JSON.stringify(nome)}));</script></body></html>`;
   res.setHeader('Content-Type', 'text/html; charset=utf-8');
   res.setHeader('Cache-Control', 'public, s-maxage=300, stale-while-revalidate=600');
   return res.status(200).send(html);

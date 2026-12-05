@@ -613,6 +613,7 @@ delete process.env.RINNOVO_GRATUITO;
   ok(r.code===200 && h.includes('<meta property="og:title" content="@BarCentrale">') && h.includes('og:url" content="https://myquicktag.it/u/barcentrale"'),'anteprima: titolo con il nome scelto e indirizzo della tag');
   ok(h.includes('content="Il bar dello sport &quot;dal 1980&quot; Aperti tutti i giorni"') && !h.includes('<b>'),'anteprima: bio su una riga, senza codice, con le virgolette protette');
   ok(h.includes('https://res.cloudinary.com/etgsaztr/image/upload/c_fill,g_face,w_600,h_600,f_jpg,q_auto/v1/foto.jpg') && h.includes('twitter:card" content="summary"'),'anteprima: foto della tag ritagliata quadrata');
+  ok(!/http-equiv=["']?refresh/i.test(h) && h.includes("location.replace('/tag.html?u=' + encodeURIComponent(\"barcentrale\"))"),'anteprima: niente meta refresh (Facebook lo seguiva e perdeva foto e titolo); le persone passano alla tag con lo script');
   rows.push({id:'ant2',username_system:'scaduto',username_display:'Scaduto',stato:'attivo',bio:'segreto',avatar_url:'https://res.cloudinary.com/x/image/upload/a.jpg',data_scadenza:'2020-01-01',created_at:new Date().toISOString()});
   r=await call('manifest.js',{query:{u:'scaduto',anteprima:'1'}});
   ok(r.body.includes('content="@Scaduto"') && r.body.includes('segreto'),'anteprima (modello C): finita la prova la tag resta online, con bio e foto');
@@ -620,7 +621,7 @@ delete process.env.RINNOVO_GRATUITO;
   r=await call('manifest.js',{query:{u:'attesa',anteprima:'1'}});
   ok(r.body.includes('og:title" content="myquicktag"') && !r.body.includes('bozza privata') && !r.body.includes('javascript:'),'anteprima: tag non attiva → anteprima generica, nessun contenuto della bozza');
   r=await call('manifest.js',{query:{u:'"><script>x</script>',anteprima:'1'}});
-  ok(r.code===200 && !r.body.includes('<script>'),'anteprima: nome strano nell\'indirizzo non entra nella pagina');
+  ok(r.code===200 && !/<script>(?!location\.replace\('\/tag\.html\?u=' \+ encodeURIComponent\("scriptxscript"\))/.test(r.body) && !r.body.includes('<script>x'),'anteprima: nome strano nell\'indirizzo non entra nella pagina');
   r=await call('manifest.js',{query:{u:'barcentrale'}});
   ok(r.body && r.body.start_url==='/u/barcentrale','manifest dell\'app invariato senza ?anteprima');
 }
@@ -652,7 +653,7 @@ delete process.env.RINNOVO_GRATUITO;
   let r=await call('manifest.js',{query:{u:'barcentrale',anteprima:'1',sezione:'network.contatti'}});
   ok(r.body.includes('og:title" content="@BarCentrale · Contatti"') && r.body.includes('og:url" content="https://myquicktag.it/u/barcentrale?sezione=network.contatti"'),'anteprima: link di una sezione → "@Nome · Contatti"');
   r=await call('manifest.js',{query:{u:'barcentrale',anteprima:'1',sezione:'<script>'}});
-  ok(r.body.includes('og:title" content="@BarCentrale"') && !r.body.includes('<script>'),'anteprima: sezione sconosciuta → solo il nome');
+  ok(r.body.includes('og:title" content="@BarCentrale"') && !/<script>(?!location\.replace\('\/tag\.html\?u=' \+ encodeURIComponent\("barcentrale"\))/.test(r.body),'anteprima: sezione sconosciuta → solo il nome');
 }
 {
   // Strategie delle killer features (edit-logic.js): tutte presenti, senza promesse vietate o non vere (audit 28/10/2026)
