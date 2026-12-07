@@ -1,7 +1,7 @@
 # Passaggio di consegne — myquicktag
 
 Da leggere all'inizio di ogni nuova sessione di lavoro, insieme a `PRE-LANCIO.md`
-(decisioni aperte e cose da fare prima del lancio). Aggiornato al 07/12/2026.
+(decisioni aperte e cose da fare prima del lancio). Aggiornato al 07/12/2026 (sera).
 
 ---
 
@@ -429,6 +429,17 @@ Da leggere all'inizio di ogni nuova sessione di lavoro, insieme a `PRE-LANCIO.md
   account può prenotarlo ("Identity Console" → "Aggiungi una tag") e la tag nasce già sua. Non c'entra con il piano Gold né
   con la durata. Dopo l'attivazione si può svuotare `assegnato_a`. Il titolare non conosce mai la password della persona.
 - `.vercelignore` esclude dal sito pubblico documenti interni, test e `supabase/`.
+- **Biografia (07/12/2026, audit chiesto dal titolare, PR #90-91):** il testo riceveva `.cascade-item` (animazione) e con
+  lei lo stile dei pulsanti del menu: lettere spaziate 2px, 13,6px, effetto tocco (si rimpiccioliva e diventava oro).
+  Ora (in fondo a `style.css`, copiato in fondo a `edit-style.css` perché l'editor non carica style.css): 16px, avorio
+  caldo (niente bianco puro né lettere spaziate: il titolare teme l'effetto «cibernetico» invece del lusso), centrato in
+  verticale e allineato a sinistra, nessun effetto tocco; **prima frase su una riga sua**, più chiara e un po' più grande
+  (`mqtTesto.lettura` / `primaFrase` in session.js, solo textContent: finisce al primo a capo o . ! ? … seguito da spazio;
+  non spezza dopo abbreviazioni come Dott./Ing./es., iniziali, sigle tipo S.r.l., né negli orari 8.30; niente evidenza se
+  c'è una sola frase o se supera 180 caratteri); filo corto sotto il titolo e velo di luce in alto nel **colore dello
+  stile** (`--theme-border` da `body[data-qr-theme]` sulla tag; nell'editor `apriSezioneAnteprima` lo imposta
+  sull'overlay). Editor = tag (prima l'anteprima era centrata e fatta con innerHTML). Sotto il campo Biografia il consiglio
+  «La prima frase è in evidenza…» con un esempio (`#consiglio-bio`). Prova: `test/biografia.e2e.mjs` (16).
 - **Schermata del codice in `accesso.html` (04/12/2026, PR #86):** la nota sotto il codice dice di cercare «myquicktag»
   nella posta (anche Spam e Promozioni) e che vale solo il codice dell'ultima email (caso della moglie del titolare:
   due codici chiesti, limite «troppi tentativi»).
@@ -450,6 +461,10 @@ Da leggere all'inizio di ogni nuova sessione di lavoro, insieme a `PRE-LANCIO.md
 - `test/pocket.e2e.mjs` → 11 prove del Pocket nell'account (tag salvata in un browser, ritrovata in un altro).
 - `test/piano.e2e.mjs` → 7 prove nel browser del piano effettivo (modello C) e del VIP Vault verificato sul server.
 - `test/condividi.e2e.mjs` → 12 prove nel browser di CONDIVIDI e dei link alle sezioni (istruzioni in testa al file).
+- `test/controlli-editor.e2e.mjs` → 17 prove dei controlli prima di pubblicare (azione rapida, VIP senza PIN, annuncio di
+  prova, sito `https://`, telefono doppio).
+- `test/biografia.e2e.mjs` → 16 prove della Biografia (leggibilità, prima frase, filo nei 4 stili colorati, editor).
+- `test/feste.e2e.mjs` (10) e `test/statistiche.e2e.mjs` (3): stile festivo e visite del titolare escluse.
 - `test/xss-tag.e2e.mjs` → prova nel browser che la tag pubblica non esegua codice nascosto
   (istruzioni d'uso in testa al file; serve Playwright).
 - Dalla sessione cloud non si raggiungono `*.vercel.app` né molti siti esterni: le prove sul sito vero
@@ -457,9 +472,21 @@ Da leggere all'inizio di ogni nuova sessione di lavoro, insieme a `PRE-LANCIO.md
 
 ## Prossimi passi (in ordine)
 
-**Stato al 07/12/2026:** online fino alla PR #88 (`main` = `sviluppo-v2`).
+**Stato al 07/12/2026 (sera):** online fino alla PR #91 (`main` = `sviluppo-v2`).
 - **PR #86** aiuto nella schermata del codice; **PR #87** editor: sito `https://` e telefono doppio; **PR #88** anteprima
   dei link su Facebook (vedi «Anteprima dei link»).
+- **PR #89** passaggio di consegne; **PR #90** Biografia da leggere (vedi «Biografia» in «Come è fatto il codice»);
+  **PR #91** consiglio sulla prima frase sotto il campo Biografia dell'editor.
+- **Tag ufficiale @myquicktag rifatta per la conversione (07/12, applicata da Claude sul database con l'OK del titolare):**
+  pulsante in copertina «Prenota il tuo @nome»; sottotitolo «Esiste un solo @tuonome. Prenotalo.»; bio corta con
+  «3 mesi con tutto sbloccato, senza carta. Poi resta tuo, gratis per sempre.»; testo del pallino ONLINE «Nomi ancora
+  liberi: prenota il tuo.»; tolto il sito (ripeteva il pulsante); annuncio flash di Natale per 24 ore; email in minuscolo.
+  Testi di prima salvati solo nello scratchpad della sessione (non nel progetto). **Da fare dal titolare:** galleria con
+  4–5 screenshot di clienti veri (prima Pier). Fra una settimana confrontare visite e clic su «Prenota il tuo @nome»
+  (molte visite vengono da server di Google/Meta: USA, Olanda, Finlandia). Nota: «Contatta per info» non era visibile in
+  copertina (solo aprendo il pallino) e l'email c'era già: errori dell'analisi di Claude, corretti col titolare.
+- **Messaggio automatico su Instagram** (formatore con spunta blu, «è un'azienda tua?»): non ha risposto alla risposta del
+  titolare → messaggio automatico per trovare clienti. Linea del titolare: niente spese in corsi o consulenze.
 - **Nuovi utenti:** @zfcostruzioni (Pierfranco Zoppi, impresa di scavi, amico del titolare: attivazione senza problemi,
   **permesso di usare la tag sui social**; il 05/12 aveva ancora sito `http://` e telefono doppio, si correggono da soli
   al prossimo «Pubblica»); @danielasito (moglie del titolare, attivata il 04/12). La macelleria @agrimacellerialagenuinaceva
