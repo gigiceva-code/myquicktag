@@ -547,3 +547,42 @@
 
     window.mqtBadgeNome = { scrivi };
 })();
+
+// ============================================================
+// TESTO DA LEGGERE (Biografia) CON LA PRIMA FRASE IN EVIDENZA (07/12/2026, richiesta del titolare)
+// ============================================================
+// Tag pubblica ed editor usano la stessa funzione, così l'anteprima è uguale alla tag. Testo sempre
+// con textContent (nessun HTML). La prima frase finisce al primo a capo o al primo . ! ? … seguito da
+// uno spazio; non si spezza dopo abbreviazioni (Dott., Sig., Ing., es.), iniziali (M.) e sigle (S.r.l.). Se la prima frase
+// è tutto il testo o è troppo lunga (oltre 180 caratteri) non si evidenzia niente.
+(function () {
+    const ABBREVIAZIONI = new Set(['dott', 'dr', 'sig', 'sigg', 'sigra', 'ing', 'avv', 'geom', 'arch', 'prof', 'rag',
+        'p', 'es', 'ecc', 'etc', 'n', 'nr', 'tel', 'cell', 'fax', 'cap', 'loc', 'fraz', 'str', 'pza', 'c', 'ca', 'vs', 'st']);
+    function primaFrase(testo) {
+        const t = String(testo || '').trim();
+        const aCapo = t.indexOf('\n');
+        const re = /[.!?…]+(?=\s)/g;
+        let m, fine = -1;
+        while ((m = re.exec(t))) {
+            const prima = (t.slice(0, m.index).split(/\s+/).pop() || '').toLowerCase();
+            if (m[0] === '.' && (ABBREVIAZIONI.has(prima) || /^[a-zà-ÿ]$/.test(prima) || prima.includes('.'))) continue;
+            fine = m.index + m[0].length; break;
+        }
+        if (aCapo !== -1 && (fine === -1 || aCapo < fine)) fine = aCapo;
+        if (fine <= 0 || fine > 180 || t.slice(fine).trim() === '') return null;
+        return [t.slice(0, fine), t.slice(fine)];
+    }
+    function testoLettura(testo) {
+        const div = document.createElement('div');
+        div.className = 'testo-lettura';
+        const parti = primaFrase(testo);
+        if (!parti) { div.textContent = String(testo || '').trim(); return div; }
+        const attacco = document.createElement('span');
+        attacco.className = 'testo-attacco';
+        attacco.textContent = parti[0];
+        div.appendChild(attacco);
+        div.appendChild(document.createTextNode(parti[1].replace(/^\s+/, ''))); // la prima frase va su una riga sua
+        return div;
+    }
+    window.mqtTesto = { primaFrase, lettura: testoLettura };
+})();

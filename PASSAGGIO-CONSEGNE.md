@@ -548,6 +548,12 @@ Da leggere all'inizio di ogni nuova sessione di lavoro, insieme a `PRE-LANCIO.md
   social in copertina". Restare con UN solo bottone grande (no effetto raccoglitore di link); esempi pronti per il
   bottone a scelta (tipo "Link" dell'Azione rapida); sull'iPhone SE icone più piccole. Nessun costo server.
 - **Nomi delle stanze in italiano** (Chi sono · Contatti · Servizi · Vetrina · Offerte): da provare su 2–3 tag omaggio.
+- **«Lascia un messaggio» tra tag (07/12/2026, idea del titolare: «@myquicktag può scrivere a @zfcostruzioni?»):**
+  **niente chat** (concorrenza persa con WhatsApp, notifiche, spam, moderazione, privacy, prodotto più pesante). Versione
+  leggera proposta: pulsante visibile solo a chi ha una tag e ha fatto l'accesso → due righe → al titolare della tag arriva
+  un'**email** «Messaggio da @nome» con il testo e il link alla tag del mittente (mittente verificato); risponde come vuole.
+  Limite di pochi messaggi al giorno, nessuna casella da controllare, azione dentro `api/account.js` (nessuna funzione nuova).
+  Da fare solo se 2–3 clienti (es. Pier, Mario) dicono che la userebbero.
 - **Frase vera di un cliente in home** (Mario @mariosap, Massimo, Luca @lucam) appena il titolare la raccoglie.
 - **Numeri:** a inizio dicembre confrontare visite → nomi provati → prenotati → Attiva premuto → attivazione aperta →
   account → attivate (pagina Numeri) per capire dove si fermano le persone.

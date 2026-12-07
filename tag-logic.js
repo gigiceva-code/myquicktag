@@ -1567,10 +1567,8 @@ function apriSezione(tipo) {
     
     // BLINDAGGIO SICUREZZA: Creazione sicura del testo senza rischi XSS
     corpo.innerHTML = '';
-    const divTesto = document.createElement('div');
-    divTesto.className = 'testo-lettura';
-    divTesto.textContent = contenuti[tipo].c; // Il browser mostra il testo in modo sicuro
-    corpo.appendChild(divTesto);
+    // Prima frase in evidenza (session.js → mqtTesto, sempre textContent)
+    corpo.appendChild(window.mqtTesto ? mqtTesto.lettura(contenuti[tipo].c) : Object.assign(document.createElement('div'), { className: 'testo-lettura', textContent: contenuti[tipo].c }));
     const btnCondividiSezione = document.getElementById('btnCondividiLink');
     if (btnCondividiSezione) {
         btnCondividiSezione.style.display = tipo === 'cv' ? 'block' : 'none';

@@ -341,8 +341,11 @@
 
            if (tipo === 'bio') {
                 titolo.textContent = 'BIOGRAFIA';
+                // Filo sotto il titolo nel colore dello stile (sulla tag lo dà body[data-qr-theme])
+                document.getElementById('overlaySezione')?.style.setProperty('--theme-border', themeBorder);
                 const bio = document.getElementById('field-bio') ? document.getElementById('field-bio').value.trim() : "";
-                corpo.innerHTML = `<div class="testo-lettura">${bio.replace(/\n/g, '<br>')}</div>`;
+                corpo.innerHTML = '';
+                corpo.appendChild(mqtTesto.lettura(bio)); // come sulla tag (session.js), senza HTML
             }
             else if (tipo === 'qr') {
                 titolo.textContent = 'IL MIO QR';
