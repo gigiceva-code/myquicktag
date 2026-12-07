@@ -2310,6 +2310,11 @@ function convertiUrlInEmbed(url) {
         const videoId = url.split('v=')[1].split('&')[0];
         return `https://www.youtube-nocookie.com/embed/${videoId}?autoplay=1&rel=0&playsinline=1`;
     } 
+    // YouTube Shorts (07/12/2026): youtube.com/shorts/ID non si può incorporare così com'è
+    else if (/youtube\.com\/shorts\//.test(url)) {
+        const videoId = url.split('/shorts/')[1].split(/[?&#/]/)[0];
+        return `https://www.youtube-nocookie.com/embed/${videoId}?autoplay=1&rel=0&playsinline=1`;
+    }
     // Converte i link YouTube corti
     else if (url.includes('youtu.be/')) {
         const videoId = url.split('youtu.be/')[1].split('?')[0];
