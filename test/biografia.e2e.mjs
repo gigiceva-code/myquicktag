@@ -54,6 +54,7 @@ await p.evaluate(b => { document.getElementById('field-bio').value = b; }, 'Dott
 await p.evaluate(() => apriSezioneAnteprima('bio')); await p.waitForTimeout(800);
 const e = await misura(p);
 ok(e.attacco === 'Dott. Rossi, notaio a Cuneo dal 1990.' && e.ta === 'left' && e.ls < 0.5, 'editor: prima frase (non si spezza dopo «Dott.») e testo a sinistra come sulla tag');
+ok(/prima frase è in evidenza/.test(await p.textContent('#consiglio-bio')), 'editor: sotto il campo Biografia il consiglio sulla prima frase');
 ok(await p.evaluate(() => !document.querySelector('#corpoSezione b') && document.querySelector('#corpoSezione .testo-lettura').textContent.includes('<b>')), 'editor: il testo è mostrato com\'è, senza eseguire HTML');
 
 // 3. Casi della prima frase
