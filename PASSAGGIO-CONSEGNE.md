@@ -1,7 +1,7 @@
 # Passaggio di consegne — myquicktag
 
 Da leggere all'inizio di ogni nuova sessione di lavoro, insieme a `PRE-LANCIO.md`
-(decisioni aperte e cose da fare prima del lancio). Aggiornato al 26/11/2026.
+(decisioni aperte e cose da fare prima del lancio). Aggiornato al 07/12/2026.
 
 ---
 
@@ -105,6 +105,12 @@ Da leggere all'inizio di ogni nuova sessione di lavoro, insieme a `PRE-LANCIO.md
   Provato dal titolare il 24/10 (immagine, @nome e bio compaiono). Il link va scritto con `https://` e serve
   aspettare qualche secondo prima di inviarlo, altrimenti WhatsApp non prepara l'anteprima. Dal 25/10 "Condividi",
   QR, condivisione di sezione e Quick Pass usano tutti l'indirizzo `/u/<nome>` (prima `tag.html?u=`, senza anteprima).
+  **Facebook (05/12/2026, PR #88):** la pagina di anteprima aveva un `<meta http-equiv="refresh">` verso tag.html; il
+  programma di Facebook lo segue e finiva su tag.html (titolo «myquicktag», nessuna foto), quindi il post mostrava solo
+  «myquicktag.it». WhatsApp lo ignora (per questo lì funzionava). Ora niente meta refresh: le persone passano alla tag
+  con uno script. **Non rimettere il meta refresh.** Facebook ricorda l'anteprima per indirizzo: dopo una correzione serve
+  developers.facebook.com/tools/debug → «Scrape Again». L'app Facebook del titolare mostra l'anteprima solo dopo la
+  pubblicazione («Verrà aggiunta un'anteprima…»), non mentre si scrive.
 - `api/segnala.js` (20/10/2026): "Segnala questa tag" dal pannello del QR; salva in `segnalazioni` (Table Editor,
   colonna `stato`: nuova / in esame / chiusa) e manda un'email a info@myquicktag.it con Resend (`RESEND_API_KEY` su Vercel).
 - **Pocket del visitatore (13/10/2026, testi approvati dal titolare; dal 19/10 la conferma dice "@NOME è nel tuo Pocket…"):** "SALVA" sulla tag pubblica mette la tag nel
@@ -154,6 +160,9 @@ Da leggere all'inizio di ogni nuova sessione di lavoro, insieme a `PRE-LANCIO.md
   3) annuncio flash con parole di prova (test, prova, asdf, lorem, bozza…) → conferma «Vuoi pubblicarlo lo stesso?».
   Nota per le analisi: `get-profile` non manda mai link e PIN dei canali VIP ai visitatori, quindi da fuori sembrano
   vuoti; per controllarli serve il database. Prova: `test/controlli-editor.e2e.mjs` (12).
+  **Aggiunti il 05/12/2026 (PR #87, dalla tag di @zfcostruzioni):** 4) sito con `http://` → diventa `https://` da solo
+  (`sitoSicuro()`, anche all'uscita dal campo); 5) secondo telefono uguale al primo (confronto sulle cifre, +39/0039
+  ignorati) → «Lo tolgo?» (OK lo toglie e continua, Annulla apre Contatti). Prova ora con 17 controlli.
 - **Stile festivo (01/12/2026, idea del titolare):** sfondo animato dentro la cornice, sotto i contenuti, nel colore
   dello stile (`--core-border`): **Broccato di luce** (lama di luce che rivela fiocchi in rilievo), **Filigrana** (angolari
   che si disegnano e brillano), **Notte d'inverno** (pini a linee, stelle, slitta che passa ogni 15 s). Con la forma
@@ -420,6 +429,9 @@ Da leggere all'inizio di ogni nuova sessione di lavoro, insieme a `PRE-LANCIO.md
   account può prenotarlo ("Identity Console" → "Aggiungi una tag") e la tag nasce già sua. Non c'entra con il piano Gold né
   con la durata. Dopo l'attivazione si può svuotare `assegnato_a`. Il titolare non conosce mai la password della persona.
 - `.vercelignore` esclude dal sito pubblico documenti interni, test e `supabase/`.
+- **Schermata del codice in `accesso.html` (04/12/2026, PR #86):** la nota sotto il codice dice di cercare «myquicktag»
+  nella posta (anche Spam e Promozioni) e che vale solo il codice dell'ultima email (caso della moglie del titolare:
+  due codici chiesti, limite «troppi tentativi»).
 
 ## Test
 
@@ -444,6 +456,27 @@ Da leggere all'inizio di ogni nuova sessione di lavoro, insieme a `PRE-LANCIO.md
   le fa il titolare, poi si controllano i log/dati su Supabase.
 
 ## Prossimi passi (in ordine)
+
+**Stato al 07/12/2026:** online fino alla PR #88 (`main` = `sviluppo-v2`).
+- **PR #86** aiuto nella schermata del codice; **PR #87** editor: sito `https://` e telefono doppio; **PR #88** anteprima
+  dei link su Facebook (vedi «Anteprima dei link»).
+- **Nuovi utenti:** @zfcostruzioni (Pierfranco Zoppi, impresa di scavi, amico del titolare: attivazione senza problemi,
+  **permesso di usare la tag sui social**; il 05/12 aveva ancora sito `http://` e telefono doppio, si correggono da soli
+  al prossimo «Pubblica»); @danielasito (moglie del titolare, attivata il 04/12). La macelleria @agrimacellerialagenuinaceva
+  aveva lasciato scadere la prenotazione: il titolare doveva ripassare.
+- **Social, cosa ha deciso il titolare:** i testi «da agenzia» non gli piacciono; su Facebook scrive in prima persona,
+  diretto (chi lo conosce sa come scrive). Formula scelta: **«Diamo il benvenuto in myquicktag a … , ecco la sua tag»**
+  con il link e la persona taggata: può diventare una rubrica fissa per ogni nuovo cliente (sempre con il suo permesso).
+  **Reddit: non conviene** (pubblico tecnico/straniero, ostile alla promozione); semmai un post su r/SideProject per
+  avere pareri. Meglio gruppi Facebook di paese/commercianti, il messaggio WhatsApp della campagna e i clienti veri.
+  Reel Facebook «Chi sei, in due righe»: 100 riproduzioni in 2 giorni; la prima immagine era quasi nera → caricare
+  sempre una copertina. **Dominio: myquicktag.it** (non .com: in chat era scappato un .com nei testi proposti).
+- **Email info@myquicktag.it:** casella su register.it inoltrata a Gmail del titolare. **Funziona** (prova del 07/12
+  inviata con Resend, arrivata). Se il titolare scrive a info@ dal suo stesso Gmail non la vede arrivare: Gmail la mostra
+  solo in «Inviati». Per le prove usare un altro mittente.
+- **Logo di un'azienda nella foto profilo:** i loghi larghi vengono tagliati dal cerchio (la foto riempie il cerchio).
+  Soluzione usata per il logo C.T.I. del titolare: metterlo al centro di un quadrato con margine (largo ~78%), su fondo
+  bianco o nero. Possibile idea futura: nell'editor, opzione «logo intero» (contain) per la foto.
 
 **26/11/2026 — attivazione, cancellazione, editor (dopo la prova di Luca Turletti e le fatiche di Mario e Massimo):**
 - **Cosa era successo a Luca:** ha prenotato @lucaturle e @luca, ha premuto 12 volte «Attiva gratis» e non è mai arrivato
