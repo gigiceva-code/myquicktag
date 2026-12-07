@@ -906,6 +906,8 @@ delete process.env.RINNOVO_GRATUITO;
   await call('track-click.js',{method:'POST',body:{u:'contaclick',sezione:'CONDIVISIONE TAG'},ip:'9.9.9.3'});
   ok(conta('home_visita')===prima.home_visita+1 && conta('nome_verificato')===prima.nome_verificato+1 && conta('nome_prenotato')===prima.nome_prenotato+1 && conta('console_aperta')===prima.console_aperta+1 && conta('tag_condivisa')===prima.tag_condivisa+1,
     'contatori: home, nome provato, nome prenotato, Identity Console e condivisione contati');
+  const d0=conta('nome_digitato'); await call('track-view.js',{method:'POST',query:{evento:'digitato'},ip:'9.9.9.4'});
+  ok(conta('nome_digitato')===d0+1,'contatori: «nome iniziato a scrivere» nella home contato (audit home 07/12/2026)');
   const { contaEvento } = await import(R.replace('/api/','/lib/')+'contatori.js');
   const n=contatori.size; await contaEvento('email_di_mario@x.it'); await contaEvento('evento_inventato');
   ok(contatori.size===n,'contatori: solo eventi dell\'elenco chiuso, nessun dato personale come nome di evento');
