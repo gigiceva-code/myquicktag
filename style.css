@@ -1021,3 +1021,13 @@ body[data-qr-theme="satin_rose"] #overlaySezione { border: 1px solid rgba(200, 1
 #overlaySezione:has(.testo-lettura) {
     background-image: radial-gradient(90% 38% at 50% 0%, color-mix(in srgb, var(--theme-border, var(--core-border, #e5c158)) 9%, transparent), transparent 100%) !important;
 }
+
+/* ============================================================
+   VIDEO DELLA TAG: ROTELLINA D'ATTESA (09/12/2026)
+   ============================================================
+   Un filo sottile oro che gira al centro del riquadro mentre YouTube carica; sparisce a lettore pronto */
+#video-vault-attesa { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; pointer-events: none; opacity: 0; transition: opacity .35s ease; z-index: 2; }
+#video-vault-attesa.visibile { opacity: 1; }
+#video-vault-attesa span { width: 34px; height: 34px; border-radius: 50%; border: 1.5px solid rgba(229,193,88,.18); border-top-color: rgba(229,193,88,.9); animation: giraAttesaVideo .9s linear infinite; }
+@keyframes giraAttesaVideo { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { #video-vault-attesa span { animation-duration: 2.4s; } }

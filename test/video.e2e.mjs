@@ -33,4 +33,15 @@ ok(s.h > s.w * 1.7 && s.h <= 844 * 0.69 && s.b < 844, `Shorts: riquadro vertical
 const cta = await p.evaluate(() => document.getElementById('video-vault-cta-container').getBoundingClientRect().bottom);
 const o = await misura('https://www.youtube.com/watch?v=AbC123xyz_-');
 ok(o.w > o.h * 1.7, `video normale: riquadro orizzontale come prima (${Math.round(o.w)}×${Math.round(o.h)})`);
+// Rotellina d'attesa: si vede mentre il lettore carica e sparisce quando è pronto (09/12/2026)
+await c.route(/youtube-nocookie\.com/, async r => { await new Promise(f => setTimeout(f, 1200)); await r.fulfill({ contentType: 'text/html', body: '<body style="background:#111">lettore</body>' }); });
+await p.evaluate(() => { cacheDatiUtente.video_url = 'https://youtube.com/shorts/AbC123xyz_-'; apriSmartVideo(); });
+await p.waitForTimeout(400);
+const durante = await p.evaluate(() => document.getElementById('video-vault-attesa').classList.contains('visibile'));
+await p.waitForTimeout(1600);
+const dopo = await p.evaluate(() => document.getElementById('video-vault-attesa').classList.contains('visibile'));
+ok(durante && !dopo, 'video: rotellina d\'attesa mentre carica, poi sparisce');
+await p.evaluate(() => chiudiSmartVideo()); await p.waitForTimeout(500);
+await p.evaluate(() => apriSmartVideo()); await p.waitForTimeout(300);
+ok(await p.evaluate(() => document.getElementById('video-vault-attesa').classList.contains('visibile')), 'video: riaprendolo la rotellina ricompare');
 await browser.close();
