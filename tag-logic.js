@@ -2337,8 +2337,20 @@ tracciaClickSezione('SMART VIDEO');
     const ctaContainer = document.getElementById('video-vault-cta-container');
     const ctaBtn = document.getElementById('video-vault-cta-btn');
 
+    // Rotellina d'attesa (09/12/2026): YouTube impiega qualche secondo, e il riquadro nero sembrava rotto.
+    // Sparisce quando il lettore è caricato (o dopo 10 secondi, per sicurezza)
+    const attesa = document.getElementById('video-vault-attesa');
+    const indirizzo = convertiUrlInEmbed(cacheDatiUtente.video_url);
+    if (attesa) {
+        attesa.classList.add('visibile');
+        const togli = () => attesa.classList.remove('visibile');
+        iframe.onload = () => { if (iframe.src && iframe.src !== 'about:blank') togli(); };
+        clearTimeout(apriSmartVideo.timerAttesa);
+        apriSmartVideo.timerAttesa = setTimeout(togli, 10000);
+    }
+
     // Mette il link corretto nel player
-    iframe.src = convertiUrlInEmbed(cacheDatiUtente.video_url);
+    iframe.src = indirizzo;
 
     // Shorts (09/12/2026): il video è verticale, quindi anche il riquadro diventa verticale (9:16) invece di
     // restare orizzontale con il video piccolo al centro. Alto al massimo il 68% dello schermo, per lasciare
@@ -2376,6 +2388,7 @@ function chiudiSmartVideo() {
     overlay.style.opacity = '0';
     setTimeout(() => {
         overlay.style.display = 'none';
+        iframe.onload = null;
         iframe.src = ''; // Questo blocca l'audio del video in background!
     }, 300);
 }
