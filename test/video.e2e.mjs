@@ -24,4 +24,13 @@ const r = await p.evaluate(() => [
 ok(r[0] === 'https://www.youtube-nocookie.com/embed/AbC123xyz_-?autoplay=1&rel=0&playsinline=1' && r[1] === r[0], 'YouTube Shorts → lettore incorporabile');
 ok(r[2] === r[0] && r[3] === r[0], 'YouTube normale e corto → stesso lettore');
 ok(r[4] === 'https://player.vimeo.com/video/12345?autoplay=1', 'Vimeo → lettore Vimeo');
+// Riquadro verticale per gli Shorts, orizzontale per gli altri video (09/12/2026)
+const misura = async url => { await p.evaluate(u => { cacheDatiUtente.video_url = u; apriSmartVideo(); }, url); await p.waitForTimeout(300);
+  const m = await p.evaluate(() => { const r = document.getElementById('video-vault-container').getBoundingClientRect(); return { w: r.width, h: r.height, b: r.bottom }; });
+  await p.evaluate(() => { document.getElementById('video-vault-iframe').src = 'about:blank'; }); return m; };
+const s = await misura('https://youtube.com/shorts/AbC123xyz_-');
+ok(s.h > s.w * 1.7 && s.h <= 844 * 0.69 && s.b < 844, `Shorts: riquadro verticale che sta nello schermo (${Math.round(s.w)}×${Math.round(s.h)})`);
+const cta = await p.evaluate(() => document.getElementById('video-vault-cta-container').getBoundingClientRect().bottom);
+const o = await misura('https://www.youtube.com/watch?v=AbC123xyz_-');
+ok(o.w > o.h * 1.7, `video normale: riquadro orizzontale come prima (${Math.round(o.w)}×${Math.round(o.h)})`);
 await browser.close();
