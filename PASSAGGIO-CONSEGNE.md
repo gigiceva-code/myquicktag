@@ -1,7 +1,7 @@
 # Passaggio di consegne — myquicktag
 
 Da leggere all'inizio di ogni nuova sessione di lavoro, insieme a `PRE-LANCIO.md`
-(decisioni aperte e cose da fare prima del lancio). Aggiornato al 07/12/2026 (sera).
+(decisioni aperte e cose da fare prima del lancio). Aggiornato al 09/12/2026.
 
 ---
 
@@ -440,6 +440,20 @@ Da leggere all'inizio di ogni nuova sessione di lavoro, insieme a `PRE-LANCIO.md
   stile** (`--theme-border` da `body[data-qr-theme]` sulla tag; nell'editor `apriSezioneAnteprima` lo imposta
   sull'overlay). Editor = tag (prima l'anteprima era centrata e fatta con innerHTML). Sotto il campo Biografia il consiglio
   «La prima frase è in evidenza…» con un esempio (`#consiglio-bio`). Prova: `test/biografia.e2e.mjs` (16).
+- **Video della tag (PR #93, #95, #96):** `convertiUrlInEmbed` (tag-logic.js) riconosce anche i link
+  `youtube.com/shorts/ID` (prima davano errore) e li apre con youtube-nocookie. In `apriSmartVideo` il riquadro
+  `#video-vault-container` diventa **verticale 9:16** per gli Shorts (largo `min(90vw, 68vh·9/16)`, così restano visibili
+  la X e il pulsante sotto), orizzontale 16:9 per gli altri. Mentre YouTube carica gira una **rotellina oro**
+  (`#video-vault-attesa`, CSS in fondo a style.css): sparisce all'evento `load` del lettore o dopo 10 secondi.
+  Prova: `test/video.e2e.mjs` (7).
+- **Cima della home (audit del 07/12/2026, PR #94):** su 35 visite della home solo 9 provavano un nome. Tolte le 3 spunte
+  (ripetevano i 3 passi) per alzare il campo; testo «Il tuo biglietto da visita digitale: contatti, lavori e recensioni
+  in un link e un QR…»; sopra il campo «Esiste un solo @tuonome. È ancora libero?» (`#solo-uno`); «3 mesi tutto
+  sbloccato, senza carta. Poi gratis.». Il link «Guarda una tag dal vivo» resta su @myquicktag (scelta del titolare).
+  Nuovo contatore anonimo **`nome_digitato`** (prima lettera scritta nel campo, una volta per apertura; `evento=digitato`
+  in api/track-view.js, riga «Nomi iniziati a scrivere» in numeri.html): confrontato con «Nomi provati» dice se la gente
+  si ferma prima di scrivere o prima di premere. Il verde della home è quello del logo: non toccato (domanda aperta).
+  Prova: `test/home.e2e.mjs` (8).
 - **Schermata del codice in `accesso.html` (04/12/2026, PR #86):** la nota sotto il codice dice di cercare «myquicktag»
   nella posta (anche Spam e Promozioni) e che vale solo il codice dell'ultima email (caso della moglie del titolare:
   due codici chiesti, limite «troppi tentativi»).
@@ -449,7 +463,7 @@ Da leggere all'inizio di ogni nuova sessione di lavoro, insieme a `PRE-LANCIO.md
 - **Controllo automatico su GitHub (26/11/2026):** `.github/workflows/prove.yml` lancia `node test/api.test.mjs` a ogni
   pull request e a ogni push su `main`/`sviluppo-v2`. Se è rosso, **non unire**: prima correggere. Le prove nel browser
   (`*.e2e.mjs`) non sono nel controllo (servono Playwright e la libreria di Supabase): si lanciano a mano.
-- `node test/api.test.mjs` → 309 prove delle funzioni `api/` con un finto database e un finto Supabase Auth
+- `node test/api.test.mjs` → circa 325 prove delle funzioni `api/` con un finto database e un finto Supabase Auth
   (nessuna installazione). Rilanciarle dopo ogni modifica al server e aggiungerne per le novità.
 - `test/account.e2e.mjs` + `test/finto-supabase.mjs` → 62 prove nel browser (telefono simulato): registrazione con
   codice, attivazione, multi-tag, nome gold assegnato, tag di altri account, recupero password, revoca delle sessioni,
@@ -464,6 +478,8 @@ Da leggere all'inizio di ogni nuova sessione di lavoro, insieme a `PRE-LANCIO.md
 - `test/controlli-editor.e2e.mjs` → 17 prove dei controlli prima di pubblicare (azione rapida, VIP senza PIN, annuncio di
   prova, sito `https://`, telefono doppio).
 - `test/biografia.e2e.mjs` → 16 prove della Biografia (leggibilità, prima frase, filo nei 4 stili colorati, editor).
+- `test/video.e2e.mjs` → 7 prove del video (link YouTube/Shorts/Vimeo, riquadro verticale per gli Shorts, rotellina).
+- `test/home.e2e.mjs` → 8 prove della cima della home (pulsante visibile senza scorrere, testi, contatore `nome_digitato`).
 - `test/feste.e2e.mjs` (10) e `test/statistiche.e2e.mjs` (3): stile festivo e visite del titolare escluse.
 - `test/xss-tag.e2e.mjs` → prova nel browser che la tag pubblica non esegua codice nascosto
   (istruzioni d'uso in testa al file; serve Playwright).
@@ -472,7 +488,22 @@ Da leggere all'inizio di ogni nuova sessione di lavoro, insieme a `PRE-LANCIO.md
 
 ## Prossimi passi (in ordine)
 
-**Stato al 07/12/2026 (sera):** online fino alla PR #91 (`main` = `sviluppo-v2`).
+**Stato al 09/12/2026:** online fino alla PR #96 (`main` = `sviluppo-v2`).
+- **PR #92** passaggio di consegne; **PR #93** link YouTube Shorts; **PR #94** cima della home e contatore
+  `nome_digitato`; **PR #95** riquadro verticale per gli Shorts; **PR #96** rotellina d'attesa del video
+  (vedi «Video della tag» e «Cima della home» in «Come è fatto il codice»).
+- **Video sulla tag @myquicktag (09/12, sul database con l'OK del titolare):** il titolare ha creato su YouTube il canale
+  «myquicktag» (account brand del suo Google) e caricato `materiali-social/video-professionisti-9x16.mp4` come Short.
+  `video_url` = `https://youtube.com/shorts/Z4sSKIV_pYM` (tolto il `?is=` di tracciamento), `video_cta_text` «Prenota il
+  tuo @nome», `video_cta_url` https://www.myquicktag.it/. Verificato dal titolare con una registrazione dello schermo.
+- **Da guardare verso il 14/12:** in Numeri «Visite della home» → «Nomi iniziati a scrivere» → «Nomi provati», e i clic su
+  «Prenota il tuo @nome» della tag @myquicktag. Pochi che scrivono = il messaggio in cima; molti che scrivono ma pochi
+  che premono = il pulsante o il passaggio dopo.
+- **LinkedIn:** il titolare c'è da pochi giorni (profilo «Fondatore di myquicktag»); gli arrivano molti messaggi di
+  vendita subito dopo il collegamento. Gli è stato corretto un post in prima persona su questo; consiglio dato: aggiungere
+  «Se volete provarlo e dirmi cosa non va: myquicktag.it» (o il link nel primo commento).
+- **Cartella `materiali-social/`:** sta nel progetto su GitHub, non è pubblicata sul sito. Per dare un file al titolare
+  si manda direttamente in chat.
 - **PR #86** aiuto nella schermata del codice; **PR #87** editor: sito `https://` e telefono doppio; **PR #88** anteprima
   dei link su Facebook (vedi «Anteprima dei link»).
 - **PR #89** passaggio di consegne; **PR #90** Biografia da leggere (vedi «Biografia» in «Come è fatto il codice»);
