@@ -2340,6 +2340,17 @@ tracciaClickSezione('SMART VIDEO');
     // Mette il link corretto nel player
     iframe.src = convertiUrlInEmbed(cacheDatiUtente.video_url);
 
+    // Shorts (09/12/2026): il video è verticale, quindi anche il riquadro diventa verticale (9:16) invece di
+    // restare orizzontale con il video piccolo al centro. Alto al massimo il 68% dello schermo, per lasciare
+    // posto alla X e al pulsante sotto
+    const riquadro = document.getElementById('video-vault-container');
+    if (riquadro) {
+        const verticale = /youtube\.com\/shorts\//i.test(cacheDatiUtente.video_url || '');
+        riquadro.style.aspectRatio = verticale ? '9 / 16' : '16 / 9';
+        riquadro.style.width = verticale ? 'min(90vw, calc(68vh * 9 / 16))' : '90%';
+        riquadro.classList.toggle('video-verticale', verticale);
+    }
+
     // Controlla se il professionista ha impostato un bottone CTA
     if (cacheDatiUtente.video_cta_text && cacheDatiUtente.video_cta_url) {
         ctaBtn.innerText = cacheDatiUtente.video_cta_text;
