@@ -1053,6 +1053,9 @@ function eseguiQuickAction() {
     };
     const destinazione = mappaProtocollo[tipo] || linkEsterno(url);
     if (!destinazione) return;
+    // Brani e video (10/12/2026, richiesta del titolare): Spotify, SoundCloud, Apple Music, Deezer e YouTube si
+    // ascoltano dentro la tag, nello stesso riquadro del video, senza uscire. Gli altri link si aprono come prima.
+    if ((tipo === 'demo' || tipo === 'link') && apriLettore(destinazione)) return;
     if (/^(tel|mailto):/i.test(destinazione)) { window.location.href = destinazione; return; }
     window.open(destinazione, '_blank', 'noopener noreferrer');
 }
@@ -2353,9 +2356,57 @@ function convertiUrlInEmbed(url) {
     return url; // Ritorna l'url base se non è YT/Vimeo
 }
 
-function apriSmartVideo() {
+// Lettore incorporato per un link musicale o video. null = la piattaforma non si può incorporare (es. Bandcamp)
+function lettoreIncorporato(url) {
+    let u;
+    try { u = new URL(url); } catch (e) { return null; }
+    if (u.protocol !== 'https:') return null;
+    const host = u.hostname.toLowerCase().replace(/^www\./, '');
+    const parti = u.pathname.split('/').filter(Boolean);
+    const id = v => /^[A-Za-z0-9_-]{1,64}$/.test(v || '') ? v : '';
+    if (host === 'open.spotify.com') {
+        const i = parti.findIndex(x => ['track', 'album', 'playlist', 'episode', 'show', 'artist'].includes(x));
+        if (i < 0 || !id(parti[i + 1])) return null;
+        const corto = parti[i] === 'track' || parti[i] === 'episode';
+        return { src: `https://open.spotify.com/embed/${parti[i]}/${parti[i + 1]}?theme=0`, altezza: corto ? 152 : 352, servizio: 'Spotify' };
+    }
+    if (host === 'soundcloud.com' || host === 'm.soundcloud.com') {
+        if (parti.length < 2) return null;
+        const lista = parti[1] === 'sets';
+        const pulito = 'https://soundcloud.com/' + parti.map(encodeURIComponent).join('/');
+        return { src: `https://w.soundcloud.com/player/?url=${encodeURIComponent(pulito)}&color=%23e5c158&auto_play=true&visual=false&show_comments=false`, altezza: lista ? 380 : 166, servizio: 'SoundCloud' };
+    }
+    if (host === 'music.apple.com') {
+        const brano = u.searchParams.has('i') || parti.includes('song');
+        return { src: 'https://embed.music.apple.com' + u.pathname + u.search, altezza: brano ? 175 : 450, servizio: 'Apple Music' };
+    }
+    if (host === 'deezer.com') {
+        const i = parti.findIndex(x => ['track', 'album', 'playlist'].includes(x));
+        if (i < 0 || !/^\d+$/.test(parti[i + 1] || '')) return null;
+        return { src: `https://widget.deezer.com/widget/dark/${parti[i]}/${parti[i + 1]}`, altezza: parti[i] === 'track' ? 152 : 300, servizio: 'Deezer' };
+    }
+    if (/(^|\.)youtube\.com$/.test(host) || host === 'youtu.be') {
+        const embed = convertiUrlInEmbed(url.replace('music.youtube.com', 'youtube.com'));
+        if (!/youtube-nocookie\.com\/embed\/[A-Za-z0-9_-]+/.test(embed)) return null;
+        return { src: embed, video: true, verticale: /\/shorts\//i.test(url), servizio: 'YouTube' };
+    }
+    return null;
+}
+
+// Apre il lettore nello stesso riquadro del video. false = link non incorporabile (chi chiama lo apre fuori)
+function apriLettore(url) {
+    const l = lettoreIncorporato(url);
+    if (!l) return false;
+    apriSmartVideo({ src: l.src, altezza: l.altezza, verticale: !!l.verticale, originale: url, servizio: l.servizio });
+    return true;
+}
+
+function apriSmartVideo(brano) {
+    // brano (10/12/2026): { src, altezza, verticale, originale, servizio } per il lettore musicale dell'azione rapida;
+    // senza argomento è il video della tag (cacheDatiUtente.video_url) come prima
+    if (brano && !brano.src) brano = null;
     if (navigator.vibrate) navigator.vibrate(20);
-tracciaClickSezione('SMART VIDEO');
+    if (!brano) tracciaClickSezione('SMART VIDEO');
     
     const overlay = document.getElementById('video-vault-overlay');
     const iframe = document.getElementById('video-vault-iframe');
@@ -2365,7 +2416,7 @@ tracciaClickSezione('SMART VIDEO');
     // Rotellina d'attesa (09/12/2026): YouTube impiega qualche secondo, e il riquadro nero sembrava rotto.
     // Sparisce quando il lettore è caricato (o dopo 10 secondi, per sicurezza)
     const attesa = document.getElementById('video-vault-attesa');
-    const indirizzo = convertiUrlInEmbed(cacheDatiUtente.video_url);
+    const indirizzo = brano ? brano.src : convertiUrlInEmbed(cacheDatiUtente.video_url);
     if (attesa) {
         attesa.classList.add('visibile');
         const togli = () => attesa.classList.remove('visibile');
@@ -2382,11 +2433,29 @@ tracciaClickSezione('SMART VIDEO');
     // posto alla X e al pulsante sotto
     const riquadro = document.getElementById('video-vault-container');
     if (riquadro) {
-        const verticale = /youtube\.com\/shorts\//i.test(cacheDatiUtente.video_url || '');
-        riquadro.style.aspectRatio = verticale ? '9 / 16' : '16 / 9';
+        const verticale = brano ? brano.verticale : /youtube\.com\/shorts\//i.test(cacheDatiUtente.video_url || '');
+        const audio = !!(brano && brano.altezza);
+        riquadro.style.aspectRatio = audio ? 'auto' : (verticale ? '9 / 16' : '16 / 9');
+        riquadro.style.height = audio ? brano.altezza + 'px' : '';
         riquadro.style.width = verticale ? 'min(90vw, calc(68vh * 9 / 16))' : '90%';
         riquadro.classList.toggle('video-verticale', verticale);
+        riquadro.classList.toggle('lettore-audio', audio);
     }
+
+    // Sotto il lettore musicale: «Apri su Spotify» (per chi vuole seguirlo o salvarlo nella sua app)
+    let esterno = document.getElementById('video-vault-esterno');
+    if (!esterno && brano) {
+        esterno = document.createElement('a');
+        esterno.id = 'video-vault-esterno';
+        esterno.target = '_blank'; esterno.rel = 'noopener noreferrer';
+        esterno.style.cssText = 'margin-top: 22px; color: #86868b; font-size: 0.75rem; letter-spacing: 1.5px; text-transform: uppercase; text-decoration: none;';
+        riquadro?.insertAdjacentElement('afterend', esterno);
+    }
+    if (esterno) {
+        esterno.hidden = !brano;
+        if (brano) { esterno.textContent = 'Apri su ' + brano.servizio + ' ↗'; esterno.href = brano.originale; }
+    }
+    if (brano) { ctaContainer.style.display = 'none'; overlay.style.display = 'flex'; setTimeout(() => { overlay.style.opacity = '1'; }, 10); return; }
 
     // Controlla se il professionista ha impostato un bottone CTA
     if (cacheDatiUtente.video_cta_text && cacheDatiUtente.video_cta_url) {

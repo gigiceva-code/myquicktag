@@ -1141,6 +1141,7 @@ const response = await fetch(`/api/get-profile?u=${NOME_SISTEMA}&token=${encodeU
                     if (f.email && document.getElementById('field-email')) document.getElementById('field-email').value = f.email;
 
                     if (f.quick_action_tipo && document.getElementById('field-qa-tipo')) document.getElementById('field-qa-tipo').value = f.quick_action_tipo;
+                    aggiornaAiutoBrano();
                     if (f.quick_action_label && document.getElementById('field-qa-label')) document.getElementById('field-qa-label').value = f.quick_action_label;
                     if (f.quick_action_url && document.getElementById('field-qa-url')) document.getElementById('field-qa-url').value = f.quick_action_url;
                     if (document.getElementById('input-qa-copertina')) document.getElementById('input-qa-copertina').checked = (f.quick_action_copertina === 'true' || !f.quick_action_url); // mai configurata: in copertina di partenza (21/11/2026)
@@ -2551,6 +2552,9 @@ document.addEventListener('input', e => {
     if (['field-bio', 'field-tel1', 'field-tel2', 'field-email', 'field-avatar-url'].includes(id)) aggiornaGuida();
 });
 document.addEventListener('change', e => { if (e.target && e.target.id === 'field-qa-tipo') aggiornaCopertinaAnteprima(); });
+// Musicisti: sotto il link, quali piattaforme suonano dentro la tag
+function aggiornaAiutoBrano() { const a = document.getElementById('qa-aiuto-brano'); if (a) a.hidden = document.getElementById('field-qa-tipo')?.value !== 'demo'; }
+document.addEventListener('change', e => { if (e.target && e.target.id === 'field-qa-tipo') aggiornaAiutoBrano(); });
 
 document.addEventListener('click', e => {
     const modo = e.target.closest && e.target.closest('#qp-modi .qp-modo');
