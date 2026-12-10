@@ -20,7 +20,8 @@ export const CAMPI_PUBBLICI = [
   'review_url', 'review_contact',
   'video_url', 'video_cta_text', 'video_cta_url',
   'lead_capture_attivo', 'lead_capture_titolo',
-  'shop_attivo', 'shop_titolo', 'shop_prezzo', 'shop_link', 'shop_scadenza'
+  'shop_attivo', 'shop_titolo', 'shop_prezzo', 'shop_link', 'shop_scadenza',
+  'pagamenti_data', 'listino_data'
 ];
 // Solo al proprietario (sessione valida): bozza, contatti lasciati dai visitatori, statistiche, Pocket
 export const CAMPI_PROPRIETARIO = ['draft_json', 'lead_capture_leads', 'analytics_data', 'analytics_log', 'pocket_cloud'];

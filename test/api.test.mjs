@@ -1017,3 +1017,21 @@ delete process.env.RINNOVO_GRATUITO;
   r=await call('track-click.js',{method:'POST',body:{u:'statpulite',sezione:'NETWORK'},ip:'10.9.9.4'});
   ok(r.code===200 && String(riga('statpulite').analytics_log||'').includes('NETWORK'),'statistiche: i clic dei visitatori sì');
 }
+{
+  // PAGAMENTI E LISTINO PREZZI (10/12/2026): valori in ordine, niente codice, solo Premium e Gold per i visitatori
+  rows.push({id:'pg1',username_system:'pagatag',stato:'attivo',proprietario_id:anna.id,data_scadenza:'2099-01-01',created_at:new Date().toISOString()});
+  const pag={intestatario:'Mario  Rossi',iban:'it60 x054 2811 1010 0000 0123 456',paypal:'paypal.me/mario',satispay:'https://tag.satispay.com/mario',revolut:'https://evil.com/revolut.me',extra:'x'};
+  const lis=[{nome:'Taglio uomo',durata:'30 min',prezzo:'€ 20'},{nome:'<b>Barba</b>',prezzo:'10 €',nota:''},{nome:'',prezzo:'5'},...Array.from({length:50},(_, i)=>({nome:'Voce '+i,prezzo:'1'}))];
+  let r=await call('update-profile.js',{method:'POST',headers:conSessione(jwtAnna),body:{username_system:'pagatag',pagamenti_data:JSON.stringify(pag),listino_data:JSON.stringify(lis)}});
+  const p=JSON.parse(riga('pagatag').pagamenti_data||'{}'), l=JSON.parse(riga('pagatag').listino_data||'[]');
+  ok(r.code===200 && p.iban==='IT60X0542811101000000123456' && p.intestatario==='Mario Rossi','pagamenti: IBAN maiuscolo senza spazi, intestatario in ordine');
+  ok(p.paypal==='https://paypal.me/mario' && p.satispay==='https://tag.satispay.com/mario' && !p.revolut && !p.extra,'pagamenti: link solo https ai domini del servizio (un altro dominio si scarta)');
+  ok(l.length===40 && l[0].durata==='30 min' && l[1].nome==='‹b›Barba‹/b›' && !('nota' in l[1]) && l.every(v=>v.nome),'listino: massimo 40 voci, senza codice, le voci senza nome si scartano');
+  await call('update-profile.js',{method:'POST',headers:conSessione(jwtAnna),body:{username_system:'pagatag',pagamenti_data:JSON.stringify({iban:'IT12 non valido'})}});
+  ok(riga('pagatag').pagamenti_data==='{}','pagamenti: IBAN non valido scartato');
+  r=await call('get-profile.js',{query:{u:'pagatag'}});
+  ok(r.body.fields.listino_data && r.body.fields.listino_data.includes('Taglio uomo'),'listino: la tag pubblica lo riceve (in prova = tutto sbloccato)');
+  const { filtraPerPiano } = await import(R.replace('/api/','/lib/')+'abbonamento.js');
+  const fb=filtraPerPiano({listino_data:'[1]',pagamenti_data:'{}',bio:'x'},'BASE'), fp=filtraPerPiano({listino_data:'[1]',pagamenti_data:'{}'},'PREMIUM');
+  ok(!fb.listino_data && !fb.pagamenti_data && fb.bio && fp.listino_data && fp.pagamenti_data,'pagamenti e listino: esclusi dal Base, inclusi da Premium in su');
+}

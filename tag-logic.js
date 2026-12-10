@@ -17,7 +17,7 @@ const CAMPI_GOLD_TAG = ['review_url', 'review_contact', 'lead_capture_attivo', '
     'flash_text', 'flash_micro', 'flash_expiry', 'shop_attivo', 'shop_titolo', 'shop_prezzo', 'shop_link', 'shop_scadenza',
     'quickpass_premio_a', 'quickpass_premio_b', 'quickpass_limite', 'quickpass_scadenza', 'quickpass_amici_per_premio', 'quickpass_modo', 'quickpass_contatto',
     'video_url', 'video_cta_text', 'video_cta_url', 'pdf_label', 'pdf_url'];
-const CAMPI_PREMIUM_TAG = ['gallery_data', 'quick_action_tipo', 'quick_action_label', 'quick_action_url', 'quick_action_copertina'];
+const CAMPI_PREMIUM_TAG = ['gallery_data', 'quick_action_tipo', 'quick_action_label', 'quick_action_url', 'quick_action_copertina', 'pagamenti_data', 'listino_data'];
 const VCF_PREMIUM_TAG = ['telefono2', 'email2', 'indirizzo', 'piva'];
 const LINK_BASE_TAG = 5;
 function pianoTag() { return (cacheDatiUtente && cacheDatiUtente.piano_effettivo) || 'BASE'; }
@@ -270,7 +270,8 @@ function tagHaContenuti(f) {
     try { const v = typeof f.modulo_vcf === 'object' && f.modulo_vcf ? f.modulo_vcf : JSON.parse(f.modulo_vcf || '{}'); rubrica = Object.values(v).some(pieno); } catch (e) {}
     return pieno(f.avatar_url) || pieno(f.bio) || pieno(f.sottotitolo) || pieno(f.email) || pieno(f.sito_web) || rubrica ||
         lista(f.config_canali) || lista(f.gallery_data) || pieno(f.video_url) || pieno(f.pdf_url) ||
-        (pieno(f.quick_action_tipo) && pieno(f.quick_action_url)) || pieno(f.flash_text) || pieno(f.review_url);
+        (pieno(f.quick_action_tipo) && pieno(f.quick_action_url)) || pieno(f.flash_text) || pieno(f.review_url) ||
+        lista(f.listino_data) || (pieno(f.pagamenti_data) && f.pagamenti_data !== '{}');
 }
 function segnaInPreparazione() {
     const box = document.getElementById('copertina-azioni');
@@ -436,7 +437,8 @@ function gestisciVisibilitaCaselle(fields) {
     if (elIdentity) elIdentity.style.display = 'flex';
 
     // --- MODIFICA: Business ora mostra solo Scudo Reputazione e Lead Capture (Vasetto) ---
-    const hasBusiness = !!fields.review_url || (fields.lead_capture_attivo === 'true' || fields.lead_capture_attivo === true);
+    const hasBusiness = !!fields.review_url || (fields.lead_capture_attivo === 'true' || fields.lead_capture_attivo === true) ||
+        (window.mqtSezioni && (mqtSezioni.haPagamenti(fields.pagamenti_data) || mqtSezioni.haListino(fields.listino_data)));
     const elBusiness = document.getElementById('room-business');
     if (elBusiness) elBusiness.style.display = hasBusiness ? 'flex' : 'none';
 
@@ -939,7 +941,7 @@ const quickActionConfig = {
     'preventivo':   { icon: '<i class="fas fa-file-signature"></i>', label: 'Richiedi preventivo' },
     'chiamata':     { icon: '<i class="fas fa-phone-alt"></i>', label: 'Chiama ora' },
     'maps':         { icon: '<i class="fas fa-map-marker-alt"></i>', label: 'Trovami su Maps' },
-    'demo':         { icon: '<i class="fas fa-music"></i>', label: 'Ascolta demo' },
+    'demo':         { icon: '<i class="fas fa-music"></i>', label: 'Ascolta il mio brano' },
     // Nomi usati dall'editor (edit.html → field-qa-tipo)
     'calling':      { icon: '<i class="fas fa-phone-alt"></i>', label: 'Chiama ora' },
     'appointment':  { icon: '<i class="far fa-calendar-alt"></i>', label: 'Prenota appuntamento' },
@@ -956,7 +958,11 @@ const socialIcons = {
     "pinterest": "fab fa-pinterest-p", "discord": "fab fa-discord", "snapchat": "fab fa-snapchat-ghost", "threads": "fab fa-threads",
     "calendly": "far fa-calendar-check", "patreon": "fab fa-patreon", "behance": "fab fa-behance", "dribbble": "fab fa-dribbble",
     "vimeo": "fab fa-vimeo-v", "reddit": "fab fa-reddit-alien", "medium": "fab fa-medium-m", "soundcloud": "fab fa-soundcloud",
-    "apple music": "fab fa-apple", "default": "fas fa-link"
+    "apple music": "fab fa-apple",
+    // 10/12/2026: pagamenti e altre piattaforme musicali (l'editor le riconosce dal link)
+    "paypal": "fab fa-paypal", "satispay": "fas fa-wallet", "revolut": "fas fa-money-bill-transfer",
+    "youtube music": "fab fa-youtube", "bandcamp": "fab fa-bandcamp", "deezer": "fas fa-music", "amazon music": "fas fa-music", "tidal": "fas fa-music",
+    "default": "fas fa-link"
 };
 
 // ============================================================
@@ -1141,6 +1147,13 @@ function apriMacroArea(area, skipHistory = false) {
         
         if (cacheDatiUtente.review_url) {
             sottomenuHTML += `<button class="btn-social cascade-item" onclick="apriScudoReputazione()"><i class="fas fa-star" style="font-size:1.2rem; width:25px; color:#e5c158;"></i> <span style="flex:1; text-align:left;">LASCIA UN FEEDBACK</span></button>`;
+        }
+        // Listino prezzi e Pagamenti (10/12/2026, Premium e Gold): li disegna session.js → mqtSezioni
+        if (window.mqtSezioni && mqtSezioni.haListino(cacheDatiUtente.listino_data)) {
+            sottomenuHTML += `<button class="btn-social cascade-item" onclick="apriSezione('listino')"><i class="fas fa-list-ul" style="font-size:1.2rem; width:25px; color:#e5c158;"></i> <span style="flex:1; text-align:left;">LISTINO PREZZI</span></button>`;
+        }
+        if (window.mqtSezioni && mqtSezioni.haPagamenti(cacheDatiUtente.pagamenti_data)) {
+            sottomenuHTML += `<button class="btn-social cascade-item" onclick="apriSezione('pagamenti')"><i class="fas fa-credit-card" style="font-size:1.2rem; width:25px; color:#e5c158;"></i> <span style="flex:1; text-align:left;">PAGAMENTI</span></button>`;
         }
    
       // --- LEAD CAPTURE (IL VASETTO PUBBLICO) ---
@@ -1552,6 +1565,18 @@ function apriSezione(tipo) {
             });
         }
 
+        const btnCondividiSezione = document.getElementById('btnCondividiLink');
+        if (btnCondividiSezione) btnCondividiSezione.style.display = 'none';
+        return;
+    }
+
+    if ((tipo === 'listino' || tipo === 'pagamenti') && window.mqtSezioni) {
+        titolo.textContent = tipo === 'listino' ? 'Listino prezzi' : 'Pagamenti';
+        corpo.innerHTML = '';
+        const nome = '@' + String(cacheDatiUtente.username_display || cacheDatiUtente.username_system || '').replace(/^@+/, '');
+        corpo.appendChild(tipo === 'listino'
+            ? mqtSezioni.disegnaListino(cacheDatiUtente.listino_data)
+            : mqtSezioni.disegnaPagamenti(cacheDatiUtente.pagamenti_data, { nome, avviso: mostraToast, alClic: cosa => tracciaClickSezione(cosa) }));
         const btnCondividiSezione = document.getElementById('btnCondividiLink');
         if (btnCondividiSezione) btnCondividiSezione.style.display = 'none';
         return;
