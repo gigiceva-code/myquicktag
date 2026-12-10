@@ -586,3 +586,132 @@
     }
     window.mqtTesto = { primaFrase, lettura: testoLettura };
 })();
+
+// ============================================================
+// PAGAMENTI E LISTINO PREZZI (10/12/2026): stesso disegno sulla tag e nell'anteprima dell'editor.
+// Tutto con textContent (niente HTML scritto dall'utente). I dati li mette in ordine il server
+// (lib/pagamenti.js); qui si ricontrolla comunque che i link siano https.
+// ============================================================
+(function () {
+    const CSS = `
+#corpoSezione:has(.mqt-sez) { justify-content: flex-start !important; }
+#corpoSezione .mqt-sez { display: block !important; width: 100% !important; box-sizing: border-box; margin: 10px 0 auto !important; padding: 0 4px; text-align: left; animation: mqtSezEntra .6s cubic-bezier(.25,1,.3,1) both; }
+@keyframes mqtSezEntra { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+#corpoSezione .mqt-sez i { font-size: 1.05rem !important; opacity: 1; margin: 0 !important; }
+.mqt-voce { display: flex; align-items: baseline; gap: 12px; padding: 16px 2px; border-bottom: 1px solid rgba(255,255,255,0.06); }
+.mqt-voce:last-child { border-bottom: none; }
+.mqt-voce-testi { flex: 1; min-width: 0; }
+.mqt-voce-nome { color: #f5f5f7; font-size: 0.95rem; font-weight: 400; line-height: 1.35; overflow-wrap: anywhere; }
+.mqt-voce-info { color: #86868b; font-size: 0.75rem; margin-top: 4px; line-height: 1.4; overflow-wrap: anywhere; }
+.mqt-voce-prezzo { color: #e5c158; font-size: 0.95rem; font-weight: 500; white-space: nowrap; letter-spacing: 0.3px; }
+.mqt-iban { background: rgba(229,193,88,0.05); border: 1px solid rgba(229,193,88,0.3); border-radius: 16px; padding: 18px; margin-bottom: 18px; }
+.mqt-etichetta { color: #e5c158; font-size: 0.68rem; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 10px; }
+.mqt-iban-nome { color: #f5f5f7; font-size: 0.9rem; margin-bottom: 6px; overflow-wrap: anywhere; }
+.mqt-iban-codice { color: #f5f5f7; font-size: 0.95rem; letter-spacing: 1.2px; word-spacing: 4px; line-height: 1.6; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.mqt-copia { margin-top: 14px; width: 100%; display: flex; align-items: center; justify-content: center; gap: 8px; background: transparent; border: 1px solid #e5c158; color: #e5c158; border-radius: 10px; padding: 13px; font-size: 0.75rem; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; cursor: pointer; font-family: inherit; }
+.mqt-copia:active { transform: scale(0.98); background: rgba(229,193,88,0.1); }
+.mqt-paga { display: flex; align-items: center; gap: 14px; padding: 16px 4px; border-bottom: 1px solid rgba(255,255,255,0.06); color: #f5f5f7; text-decoration: none; font-size: 0.95rem; }
+.mqt-paga:last-of-type { border-bottom: none; }
+.mqt-paga .mqt-freccia { margin-left: auto !important; color: #86868b; font-size: 0.8rem !important; }
+.mqt-paga-icona { width: 22px; text-align: center; color: #e5c158; }
+.mqt-sez-nota { color: #6e6e73; font-size: 0.72rem; line-height: 1.5; margin-top: 18px; text-align: center; }
+@media (prefers-reduced-motion: reduce) { #corpoSezione .mqt-sez { animation: none; } }`;
+    function stile() {
+        if (document.getElementById('mqt-sezioni-stile')) return;
+        const s = document.createElement('style');
+        s.id = 'mqt-sezioni-stile';
+        s.textContent = CSS;
+        document.head.appendChild(s);
+    }
+    function el(tag, classe, testo) {
+        const e = document.createElement(tag);
+        if (classe) e.className = classe;
+        if (testo !== undefined) e.textContent = testo;
+        return e;
+    }
+    function icona(classi) { const i = document.createElement('i'); i.className = classi; i.setAttribute('aria-hidden', 'true'); return i; }
+    function leggi(v, vuoto) {
+        if (v && typeof v === 'object') return v;
+        try { const x = JSON.parse(String(v || '')); return x && typeof x === 'object' ? x : vuoto; } catch (e) { return vuoto; }
+    }
+    function voci(v) { const l = leggi(v, []); return Array.isArray(l) ? l.filter(r => r && String(r.nome || '').trim()) : []; }
+    function linkSicuro(u) { return /^https:\/\/[^\s]+$/i.test(String(u || '')) ? String(u) : ''; }
+    function pagamenti(v) {
+        const p = leggi(v, {});
+        if (Array.isArray(p)) return {};
+        const out = {};
+        if (/^[A-Z]{2}\d{2}[A-Z0-9]{11,30}$/.test(String(p.iban || ''))) { out.iban = p.iban; out.intestatario = String(p.intestatario || '').trim(); }
+        ['paypal', 'satispay', 'revolut'].forEach(k => { const l = linkSicuro(p[k]); if (l) out[k] = l; });
+        return out;
+    }
+    function copia(testo) {
+        if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(testo);
+        return new Promise((ok, ko) => {
+            const t = document.createElement('textarea');
+            t.value = testo; t.setAttribute('readonly', ''); t.style.cssText = 'position:fixed;opacity:0;';
+            document.body.appendChild(t); t.select();
+            try { document.execCommand('copy') ? ok() : ko(); } catch (e) { ko(e); } finally { t.remove(); }
+        });
+    }
+    const SERVIZI = [
+        { k: 'paypal', nome: 'Paga con PayPal', icona: 'fab fa-paypal' },
+        { k: 'satispay', nome: 'Paga con Satispay', icona: 'fas fa-wallet' },
+        { k: 'revolut', nome: 'Paga con Revolut', icona: 'fas fa-money-bill-transfer' }
+    ];
+
+    // opzioni: { nome: '@mario', avviso: fn(testo), alClic: fn(cosa) }
+    function disegnaPagamenti(dati, opzioni = {}) {
+        stile();
+        const p = pagamenti(dati);
+        const box = el('section', 'mqt-sez mqt-pagamenti');
+        if (p.iban) {
+            const card = el('div', 'mqt-iban');
+            card.appendChild(el('div', 'mqt-etichetta', 'Bonifico'));
+            if (p.intestatario) card.appendChild(el('div', 'mqt-iban-nome', p.intestatario));
+            card.appendChild(el('div', 'mqt-iban-codice', p.iban.replace(/(.{4})/g, '$1 ').trim()));
+            const btn = el('button', 'mqt-copia');
+            btn.type = 'button';
+            btn.appendChild(icona('far fa-copy'));
+            btn.appendChild(document.createTextNode('Copia IBAN'));
+            btn.onclick = () => {
+                if (opzioni.alClic) opzioni.alClic('COPIA IBAN');
+                copia(p.iban).then(() => opzioni.avviso && opzioni.avviso('IBAN copiato'))
+                    .catch(() => opzioni.avviso && opzioni.avviso('Copia non riuscita: tieni premuto sul codice'));
+            };
+            card.appendChild(btn);
+            box.appendChild(card);
+        }
+        SERVIZI.forEach(s => {
+            if (!p[s.k]) return;
+            const a = el('a', 'mqt-paga');
+            a.href = p[s.k]; a.target = '_blank'; a.rel = 'noopener noreferrer';
+            const ic = el('div', 'mqt-paga-icona'); ic.appendChild(icona(s.icona));
+            a.appendChild(ic);
+            a.appendChild(el('div', '', s.nome));
+            const fr = icona('fas fa-arrow-up-right-from-square mqt-freccia'); a.appendChild(fr);
+            a.onclick = () => { if (opzioni.alClic) opzioni.alClic('PAGA CON ' + s.k.toUpperCase()); };
+            box.appendChild(a);
+        });
+        const chi = opzioni.nome ? `a ${opzioni.nome}` : 'al titolare';
+        box.appendChild(el('div', 'mqt-sez-nota', `Il pagamento va direttamente ${chi}. myquicktag non gestisce denaro.`));
+        return box;
+    }
+    function disegnaListino(dati) {
+        stile();
+        const box = el('section', 'mqt-sez mqt-listino');
+        voci(dati).forEach(v => {
+            const riga = el('div', 'mqt-voce');
+            const testi = el('div', 'mqt-voce-testi');
+            testi.appendChild(el('div', 'mqt-voce-nome', String(v.nome).trim()));
+            const info = [v.durata, v.nota].map(x => String(x || '').trim()).filter(Boolean).join(' · ');
+            if (info) testi.appendChild(el('div', 'mqt-voce-info', info));
+            riga.appendChild(testi);
+            if (String(v.prezzo || '').trim()) riga.appendChild(el('div', 'mqt-voce-prezzo', String(v.prezzo).trim()));
+            box.appendChild(riga);
+        });
+        return box;
+    }
+    function haPagamenti(dati) { return Object.keys(pagamenti(dati)).length > 0; }
+    function haListino(dati) { return voci(dati).length > 0; }
+    window.mqtSezioni = { disegnaPagamenti, disegnaListino, haPagamenti, haListino };
+})();

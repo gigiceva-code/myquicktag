@@ -6,9 +6,10 @@ import { calcolaAbbonamento, dateAttivazione, nuovaScadenzaRinnovo, rinnovoConse
 import { nomeTag, formaCanonica } from '../lib/nome-canonico.js';
 import { controllaNome } from '../lib/nomi-riservati.js';
 import { dirittiSullaTag } from '../lib/sessione.js';
+import { normalizzaPagamenti, normalizzaListino } from '../lib/pagamenti.js';
 
 // Campi salvati come testo JSON: si puliscono i valori, non la sintassi
-const CAMPI_JSON = ['draft_json', 'modulo_vcf', 'config_canali', 'sedi_json', 'gallery_data', 'pocket_cloud', 'partners_data'];
+const CAMPI_JSON = ['draft_json', 'modulo_vcf', 'config_canali', 'sedi_json', 'gallery_data', 'pocket_cloud', 'partners_data', 'pagamenti_data', 'listino_data'];
 
 // Stili della tag (stessi valori dell'editor e di style.css). Un valore sconosciuto si ignora.
 const STILI = ['black_dna', 'titanium', 'obsidian_gold', 'satin_rose', 'emerald'];
@@ -49,7 +50,8 @@ function estraiCampi(sorgente) {
    "partners_data",
    "lead_capture_attivo", "lead_capture_titolo",
     "shop_attivo", "shop_titolo", "shop_prezzo", "shop_link", "shop_scadenza",
-    "tocco_feste"
+    "tocco_feste",
+    "pagamenti_data", "listino_data"
   ];
   // Non sono qui di proposito: lead_capture_leads (api/add-lead.js), analytics_log
   // (api/track-click.js), analytics_data e views (api/track-view.js) li scrive solo il server.
@@ -101,6 +103,10 @@ function estraiCampi(sorgente) {
   if (sorgente.config_canali !== undefined && sorgente.config_canali !== null) {
     fieldsToSave.config_canali = typeof sorgente.config_canali === 'object' ? JSON.stringify(sorgente.config_canali) : sorgente.config_canali;
   }
+
+  // Pagamenti e listino (lib/pagamenti.js): IBAN valido, link solo https ai servizi giusti, testi corti
+  if (fieldsToSave.pagamenti_data !== undefined) fieldsToSave.pagamenti_data = normalizzaPagamenti(fieldsToSave.pagamenti_data);
+  if (fieldsToSave.listino_data !== undefined) fieldsToSave.listino_data = normalizzaListino(fieldsToSave.listino_data);
 
   // --- FIX SICUREZZA: nessun codice nascosto nei testi mostrati sulla tag pubblica ---
   for (const [campo, valore] of Object.entries(fieldsToSave)) {

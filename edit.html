@@ -103,6 +103,12 @@
                 </button>
             </div>
         </div>
+   <!-- MINI GUIDA «ATTIVA GRATIS» (10/12/2026, caso @edoardobenzi): fumetto sopra la barra, indica il pulsante verde.
+        Solo per le tag in prenotazione, quando si torna all'anteprima; «Ho capito» la chiude per questa visita -->
+    <div id="guida-attiva" role="status" hidden>
+        <p><b>Il prossimo passo è qui sotto.</b> Premi <b>Attiva gratis</b> quando vuoi: 3 mesi con tutto sbloccato, senza carta. La tag la completi anche dopo.</p>
+        <button type="button" onclick="chiudiGuidaAttiva()">Ho capito</button>
+    </div>
    <!-- BARRA DI NAVIGAZIONE DELL'EDITOR (20/11/2026): sotto la cornice, larga come la cornice e con gli stessi angoli -->
     <nav id="barra-editor" aria-label="Azioni dell'editor">
         <!-- Torna alla Identity Console senza pubblicare: compare solo con un account -->
@@ -219,9 +225,11 @@
         </div>
         
         <!-- BOTTONE PUBBLICA ANCORATO IN FONDO -->
-        <!-- Nascosto (20/11/2026): si pubblica dalla barra fissa in basso, nell'anteprima -->
+        <!-- Nascosto (20/11/2026): si pubblica dalla barra fissa in basso, nell'anteprima.
+             Tag in prenotazione (10/12/2026, caso @edoardobenzi): ricompare qui come «Attiva gratis», perché dentro
+             «Modifica la tag» non c'era nessun passo avanti e si faceva avanti e indietro con l'anteprima -->
         <button class="btn-crea" onclick="gestisciAzioneMaster()" id="master-action-btn" style="display: none; background: #10b981; border: none; color: #000; flex-shrink: 0; padding: 18px; border-radius: 16px; margin-bottom: 5px;">
-            <i class="fas fa-globe" id="master-action-icon"></i> <span id="master-action-text">PUBBLICA ONLINE</span>
+            <i class="fas fa-globe" id="master-action-icon"></i> <span id="master-action-text">PUBBLICA ONLINE</span><small id="master-action-nota" hidden>3 mesi tutto sbloccato · senza carta</small>
         </button>
     </div>
    
@@ -323,6 +331,26 @@
                 </div>
                 <div onclick="apriStrategia('lead', event)" style="display: flex; align-items: center; gap: 5px; background: rgba(229, 193, 88, 0.1); border: 1px solid rgba(229, 193, 88, 0.4); color: #e5c158; font-size: 0.55rem; font-weight: 700; padding: 6px 10px; border-radius: 6px; letter-spacing: 1px; text-transform: uppercase; cursor: pointer; transition: transform 0.2s;" onmousedown="this.style.transform='scale(0.95)'" onmouseup="this.style.transform='scale(1)'">
                     <i class="fas fa-bolt"></i> STRATEGIA
+                </div>
+            </div>
+
+            <!-- Listino prezzi e Pagamenti (10/12/2026): piano PREMIUM e GOLD -->
+            <div class="edit-menu-item" style="padding-right: 15px !important;" onclick="apriDrawer('drawer-listino')">
+                <div style="display: flex; align-items: center; flex: 1;">
+                    <i class="fas fa-list-ul pillar-icon" style="color: #e5c158;"></i>
+                    <div style="display: flex; flex-direction: column;">
+                        <span class="pillar-text" style="color: #e5c158;">LISTINO PREZZI</span>
+                        <span style="font-size: 0.6rem; color: #86868b; margin-top: 4px; letter-spacing: 1px;">Servizi, durata e prezzo</span>
+                    </div>
+                </div>
+            </div>
+            <div class="edit-menu-item" style="padding-right: 15px !important;" onclick="apriDrawer('drawer-pagamenti')">
+                <div style="display: flex; align-items: center; flex: 1;">
+                    <i class="fas fa-credit-card pillar-icon" style="color: #e5c158;"></i>
+                    <div style="display: flex; flex-direction: column;">
+                        <span class="pillar-text" style="color: #e5c158;">PAGAMENTI</span>
+                        <span style="font-size: 0.6rem; color: #86868b; margin-top: 4px; letter-spacing: 1px;">IBAN da copiare, PayPal, Satispay, Revolut</span>
+                    </div>
                 </div>
             </div>
         </div>
@@ -629,6 +657,70 @@
         <button class="btn-crea" onclick="chiudiSenzaSalvare()">APPLICA IMPOSTAZIONI</button>
     </div> 
 
+    <!-- LISTINO PREZZI (10/12/2026): righe con servizio, durata e prezzo. Le scrive edit-logic.js → disegnaListinoEditor -->
+    <div class="drawer-glass" id="drawer-listino">
+        <div class="drawer-header-liquido" style="margin-bottom: 20px;">
+            <div class="header-back" onclick="apriDrawer('env-business')"><i class="fas fa-chevron-left"></i></div>
+            <div class="header-title" style="font-weight: 400;">LISTINO PREZZI</div>
+            <div class="header-close" onclick="chiudiSenzaSalvare()"><i class="fas fa-times"></i></div>
+        </div>
+        <div style="flex: 1; overflow-y: auto; padding: 0 5px 10px 5px;">
+            <div class="pl-aiuto">Scrivi i tuoi servizi o prodotti: chi apre la tag vede subito quanto costano. Es. «Taglio uomo · 30 min · € 20».</div>
+            <div id="listino-righe" class="premium-field-container" style="position: relative; display: flex; flex-direction: column; gap: 12px;">
+                <div class="premium-lock-overlay"><i class="fas fa-lock" style="color: #d4af37; font-size: 1.5rem;"></i></div>
+            </div>
+            <button type="button" id="listino-aggiungi" class="pl-aggiungi" onclick="aggiungiVoceListino()"><i class="fas fa-plus"></i> AGGIUNGI VOCE</button>
+            <div style="text-align: center; margin-top: 18px;">
+                <button type="button" onclick="eliminaAsset('listino')" style="background:transparent; border:1px solid rgba(239, 68, 68, 0.3); color:#ef4444; padding:10px 20px; border-radius:12px; cursor:pointer; font-size:0.7rem; font-weight: 600; width: 100%; display: flex; align-items: center; justify-content: center; gap: 8px;">
+                    <i class="fas fa-trash-alt"></i> ELIMINA LISTINO
+                </button>
+            </div>
+        </div>
+        <button class="btn-crea" onclick="chiudiSenzaSalvare()">APPLICA LISTINO</button>
+    </div>
+
+    <!-- PAGAMENTI (10/12/2026): IBAN con "Copia IBAN" e link di pagamento. myquicktag non tocca i soldi -->
+    <div class="drawer-glass" id="drawer-pagamenti">
+        <div class="drawer-header-liquido" style="margin-bottom: 20px;">
+            <div class="header-back" onclick="apriDrawer('env-business')"><i class="fas fa-chevron-left"></i></div>
+            <div class="header-title" style="font-weight: 400;">PAGAMENTI</div>
+            <div class="header-close" onclick="chiudiSenzaSalvare()"><i class="fas fa-times"></i></div>
+        </div>
+        <div style="flex: 1; overflow-y: auto; padding: 0 5px 10px 5px;">
+            <div class="pl-aiuto">Il cliente copia il tuo IBAN con un clic o apre il tuo link di pagamento. I soldi arrivano direttamente a te. Compila solo quello che usi.</div>
+            <div class="premium-field-container" style="position: relative; display: flex; flex-direction: column; gap: 14px;">
+                <div>
+                    <label class="pl-label" for="field-pag-intestatario">INTESTATARIO DEL CONTO</label>
+                    <input type="text" id="field-pag-intestatario" class="pl-input" maxlength="60" placeholder="Es. Mario Rossi" autocomplete="off">
+                </div>
+                <div>
+                    <label class="pl-label" for="field-pag-iban">IBAN</label>
+                    <input type="text" id="field-pag-iban" class="pl-input" maxlength="42" placeholder="IT60 X054 2811 1010 0000 0123 456" autocomplete="off" autocapitalize="characters" spellcheck="false">
+                    <div id="pag-iban-avviso" class="pl-avviso" hidden>Controlla l'IBAN: sembra incompleto.</div>
+                </div>
+                <div>
+                    <label class="pl-label" for="field-pag-paypal"><i class="fab fa-paypal"></i> LINK PAYPAL</label>
+                    <input type="url" id="field-pag-paypal" class="pl-input" maxlength="200" placeholder="paypal.me/tuonome" autocomplete="off" spellcheck="false">
+                </div>
+                <div>
+                    <label class="pl-label" for="field-pag-satispay"><i class="fas fa-wallet"></i> LINK SATISPAY</label>
+                    <input type="url" id="field-pag-satispay" class="pl-input" maxlength="200" placeholder="tag.satispay.com/tuonome" autocomplete="off" spellcheck="false">
+                </div>
+                <div>
+                    <label class="pl-label" for="field-pag-revolut"><i class="fas fa-money-bill-transfer"></i> LINK REVOLUT</label>
+                    <input type="url" id="field-pag-revolut" class="pl-input" maxlength="200" placeholder="revolut.me/tuonome" autocomplete="off" spellcheck="false">
+                </div>
+                <div class="premium-lock-overlay"><i class="fas fa-lock" style="color: #d4af37; font-size: 1.5rem;"></i></div>
+            </div>
+            <div style="text-align: center; margin-top: 18px;">
+                <button type="button" onclick="eliminaAsset('pagamenti')" style="background:transparent; border:1px solid rgba(239, 68, 68, 0.3); color:#ef4444; padding:10px 20px; border-radius:12px; cursor:pointer; font-size:0.7rem; font-weight: 600; width: 100%; display: flex; align-items: center; justify-content: center; gap: 8px;">
+                    <i class="fas fa-trash-alt"></i> ELIMINA PAGAMENTI
+                </button>
+            </div>
+        </div>
+        <button class="btn-crea" onclick="chiudiSenzaSalvare()">APPLICA PAGAMENTI</button>
+    </div>
+
     <div class="drawer-glass" id="drawer-gallery">
         <div class="drawer-header-liquido" style="margin-bottom: 20px;">
             <div class="header-back" onclick="apriDrawer('env-media')"><i class="fas fa-chevron-left"></i></div>
@@ -900,7 +992,7 @@
                         <option value="maps" style="color: #000;">Navigazione Mappe</option>
                         <option value="appointment" style="color: #000;">Prenota Appuntamento</option>
                         <option value="quote" style="color: #000;">Richiedi Preventivo</option>
-                        <option value="demo" style="color: #000;">Richiedi Demo</option>
+                        <option value="demo" style="color: #000;">Ascolta un brano (musicisti)</option>
                         <option value="link" style="color: #000;">Link Esterno Libero</option>
                     </select>
                 </div>

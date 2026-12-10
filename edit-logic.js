@@ -68,7 +68,7 @@
             const haCta = !!(fissa && val('field-qa-label') && val('field-qa-url'));
             cta.textContent = '';
             if (haCta) {
-                const icone = { whatsapp: 'fab fa-whatsapp', calling: 'fas fa-phone-alt', email: 'far fa-envelope', maps: 'fas fa-map-marker-alt', appointment: 'far fa-calendar-alt', quote: 'fas fa-file-signature', link: 'fas fa-external-link-alt' };
+                const icone = { whatsapp: 'fab fa-whatsapp', calling: 'fas fa-phone-alt', email: 'far fa-envelope', maps: 'fas fa-map-marker-alt', appointment: 'far fa-calendar-alt', quote: 'fas fa-file-signature', demo: 'fas fa-music', link: 'fas fa-external-link-alt' };
                 const i = document.createElement('i'); i.className = icone[val('field-qa-tipo')] || 'fas fa-bolt';
                 const t = document.createElement('span'); t.textContent = val('field-qa-label');
                 cta.append(i, t);
@@ -190,7 +190,8 @@
 
             const hasReview = document.getElementById('field-review-url') && document.getElementById('field-review-url').value.trim() !== "";
             const hasLead = document.getElementById('input-lead-attivo') && document.getElementById('input-lead-attivo').checked;
-            roomBusiness.style.display = (hasReview || hasLead) ? 'flex' : 'none';
+            const hasListinoPag = window.mqtSezioni && (mqtSezioni.haListino(leggiListinoEditor()) || mqtSezioni.haPagamenti(pagamentiPerAnteprima()));
+            roomBusiness.style.display = (hasReview || hasLead || hasListinoPag) ? 'flex' : 'none';
             roomBusiness.onclick = () => apriMacroAreaAnteprima('business');
 
             const hasVideo = document.getElementById('field-video-url') && document.getElementById('field-video-url').value.trim() !== "";
@@ -249,6 +250,8 @@
                 titolo.textContent = 'BUSINESS';
                 const review = document.getElementById('field-review-url') ? document.getElementById('field-review-url').value.trim() : "";
                 if(review) html += `<div style="${btnStyle}" onclick="apriSezioneAnteprima('review')"><i class="fas fa-star" style="${iconBase} color: #e5c158;"></i><span style="${spanStyle}">LASCIA UN FEEDBACK</span></div>`;
+                if (window.mqtSezioni && mqtSezioni.haListino(leggiListinoEditor())) html += `<div style="${btnStyle}" onclick="apriSezioneAnteprima('listino')"><i class="fas fa-list-ul" style="${iconBase} color: #e5c158;"></i><span style="${spanStyle}">LISTINO PREZZI</span></div>`;
+                if (window.mqtSezioni && mqtSezioni.haPagamenti(pagamentiPerAnteprima())) html += `<div style="${btnStyle}" onclick="apriSezioneAnteprima('pagamenti')"><i class="fas fa-credit-card" style="${iconBase} color: #e5c158;"></i><span style="${spanStyle}">PAGAMENTI</span></div>`;
                 
                 const leadAttivo = document.getElementById('input-lead-attivo') && document.getElementById('input-lead-attivo').checked;
                 if(leadAttivo) {
@@ -339,6 +342,16 @@
             // Il bottone di condivisione standard usato in tag.html
             const btnCondividiHTML = `<button style="background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.1); color:#ffffff; padding:7px 10px; border-radius:8px; cursor:default; flex-shrink:0;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg></button>`;
 
+           if ((tipo === 'listino' || tipo === 'pagamenti') && window.mqtSezioni) {
+                // Stesso disegno della tag pubblica (session.js → mqtSezioni)
+                titolo.textContent = tipo === 'listino' ? 'LISTINO PREZZI' : 'PAGAMENTI';
+                corpo.innerHTML = '';
+                const nomeTag = '@' + String(document.getElementById('field-username_display')?.value || NOME_SISTEMA || '').trim().replace(/^@+/, '');
+                corpo.appendChild(tipo === 'listino'
+                    ? mqtSezioni.disegnaListino(leggiListinoEditor())
+                    : mqtSezioni.disegnaPagamenti(pagamentiPerAnteprima(), { nome: nomeTag, avviso: avvisoAnteprima }));
+                return;
+            }
            if (tipo === 'bio') {
                 titolo.textContent = 'BIOGRAFIA';
                 // Filo sotto il titolo nel colore dello stile (sulla tag lo dà body[data-qr-theme])
@@ -555,7 +568,7 @@
                 return;
             }
 
-            const esclusivePremium = ['drawer-gallery', 'drawer-quick']; 
+            const esclusivePremium = ['drawer-gallery', 'drawer-quick', 'drawer-listino', 'drawer-pagamenti']; 
             if (esclusivePremium.includes(idDrawer) && userPlan === 'BASE') {
                 mostraPopupPremium("ESCLUSIVA PREMIUM 🚀", "Questa funzione richiede almeno il piano PREMIUM.<br><br>Premi GESTIONE PIANI per espandere la tua vetrina e i tuoi contatti.", "PREMIUM");
                 return;
@@ -595,6 +608,8 @@
       // 2. MOTORE DI CHIUSURA (Silenzioso ma con salvataggio garantito)
         function chiudiSenzaSalvare() {
             eseguiChiusuraGrafica();
+            // Tornando all'anteprima, chi ha una tag in prenotazione vede dove si attiva (10/12/2026)
+            if (statoUtente !== 'attivo') setTimeout(mostraGuidaAttiva, 450);
             
             // FIX: Assicura il salvataggio quando si preme "SALVA"
             if(typeof eseguiAutoSaveInvisibile === 'function') eseguiAutoSaveInvisibile();
@@ -612,7 +627,28 @@
         }
 
         // 2b. TOAST: mostra e poi nasconde da solo il promemoria "Applicato"
+        // MINI GUIDA «ATTIVA GRATIS» (10/12/2026, caso @edoardobenzi): chi prenota un nome non trovava il pulsante
+        // verde e faceva avanti e indietro tra «Modifica la tag» e l'anteprima. Tornando all'anteprima compare un
+        // fumetto che indica il pulsante; «Ho capito» (o premere il pulsante) la chiude fino alla prossima visita.
+        function mostraGuidaAttiva() {
+            if (statoUtente === 'attivo') return;
+            try { if (sessionStorage.getItem('mqt_guida_attiva_vista') === '1') return; } catch (e) {}
+            if (document.querySelector('.drawer-glass.open')) return;
+            const g = document.getElementById('guida-attiva');
+            if (!g || !g.hidden) return;
+            g.hidden = false;
+            document.getElementById('btn-pubblica-barra')?.classList.add('indicato');
+        }
+        function chiudiGuidaAttiva() {
+            const g = document.getElementById('guida-attiva');
+            if (g) g.hidden = true;
+            document.getElementById('btn-pubblica-barra')?.classList.remove('indicato');
+            try { sessionStorage.setItem('mqt_guida_attiva_vista', '1'); } catch (e) {}
+        }
+
         function mostraPromemoriaPubblica() {
+            // Tag in prenotazione: niente «premi Pubblica» (il pulsante si chiama «Attiva gratis»), ma la mini guida
+            if (statoUtente !== 'attivo') { mostraGuidaAttiva(); return; }
             const toast = document.getElementById('toast-applica');
             if (!toast) return;
             toast.style.opacity = "1";
@@ -745,6 +781,8 @@
                 pdf_label: document.getElementById('field-pdf-label')?.value.trim() || "", 
                 pdf_url: document.getElementById('field-pdf-url')?.value || "",      
                 gallery_data: document.getElementById('field-gallery-data')?.value || "[]", 
+                listino_data: JSON.stringify(leggiListinoEditor()),
+                pagamenti_data: JSON.stringify(leggiPagamentiEditor()),
                 cv: document.getElementById('field-cv')?.value.trim() || "",
                 quickpass_premio_a: document.getElementById('field-qp-premio-a')?.value.trim() || "", 
                 quickpass_premio_b: document.getElementById('field-qp-premio-b')?.value.trim() || "", 
@@ -801,6 +839,7 @@
 
         // 3. IL TASTONE VERDE (Apre il bivio o manda in cassa)
         function gestisciAzioneMaster() {
+            chiudiGuidaAttiva();
             if (statoUtente === 'attivo') {
                 apriDrawer('drawer-salvataggio');
             } else {
@@ -1152,6 +1191,8 @@ const response = await fetch(`/api/get-profile?u=${NOME_SISTEMA}&token=${encodeU
                         document.getElementById('field-partners-data').value = f.partners_data;
                         try { disegnaListaPartners(JSON.parse(f.partners_data)); } catch(e) {}
                     }
+                    caricaListinoEditor(f.listino_data);
+                    caricaPagamentiEditor(f.pagamenti_data);
                     if (f.gallery_data && document.getElementById('field-gallery-data')) {
                         document.getElementById('field-gallery-data').value = f.gallery_data;
                         disegnaGrigliaGalleria();
@@ -1263,6 +1304,11 @@ const response = await fetch(`/api/get-profile?u=${NOME_SISTEMA}&token=${encodeU
                     document.getElementById('master-action-text').innerText = "PUBBLICA ONLINE";
                 } else {
                     document.getElementById('master-action-text').innerText = "ATTIVA GRATIS";
+                    // Tag in prenotazione: il passo avanti c'è anche dentro «Modifica la tag» (10/12/2026)
+                    const tasto = document.getElementById('master-action-btn');
+                    const nota = document.getElementById('master-action-nota');
+                    if (tasto) { tasto.style.display = 'flex'; tasto.classList.add('tasto-attiva-cassetto'); }
+                    if (nota) nota.hidden = false;
                 }
                 // Computer: il pannello delle modifiche si apre subito accanto all'anteprima (edit-style.css)
                 try { if (window.matchMedia('(min-width: 1100px)').matches) setTimeout(() => apriDrawer('drawer-master'), 400); } catch (e) {}
@@ -1351,7 +1397,7 @@ const response = await fetch(`/api/get-profile?u=${NOME_SISTEMA}&token=${encodeU
      function aggiornaLucchetti() {
    // Stessi elenchi di apriDrawer e del server (lib/abbonamento.js → CAMPI_GOLD / CAMPI_PREMIUM)
    const cassettiGold = ['drawer-review', 'drawer-lead-capture', 'drawer-live-status', 'drawer-flash', 'drawer-shop', 'drawer-quickpass', 'drawer-video', 'drawer-showcase'];
-    const cassettiPremium = ['drawer-gallery', 'drawer-quick']; 
+    const cassettiPremium = ['drawer-gallery', 'drawer-quick', 'drawer-listino', 'drawer-pagamenti']; 
     
     document.querySelectorAll('.premium-field-container').forEach(container => {
         const overlay = container.querySelector('.premium-lock-overlay');
@@ -1474,7 +1520,15 @@ function gestisciVIPSwitch(checkbox) {
             const nameInput = document.getElementById('smart-link-name');
             const iconEl = document.getElementById('smart-link-icon');
 
+            // 10/12/2026: pagamenti (PayPal, Satispay, Revolut) e piattaforme musicali. Le voci più specifiche
+            // vanno prima (music.youtube.com prima di youtube.com): vince la prima che compare nel link
             const mappa = {
+                'paypal.me': { n: 'PayPal', i: 'fab fa-paypal' }, 'paypal.com': { n: 'PayPal', i: 'fab fa-paypal' },
+                'satispay.com': { n: 'Satispay', i: 'fas fa-wallet' }, 'revolut.me': { n: 'Revolut', i: 'fas fa-money-bill-transfer' },
+                'revolut.com': { n: 'Revolut', i: 'fas fa-money-bill-transfer' },
+                'music.youtube.com': { n: 'YouTube Music', i: 'fab fa-youtube' }, 'music.apple.com': { n: 'Apple Music', i: 'fab fa-apple' },
+                'bandcamp.com': { n: 'Bandcamp', i: 'fab fa-bandcamp' }, 'deezer.com': { n: 'Deezer', i: 'fas fa-music' },
+                'music.amazon': { n: 'Amazon Music', i: 'fas fa-music' }, 'tidal.com': { n: 'Tidal', i: 'fas fa-music' },
                 'instagram.com': { n: 'Instagram', i: 'fab fa-instagram' }, 'tiktok.com': { n: 'TikTok', i: 'fab fa-tiktok' },
                 'facebook.com': { n: 'Facebook', i: 'fab fa-facebook-f' }, 'linkedin.com': { n: 'LinkedIn', i: 'fab fa-linkedin-in' },
                 'x.com': { n: 'X', i: 'fab fa-x-twitter' }, 'twitter.com': { n: 'X', i: 'fab fa-x-twitter' },
@@ -1697,6 +1751,8 @@ function gestisciVIPSwitch(checkbox) {
             else if (tipo === 'review') { if(document.getElementById('field-review-url')) document.getElementById('field-review-url').value = ''; if(document.getElementById('field-review-contact')) document.getElementById('field-review-contact').value = ''; } 
             else if (tipo === 'video') { if(document.getElementById('field-video-url')) document.getElementById('field-video-url').value = ''; if(document.getElementById('field-video-cta-text')) document.getElementById('field-video-cta-text').value = ''; if(document.getElementById('field-video-cta-url')) document.getElementById('field-video-cta-url').value = ''; } 
             else if (tipo === 'shop') { const checkShop = document.getElementById('input-shop-attivo'); if(checkShop) checkShop.checked = false; if(document.getElementById('input-shop-titolo')) document.getElementById('input-shop-titolo').value = ''; if(document.getElementById('input-shop-prezzo')) document.getElementById('input-shop-prezzo').value = ''; if(document.getElementById('input-shop-link')) document.getElementById('input-shop-link').value = ''; if(document.getElementById('input-shop-scadenza')) document.getElementById('input-shop-scadenza').value = ''; } 
+            else if (tipo === 'listino') { disegnaListinoEditor([]); }
+            else if (tipo === 'pagamenti') { ['intestatario', 'iban', 'paypal', 'satispay', 'revolut'].forEach(k => { const c = document.getElementById('field-pag-' + k); if (c) c.value = ''; }); controllaIbanEditor(); }
             else if (tipo === 'partners') { document.getElementById('field-partners-data').value = '[]'; const trackP = document.getElementById('partners-internal-track'); if (trackP) trackP.innerHTML = ''; }
             
             aggiornaAnteprimaLive(); eseguiAutoSaveInvisibile(); chiudiSenzaSalvare();
@@ -2514,3 +2570,129 @@ document.addEventListener('focusin', e => {
     const avviso = document.getElementById('avviso-telefono');
     if (avviso) avviso.style.display = 'block';
 });
+
+
+// ============================================================
+// LISTINO PREZZI E PAGAMENTI NELL'EDITOR (10/12/2026, piano PREMIUM e GOLD)
+// ============================================================
+// Il server rimette in ordine tutto (lib/pagamenti.js); qui le stesse regole servono per l'anteprima.
+const MAX_VOCI_LISTINO = 40;
+function rigaListinoEditor(v = {}) {
+    const riga = document.createElement('div');
+    riga.className = 'pl-voce';
+    const campo = (cls, ph, max, val, etichetta) => {
+        const i = document.createElement('input');
+        i.type = 'text'; i.className = 'pl-input ' + cls; i.placeholder = ph; i.maxLength = max; i.value = val || '';
+        i.setAttribute('aria-label', etichetta);
+        i.addEventListener('input', () => aggiornaAnteprimaLive());
+        return i;
+    };
+    riga.appendChild(campo('pl-nome', 'Servizio o prodotto (es. Taglio uomo)', 60, v.nome, 'Nome della voce'));
+    const sotto = document.createElement('div');
+    sotto.className = 'pl-voce-sotto';
+    sotto.appendChild(campo('pl-durata', 'Durata', 20, v.durata, 'Durata'));
+    sotto.appendChild(campo('pl-prezzo', 'Prezzo', 20, v.prezzo, 'Prezzo'));
+    const via = document.createElement('button');
+    via.type = 'button'; via.className = 'pl-togli'; via.setAttribute('aria-label', 'Togli questa voce');
+    via.innerHTML = '<i class="fas fa-times"></i>';
+    via.onclick = () => {
+        riga.remove();
+        if (!document.querySelector('#listino-righe .pl-voce')) disegnaListinoEditor([]);
+        aggiornaBottoneListino(); aggiornaAnteprimaLive(); eseguiAutoSaveInvisibile();
+    };
+    sotto.appendChild(via);
+    riga.appendChild(sotto);
+    if (v.nota) riga.dataset.nota = String(v.nota).slice(0, 80); // la nota (facoltativa) si conserva
+    return riga;
+}
+function aggiornaBottoneListino() {
+    const n = document.querySelectorAll('#listino-righe .pl-voce').length;
+    const b = document.getElementById('listino-aggiungi');
+    if (b) b.hidden = n >= MAX_VOCI_LISTINO;
+}
+function disegnaListinoEditor(voci) {
+    const box = document.getElementById('listino-righe');
+    if (!box) return;
+    box.querySelectorAll('.pl-voce').forEach(r => r.remove());
+    const lucchetto = box.querySelector('.premium-lock-overlay');
+    const lista = Array.isArray(voci) && voci.length ? voci.slice(0, MAX_VOCI_LISTINO) : [{}];
+    lista.forEach(v => box.insertBefore(rigaListinoEditor(v), lucchetto));
+    aggiornaBottoneListino();
+}
+function aggiungiVoceListino() {
+    const box = document.getElementById('listino-righe');
+    if (!box || box.querySelectorAll('.pl-voce').length >= MAX_VOCI_LISTINO) return;
+    const riga = rigaListinoEditor();
+    box.insertBefore(riga, box.querySelector('.premium-lock-overlay'));
+    aggiornaBottoneListino();
+    riga.querySelector('.pl-nome')?.focus();
+}
+function leggiListinoEditor() {
+    return Array.from(document.querySelectorAll('#listino-righe .pl-voce')).map(r => {
+        const v = { nome: r.querySelector('.pl-nome')?.value.trim() || '', durata: r.querySelector('.pl-durata')?.value.trim() || '', prezzo: r.querySelector('.pl-prezzo')?.value.trim() || '' };
+        if (r.dataset.nota) v.nota = r.dataset.nota;
+        if (!v.durata) delete v.durata;
+        return v;
+    }).filter(v => v.nome);
+}
+function caricaListinoEditor(valore) {
+    let voci = [];
+    try { voci = typeof valore === 'string' ? JSON.parse(valore || '[]') : (valore || []); } catch (e) {}
+    disegnaListinoEditor(Array.isArray(voci) ? voci : []);
+}
+function ibanPulito(v) { return String(v || '').replace(/[\s-]+/g, '').toUpperCase(); }
+function ibanValido(v) { return /^[A-Z]{2}\d{2}[A-Z0-9]{11,30}$/.test(ibanPulito(v)); }
+function controllaIbanEditor() {
+    const c = document.getElementById('field-pag-iban'), a = document.getElementById('pag-iban-avviso');
+    if (c && a) a.hidden = !c.value.trim() || ibanValido(c.value);
+}
+function leggiPagamentiEditor() {
+    const val = k => document.getElementById('field-pag-' + k)?.value.trim() || '';
+    const out = {};
+    ['intestatario', 'iban', 'paypal', 'satispay', 'revolut'].forEach(k => { if (val(k)) out[k] = val(k); });
+    return out;
+}
+// Per l'anteprima: come la salverà il server (IBAN in ordine, link con https://)
+function pagamentiPerAnteprima() {
+    const p = leggiPagamentiEditor(), out = {};
+    if (ibanValido(p.iban)) { out.iban = ibanPulito(p.iban); out.intestatario = p.intestatario || ''; }
+    const domini = { paypal: /(^|\.)paypal\.(me|com)$/, satispay: /(^|\.)satispay\.com$/, revolut: /(^|\.)revolut\.(me|com)$/ };
+    Object.keys(domini).forEach(k => {
+        if (!p[k]) return;
+        try {
+            const u = new URL(/^https?:\/\//i.test(p[k]) ? p[k] : 'https://' + p[k]);
+            if (domini[k].test(u.hostname.toLowerCase().replace(/^www\./, ''))) { u.protocol = 'https:'; out[k] = u.toString(); }
+        } catch (e) {}
+    });
+    return out;
+}
+function caricaPagamentiEditor(valore) {
+    let p = {};
+    try { p = typeof valore === 'string' ? JSON.parse(valore || '{}') : (valore || {}); } catch (e) {}
+    if (!p || typeof p !== 'object' || Array.isArray(p)) p = {};
+    ['intestatario', 'iban', 'paypal', 'satispay', 'revolut'].forEach(k => {
+        const c = document.getElementById('field-pag-' + k);
+        if (!c) return;
+        c.value = k === 'iban' && p.iban && ibanValido(p.iban) ? ibanPulito(p.iban).replace(/(.{4})/g, '$1 ').trim() : (p[k] || '');
+    });
+    controllaIbanEditor();
+}
+document.addEventListener('input', e => {
+    if (e.target && e.target.id === 'field-pag-iban') controllaIbanEditor();
+    if (e.target && /^field-pag-/.test(e.target.id || '')) aggiornaAnteprimaLive();
+});
+document.addEventListener('DOMContentLoaded', () => { if (!document.querySelector('#listino-righe .pl-voce')) disegnaListinoEditor([]); });
+
+// Messaggio breve nell'anteprima (es. «IBAN copiato»): usa la pillola di toast-applica e poi ne rimette il testo
+function avvisoAnteprima(testo) {
+    const t = document.getElementById('toast-applica');
+    if (!t) return;
+    if (t.dataset.testoOriginale === undefined) t.dataset.testoOriginale = t.innerHTML;
+    t.textContent = testo;
+    t.style.opacity = '1'; t.style.transform = 'translateX(-50%) translateY(0)';
+    clearTimeout(window._toastApplicaTimer);
+    window._toastApplicaTimer = setTimeout(() => {
+        t.style.opacity = '0'; t.style.transform = 'translateX(-50%) translateY(20px)';
+        setTimeout(() => { t.innerHTML = t.dataset.testoOriginale; }, 350);
+    }, 1800);
+}
