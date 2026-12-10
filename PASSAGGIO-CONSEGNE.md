@@ -1,7 +1,7 @@
 # Passaggio di consegne — myquicktag
 
 Da leggere all'inizio di ogni nuova sessione di lavoro, insieme a `PRE-LANCIO.md`
-(decisioni aperte e cose da fare prima del lancio). Aggiornato al 09/12/2026.
+(decisioni aperte e cose da fare prima del lancio). Aggiornato al 10/12/2026.
 
 ---
 
@@ -454,6 +454,36 @@ Da leggere all'inizio di ogni nuova sessione di lavoro, insieme a `PRE-LANCIO.md
   in api/track-view.js, riga «Nomi iniziati a scrivere» in numeri.html): confrontato con «Nomi provati» dice se la gente
   si ferma prima di scrivere o prima di premere. Il verde della home è quello del logo: non toccato (domanda aperta).
   Prova: `test/home.e2e.mjs` (8).
+- **«Attiva gratis» sempre a portata (10/12/2026, PR #97, caso @edoardobenzi):** Edoardo, registrandosi, non trovava
+  «Attiva gratis» e andava avanti e indietro tra editor e anteprima (alla fine ha attivato). Causa: dentro «Modifica la
+  tag» (cassetto a tutto schermo) non c'era un passo avanti, e il toast diceva «premi Pubblica» mentre il pulsante si
+  chiama «Attiva gratis». Ora, per le tag non attive: dentro il cassetto `#master-action-btn` diventa «Attiva gratis» con
+  sotto «3 mesi tutto sbloccato · senza carta» (`#master-action-nota`); tornando all'anteprima compare la mini guida
+  `#guida-attiva` (fumetto sopra la barra con freccia verso il pulsante verde, che pulsa con la classe `indicato`):
+  `mostraGuidaAttiva` / `chiudiGuidaAttiva` in edit-logic.js, una volta per visita (`sessionStorage
+  mqt_guida_attiva_vista`). Per chi deve attivare `mostraPromemoriaPubblica` mostra la guida invece del toast. Il
+  titolare aveva proposto un pulsante trasparente al centro: scartato perché copre l'anteprima. Prova:
+  `test/guida-attiva.e2e.mjs` (10).
+- **Listino prezzi e Pagamenti (10/12/2026, PR #97, piano PREMIUM e GOLD; idea nata dal concorrente «Giangi»):** due
+  pulsanti nella stanza BUSINESS. Colonne testo JSON `listino_data` (`[{nome, durata, prezzo, nota}]`, max 40 voci) e
+  `pagamenti_data` (`{intestatario, iban, paypal, satispay, revolut}`), migrazione `20261210000000_pagamenti_listino.sql`
+  (**applicata alla produzione il 10/12** prima dell'unione: senza colonne `update-profile`/`get-profile` si
+  romperebbero; manca su `myquicktag-prova`). Server: `lib/pagamenti.js` (IBAN maiuscolo senza spazi e con la forma
+  giusta, sennò scartato; link solo https e solo ai domini del servizio: paypal.me/.com, satispay.com, revolut.me/.com;
+  testi accorciati), campi in `CAMPI_JSON`, `CAMPI_PUBBLICI` e `CAMPI_PREMIUM` (+ `CAMPI_PREMIUM_TAG`). Disegno unico per
+  tag e anteprima dell'editor in `session.js` → `mqtSezioni` (solo textContent, CSS iniettato una volta): listino con
+  prezzi in oro; riquadro «Bonifico» con IBAN a gruppi di 4 e «Copia IBAN» (copia senza spazi, toast «IBAN copiato»);
+  pulsanti «Paga con PayPal/Satispay/Revolut»; nota «Il pagamento va direttamente a @nome. myquicktag non gestisce
+  denaro.» (myquicktag non tocca mai i soldi). Editor: voci in BUSINESS, cassetti `drawer-listino` (righe aggiunte e
+  tolte, `disegnaListinoEditor`/`leggiListinoEditor`) e `drawer-pagamenti` (avviso se l'IBAN è incompleto). Prove:
+  `test/listino-pagamenti.e2e.mjs` (24) e 5 prove in api.test.
+- **Musicisti e icone (10/12/2026, PR #97):** **non si caricano file audio (mp3)**: il brano è un **link**. L'azione rapida
+  `demo` (editor: «Ascolta un brano (musicisti)», tag: «Ascolta il mio brano», icona nota musicale) apre il link
+  scritto dall'utente (Spotify, SoundCloud, YouTube, Apple Music, Bandcamp…). Nei social riconosciuti in automatico
+  (`rilevaSocialAutomatico`) e nelle icone (`socialIcons`) aggiunti PayPal, Satispay, Revolut, YouTube Music,
+  music.apple.com, Bandcamp, Deezer, Amazon Music, Tidal. SoundCloud e Spotify c'erano già. Caricare mp3 non è previsto:
+  costerebbe spazio su Cloudinary (piano gratuito) e i diritti sui brani sono un problema; i musicisti hanno già i brani
+  sulle piattaforme.
 - **Schermata del codice in `accesso.html` (04/12/2026, PR #86):** la nota sotto il codice dice di cercare «myquicktag»
   nella posta (anche Spam e Promozioni) e che vale solo il codice dell'ultima email (caso della moglie del titolare:
   due codici chiesti, limite «troppi tentativi»).
@@ -463,7 +493,7 @@ Da leggere all'inizio di ogni nuova sessione di lavoro, insieme a `PRE-LANCIO.md
 - **Controllo automatico su GitHub (26/11/2026):** `.github/workflows/prove.yml` lancia `node test/api.test.mjs` a ogni
   pull request e a ogni push su `main`/`sviluppo-v2`. Se è rosso, **non unire**: prima correggere. Le prove nel browser
   (`*.e2e.mjs`) non sono nel controllo (servono Playwright e la libreria di Supabase): si lanciano a mano.
-- `node test/api.test.mjs` → circa 325 prove delle funzioni `api/` con un finto database e un finto Supabase Auth
+- `node test/api.test.mjs` → circa 329 prove delle funzioni `api/` con un finto database e un finto Supabase Auth
   (nessuna installazione). Rilanciarle dopo ogni modifica al server e aggiungerne per le novità.
 - `test/account.e2e.mjs` + `test/finto-supabase.mjs` → 62 prove nel browser (telefono simulato): registrazione con
   codice, attivazione, multi-tag, nome gold assegnato, tag di altri account, recupero password, revoca delle sessioni,
@@ -480,6 +510,11 @@ Da leggere all'inizio di ogni nuova sessione di lavoro, insieme a `PRE-LANCIO.md
 - `test/biografia.e2e.mjs` → 16 prove della Biografia (leggibilità, prima frase, filo nei 4 stili colorati, editor).
 - `test/video.e2e.mjs` → 7 prove del video (link YouTube/Shorts/Vimeo, riquadro verticale per gli Shorts, rotellina).
 - `test/home.e2e.mjs` → 8 prove della cima della home (pulsante visibile senza scorrere, testi, contatore `nome_digitato`).
+- `test/guida-attiva.e2e.mjs` → 10 prove di «Attiva gratis» nel cassetto e della mini guida (caso Edoardo).
+- `test/listino-pagamenti.e2e.mjs` → 24 prove di Listino e Pagamenti (tag, piano Base escluso, editor e anteprima).
+- **Attenzione:** il finto server tiene le prenotazioni in memoria e un nome prenotato resta bloccato 24 ore. Le prove
+  che prenotano nomi fissi (attivazione, account…) vanno lanciate con il finto server **appena avviato**
+  (`pkill -f finto-supabase` e riavvio), altrimenti si bloccano su «CREA LA MIA TAG» non visibile.
 - `test/feste.e2e.mjs` (10) e `test/statistiche.e2e.mjs` (3): stile festivo e visite del titolare escluse.
 - `test/xss-tag.e2e.mjs` → prova nel browser che la tag pubblica non esegua codice nascosto
   (istruzioni d'uso in testa al file; serve Playwright).
@@ -488,7 +523,22 @@ Da leggere all'inizio di ogni nuova sessione di lavoro, insieme a `PRE-LANCIO.md
 
 ## Prossimi passi (in ordine)
 
-**Stato al 09/12/2026:** online fino alla PR #96 (`main` = `sviluppo-v2`).
+**Stato al 10/12/2026:** online fino alla PR #97 (`main` = `sviluppo-v2`).
+- **PR #97** passaggio di consegne al 09/12 + «Attiva gratis» sempre a portata (caso Edoardo) + Listino prezzi e
+  Pagamenti + musicisti e icone (vedi in «Come è fatto il codice»). Migrazione applicata alla produzione il 10/12.
+- **@edoardobenzi (10/12):** attivato (Numeri 10/12: attiva_premuto 1, checkout_visita 3, tag_attivata 1) ma senza bio,
+  foto né email. Se il titolare segnala altri casi «non trovo Attiva gratis», riguardare la mini guida.
+- **Da fare dal titolare:** provare Listino e Pagamenti sulla tag @myquicktag (es. listino «Tag Premium / Tag Gold»).
+- **Concorrente «Giangi» (mtcommunication.net, visto il 10/12 da screenshot: il sito non si raggiunge dal container):**
+  biglietto da visita NFC fisico a 100 € una tantum, tanti moduli (listino, pagamenti, prenotazioni, recensioni),
+  venduto con «Richiedi informazioni» (niente prova libera). Da lì sono nati Listino e Pagamenti. Le prenotazioni da noi
+  ci sono già: azione rapida «Prenota appuntamento» + link Calendly. Il nostro vantaggio: si prova gratis in un minuto,
+  dal telefono, senza carta.
+- **Idee di marketing discusse il 10/12 (solo consigli, niente codice):** puntare a chi pubblicizza Linktree e simili,
+  scegliendo **piccole attività locali con pochi follower** e messaggi personali, pochi alla volta (non in massa); i
+  post «da imprenditrice» di Instagram che catturano l'attenzione: copiare il meccanismo (frase d'apertura forte, storia
+  vera, una sola richiesta), non il personaggio; profilo TikTok @antoniosmn segnalato come possibile utente da
+  agganciare (TikTok non si raggiunge dal container: servono screenshot).
 - **PR #92** passaggio di consegne; **PR #93** link YouTube Shorts; **PR #94** cima della home e contatore
   `nome_digitato`; **PR #95** riquadro verticale per gli Shorts; **PR #96** rotellina d'attesa del video
   (vedi «Video della tag» e «Cima della home» in «Come è fatto il codice»).
