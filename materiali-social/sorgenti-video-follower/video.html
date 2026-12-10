@@ -1,0 +1,53 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:Inter;src:url(inter-latin.woff2) format('woff2');font-weight:100 900}
+@font-face{font-family:Inter;src:url(inter-latin-ext.woff2) format('woff2');font-weight:100 900;unicode-range:U+0100-024F}
+html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#000;font-family:Inter,sans-serif}
+#sfondo{position:absolute;inset:0;background:radial-gradient(circle at 50% 46%, rgba(80,200,120,.16) 0%, rgba(80,200,120,.05) 32%, #000 62%)}
+#logo{position:absolute;left:50%;top:46%;width:980px;height:980px;margin:-490px 0 0 -490px;opacity:.16}
+.frase{position:absolute;left:90px;right:90px;top:50%;text-align:center;color:#fff;font-weight:800;letter-spacing:-1.5px;line-height:1.08;opacity:0;will-change:transform}
+.frase b{color:#50C878;font-weight:800}
+.grande{font-size:112px}.media{font-size:96px}
+#finale{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;opacity:0}
+#finale svg{width:420px;height:420px}
+#marchio{color:#fff;font-size:120px;font-weight:800;letter-spacing:-3px;margin-top:30px}
+#filo{width:90px;height:6px;border-radius:3px;background:#50C878;margin:26px 0 40px}
+#sito{color:#50C878;font-size:62px;font-weight:700}
+#invito{color:#fff;font-size:44px;font-weight:400;margin-top:26px;opacity:.9}
+</style></head><body>
+<div id="sfondo"></div>
+<svg id="logo" viewBox="0 0 800 800"><circle cx="388" cy="388" r="186" fill="none" stroke="#50C878" stroke-width="42"/><line x1="530" y1="530" x2="600" y2="600" stroke="#50C878" stroke-width="42" stroke-linecap="round"/><text x="388" y="388" text-anchor="middle" dominant-baseline="central" font-family="Inter" font-weight="500" font-size="210" fill="#fff">@</text></svg>
+<div class="frase grande" data-da="0" data-a="2.4">Hai migliaia<br>di <b>follower</b>.</div>
+<div class="frase grande" data-da="2.4" data-a="5.1">Quanti ti hanno<br>mai <b>chiamato?</b></div>
+<div class="frase media" data-da="5.1" data-a="7.4">I like non<br>pagano<br>l'<b>affitto</b>.</div>
+<div class="frase media" data-da="7.4" data-a="9.7">Chi ti cerca<br>non vuole<br><b>scorrere</b>.</div>
+<div class="frase media" data-da="9.7" data-a="11.8">Vuole trovarti.<br><b>Subito.</b></div>
+<div class="frase media" data-da="11.8" data-a="14.3">Un nome.<br>Un clic.<br><b>Sei tu.</b></div>
+<div class="frase grande" data-da="14.3" data-a="17">Esiste un solo<br><b>@tuonome</b>.</div>
+<div id="finale">
+<svg viewBox="180 180 450 450"><circle cx="388" cy="388" r="186" fill="none" stroke="#50C878" stroke-width="42"/><line x1="530" y1="530" x2="600" y2="600" stroke="#50C878" stroke-width="42" stroke-linecap="round"/><text x="388" y="388" text-anchor="middle" dominant-baseline="central" font-family="Inter" font-weight="500" font-size="210" fill="#fff">@</text></svg>
+<div id="marchio">myquicktag</div><div id="filo"></div>
+<div id="sito">myquicktag.it</div>
+<div id="invito">Prenota il tuo @nome. È gratis.</div>
+</div>
+<script>
+const DURATA=20;
+const morbido=x=>x<0?0:x>1?1:1-Math.pow(1-x,3);
+function disegna(t){
+  const logo=document.getElementById('logo');
+  const s=1+0.12*(t/DURATA); logo.style.transform=`scale(${s}) rotate(${-4+6*t/DURATA}deg)`;
+  logo.style.opacity=t<17?0.16:0.16*(1-morbido((t-17)/0.6));
+  document.querySelectorAll('.frase').forEach(f=>{
+    const da=+f.dataset.da,a=+f.dataset.a,h=f.offsetHeight;
+    let op=0,y=0,bl=0,sc=1;
+    if(t>=da&&t<a){
+      const entra=da===0?1:morbido((t-da)/0.45), esce=morbido((a-t)/0.3);
+      op=Math.min(entra,esce); y=(1-entra)*60-(1-esce)*40; bl=(1-entra)*14+(1-esce)*10; sc=0.96+0.04*entra+0.03*(t-da)/(a-da);
+    }
+    f.style.opacity=op; f.style.filter=`blur(${bl}px)`; f.style.transform=`translateY(${-h/2+y}px) scale(${sc})`;
+  });
+  const fin=document.getElementById('finale'), e=morbido((t-17)/0.7);
+  fin.style.opacity=t<17?0:e; fin.style.transform=`scale(${0.94+0.06*e})`;
+  const g=document.getElementById('sfondo'); g.style.opacity=0.85+0.15*Math.sin(t*1.6);
+}
+window.disegna=disegna;
+</script></body></html>
