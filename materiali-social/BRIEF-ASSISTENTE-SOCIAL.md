@@ -30,9 +30,15 @@ Con myquicktag basta un nome e un clic: tutto è in un unico posto, elegante e o
 - Mostrare contatti, social, foto e video.
 - Far salvare il proprio contatto in rubrica con un clic.
 - Condividere la tag con un link o un QR code.
-- Musicisti: far ascoltare i brani senza uscire dalla tag.
+- Musicisti: far ascoltare i brani senza uscire dalla tag. Non si carica un file mp3: nell'editor si aggiunge l'Azione Rapida «Ascolta il mio brano» e si incolla il link del brano (Spotify, SoundCloud, Apple Music, Deezer o YouTube). Chi apre la tag lo ascolta lì dentro, con un lettore. I link Bandcamp invece si aprono fuori.
 - Attività: pubblicare un listino prezzi e un riquadro pagamenti, con l'IBAN da copiare e i link PayPal, Satispay e Revolut. myquicktag non tocca mai il denaro.
 - Altre funzioni avanzate per chi vuole raccogliere contatti di potenziali clienti e fare promozioni.
+
+## I piani (come nell'editor)
+
+- **Base:** identità e CV in PDF, sito web e QR code, fino a **5** link social.
+- **Premium:** tutto il Base, più link illimitati, mappe, Azione Rapida (compreso «Ascolta il mio brano»), galleria fino a 6 foto, listino prezzi e pagamenti.
+- **Gold:** tutto il Premium, più Smart Video, Vetrina PDF, Scudo Reputazione, raccolta contatti, Live Status, offerte a tempo, QuickGift e VIP Vault.
 
 ## Prezzo, da comunicare in modo corretto
 
