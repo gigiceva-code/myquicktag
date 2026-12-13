@@ -34,6 +34,10 @@ function centraChiocciole(){
   document.querySelectorAll('svg.q text').forEach(t=>{t.setAttribute('x',388+300-(a+cc)/2);t.setAttribute('y',388+300-(b+dd)/2);});
 }
 const HX=540, HY=760;
+let seme=7; const rnd=()=>(seme=(seme*16807)%2147483647)/2147483647;
+const punti=[];
+while(punti.length<150){const x=40+rnd()*1000,y=120+rnd()*1650; if(Math.hypot(x-HX,y-HY)<110) continue; if(y>960&&y<1260&&rnd()<.7) continue;
+  punti.push({x,y,r:2.5+rnd()*5,da:rnd()*1.2,fase:rnd()*6.28,vx:(rnd()-.5)*10,vy:(rnd()-.5)*10,rit:rnd()*.5});}
 // frammenti sparsi: [testo, x centro, y centro, rotazione, ritardo]
 const pezzi=[['✕','numero non raggiungibile',330,250,-4,0],['✕','pagina non trovata',760,380,3,.25],['✕','profilo privato',260,560,2,.5],
   ['✕','sito in costruzione',800,640,-3,.15],['✕','link scaduto',300,860,-2,.4],['✕','mail senza risposta',770,900,4,.6]];
@@ -46,6 +50,13 @@ function disegna(t){
   const acceso=m((t-9.2)/0.6);
   const g0=c.createRadialGradient(HX,HY,0,HX,HY,900); g0.addColorStop(0,`rgba(80,200,120,${.06+.2*acceso})`); g0.addColorStop(1,'rgba(0,0,0,0)');
   c.fillStyle=g0; c.fillRect(0,0,1080,1920);
+  // pallini bianchi: ci sono da subito, si accendono di più tra i frammenti, poi vengono attirati nella Q
+  const forte=.55+.45*m((t-4.2)/0.6);
+  for(const p of punti){const attira=m((t-8.7-p.rit)/0.9);
+    const a=m((t-p.da)/0.8)*(.5+.3*Math.sin(t*2+p.fase))*forte*(1-m((t-9.5-p.rit)/0.5)); if(a<=0) continue;
+    const x0=p.x+p.vx*t, y0=p.y+p.vy*t, x=x0+(HX-x0)*attira*attira, y=y0+(HY-y0)*attira*attira;
+    c.fillStyle=attira>0?`rgba(${200-120*attira|0},${205-5*attira|0},${210-90*attira|0},${a})`:`rgba(200,205,210,${a})`;
+    c.beginPath(); c.arc(x,y,p.r*(1-.5*attira),0,7); c.fill();}
   // onde di ricerca dal punto (come un radar), fino a 4.3 s
   const onde=1-m((t-4.0)/0.5);
   if(onde>0) for(let k=0;k<3;k++){const fase=((t*0.75+k/3)%1), r=30+fase*520;
