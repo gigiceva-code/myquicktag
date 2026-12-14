@@ -1026,7 +1026,48 @@ function renderizzaCopertina(fields) {
     box.hidden = !(sottotitolo || haCta || haRubrica);
     const container = document.getElementById('profile-content');
     if (container) container.classList.toggle('con-copertina', haCta || haRubrica);
+    controllaSpazioCopertina();
+    [400, 1100, 2000].forEach(ms => setTimeout(controllaSpazioCopertina, ms));
 }
+// SPAZIO IN COPERTINA (14/12/2026): con il testo ingrandito dal telefono (es. Android con «carattere grande»,
+// che il browser interno di Threads/Instagram applica alla pagina) bottone e «Salva in rubrica» finivano sotto
+// il logo di ESPLORA TAG. Si misura: se si toccano, nome e bottoni salgono quanto serve (senza coprire la
+// barra in alto); se non basta, «Salva in rubrica» resta solo nei contatti.
+function controllaSpazioCopertina() {
+    const c = document.getElementById('profile-content');
+    const testa = c && c.querySelector('.header-monolith');
+    const esplora = document.getElementById('entrance-prompt');
+    if (!c || !testa || !esplora) return;
+    c.classList.add('misura-copertina'); // niente animazioni mentre si misura (la foto cambia misura con una transizione)
+    try { misuraSpazioCopertina(c, testa, esplora); } finally { void c.offsetHeight; c.classList.remove('misura-copertina'); }
+}
+function misuraSpazioCopertina(c, testa, esplora) {
+    c.classList.remove('copertina-stretta');
+    c.style.setProperty('--mqt-solleva', '0px');
+    if (!c.classList.contains('locked') || !c.classList.contains('con-copertina')) return;
+    const fondo = () => {
+        let b = 0;
+        ['copertina-rubrica', 'copertina-cta', 'copertina-sottotitolo', 'name-capsule-wrapper'].forEach(id => {
+            const e = document.getElementById(id);
+            if (e && !e.hidden && e.getClientRects().length) b = Math.max(b, e.getBoundingClientRect().bottom);
+        });
+        return b;
+    };
+    const cima = () => esplora.getBoundingClientRect().top - 8; // il logo "respira" di qualche pixel verso l'alto
+    // Spazio libero sopra la foto: sotto la barra in alto (CONDIVIDI a sinistra, ••• a destra). Con la foto
+    // rimpicciolita, che sta al centro tra i due bottoni, può salire di più.
+    const massimo = () => Math.max(0, Math.floor(testa.getBoundingClientRect().top - (c.getBoundingClientRect().top + (c.classList.contains('copertina-stretta') ? 50 : 64))));
+    let manca = Math.ceil(fondo() + 12 - cima());
+    if (manca <= 0) return;
+    if (manca > massimo()) {
+        // Non basta salire: foto più piccola, ESPLORA TAG più in basso, «Salva in rubrica» solo nei contatti
+        c.classList.add('copertina-stretta');
+        manca = Math.ceil(fondo() + 12 - cima());
+    }
+    if (manca > 0) c.style.setProperty('--mqt-solleva', Math.min(manca, massimo()) + 'px');
+}
+window.addEventListener('resize', () => controllaSpazioCopertina());
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => controllaSpazioCopertina());
 function salvaRubricaCopertina() {
     if (!tagAttiva()) { mostraToast('Funzionerà quando la tag sarà attiva'); return; }
     tracciaClickSezione('SALVA RUBRICA');
