@@ -935,7 +935,10 @@ body[data-qr-theme="satin_rose"] #overlaySezione { border: 1px solid rgba(200, 1
 .app-container.misura-copertina .header-monolith, .app-container.misura-copertina .header-monolith *, .app-container.misura-copertina .entrance-prompt, .app-container.misura-copertina .entrance-prompt * { transition: none !important; }
 .app-container.locked.con-copertina .header-monolith { translate: 0 calc(-1 * var(--mqt-solleva, 0px)); }
 .app-container.locked.con-copertina.copertina-stretta #copertina-rubrica { display: none !important; }
-.app-container.locked.con-copertina.copertina-stretta .orbital-container { transform: scale(0.74) !important; height: 62px !important; margin-bottom: 12px !important; transform-origin: center top; }
+/* Foto più piccola ma sempre quadrata: riquadro, foto e cornice rimpiccioliti insieme (prima la cornice era più larga della foto) */
+.app-container.locked.con-copertina.copertina-stretta .orbital-container { width: 62px; height: 62px !important; margin-bottom: 12px !important; transform: none !important; }
+.app-container.locked.con-copertina.copertina-stretta .orbital-sphere { width: 56px; height: 56px; border-radius: 15px !important; }
+.app-container.locked.con-copertina.copertina-stretta .orbital-ring { border-radius: 18px !important; }
 .app-container.locked.con-copertina.copertina-stretta .copertina-azioni { gap: 9px; margin-top: 10px; }
 .app-container.locked.con-copertina.copertina-stretta .entrance-prompt { bottom: 14px !important; gap: 6px; }
 .app-container.locked.con-copertina.copertina-stretta .entrance-prompt .mini-logo-wrapper { transform: scale(0.8); }
@@ -946,7 +949,9 @@ body[data-qr-theme="satin_rose"] #overlaySezione { border: 1px solid rgba(200, 1
    Logo e spazi più piccoli, ESPLORA TAG più in basso; sotto i 540 px "Salva in rubrica" resta solo nei contatti */
 @media (max-height: 600px) {
     .app-container.locked.con-copertina .header-monolith { transform: translateY(4.5vh); }
-    .app-container.locked.con-copertina .orbital-container { transform: scale(0.74) !important; height: 62px !important; margin-bottom: 12px !important; transform-origin: center top; }
+    .app-container.locked.con-copertina:not(.foto-media) .orbital-container { width: 62px; height: 62px !important; margin-bottom: 12px !important; transform: none !important; }
+    .app-container.locked.con-copertina:not(.foto-media) .orbital-sphere { width: 56px; height: 56px; border-radius: 15px !important; }
+    .app-container.locked.con-copertina:not(.foto-media) .orbital-ring { border-radius: 18px !important; }
     .app-container.con-copertina .copertina-azioni { gap: 9px; margin-top: 10px; }
     .app-container.con-copertina #copertina-cta { margin-top: 4px; padding: 12px 22px; }
     .app-container.con-copertina #copertina-rubrica { padding: 2px 10px; }

@@ -320,7 +320,7 @@ function centraCopertina() {
     c.style.setProperty('--centra', sposta + 'px');
     c.classList.add('centrata');
 }
-window.addEventListener('resize', () => { clearTimeout(window.__centra); window.__centra = setTimeout(centraCopertina, 150); });
+window.addEventListener('resize', () => { clearTimeout(window.__centra); window.__centra = setTimeout(controllaSpazioCopertina, 150); });
 
 function formattaBadge(testoBruto) {
     const el = document.getElementById('tag-username');
@@ -369,7 +369,7 @@ function renderizzaTagCompleta(fields) {
         container.classList.add('ready');
         container.classList.add('locked');
     }
-    centraCopertina(); setTimeout(centraCopertina, 400); // dopo che foto e testi hanno preso la loro misura
+    controllaSpazioCopertina(); setTimeout(controllaSpazioCopertina, 400); // dopo che foto e testi hanno preso la loro misura (centra o, se non ci sta, fa spazio)
     // Tocco delle feste (feste.js, 01/12/2026): solo nel periodo, nel colore dello stile. Dopo "ready": prima la cornice
     // è nascosta e misurerebbe zero
     if (window.mqtFeste && container) { try { mqtFeste.applica(container, fields.tocco_feste); } catch (e) {} }
@@ -1044,6 +1044,10 @@ function controllaSpazioCopertina() {
 function misuraSpazioCopertina(c, testa, esplora) {
     c.classList.remove('copertina-stretta');
     c.style.setProperty('--mqt-solleva', '0px');
+    // Prima la copertina centrata (schermi bassi, foto media): se ci sta, decide lei e qui non serve altro.
+    // Le due regole insieme davano una cornice della foto più larga del quadrato (14/12/2026).
+    centraCopertina();
+    if (c.classList.contains('centrata')) return;
     if (!c.classList.contains('locked') || !c.classList.contains('con-copertina')) return;
     const fondo = () => {
         let b = 0;
@@ -1061,12 +1065,12 @@ function misuraSpazioCopertina(c, testa, esplora) {
     if (manca <= 0) return;
     if (manca > massimo()) {
         // Non basta salire: foto più piccola, ESPLORA TAG più in basso, «Salva in rubrica» solo nei contatti
+        c.classList.remove('foto-media');
         c.classList.add('copertina-stretta');
         manca = Math.ceil(fondo() + 12 - cima());
     }
     if (manca > 0) c.style.setProperty('--mqt-solleva', Math.min(manca, massimo()) + 'px');
 }
-window.addEventListener('resize', () => controllaSpazioCopertina());
 if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => controllaSpazioCopertina());
 function salvaRubricaCopertina() {
     if (!tagAttiva()) { mostraToast('Funzionerà quando la tag sarà attiva'); return; }

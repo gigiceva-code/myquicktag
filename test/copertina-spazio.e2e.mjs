@@ -23,23 +23,26 @@ async function misura(w, h, zoom) {
   const p = await ctx.newPage();
   await p.goto(B + '/tag.html?u=' + nome); await p.waitForTimeout(1500);
   if (zoom !== 1) await p.evaluate(z => { const els = [...document.querySelectorAll('body *')]; const fs = els.map(e => parseFloat(getComputedStyle(e).fontSize)); els.forEach((e, i) => e.style.setProperty('font-size', (fs[i] * z) + 'px', 'important')); window.dispatchEvent(new Event('resize')); }, zoom);
-  await p.waitForTimeout(1300);
+  await p.waitForTimeout(2200);
   const r = await p.evaluate(() => {
     const vis = id => { const e = document.getElementById(id); return e && !e.hidden && e.getClientRects().length ? e.getBoundingClientRect() : null; };
     const fondo = Math.max(...['copertina-cta', 'copertina-rubrica'].map(vis).filter(Boolean).map(x => x.bottom));
     const c = document.getElementById('profile-content');
-    return { fondo, logo: document.querySelector('#entrance-prompt .mini-logo-wrapper').getBoundingClientRect().top, rubrica: !!vis('copertina-rubrica'),
+    const anello = document.querySelector('.orbital-ring').getBoundingClientRect(), quadro = document.querySelector('.orbital-sphere').getBoundingClientRect();
+    return { cornice: Math.abs((anello.width - quadro.width) - (anello.height - quadro.height)) <= 3, fondo, logo: document.querySelector('#entrance-prompt .mini-logo-wrapper').getBoundingClientRect().top, rubrica: !!vis('copertina-rubrica'),
       stretta: c.classList.contains('copertina-stretta'), solleva: c.style.getPropertyValue('--mqt-solleva') || '0px' };
   });
   await ctx.close();
   return r;
 }
-for (const [w, h] of [[390, 844], [412, 892], [384, 645]]) {
+for (const [w, h] of [[390, 844], [412, 892], [384, 645], [360, 600]]) {
   const r = await misura(w, h, 1);
+  ok(r.cornice, `${w}×${h}, testo normale: la cornice della foto segue il quadrato`);
   ok(r.fondo < r.logo && r.rubrica && !r.stretta && r.solleva === '0px', `${w}×${h}, testo normale: copertina com'era (Salva in rubrica visibile, nulla spostato)`);
 }
 for (const [w, h, z] of [[384, 645, 1.3], [384, 645, 1.4], [360, 560, 1.3], [412, 892, 1.3], [384, 700, 1.2]]) {
   const r = await misura(w, h, z);
+  ok(r.cornice, `${w}×${h}, testo al ${Math.round(z * 100)}%: la cornice della foto segue il quadrato`);
   ok(r.fondo + 14 <= r.logo, `${w}×${h}, testo al ${Math.round(z * 100)}%: tra i bottoni ed ESPLORA TAG resta spazio (il logo «respira» salendo di 5 px) (${Math.round(r.fondo)} < ${Math.round(r.logo)})`);
 }
 await browser.close();
