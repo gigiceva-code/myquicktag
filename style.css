@@ -931,6 +931,14 @@ body[data-qr-theme="satin_rose"] #overlaySezione { border: 1px solid rgba(200, 1
 #copertina-rubrica i { margin-right: 6px; }
 /* Con bottoni in copertina il nome sale un po', così nulla tocca ESPLORA TAG */
 .app-container.locked.con-copertina .header-monolith { transform: translateY(21vh); }
+/* Testo ingrandito dal telefono (tag-logic.js → controllaSpazioCopertina): sale quanto serve, senza animazione */
+.app-container.misura-copertina .header-monolith, .app-container.misura-copertina .header-monolith *, .app-container.misura-copertina .entrance-prompt, .app-container.misura-copertina .entrance-prompt * { transition: none !important; }
+.app-container.locked.con-copertina .header-monolith { translate: 0 calc(-1 * var(--mqt-solleva, 0px)); }
+.app-container.locked.con-copertina.copertina-stretta #copertina-rubrica { display: none !important; }
+.app-container.locked.con-copertina.copertina-stretta .orbital-container { transform: scale(0.74) !important; height: 62px !important; margin-bottom: 12px !important; transform-origin: center top; }
+.app-container.locked.con-copertina.copertina-stretta .copertina-azioni { gap: 9px; margin-top: 10px; }
+.app-container.locked.con-copertina.copertina-stretta .entrance-prompt { bottom: 14px !important; gap: 6px; }
+.app-container.locked.con-copertina.copertina-stretta .entrance-prompt .mini-logo-wrapper { transform: scale(0.8); }
 @media (max-height: 760px) { .app-container.locked.con-copertina .header-monolith { transform: translateY(10vh); } }
 /* Telefoni bassi con nome lungo su due righe (forma divider): ancora un po' di respiro sopra ESPLORA TAG */
 @media (max-height: 700px) { .app-container.locked.con-copertina .header-monolith { transform: translateY(5vh); } }
