@@ -1,0 +1,35 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:Inter;src:url(inter-latin.woff2) format('woff2');font-weight:100 900}
+@font-face{font-family:Inter;src:url(inter-latin-ext.woff2) format('woff2');font-weight:100 900;unicode-range:U+0100-024F}
+html,body{margin:0;width:1080px;height:1350px;overflow:hidden;background:#000;font-family:Inter,sans-serif;color:#fff}
+canvas{position:absolute;inset:0}
+#titolo{position:absolute;left:0;right:0;top:64px;text-align:center;font-size:56px;font-weight:300;letter-spacing:-1px;line-height:1.15}
+#titolo b{font-weight:500}
+.tel{position:absolute;top:235px;width:430px;height:931px;border-radius:62px;background:#0d0d0f;border:9px solid #161616;box-shadow:0 0 0 2px rgba(255,255,255,.12);overflow:hidden;box-sizing:border-box}
+#t1{left:80px}
+#t2{right:80px;box-shadow:0 0 0 2px rgba(255,255,255,.14),0 30px 120px rgba(80,200,120,.32)}
+#t2 img{width:100%;height:100%;display:block}
+/* 1: la solita lista di pulsanti */
+#t1 .dentro{position:absolute;inset:0;background:#1c1c1f;display:flex;flex-direction:column;align-items:center;padding-top:120px}
+#t1 .foto{width:96px;height:96px;border-radius:50%;background:#3a3a3f}
+#t1 .nome{margin-top:20px;font-size:24px;font-weight:600;color:#e6e6e6}
+#t1 .bio{margin-top:8px;font-size:17px;color:#8a8a90;margin-bottom:34px}
+#t1 .btn{width:330px;height:62px;border-radius:14px;background:#2c2c30;color:#d8d8dc;font-size:20px;font-weight:500;display:flex;align-items:center;justify-content:center;margin-bottom:16px}
+.num{position:absolute;top:1196px;width:96px;height:96px;margin-left:-48px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:54px;font-weight:600}
+#n1{left:295px;border:2px solid rgba(255,255,255,.35);color:rgba(255,255,255,.85)}
+#n2{left:785px;background:#50C878;color:#000}
+</style></head><body>
+<canvas id="c" width="1080" height="1350"></canvas>
+<div id="titolo">Due link in bio.<br><b>Quale apriresti?</b></div>
+<div class="tel" id="t1"><div class="dentro"><div class="foto"></div><div class="nome">@tuonome</div><div class="bio">I miei link</div>
+<div class="btn">Instagram</div><div class="btn">TikTok</div><div class="btn">Sito web</div><div class="btn">WhatsApp</div><div class="btn">Shop</div></div></div>
+<div class="tel" id="t2"><img src="tag.png"></div>
+<div class="num" id="n1">1</div><div class="num" id="n2">2</div>
+<script>
+const c=document.getElementById('c').getContext('2d');
+const g=c.createRadialGradient(785,700,0,785,700,700); g.addColorStop(0,'rgba(80,200,120,.20)'); g.addColorStop(1,'rgba(0,0,0,0)'); c.fillStyle=g; c.fillRect(0,0,1080,1350);
+let s=11; const r=()=>(s=(s*16807)%2147483647)/2147483647;
+for(let i=0;i<120;i++){const x=10+r()*1060,y=10+r()*1330,rad=2+r()*4;
+  if(y>220&&y<1180&&((x>70&&x<520)||(x>560&&x<1010))) continue; if(y<200&&x>150&&x<930) continue;
+  c.fillStyle=`rgba(200,205,210,${.3+r()*.4})`; c.beginPath(); c.arc(x,y,rad,0,7); c.fill();}
+</script></body></html>

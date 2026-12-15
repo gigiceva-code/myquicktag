@@ -1,0 +1,90 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:Inter;src:url(inter-latin.woff2) format('woff2');font-weight:100 900}
+@font-face{font-family:Inter;src:url(inter-latin-ext.woff2) format('woff2');font-weight:100 900;unicode-range:U+0100-024F}
+html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#000;font-family:Inter,sans-serif;color:#fff}
+canvas{position:absolute;inset:0}
+.frase{position:absolute;left:70px;right:70px;top:1010px;text-align:center;font-weight:300;font-size:64px;letter-spacing:-1px;line-height:1.18;opacity:0}
+.frase b{font-weight:500;color:#50C878}
+.frase .s{font-weight:600;color:#fff}
+#f1{font-size:100px;font-weight:500;letter-spacing:-2.5px}
+#f2{font-size:84px;font-weight:500;letter-spacing:-2px}
+#f4,#f5{top:1385px;font-size:56px}
+#logo{position:absolute;left:0;right:0;top:195px;text-align:center;opacity:0}
+#logo svg{width:150px;height:150px;display:block;margin:0 auto}
+#logo .nome{font-size:58px;font-weight:700;letter-spacing:-1.5px;margin-top:14px}
+#logo .tratto{width:64px;height:5px;border-radius:3px;background:#50C878;margin:18px auto 0}
+.pill{position:absolute;left:290px;width:500px;height:92px;border-radius:46px;border:1.5px solid rgba(255,255,255,.2);background:rgba(255,255,255,.05);color:rgba(255,255,255,.62);font-size:36px;font-weight:400;display:flex;align-items:center;justify-content:center;opacity:0}
+#q{position:absolute;width:300px;height:300px;left:401.3px;top:621.3px;opacity:0}
+#tel{position:absolute;left:270px;top:160px;width:540px;height:1169px;border-radius:76px;background:#0d0d0f;border:11px solid #161616;box-shadow:0 0 0 2px rgba(255,255,255,.14),0 40px 120px rgba(80,200,120,.22);overflow:hidden;opacity:0;box-sizing:border-box}
+#tel img{width:100%;height:100%;display:block;transform-origin:50% 40%}
+#chiusa{position:absolute;left:0;right:0;top:1010px;text-align:center;opacity:0}
+#crea{font-size:76px;font-weight:600;letter-spacing:-1.5px}
+#bio{margin-top:30px;font-size:58px;font-weight:500;color:#50C878}
+#sito{margin-top:30px;font-size:38px;font-weight:300;color:rgba(255,255,255,.65);letter-spacing:1px}
+#parte{margin-top:16px;font-size:30px;font-weight:300;color:rgba(255,255,255,.4);letter-spacing:3px;text-transform:uppercase}
+</style></head><body>
+<canvas id="c" width="1080" height="1920"></canvas>
+<div id="logo"><svg class="q" viewBox="180 180 450 450"><circle cx="388" cy="388" r="186" fill="none" stroke="#50C878" stroke-width="40"/><line x1="530" y1="530" x2="600" y2="600" stroke="#50C878" stroke-width="40" stroke-linecap="round"/><text x="388" y="388" text-anchor="middle" font-family="Inter" font-weight="500" font-size="210" fill="#fff">@</text></svg><div class="nome">myquicktag</div><div class="tratto"></div></div>
+<div id="pills"></div>
+<div class="frase" id="f1">Il tuo link<br>in bio…</div>
+<div class="frase" id="f2">…è solo<br>una lista?</div>
+<div class="frase" id="f3">Chi ti apre deve capire<br>chi sei. <span class="s">Subito.</span></div>
+<div class="frase" id="f4"><span class="s">myquicktag.</span><br>Il nuovo <b>link in bio</b>.</div>
+<div class="frase" id="f5">Il tuo <b>@nome</b>. Contatti, video,<br>musica. Tutto in un clic.</div>
+<svg id="q" class="q" viewBox="180 180 450 450"><circle cx="388" cy="388" r="186" fill="none" stroke="#50C878" stroke-width="40"/><line x1="530" y1="530" x2="600" y2="600" stroke="#50C878" stroke-width="40" stroke-linecap="round"/><text x="388" y="388" text-anchor="middle" font-family="Inter" font-weight="500" font-size="210" fill="#fff">@</text></svg>
+<div id="tel"><img src="tag.png"></div>
+<div id="chiusa"><div id="crea">Crea il tuo. È gratis.</div><div id="bio">→ link in bio</div><div id="sito">myquicktag.it</div><div id="parte">parte 3 di 3</div></div>
+<script>
+function centraChiocciole(){
+  const c=document.createElement('canvas'); c.width=600; c.height=600; const x=c.getContext('2d');
+  x.font='500 210px Inter'; x.fillStyle='#fff'; x.textAlign='center'; x.fillText('@',300,300);
+  const d=x.getImageData(0,0,600,600).data; let a=600,b=600,cc=0,dd=0;
+  for(let yy=0;yy<600;yy++)for(let xx=0;xx<600;xx++)if(d[(yy*600+xx)*4+3]>60){a=Math.min(a,xx);cc=Math.max(cc,xx);b=Math.min(b,yy);dd=Math.max(dd,yy);}
+  document.querySelectorAll('svg.q text').forEach(t=>{t.setAttribute('x',388+300-(a+cc)/2);t.setAttribute('y',388+300-(b+dd)/2);});
+}
+const HX=540, HY=760;
+let seme=7; const rnd=()=>(seme=(seme*16807)%2147483647)/2147483647;
+const punti=[];
+while(punti.length<150){const x=40+rnd()*1000,y=120+rnd()*1650; if(Math.hypot(x-HX,y-HY)<110) continue; if(y>960&&y<1260&&rnd()<.7) continue;
+  punti.push({x,y,r:2.5+rnd()*5,da:rnd()*1.2,fase:rnd()*6.28,vx:(rnd()-.5)*10,vy:(rnd()-.5)*10,rit:rnd()*.5});}
+// la solita lista: pulsanti grigi tutti uguali
+const voci=['Instagram','TikTok','Sito web','WhatsApp','Shop'], pills=[];
+voci.forEach((v,i)=>{const e=document.createElement('div'); e.className='pill'; e.textContent=v; e.style.top=(330+i*120)+'px'; document.getElementById('pills').appendChild(e); pills.push(e);});
+const m=x=>x<=0?0:x>=1?1:x*x*(3-2*x);
+const fin=(t,a,b,d=.35)=>m((t-a)/d)*(1-m((t-b)/d));
+function disegna(t){
+  const c=document.getElementById('c').getContext('2d'); c.clearRect(0,0,1080,1920);
+  const acceso=m((t-6.8)/0.6)*(1-m((t-15.0)/0.6))+m((t-15.4)/0.6);
+  const g0=c.createRadialGradient(HX,HY,0,HX,HY,900); g0.addColorStop(0,`rgba(80,200,120,${.06+.18*Math.min(1,acceso)})`); g0.addColorStop(1,'rgba(0,0,0,0)');
+  c.fillStyle=g0; c.fillRect(0,0,1080,1920);
+  // pallini bianchi: da subito; attirati nella Q verso 6.4 s
+  for(const p of punti){const attira=m((t-6.2-p.rit)/0.9);
+    const a=m((t-p.da)/0.8)*(.5+.3*Math.sin(t*2+p.fase))*(1-m((t-7.0-p.rit)/0.5)); if(a<=0) continue;
+    const x0=p.x+p.vx*t, y0=p.y+p.vy*t, x=x0+(HX-x0)*attira*attira, y=y0+(HY-y0)*attira*attira;
+    c.fillStyle=`rgba(${200-120*attira|0},${205-5*attira|0},${210-90*attira|0},${a})`;
+    c.beginPath(); c.arc(x,y,p.r*(1-.5*attira),0,7); c.fill();}
+  // radar dal punto (solo all'inizio, sotto il logo)
+  const onde=1-m((t-1.9)/0.4);
+  if(onde>0) for(let k=0;k<3;k++){const fase=((t*0.75+k/3)%1), r=30+fase*290;
+    c.strokeStyle=`rgba(80,200,120,${(1-fase)*.45*onde})`; c.lineWidth=3; c.beginPath(); c.arc(HX,HY,r,0,7); c.stroke();}
+  const vpunto=(1-m((t-1.9)/0.4))+m((t-6.4)/0.4)*(1-m((t-7.2)/0.4));
+  if(vpunto>0){const g=c.createRadialGradient(HX,HY,0,HX,HY,190); g.addColorStop(0,`rgba(80,200,120,${.5*vpunto})`); g.addColorStop(1,'rgba(80,200,120,0)');
+    c.fillStyle=g; c.beginPath(); c.arc(HX,HY,190,0,7); c.fill(); c.fillStyle=`rgba(220,255,230,${vpunto})`; c.beginPath(); c.arc(HX,HY,19,0,7); c.fill();}
+  // logo in alto: visibile dal primo fotogramma, sfuma a 2 s
+  const lg=document.getElementById('logo'); lg.style.opacity=1-m((t-1.9)/0.5); lg.style.transform=`translateY(${-m((t-1.9)/0.5)*20}px)`;
+  // pulsanti: cadono in fila 2.1-3.1, poi si sfocano e precipitano 4.4-5.6
+  pills.forEach((e,i)=>{const entra=m((t-2.05-i*0.16)/0.4), cade=m((t-4.5-i*0.08)/1.0);
+    e.style.opacity=entra*(1-cade); e.style.transform=`translateY(${(1-entra)*-60+cade*cade*300}px) rotate(${cade*(i%2?6:-6)}deg)`; e.style.filter=`blur(${cade*5}px)`;});
+  const fr=[['f1',-1,2.0],['f2',2.3,4.3],['f3',4.6,6.5],['f4',8.4,11.2],['f5',11.6,14.7]];
+  for(const [id,a,b] of fr){const e=document.getElementById(id), o=fin(t,a,b); e.style.opacity=o; e.style.transform=`translateY(${(1-m((t-a)/0.5))*16}px)`; e.style.filter=`blur(${(1-o)*6}px)`;}
+  // Q: nasce dai pallini, poi lascia il posto al telefono
+  const q=document.getElementById('q'), mq=m((t-6.9)/0.5)*(1-m((t-7.9)/0.4))+m((t-15.3)/0.5);
+  q.style.opacity=mq; q.style.transform=`translateY(${t>15?-110:0}px) scale(${t>15?0.8:0.35+0.65*m((t-6.9)/0.5)})`;
+  const tel=document.getElementById('tel'), mt=m((t-7.8)/0.7)*(1-m((t-15.0)/0.4));
+  tel.style.opacity=mt; tel.style.transform=`translateY(${(1-m((t-7.8)/0.7))*90}px) scale(${0.94+0.06*m((t-7.8)/0.7)})`;
+  tel.querySelector('img').style.transform=`scale(${1+0.03*m((t-8.6)/6.0)})`; // avvicinamento lento
+  const ch=document.getElementById('chiusa'), mc=m((t-15.5)/0.5);
+  ch.style.opacity=mc; ch.style.transform=`translateY(${(1-mc)*16}px)`;
+}
+window.prepara=centraChiocciole; window.disegna=disegna;
+</script></body></html>
