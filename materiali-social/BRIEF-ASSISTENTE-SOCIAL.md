@@ -54,6 +54,7 @@ Con myquicktag basta un nome e un clic: tutto è in un unico posto, elegante e o
 - Tono: lusso, eleganza, sicurezza. Mai «fatto in casa», mai tecnologico freddo, mai da agenzia pubblicitaria.
 - Frasi brevi e dirette. Parlo alle persone dando del tu.
 - Si scrive «clic», non «tocco».
+- Le sezioni che si aprono con «Esplora tag» (Identity, Business, Vetrina, Network, Per te) si chiamano **ambienti**, mai «stanze».
 
 ## Cose da non fare mai
 
