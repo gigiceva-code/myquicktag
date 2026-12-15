@@ -1,0 +1,32 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:Inter;src:url(inter-latin.woff2) format('woff2');font-weight:100 900}
+@font-face{font-family:Inter;src:url(inter-latin-ext.woff2) format('woff2');font-weight:100 900;unicode-range:U+0100-024F}
+html,body{margin:0;width:1080px;height:1350px;overflow:hidden;background:#000;font-family:Inter,sans-serif;color:#fff}
+canvas{position:absolute;inset:0}
+#tel{position:absolute;left:50%;width:470px;height:1017px;margin-left:-235px;border-radius:68px;background:#0d0d0f;border:10px solid #161616;box-shadow:0 0 0 2px rgba(255,255,255,.14),0 40px 140px rgba(80,200,120,.30);overflow:hidden;box-sizing:border-box}
+#tel img{width:100%;height:100%;display:block}
+#titolo{position:absolute;left:0;right:0;top:70px;text-align:center;font-size:62px;font-weight:300;letter-spacing:-1.2px;line-height:1.15}
+#titolo b{font-weight:500;color:#50C878}
+#firma{position:absolute;left:0;right:0;bottom:44px;text-align:center;font-size:30px;font-weight:500;letter-spacing:.5px;color:rgba(255,255,255,.75)}
+#firma i{display:block;width:44px;height:4px;border-radius:2px;background:#50C878;margin:12px auto 0}
+</style></head><body>
+<canvas id="c" width="1080" height="1350"></canvas>
+<div id="titolo"></div>
+<div id="tel"><img src="tag.png"></div>
+<div id="firma">myquicktag<i></i></div>
+<script>
+const conTitolo = location.hash === '#titolo';
+const tel = document.getElementById('tel');
+tel.style.top = conTitolo ? '230px' : '140px';
+if (conTitolo) document.getElementById('titolo').innerHTML = 'Il tuo link in bio,<br>con il tuo <b>@nome</b>.';
+else document.getElementById('firma').style.display = 'block';
+if (conTitolo) document.getElementById('firma').style.display = 'none';
+const c = document.getElementById('c').getContext('2d');
+const cy = conTitolo ? 740 : 650;
+const g = c.createRadialGradient(540, cy, 0, 540, cy, 780); g.addColorStop(0, 'rgba(80,200,120,.24)'); g.addColorStop(1, 'rgba(0,0,0,0)');
+c.fillStyle = g; c.fillRect(0, 0, 1080, 1350);
+let s = 11; const r = () => (s = (s * 16807) % 2147483647) / 2147483647;
+for (let i = 0; i < 140; i++) { const x = 20 + r() * 1040, y = 20 + r() * 1310, rad = 2 + r() * 4.5;
+  if (x > 280 && x < 800 && y > 120 && y < 1260) continue; // niente pallini sopra il telefono
+  c.fillStyle = `rgba(200,205,210,${.35 + r() * .45})`; c.beginPath(); c.arc(x, y, rad, 0, 7); c.fill(); }
+</script></body></html>
