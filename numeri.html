@@ -41,6 +41,8 @@
         <div class="card"><h2 class="card-title"><i class="fas fa-users"></i> Oggi in totale</h2><div class="griglia" id="totali"></div></div>
         <div class="card"><h2 class="card-title"><i class="fas fa-filter"></i> Il percorso nel periodo</h2><div class="imbuto" id="imbuto"></div>
             <p class="note" style="margin-top: 10px;">Tra parentesi: quanti passano al passo dopo, rispetto al passo prima.</p></div>
+        <div class="card"><h2 class="card-title"><i class="fas fa-route"></i> Da dove arrivano</h2><div class="imbuto" id="fonti"></div>
+            <p class="note" style="margin-top: 10px;">Solo le visite arrivate dai link con <b>?da=</b> (per esempio myquicktag.it/?da=ig). Le altre non dicono da dove vengono.</p></div>
         <div class="card"><h2 class="card-title"><i class="fas fa-calendar-day"></i> Giorno per giorno</h2><div class="tabella" id="giorni"></div></div>
     </div>
     <div class="card" id="errore" style="display: none;"><p class="note" style="margin: 0;" id="errore-testo"></p></div>
@@ -55,6 +57,7 @@
         ['console_aperta', 'Aperture Identity Console'], ['tag_visita', 'Visite alle tag'], ['tag_condivisa', 'Condivisioni'],
         ['contatto_lasciato', 'Contatti lasciati'], ['quickgift_link', 'Link QuickGift creati'], ['quickgift_richiesto', 'Regali QuickGift richiesti'], ['quickgift_usato', 'QuickGift confermati in cassa']
     ];
+    const FONTI = [['ig', 'Instagram'], ['threads', 'Threads'], ['tiktok', 'TikTok'], ['fb', 'Facebook'], ['linkedin', 'LinkedIn'], ['wa', 'WhatsApp'], ['email', 'Email']];
     const esc = t => String(t ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
     let giorni = 30;
 
@@ -76,6 +79,10 @@
             prima = v || null;
             return `<div class="riga"><span>${esc(nome)}</span><b>${v}${perc}</b></div>`;
         }).join('') + ALTRI.map(([k, nome]) => `<div class="riga"><span>${esc(nome)}</span><b>${somma(k)}</b></div>`).join('');
+        const righeFonti = FONTI.map(([k, nome]) => [nome, somma('da_' + k + '_home'), somma('da_' + k + '_tag')]).filter(r => r[1] || r[2]);
+        document.getElementById('fonti').innerHTML = righeFonti.length
+            ? righeFonti.map(([nome, h, t]) => `<div class="riga"><span>${esc(nome)}</span><b>${h + t} <small>(home ${h} · tag ${t})</small></b></div>`).join('')
+            : '<p class="note" style="margin: 0;">Ancora nessuna visita dai link con ?da= in questo periodo.</p>';
         const colonne = [...PASSI, ...ALTRI];
         const date = Object.keys(m).sort().reverse();
         document.getElementById('giorni').innerHTML = date.length

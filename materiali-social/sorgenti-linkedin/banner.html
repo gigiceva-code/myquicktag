@@ -1,0 +1,32 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:Inter;src:url(inter-latin.woff2) format('woff2');font-weight:100 900}
+@font-face{font-family:Inter;src:url(inter-latin-ext.woff2) format('woff2');font-weight:100 900;unicode-range:U+0100-024F}
+html,body{margin:0;overflow:hidden;background:#000;font-family:Inter,sans-serif;color:#fff}
+canvas{position:absolute;inset:0}
+#blocco{position:absolute;display:flex;align-items:center;gap:44px}
+.q{width:170px;height:170px;filter:drop-shadow(0 0 28px rgba(80,200,120,.45))}
+.nome{font-size:66px;font-weight:700;letter-spacing:-1.6px;line-height:1}
+.tratto{width:74px;height:6px;border-radius:3px;background:#50C878;margin:16px 0 20px}
+.frase{font-size:38px;font-weight:300;letter-spacing:-.6px;line-height:1.2}
+.frase b{font-weight:500;color:#50C878}
+.sito{font-size:24px;font-weight:500;color:rgba(255,255,255,.6);margin-top:14px;letter-spacing:.5px}
+</style></head><body>
+<canvas id="c"></canvas>
+<div id="blocco"><svg class="q" viewBox="180 180 450 450"><circle cx="388" cy="388" r="186" fill="none" stroke="#50C878" stroke-width="40"/><line x1="530" y1="530" x2="600" y2="600" stroke="#50C878" stroke-width="40" stroke-linecap="round"/><text x="388" y="388" text-anchor="middle" font-family="Inter" font-weight="500" font-size="210" fill="#fff">@</text></svg>
+<div><div class="nome">myquicktag</div><div class="tratto"></div><div class="frase">Il tuo link in bio, con il tuo <b>@nome</b>.</div><div class="sito">myquicktag.it · crea la tua tag, è gratis</div></div></div>
+<script>
+const [W,H,L,T,S]=location.hash.slice(1).split(',').map(Number); // larghezza, altezza, sinistra, alto, scala
+document.body.style.width=W+'px';document.body.style.height=H+'px';
+const b=document.getElementById('blocco');b.style.left=L+'px';b.style.top=T+'px';b.style.transform=`scale(${S})`;b.style.transformOrigin='0 0';
+const cv=document.getElementById('c');cv.width=W;cv.height=H;const c=cv.getContext('2d');
+const gx=L+85*S,gy=T+85*S;
+const g=c.createRadialGradient(gx,gy,0,gx,gy,W*.55);g.addColorStop(0,'rgba(80,200,120,.26)');g.addColorStop(1,'rgba(0,0,0,0)');c.fillStyle=g;c.fillRect(0,0,W,H);
+let s=7;const r=()=>(s=(s*16807)%2147483647)/2147483647;
+const bw=b.getBoundingClientRect();
+for(let k=0;k<Math.round(W*H/2600);k++){const x=r()*W,y=r()*H,rad=1.5+r()*3.2;
+ if(x>bw.left-30&&x<bw.right+30&&y>bw.top-25&&y<bw.bottom+25)continue;
+ c.fillStyle=`rgba(200,205,210,${.25+r()*.45})`;c.beginPath();c.arc(x,y,rad,0,7);c.fill();}
+(function(){const k=document.createElement('canvas');k.width=600;k.height=600;const x=k.getContext('2d');x.font='500 210px Inter';x.textAlign='center';x.fillText('@',300,300);
+const d=x.getImageData(0,0,600,600).data;let a=600,bb=600,cc=0,dd=0;for(let yy=0;yy<600;yy++)for(let xx=0;xx<600;xx++)if(d[(yy*600+xx)*4+3]>60){a=Math.min(a,xx);cc=Math.max(cc,xx);bb=Math.min(bb,yy);dd=Math.max(dd,yy);}
+document.querySelectorAll('svg.q text').forEach(t=>{t.setAttribute('x',388+300-(a+cc)/2);t.setAttribute('y',388+300-(bb+dd)/2);});})();
+</script></body></html>

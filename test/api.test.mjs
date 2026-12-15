@@ -908,6 +908,14 @@ delete process.env.RINNOVO_GRATUITO;
     'contatori: home, nome provato, nome prenotato, Identity Console e condivisione contati');
   const d0=conta('nome_digitato'); await call('track-view.js',{method:'POST',query:{evento:'digitato'},ip:'9.9.9.4'});
   ok(conta('nome_digitato')===d0+1,'contatori: «nome iniziato a scrivere» nella home contato (audit home 07/12/2026)');
+  // PROVENIENZA (15/12/2026): ?da= dei link dei social, solo valori dell'elenco chiuso
+  const ig0=conta('da_ig_home'), th0=conta('da_threads_tag'), tot0=contatori.size;
+  await call('track-view.js',{method:'POST',query:{evento:'home',da:'IG'},ip:'9.9.9.5'});
+  await call('track-view.js',{method:'POST',query:{evento:'home',da:'mario_rossi'},ip:'9.9.9.6'});
+  rows.push({id:'ct0',username_system:'fontetag',stato:'attivo',data_scadenza:'2099-01-01',created_at:new Date().toISOString(),views:0});
+  await call('track-view.js',{method:'POST',query:{u:'fontetag',da:'threads'},ip:'9.9.9.7'});
+  ok(conta('da_ig_home')===ig0+1 && conta('da_threads_tag')===th0+1 && ![...contatori.keys()].some(k=>k.includes('mario')),
+    'provenienza: ?da=ig sulla home e ?da=threads su una tag contati; valori fuori elenco ignorati');
   const { contaEvento } = await import(R.replace('/api/','/lib/')+'contatori.js');
   const n=contatori.size; await contaEvento('email_di_mario@x.it'); await contaEvento('evento_inventato');
   ok(contatori.size===n,'contatori: solo eventi dell\'elenco chiuso, nessun dato personale come nome di evento');
@@ -921,7 +929,8 @@ delete process.env.RINNOVO_GRATUITO;
   await call('track-view.js',{method:'POST',query:{u:'visitecitta'},ip:'9.9.9.62',headers:{'user-agent':'Mozilla/5.0 (Linux; Android 14) Mobile','x-vercel-ip-city':'Council%20Bluffs','x-vercel-ip-country':'US'}});
   await call('track-view.js',{method:'POST',query:{u:'visitecitta'},ip:'9.9.9.63',headers:{'user-agent':'Googlebot/2.1'}});
   ok(riga('visitecitta').views===1 && Object.keys(JSON.parse(riga('visitecitta').analytics_data).geo).includes('Council Bluffs, US'),'statistiche: città in chiaro (niente %20) e i robot non contano come visite');
-  ok(conta('home_visita')<=prima.home_visita+21,'contatori: le visite della home a raffica dallo stesso indirizzo non gonfiano i numeri');
+  // +1 visita iniziale, +2 delle prove sulla provenienza, +20 al massimo dallo stesso indirizzo
+  ok(conta('home_visita')<=prima.home_visita+23,'contatori: le visite della home a raffica dallo stesso indirizzo non gonfiano i numeri');
   let r=await call('account.js',{method:'POST',headers:conSessione(jwtAnna),body:{azione:'numeri'}});
   ok(r.code===403,'Numeri: riservati all\'account ufficiale (gli altri account non li vedono)');
   process.env.NUMERI_EMAIL=anna.email;
