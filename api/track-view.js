@@ -1,5 +1,5 @@
 import { trovaTag, aggiornaTag } from '../lib/db.js';
-import { contaEvento } from '../lib/contatori.js';
+import { contaEvento, eventoFonte } from '../lib/contatori.js';
 import { nomeTag } from '../lib/nome-canonico.js';
 import { entroILimiti } from '../lib/limiti.js';
 import { richiestaDelTitolare } from '../lib/sessione.js';
@@ -16,7 +16,11 @@ export default async function handler(req, res) {
 
   // Contatore anonimo della home (lib/contatori.js): solo +1 al giorno, niente dati; limite contro le raffiche
   if (req.query.evento === 'home') {
-    if (await entroILimiti(req, 'home', [{ nome: 'home', per: 'ip', max: 20, finestra: 3600 }])) await contaEvento('home_visita');
+    if (await entroILimiti(req, 'home', [{ nome: 'home', per: 'ip', max: 20, finestra: 3600 }])) {
+      await contaEvento('home_visita');
+      const fonte = eventoFonte(req.query.da, 'home'); // ?da= del link del social (lib/contatori.js → FONTI)
+      if (fonte) await contaEvento(fonte);
+    }
     return res.status(200).json({ success: true });
   }
   // Passaggi intermedi (23/11/2026; "digitato" 07/12/2026: nella home qualcuno inizia a scrivere un nome): tasto "Attiva gratis" nell'editor e pagina di checkout
@@ -130,6 +134,8 @@ export default async function handler(req, res) {
         analytics_data: JSON.stringify(analyticsData) // Impacchettiamo tutto in una sola cella
     });
     await contaEvento('tag_visita');
+    const fonte = eventoFonte(req.query.da, 'tag'); // ?da= del link del social (lib/contatori.js → FONTI)
+    if (fonte) await contaEvento(fonte);
     return res.status(200).json({ success: true });
 
   } catch (e) {

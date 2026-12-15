@@ -241,7 +241,7 @@ const response = await fetch(`/api/get-profile?u=${username}&_cb=${cacheBuster}$
                         // (memoria del telefono, anche dopo "Esci"), né sul server (sessione del proprietario)
                         if (!isOwner && !(window.mqtSessione && mqtSessione.eMiaTag && mqtSessione.eMiaTag(username))) {
                 // Spara il ping al server in background senza usare await (Zero lag per l'utente)
-                fetch(`/api/track-view?u=${usernameCorrente}`, { method: 'POST' })
+                fetch(`/api/track-view?u=${usernameCorrente}` + daLink(), { method: 'POST' })
                     .catch(e => console.error("Tracking invisibile fallito:", e));
             }
 
@@ -2743,3 +2743,9 @@ function tracciaClickSezione(nomeSezione) {
     }
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', collega); else collega();
 })();
+
+// PROVENIENZA (15/12/2026): ?da=ig, ?da=threads… del link nella bio di un social. Passa al contatore anonimo
+// (api/track-view.js → lib/contatori.js FONTI), che accetta solo valori dell'elenco.
+function daLink() {
+    try { const d = new URLSearchParams(location.search).get('da'); return d && /^[a-z]{1,10}$/i.test(d) ? '&da=' + encodeURIComponent(d.toLowerCase()) : ''; } catch (e) { return ''; }
+}

@@ -1117,7 +1117,11 @@ if (document.readyState === 'loading') {
 </script>
 <script>
     // Contatore anonimo della home (api/track-view.js → evento=home): solo +1 al giorno, nessun dato personale
-    try { fetch('/api/track-view?evento=home', { method: 'POST', keepalive: true }).catch(function () {}); } catch (e) {}
+    // ?da=ig, ?da=threads… del link nella bio di un social (15/12/2026): conta solo da quale social si arriva
+    try {
+        var da = ''; try { da = (new URLSearchParams(location.search).get('da') || '').toLowerCase(); } catch (e) {}
+        fetch('/api/track-view?evento=home' + (/^[a-z]{1,10}$/.test(da) ? '&da=' + da : ''), { method: 'POST', keepalive: true }).catch(function () {});
+    } catch (e) {}
 </script>
 </body>
 </html>
