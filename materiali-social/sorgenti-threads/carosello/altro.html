@@ -1,0 +1,38 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link rel="stylesheet" href="/tmp/claude-0/e2e/node_modules/@fortawesome/fontawesome-free/css/all.min.css"><style>
+@font-face{font-family:Inter;src:url(inter-latin.woff2) format('woff2');font-weight:100 900}
+@font-face{font-family:Inter;src:url(inter-latin-ext.woff2) format('woff2');font-weight:100 900;unicode-range:U+0100-024F}
+html,body{margin:0;width:1080px;height:1350px;overflow:hidden;background:#000;font-family:Inter,sans-serif;color:#fff}
+canvas{position:absolute;inset:0}
+#titolo{position:absolute;left:0;right:0;top:62px;text-align:center;font-size:58px;font-weight:300;letter-spacing:-1.2px;line-height:1.15}
+#titolo b{font-weight:500;color:#50C878}
+#griglia{position:absolute;left:70px;right:70px;top:270px;display:grid;grid-template-columns:1fr 1fr;gap:26px}
+.c{height:272px;box-sizing:border-box;padding:34px 32px;border-radius:30px;background:#101211;border:1px solid rgba(255,255,255,.10);box-shadow:inset 0 1px 0 rgba(255,255,255,.05)}
+.c i{font-size:40px;color:#50C878;display:block;margin-bottom:22px}
+.c h3{margin:0 0 10px;font-size:36px;font-weight:600;letter-spacing:-.5px}
+.c p{margin:0;font-size:25px;line-height:1.35;color:rgba(255,255,255,.68);font-weight:400}
+#altro{position:absolute;left:0;right:0;top:1162px;text-align:center;font-size:42px;font-weight:500;color:#50C878;letter-spacing:-.5px}
+#nota{position:absolute;left:0;right:0;top:1226px;text-align:center;font-size:21px;color:rgba(255,255,255,.45)}
+#num{position:absolute;right:46px;bottom:36px;font-size:26px;font-weight:500;color:rgba(255,255,255,.5);letter-spacing:1px}
+#firma{position:absolute;left:46px;bottom:36px;font-size:26px;font-weight:500;color:rgba(255,255,255,.75)}
+#firma i{display:inline-block;width:30px;height:4px;border-radius:2px;background:#50C878;margin-left:12px;vertical-align:middle}
+</style></head><body>
+<canvas id="c" width="1080" height="1350"></canvas>
+<div id="titolo">E non è finito.<br>Le funzioni <b>che fanno la differenza</b>:</div>
+<div id="griglia">
+ <div class="c"><i class="fas fa-gift"></i><h3>QuickGift</h3><p>Chi ti conosce porta un amico. Tu premi entrambi.</p></div>
+ <div class="c"><i class="fas fa-lock"></i><h3>VIP Vault</h3><p>Link privati che si aprono solo con il tuo PIN.</p></div>
+ <div class="c"><i class="fas fa-chart-line"></i><h3>Statistiche</h3><p>Quante visite e cosa aprono.</p></div>
+ <div class="c"><i class="fas fa-bookmark"></i><h3>Pocket</h3><p>Chi ti salva ti ritrova con un clic.</p></div>
+ <div class="c"><i class="fas fa-music"></i><h3>Il tuo brano</h3><p>Musica e video si aprono dentro la tag.</p></div>
+ <div class="c"><i class="fas fa-credit-card"></i><h3>Pagamenti</h3><p>Listino, IBAN da copiare, PayPal e Satispay.</p></div>
+</div>
+<div id="altro">…e molto altro ancora.</div><div id="nota">Alcune funzioni sono incluse nei piani superiori.</div>
+<div id="firma">myquicktag.it · crea la tua, è gratis<i></i></div><div id="num">6/6</div>
+<script>
+const c=document.getElementById('c').getContext('2d');
+const g=c.createRadialGradient(540,760,0,540,760,800);g.addColorStop(0,'rgba(80,200,120,.22)');g.addColorStop(1,'rgba(0,0,0,0)');c.fillStyle=g;c.fillRect(0,0,1080,1350);
+let s=53;const r=()=>(s=(s*16807)%2147483647)/2147483647;
+for(let k=0;k<160;k++){const x=20+r()*1040,y=20+r()*1310,rad=2+r()*4.5;if(y>1150)continue;if(y<250&&x>100&&x<980)continue;
+c.fillStyle=`rgba(200,205,210,${.3+r()*.4})`;c.beginPath();c.arc(x,y,rad,0,7);c.fill();}
+</script></body></html>
