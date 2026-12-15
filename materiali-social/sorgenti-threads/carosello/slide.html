@@ -24,8 +24,8 @@ const S=[
 const i=+location.hash.slice(1)||0;
 document.getElementById('img').src=S[i][0]+'.png';
 document.getElementById('titolo').innerHTML=S[i][1];
-document.getElementById('num').textContent=(i+1)+'/'+S.length;
-if(i===S.length-1) document.getElementById('firma').innerHTML='myquicktag.it · crea la tua, è gratis<i></i>';
+document.getElementById('num').textContent=(i+1)+'/6';
+
 const c=document.getElementById('c').getContext('2d');
 const g=c.createRadialGradient(540,770,0,540,770,780);g.addColorStop(0,'rgba(80,200,120,.24)');g.addColorStop(1,'rgba(0,0,0,0)');c.fillStyle=g;c.fillRect(0,0,1080,1350);
 let s=11+i*7;const r=()=>(s=(s*16807)%2147483647)/2147483647;
