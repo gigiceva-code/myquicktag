@@ -916,7 +916,8 @@ delete process.env.RINNOVO_GRATUITO;
   await call('track-view.js',{method:'POST',query:{u:'fontetag',da:'threads'},ip:'9.9.9.7'});
   ok(conta('da_ig_home')===ig0+1 && conta('da_threads_tag')===th0+1 && ![...contatori.keys()].some(k=>k.includes('mario')),
     'provenienza: ?da=ig sulla home e ?da=threads su una tag contati; valori fuori elenco ignorati');
-  const { contaEvento } = await import(R.replace('/api/','/lib/')+'contatori.js');
+  const { contaEvento, eventoFonte } = await import(R.replace('/api/','/lib/')+'contatori.js');
+  ok(eventoFonte('x','home')==='da_x_home' && eventoFonte('X','tag')==='da_x_tag' && eventoFonte('twitter','home')===null,'provenienza: sigla ?da=x per X accettata (17/12/2026)');
   const n=contatori.size; await contaEvento('email_di_mario@x.it'); await contaEvento('evento_inventato');
   ok(contatori.size===n,'contatori: solo eventi dell\'elenco chiuso, nessun dato personale come nome di evento');
   ok([...contatori.keys()].every(k=>/^\d{4}-\d{2}-\d{2}\|[a-z_]+$/.test(k)),'contatori: nel database solo giorno, evento e numero');
