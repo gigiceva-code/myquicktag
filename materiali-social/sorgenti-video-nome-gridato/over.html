@@ -41,12 +41,16 @@ html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:transpa
 #fine .sito{font-size:34px;font-weight:300;color:rgba(255,255,255,.6);margin-top:26px;letter-spacing:1px}
 </style></head><body>
 <div id="ombra" style="position:absolute;left:0;right:0;top:950px;height:750px;background:linear-gradient(to bottom,rgba(0,0,0,0),rgba(0,0,0,.5) 45%,rgba(0,0,0,.5) 70%,rgba(0,0,0,0))"></div><div id="etich">myquicktag · <span>il nuovo link in bio</span></div>
-<div class="sub" id="s1" style="top:1180px"><span class="chi">lei</span><span class="parla">«Come ti trovo?»</span></div>
-<div class="sub" id="s2" style="top:1150px"><span class="chi">lui</span><span class="grida">«<b>LUDORITMO!</b>»</span></div>
-<div class="sub" id="s3" style="top:1180px"><span class="chi">lei</span><span class="parla">«…cosa?!»</span></div>
-<div class="sub" id="s4" style="top:1150px"><span class="chi">lui</span><span class="grida" style="font-size:90px;white-space:nowrap">«<b>LU-DO-RIT-MO!</b>»</span></div>
-<div class="sub" id="s5" style="top:1180px"><span class="chi">lei</span><span class="parla">«Ludo… Ritmo?<br>Con due T?»</span></div>
-<div class="sub" id="s6" style="top:1180px"><span class="chi">lui</span><span class="parla">«Una T. Tutto attaccato.<br>Anzi no, aspetta…»</span></div>
+<div class="sub" id="s1" style="top:1180px"><span class="chi">lui</span><span class="parla">«Come ti trovo?»</span></div>
+<div class="sub" id="s2" style="top:1180px"><span class="chi">lei</span><span class="parla">«Sono <b style="color:#6FD898">Ludoritmo!</b>»</span></div>
+<div class="sub" id="s3" style="top:1180px"><span class="chi">lui</span><span class="parla">«…cosa?!»</span></div>
+<div class="sub" id="s4" style="top:1150px"><span class="chi">lei</span><span class="grida" style="font-size:90px;white-space:nowrap">«<b>LU-DO-RIT-MO!</b>»</span></div>
+<div class="sub" id="s5" style="top:1180px"><span class="chi">lei</span><span class="parla">«Vabbè… cercami!»</span></div>
+<div id="cerca" style="position:absolute;left:110px;right:110px;top:1180px;opacity:0">
+ <div style="display:flex;align-items:center;gap:22px;padding:30px 38px;border-radius:46px;background:rgba(20,20,22,.72);border:1px solid rgba(255,255,255,.2);backdrop-filter:blur(14px);box-shadow:0 20px 60px rgba(0,0,0,.5)">
+  <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,.7)" stroke-width="2.2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><line x1="15.5" y1="15.5" x2="21" y2="21"/></svg>
+  <span id="digita" style="font-size:44px;font-weight:400;color:#fff"></span><span id="cursore" style="width:3px;height:48px;background:#6FD898;margin-left:-14px"></span></div>
+ <div id="esito" style="margin-top:22px;text-align:center;font-size:32px;color:rgba(255,255,255,.85);text-shadow:0 2px 12px rgba(0,0,0,.8)"></div></div>
 <div id="scena"><div id="velo"></div>
  <div id="unclic">Basta <em>un clic.</em></div>
  <div id="tel"><div class="cop"></div><div class="isola"></div><div class="av">L</div><div class="nome">Ludo Ritmo</div><div class="user">myquicktag.it/@ludoritmo</div><div class="ruolo">dj · producer</div>
@@ -66,25 +70,29 @@ function prepara(){const c=document.createElement('canvas');c.width=600;c.height
  const d=x.getImageData(0,0,600,600).data;let a=600,b=600,cc=0,dd=0;for(let yy=0;yy<600;yy++)for(let xx=0;xx<600;xx++)if(d[(yy*600+xx)*4+3]>60){a=Math.min(a,xx);cc=Math.max(cc,xx);b=Math.min(b,yy);dd=Math.max(dd,yy);}
  document.querySelectorAll('svg.q text').forEach(t=>{t.setAttribute('x',388+300-(a+cc)/2);t.setAttribute('y',388+300-(b+dd)/2);});}
 const m=x=>x<=0?0:x>=1?1:x*x*(3-2*x), S=(t,a,d=.2)=>m((t-a)/d), F=(t,a,b,d=.15)=>S(t,a,d)*(1-S(t,b-d,d));
-const SUB=[['s1',0.15,1.75,0],['s2',1.75,2.95,1],['s3',2.95,4.0,0],['s4',4.15,5.6,1],['s5',5.6,7.7,0],['s6',7.7,9.7,0]];
+const SUB=[['s1',0.15,2.15,0],['s2',2.3,3.55,0],['s3',3.6,4.45,0],['s4',4.5,5.8,1],['s5',5.85,7.15,0]];
+const PROVE=[['ludo ritmo',7.35,8.05],['lu doritmo',8.15,8.75],['ludorythm',8.85,9.4]];
 function disegna(t){
   SUB.forEach(([id,a,b,g])=>{const e=document.getElementById(id),v=F(t,a,b,.12);e.style.opacity=v;
     const sc=g?(1+.25*(1-S(t,a,.18))):(.96+.04*S(t,a,.2)); const sh=g?Math.sin(t*90)*6*(1-S(t,a+.35,.3)):0;
     e.style.transform=`translateX(${sh}px) scale(${sc})`;});
-  // scena del telefono 9.8-12.0
-  const sv=S(t,9.8,.25)*(1-S(t,12.0,.3)); const sc=document.getElementById('scena'); sc.style.opacity=sv;
-  document.getElementById('tel').style.transform=`translateY(${(1-S(t,9.8,.4))*120}px) scale(${1.0-.02*S(t,10.9,.1)+.02*S(t,11.0,.1)})`;
-  document.getElementById('unclic').style.opacity=S(t,10.0,.35);
-  const an=document.getElementById('anello'),p=Math.max(0,Math.min(1,(t-10.85)/.45));an.style.opacity=t>10.85&&t<11.3?(1-p):0;an.style.transform=`scale(${.5+1.1*p})`;
-  const btn=document.querySelector('#tel .btn'); btn.style.filter=t>10.85&&t<11.05?'brightness(1.25)':'none';
-  const to=document.getElementById('toast'),vt=S(t,11.05,.2);to.style.opacity=vt;to.style.transform=`translateX(-50%) translateY(${(1-vt)*30}px)`;
+  const ce=document.getElementById('cerca'),vc=S(t,7.25,.15)*(1-S(t,9.35,.12));ce.style.opacity=vc;
+  let txt='',es='';PROVE.forEach(([w,a,b])=>{if(t>=a&&t<b+.1){const n=Math.min(w.length,Math.floor((t-a)/((b-a)*.6)*w.length));txt=w.slice(0,n);if(t>a+(b-a)*.7)es='Nessun risultato';}});
+  document.getElementById('digita').textContent=txt;document.getElementById('esito').textContent=es;document.getElementById('cursore').style.opacity=(Math.floor(t*4)%2)?1:.2;
+  // scena del telefono
+  const sv=S(t,9.4,.25)*(1-S(t,11.6,.3)); const sc=document.getElementById('scena'); sc.style.opacity=sv;
+  document.getElementById('tel').style.transform=`translateY(${(1-S(t,9.4,.4))*120}px) scale(${1.0-.02*S(t,10.5,.1)+.02*S(t,10.6,.1)})`;
+  document.getElementById('unclic').style.opacity=S(t,9.6,.35);
+  const an=document.getElementById('anello'),p=Math.max(0,Math.min(1,(t-10.45)/.45));an.style.opacity=t>10.45&&t<10.9?(1-p):0;an.style.transform=`scale(${.5+1.1*p})`;
+  const btn=document.querySelector('#tel .btn'); btn.style.filter=t>10.45&&t<10.65?'brightness(1.25)':'none';
+  const to=document.getElementById('toast'),vt=S(t,10.65,.2);to.style.opacity=vt;to.style.transform=`translateX(-50%) translateY(${(1-vt)*30}px)`;
   // chiusura 12.0-16
-  const fi=document.getElementById('fine'),vf=S(t,12.0,.35); fi.style.opacity=vf;
-  const el=fi.querySelectorAll('.cont > *'); const tt=[12.2,12.35,12.7,13.3,13.9,14.0,14.3];
+  const fi=document.getElementById('fine'),vf=S(t,11.6,.35); fi.style.opacity=vf;
+  const el=fi.querySelectorAll('.cont > *'); const tt=[11.8,11.95,12.3,12.9,13.5,13.6,13.9];
   el.forEach((e,i)=>{const v=S(t,tt[i],.4);e.style.opacity=v;e.style.transform=`translateY(${(1-v)*24}px)`;});
   const c=document.getElementById('c').getContext('2d');c.clearRect(0,0,1080,1920);
   const g=c.createRadialGradient(540,860,0,540,860,800),f=.16+.04*Math.sin(t*1.3);g.addColorStop(0,`rgba(80,200,120,${f})`);g.addColorStop(1,'rgba(0,0,0,0)');c.fillStyle=g;c.fillRect(0,0,1080,1920);
-  document.getElementById('etich').style.opacity=1-vf;document.getElementById('ombra').style.opacity=1-S(t,9.8,.25);
+  document.getElementById('etich').style.opacity=1-vf;document.getElementById('ombra').style.opacity=1-S(t,9.4,.25);
 }
 window.prepara=prepara;window.disegna=disegna;
 </script></body></html>
