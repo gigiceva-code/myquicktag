@@ -2746,6 +2746,16 @@ function tracciaClickSezione(nomeSezione) {
 
 // PROVENIENZA (15/12/2026): ?da=ig, ?da=threads… del link nella bio di un social. Passa al contatore anonimo
 // (api/track-view.js → lib/contatori.js FONTI), che accetta solo valori dell'elenco.
+// Letto una volta sola, poi tolto dalla barra dell'indirizzo (17/12/2026): chi guarda o copia il link vede l'indirizzo pulito.
+var _daMemo;
 function daLink() {
-    try { const d = new URLSearchParams(location.search).get('da'); return d && /^[a-z]{1,10}$/i.test(d) ? '&da=' + encodeURIComponent(d.toLowerCase()) : ''; } catch (e) { return ''; }
+    if (_daMemo !== undefined) return _daMemo;
+    _daMemo = '';
+    try {
+        const q = new URLSearchParams(location.search), d = q.get('da');
+        if (d && /^[a-z]{1,10}$/i.test(d)) _daMemo = '&da=' + encodeURIComponent(d.toLowerCase());
+        if (q.has('da')) { q.delete('da'); const r = q.toString(); history.replaceState(history.state, '', location.pathname + (r ? '?' + r : '') + location.hash); }
+    } catch (e) {}
+    return _daMemo;
 }
+daLink();
