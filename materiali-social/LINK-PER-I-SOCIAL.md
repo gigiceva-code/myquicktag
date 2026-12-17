@@ -15,6 +15,7 @@ ufficiale) si vede da quale social è arrivata la visita. Si conta solo il numer
 | YouTube (profilo del canale, sezione Link) | https://myquicktag.it/@myquicktag?da=yt |
 | WhatsApp (messaggi, stato) | https://myquicktag.it/@myquicktag?da=wa |
 | Email (firma, messaggi) | https://myquicktag.it/@myquicktag?da=email |
+| X (bio e post) | https://myquicktag.it/@myquicktag?da=x |
 
 ## Link alla home (per chi deve creare subito la sua tag)
 
@@ -28,9 +29,12 @@ ufficiale) si vede da quale social è arrivata la visita. Si conta solo il numer
 | YouTube | https://myquicktag.it/?da=yt |
 | WhatsApp | https://myquicktag.it/?da=wa |
 | Email | https://myquicktag.it/?da=email |
+| X | https://myquicktag.it/?da=x |
 
 ## Regole
 
 - Scrivere sempre `https://` davanti: Instagram altrimenti rifiuta il link con la `@`.
-- Usare solo queste sigle (ig, threads, tiktok, fb, linkedin, yt, wa, email): le altre non vengono contate.
+- Usare solo queste sigle (ig, threads, tiktok, fb, linkedin, yt, wa, email, x): le altre non vengono contate.
 - Il titolare non viene mai contato quando apre la sua tag.
+- Dal 17/12/2026 il `?da=` sparisce dalla barra dell'indirizzo appena la visita è contata: chi apre o copia il link vede l'indirizzo pulito.
+- Dove il social lo permette (Instagram, YouTube, LinkedIn), dare al link un titolo, per esempio «Il nuovo link in bio» o «myquicktag».
