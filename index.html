@@ -1121,6 +1121,9 @@ if (document.readyState === 'loading') {
     try {
         var da = ''; try { da = (new URLSearchParams(location.search).get('da') || '').toLowerCase(); } catch (e) {}
         fetch('/api/track-view?evento=home' + (/^[a-z]{1,10}$/.test(da) ? '&da=' + da : ''), { method: 'POST', keepalive: true }).catch(function () {});
+        // Indirizzo pulito (17/12/2026): il ?da= serve solo al contatore, poi sparisce dalla barra
+        var q = new URLSearchParams(location.search);
+        if (q.has('da')) { q.delete('da'); var r = q.toString(); history.replaceState(history.state, '', location.pathname + (r ? '?' + r : '') + location.hash); }
     } catch (e) {}
 </script>
 </body>

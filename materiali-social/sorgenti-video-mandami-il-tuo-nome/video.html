@@ -1,0 +1,72 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:Inter;src:url(inter-latin.woff2) format('woff2');font-weight:100 900}
+@font-face{font-family:Inter;src:url(inter-latin-ext.woff2) format('woff2');font-weight:100 900;unicode-range:U+0100-024F}
+html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#FBFBF9;font-family:Inter,sans-serif;color:#0b0b0c}
+#domanda{position:absolute;left:70px;right:70px;top:250px;text-align:center;font-size:80px;font-weight:650;letter-spacing:-2.4px;line-height:1.08}
+#domanda b{color:#1E9E55;font-weight:700}
+#domanda i{display:block;width:90px;height:7px;border-radius:4px;background:#50C878;margin:30px auto 0}
+#chat{position:absolute;left:0;right:0;top:520px;height:1000px;overflow:hidden;-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 110px);mask-image:linear-gradient(to bottom,transparent 0,#000 110px)}
+#pila{position:absolute;left:0;right:0;top:0}
+.b{position:absolute;max-width:640px;padding:26px 34px 22px;border-radius:40px;font-size:44px;line-height:1.2;box-sizing:border-box;white-space:nowrap}
+.in{left:80px;background:#ECECEF;color:#111;border-bottom-left-radius:12px}
+.out{right:80px;background:#DDF3E5;color:#0E5C30;border-bottom-right-radius:12px}
+.out u{text-decoration-thickness:3px;text-underline-offset:6px}
+.b small{display:block;font-size:24px;color:rgba(0,0,0,.38);margin-top:6px;text-align:right}
+#conta{position:absolute;left:50%;top:960px;transform:translate(-50%,-50%);background:#0b0b0c;color:#fff;font-size:62px;font-weight:650;letter-spacing:-1.5px;padding:34px 56px;border-radius:30px;white-space:nowrap;opacity:0;box-shadow:0 30px 80px rgba(0,0,0,.25)}
+#conta b{color:#50C878}
+#fin1{position:absolute;left:80px;top:400px;font-size:56px;padding:32px 42px 28px}
+#fin2{position:absolute;right:80px;top:580px;font-size:72px;font-weight:700;padding:30px 50px;background:#50C878;color:#fff;border-bottom-right-radius:12px;letter-spacing:-1px}
+#card{position:absolute;right:80px;top:745px;width:600px;border-radius:34px;background:#0b0b0c;color:#fff;padding:34px 36px;box-sizing:border-box;box-shadow:0 30px 80px rgba(0,0,0,.22);opacity:0}
+#card .testa{display:flex;align-items:center;gap:24px}
+#card .av{width:96px;height:96px;border-radius:24px;border:3px solid #50C878;background:#1c1c1f;display:flex;align-items:center;justify-content:center}
+#card .nome{font-size:40px;font-weight:700;letter-spacing:1px}
+#card .sotto{font-size:26px;color:rgba(255,255,255,.55);margin-top:6px}
+#card .chips{display:flex;flex-wrap:wrap;gap:14px;margin-top:28px}
+#card .chip{font-size:30px;padding:14px 24px;border-radius:30px;background:rgba(80,200,120,.14);color:#8BE3AC;border:1.5px solid rgba(80,200,120,.4);opacity:0}
+#chiusa{position:absolute;left:0;right:0;top:1250px;text-align:center;opacity:0}
+#chiusa .f{font-size:76px;font-weight:650;letter-spacing:-2px}
+#chiusa .f b{color:#1E9E55}
+#chiusa .marca{display:flex;align-items:center;justify-content:center;gap:16px;margin-top:34px;font-size:40px;font-weight:700;letter-spacing:-.8px}
+#chiusa .marca svg{width:62px;height:62px}
+#chiusa .sito{font-size:32px;color:rgba(0,0,0,.5);margin-top:12px;font-weight:500}
+</style></head><body>
+<div id="domanda">A te quale chiedono<br><b>più spesso?</b><i></i></div>
+<div id="chat"><div id="pila"></div></div>
+<div id="conta">5 messaggi. <b>5 link.</b></div>
+<div class="b in" id="fin1">Non mandarmi 5 link.</div>
+<div class="b" id="fin2">@tuonome</div>
+<div id="card"><div class="testa"><div class="av"><svg width="56" height="56" viewBox="0 0 24 24" fill="#6b6b70"><circle cx="12" cy="8" r="4.2"/><path d="M3.5 21c.8-4.6 4.3-7 8.5-7s7.7 2.4 8.5 7z"/></svg></div>
+ <div><div class="nome">@TUONOME</div><div class="sotto">myquicktag.it/@tuonome</div></div></div>
+ <div class="chips"><span class="chip">Contatti</span><span class="chip">Social</span><span class="chip">Listino</span><span class="chip">Pagamenti</span><span class="chip">e molto altro</span></div></div>
+<div id="chiusa"><div class="f">Mandami il tuo <b>@nome</b>.</div>
+ <div class="marca"><svg class="q" viewBox="180 180 450 450"><circle cx="388" cy="388" r="186" fill="none" stroke="#50C878" stroke-width="44"/><line x1="530" y1="530" x2="600" y2="600" stroke="#50C878" stroke-width="44" stroke-linecap="round"/><text x="388" y="388" text-anchor="middle" font-family="Inter" font-weight="600" font-size="210" fill="#0b0b0c">@</text></svg>myquicktag</div>
+ <div class="sito">myquicktag.it · creala gratis</div></div>
+<script>
+const coppie=[['Mi mandi il tuo Instagram?','<u>instagram.com/tuonome</u>'],['Hai un listino?','<u>listino_2026_DEF.pdf</u>'],['Il tuo numero?','+39 3•• ••• ••••'],['Mi giri l’IBAN?','IT•• •••• •••• •••• ••••'],['E il sito?','<u>www.tuonome.it</u>']];
+const pila=document.getElementById('pila'), bolle=[]; let y=0, ora=['10:41','10:43','10:46','10:52','10:58'];
+coppie.forEach(([d,r],i)=>{[[d,'in'],[r,'out']].forEach(([t,c],k)=>{const e=document.createElement('div');e.className='b '+c;e.innerHTML=t+'<small>'+ora[i]+'</small>';pila.appendChild(e);
+ e.style.top=y+'px';const h=e.offsetHeight;bolle.push({e,y,h,t0:0.55+i*1.15+k*0.5});y+=h+26;});});
+const TOT=y;
+function centraChiocciole(){const c=document.createElement('canvas');c.width=600;c.height=600;const x=c.getContext('2d');x.font='600 210px Inter';x.textAlign='center';x.fillText('@',300,300);
+ const d=x.getImageData(0,0,600,600).data;let a=600,b=600,cc=0,dd=0;for(let yy=0;yy<600;yy++)for(let xx=0;xx<600;xx++)if(d[(yy*600+xx)*4+3]>60){a=Math.min(a,xx);cc=Math.max(cc,xx);b=Math.min(b,yy);dd=Math.max(dd,yy);}
+ document.querySelectorAll('svg.q text').forEach(t=>{t.setAttribute('x',388+300-(a+cc)/2);t.setAttribute('y',388+300-(b+dd)/2);});}
+const m=x=>x<=0?0:x>=1?1:x*x*(3-2*x), S=(t,a,d=.35)=>m((t-a)/d);
+const pop=(e,v,dx=0)=>{e.style.opacity=v;e.style.transform=`translate(${dx}px,${(1-v)*30}px) scale(${.92+.08*v})`;};
+function disegna(t){
+  // fine: torna alla prima schermata (loop)
+  const via=S(t,8.3,.45), ritorno=S(t,13.55,.4);
+  const dom=document.getElementById('domanda'); const vd=Math.max(1-via,ritorno); dom.style.opacity=vd; dom.style.transform=`translateY(${(1-vd)*-20}px)`;
+  // chat che scorre: l'ultima bolla resta in basso
+  let visibileFino=0; bolle.forEach(o=>{const v=S(o.t0,0,.001)?S(t,o.t0,.28):0; pop(o.e,v*(1-via)); if(t>=o.t0) visibileFino=o.y+o.h;});
+  const off=Math.max(0,visibileFino-980); pila.style.transform=`translateY(${-off}px)`;
+  const ct=document.getElementById('conta'); const vc=S(t,6.75,.3)*(1-S(t,8.2,.3)); ct.style.opacity=vc; ct.style.transform=`translate(-50%,-50%) scale(${.85+.15*vc})`;
+  document.getElementById('chat').style.filter=`blur(${8*vc}px)`;
+  const fin=1-S(t,13.1,.4);
+  pop(document.getElementById('fin1'),S(t,8.8,.3)*fin);
+  pop(document.getElementById('fin2'),S(t,9.55,.3)*fin);
+  const card=document.getElementById('card'); pop(card,S(t,10.1,.35)*fin);
+  document.querySelectorAll('.chip').forEach((c,i)=>{c.style.opacity=S(t,10.45+i*.22,.25)*fin;});
+  const ch=document.getElementById('chiusa'); const vh=S(t,11.75,.4)*fin; ch.style.opacity=vh; ch.style.transform=`translateY(${(1-vh)*30}px)`;
+}
+window.prepara=centraChiocciole; window.disegna=disegna;
+</script></body></html>

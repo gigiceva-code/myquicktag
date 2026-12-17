@@ -1,0 +1,94 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:Inter;src:url(inter-latin.woff2) format('woff2');font-weight:100 900}
+@font-face{font-family:Inter;src:url(inter-latin-ext.woff2) format('woff2');font-weight:100 900;unicode-range:U+0100-024F}
+@font-face{font-family:Corm;src:url(corm-500.woff2) format('woff2');font-weight:500;font-style:normal}
+@font-face{font-family:Corm;src:url(corm-500i.woff2) format('woff2');font-weight:500;font-style:italic}
+@font-face{font-family:Corm;src:url(corm-600i.woff2) format('woff2');font-weight:600;font-style:italic}
+html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#F2ECE1;font-family:Inter,sans-serif;color:#17140F}
+canvas{position:absolute;inset:0}
+#cornice{position:absolute;inset:44px;border:1.5px solid rgba(168,132,76,.75);pointer-events:none}#cornice::after{content:"";position:absolute;inset:12px;border:1px solid rgba(168,132,76,.35)}
+#etichetta{position:absolute;left:0;right:0;top:112px;text-align:center;font-size:30px;font-weight:600;letter-spacing:9px;text-transform:uppercase;color:rgba(23,20,15,.72)}#etichetta::after{content:"";display:block;width:120px;height:1px;background:#A8844C;margin:26px auto 0}
+.acc{position:relative;display:inline-block}.acc::after{content:"\02CB";position:absolute;top:.09em;left:.2em;font-size:.75em;line-height:1}
+#etichetta span{color:#9A7640}
+#etichetta i{display:inline-block;width:10px;height:10px;border-radius:50%;background:#A8844C;margin-right:18px;vertical-align:3px}
+.serif{font-family:Corm,serif;font-weight:500}
+.serif em{font-style:italic;color:#9A7640}
+#gancio{position:absolute;left:60px;right:60px;top:250px;text-align:center;font-size:112px;line-height:1.0;letter-spacing:-1px}
+#chat{position:absolute;left:0;right:0;top:560px;height:960px;overflow:hidden;-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 120px);mask-image:linear-gradient(to bottom,transparent 0,#000 120px)}
+#pila{position:absolute;left:0;right:0;top:0}
+.b{position:absolute;padding:26px 36px 22px;border-radius:38px;font-size:42px;font-weight:300;line-height:1.2;white-space:nowrap;box-sizing:border-box;}
+.in{left:96px;background:#FBF8F2;border:1px solid rgba(168,132,76,.28);color:#17140F;box-shadow:0 14px 34px rgba(60,45,20,.10);border-bottom-left-radius:10px}
+.out{right:96px;background:#17140F;border:1px solid #17140F;color:#E9D7B0;box-shadow:0 14px 34px rgba(20,15,5,.22);border-bottom-right-radius:10px}
+.out u{text-decoration-thickness:1.5px;text-underline-offset:7px}
+.b small{display:block;font-size:22px;color:rgba(150,130,100,.75);margin-top:6px;text-align:right;letter-spacing:1px}
+#conta{position:absolute;left:0;right:0;top:880px;text-align:center;opacity:0}
+#conta .l{font-size:120px;line-height:1.02}
+#conta .r{width:120px;height:1px;background:#A8844C;margin:34px auto 0}
+#fin1{left:96px;top:520px;font-size:52px}
+#fin2{position:absolute;right:96px;top:690px;font-size:70px;font-weight:600;padding:28px 52px;border-radius:44px;border-bottom-right-radius:12px;background:#17140F;color:#E9D7B0;letter-spacing:-.5px;border:1.5px solid #A8844C;box-shadow:0 20px 50px rgba(20,15,5,.28)}
+#card{position:absolute;right:96px;top:855px;width:620px;border-radius:32px;background:#FBF8F2;border:1px solid rgba(168,132,76,.4);box-shadow:0 24px 60px rgba(60,45,20,.14);padding:34px 36px;box-sizing:border-box;opacity:0}
+#card .testa{display:flex;align-items:center;gap:24px}
+#card .av{width:96px;height:96px;border-radius:24px;border:2px solid #A8844C;background:#EFE7D8;display:flex;align-items:center;justify-content:center}
+#card .nome{font-size:38px;font-weight:600;letter-spacing:3px}
+#card .sotto{font-size:24px;color:rgba(23,20,15,.5);margin-top:8px;letter-spacing:1px}
+#card .chips{display:flex;flex-wrap:wrap;gap:14px;margin-top:28px}
+#card .chip{font-size:28px;font-weight:400;padding:13px 24px;border-radius:30px;color:#17140F;border:1px solid rgba(168,132,76,.55);background:#F4EDDF;opacity:0}
+#eroe{position:absolute;left:0;right:0;top:560px;text-align:center;opacity:0}
+#eroe svg{width:170px;height:170px;display:block;margin:0 auto;filter:drop-shadow(0 12px 22px rgba(20,60,35,.18))}
+#eroe .marca{font-size:60px;font-weight:700;letter-spacing:-1.5px;margin-top:22px}
+#eroe .tratto{width:90px;height:1.5px;background:#A8844C;margin:22px auto 0}
+#eroe .titolo{font-size:150px;line-height:.95;margin-top:70px;letter-spacing:-1px}
+#eroe .sotto{font-size:30px;font-weight:500;letter-spacing:8px;text-transform:uppercase;color:rgba(23,20,15,.78);margin-top:60px}
+#eroe .sito{font-size:34px;font-weight:300;color:rgba(23,20,15,.55);margin-top:22px;letter-spacing:1px}
+</style></head><body>
+<canvas id="c" width="1080" height="1920"></canvas>
+<div id="cornice"></div>
+<div id="etichetta"><i></i>myquicktag · <span>il nuovo link in bio</span></div>
+<div id="gancio" class="serif">A te quale chiedono<br><em>pi<span class="acc">u</span> spesso?</em></div>
+<div id="chat"><div id="pila"></div></div>
+<div id="conta" class="serif"><div class="l">5 messaggi.<br><em>5 link.</em></div><div class="r"></div></div>
+<div class="b in" id="fin1" style="box-shadow:0 14px 34px rgba(60,45,20,.10)">Non mandarmi 5 link.</div>
+<div id="fin2">@tuonome</div>
+<div id="card"><div class="testa"><div class="av"><svg width="54" height="54" viewBox="0 0 24 24" fill="#A8844C"><circle cx="12" cy="8" r="4.2"/><path d="M3.5 21c.8-4.6 4.3-7 8.5-7s7.7 2.4 8.5 7z"/></svg></div>
+ <div><div class="nome">@TUONOME</div><div class="sotto">myquicktag.it/@tuonome</div></div></div>
+ <div class="chips"><span class="chip">Contatti</span><span class="chip">Social</span><span class="chip">Listino</span><span class="chip">Pagamenti</span><span class="chip">e molto altro</span></div></div>
+<div id="eroe"><svg class="q" viewBox="180 180 450 450"><circle cx="388" cy="388" r="186" fill="none" stroke="#50C878" stroke-width="40"/><line x1="530" y1="530" x2="600" y2="600" stroke="#50C878" stroke-width="40" stroke-linecap="round"/><text x="388" y="388" text-anchor="middle" font-family="Inter" font-weight="500" font-size="210" fill="#17140F">@</text></svg>
+ <div class="marca">myquicktag</div><div class="tratto"></div>
+ <div class="titolo serif">Il nuovo<br><em>link in bio.</em></div>
+ <div class="sotto">Mandami il tuo @nome</div><div class="sito">myquicktag.it · creala gratis</div></div>
+<script>
+const coppie=[['Mi mandi il tuo Instagram?','<u>instagram.com/tuonome</u>'],['Hai un listino?','<u>listino_2026_DEF.pdf</u>'],['Il tuo numero?','+39 3•• ••• ••••'],['Mi giri l’IBAN?','IT•• •••• •••• •••• ••••'],['E il sito?','<u>www.tuonome.it</u>']];
+const ore=['10:41','10:43','10:46','10:52','10:58'];
+const pila=document.getElementById('pila'), bolle=[]; let y=0;
+coppie.forEach(([d,r],i)=>[[d,'in'],[r,'out']].forEach(([t,c],k)=>{const e=document.createElement('div');e.className='b '+c;e.innerHTML=t+'<small>'+ore[i]+'</small>';pila.appendChild(e);
+ e.style.top=y+'px';const h=e.offsetHeight;bolle.push({e,y,h,t0:0.6+i*1.12+k*0.5});y+=h+26;}));
+document.getElementById('fin1').style.position='absolute';
+function prepara(){const c=document.createElement('canvas');c.width=600;c.height=600;const x=c.getContext('2d');x.font='500 210px Inter';x.textAlign='center';x.fillText('@',300,300);
+ const d=x.getImageData(0,0,600,600).data;let a=600,b=600,cc=0,dd=0;for(let yy=0;yy<600;yy++)for(let xx=0;xx<600;xx++)if(d[(yy*600+xx)*4+3]>60){a=Math.min(a,xx);cc=Math.max(cc,xx);b=Math.min(b,yy);dd=Math.max(dd,yy);}
+ document.querySelectorAll('svg.q text').forEach(t=>{t.setAttribute('x',388+300-(a+cc)/2);t.setAttribute('y',388+300-(b+dd)/2);});
+ // grana fine, fissa
+ const g=document.createElement('canvas');g.width=540;g.height=960;const gx=g.getContext('2d');const im=gx.createImageData(540,960);let s=3;
+ for(let i=0;i<im.data.length;i+=4){s=(s*16807)%2147483647;const v=s%255;im.data[i]=im.data[i+1]=im.data[i+2]=v;im.data[i+3]=14;}gx.putImageData(im,0,0);window.grana=g;}
+const m=x=>x<=0?0:x>=1?1:x*x*(3-2*x), S=(t,a,d=.35)=>m((t-a)/d);
+const pop=(e,v)=>{e.style.opacity=v;e.style.transform=`translateY(${(1-v)*28}px) scale(${.94+.06*v})`;};
+function disegna(t){
+  const c=document.getElementById('c').getContext('2d');c.clearRect(0,0,1080,1920);
+  const lx=540+160*Math.sin(t*.42), ly=900+120*Math.cos(t*.33), forte=.55+.1*Math.sin(t*1.1);
+  const g=c.createRadialGradient(lx,ly,0,lx,ly,900);g.addColorStop(0,`rgba(255,252,245,${forte})`);g.addColorStop(1,'rgba(255,252,245,0)');c.fillStyle=g;c.fillRect(0,0,1080,1920);
+  const v=c.createRadialGradient(540,960,600,540,960,1300);v.addColorStop(0,'rgba(120,95,55,0)');v.addColorStop(1,'rgba(120,95,55,.16)');c.fillStyle=v;c.fillRect(0,0,1080,1920);
+  if(window.grana) c.drawImage(grana,0,0,1080,1920);
+  const via=S(t,8.2,.4), ritorno=S(t,14.55,.4);
+  const gc=document.getElementById('gancio'), vg=Math.max(1-via,ritorno); gc.style.opacity=vg; gc.style.transform=`translateY(${(1-vg)*-18}px)`;
+  let fino=0; bolle.forEach(o=>{pop(o.e,S(t,o.t0,.3)*(1-via)); if(t>=o.t0) fino=o.y+o.h;});
+  pila.style.transform=`translateY(${-Math.max(0,fino-930)}px)`;
+  const ct=document.getElementById('conta'), vc=S(t,6.6,.35)*(1-S(t,8.1,.3)); ct.style.opacity=vc; ct.style.transform=`scale(${.94+.06*vc})`;
+  const ch=document.getElementById('chat');ch.style.filter=`blur(${12*vc}px)`;ch.style.opacity=1-.92*vc;
+  const fin=1-S(t,11.3,.45);
+  pop(document.getElementById('fin1'),S(t,8.6,.3)*fin);
+  pop(document.getElementById('fin2'),S(t,9.2,.3)*fin);
+  pop(document.getElementById('card'),S(t,9.7,.35)*fin);
+  document.querySelectorAll('.chip').forEach((e,i)=>e.style.opacity=S(t,10.0+i*.2,.25)*fin);
+  const er=document.getElementById('eroe'), ve=S(t,11.7,.55)*(1-S(t,14.15,.4)); er.style.opacity=ve; er.style.transform=`translateY(${(1-ve)*34}px)`;
+}
+window.prepara=prepara; window.disegna=disegna;
+</script></body></html>
