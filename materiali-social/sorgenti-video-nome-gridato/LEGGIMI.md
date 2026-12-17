@@ -1,7 +1,9 @@
-# Reel «Il nome gridato»: come è fatto (versione 2, 17/12/2026 sera)
+# Reel «Il nome gridato»: come è fatto (versione 3, 17/12/2026 sera)
 
 - Clip: Pexels (licenza gratuita, uso commerciale consentito), «People Having a Party» di ANTONI SHKRABA production (8688888) e «Women Taking a Selfie» di Ivan S (6962232). Le clip originali non sono nel repository.
-- `over.html` + `rendi.mjs`: sottotitoli, barra di ricerca, scena del telefono e chiusura, disegnati sopra il video (PNG trasparenti, 30 fps, 15,2 s).
-- Montaggio (ffmpeg): festa 0,5–7,7 s → 0–7,2 s; selfie 2,5–4,7 s → 7,2–9,4 s; selfie 4,7–6,9 s sfocato → 9,4–11,6 s; nero 11,6–15,2 s.
-- Audio sintetizzato (nessun brano protetto): bassi ovattati da locale, brusio, clic a 10,5 s e una nota morbida sulla chiusura.
-- «Sofia Marino» è un nome inventato (versione senza umorismo, su richiesta del titolare).
+- Ritmo più lento (richiesta del titolare): festa al 80% di velocità, sottotitoli di almeno 1,5–2,5 s, finale fermo circa 4 s. Durata 27 s.
+- Montaggio (ffmpeg): festa 0–9,6 s rallentata → 0–12 s; selfie 2,5–6 s → 12–15,5 s; selfie 6–10,5 s sfocato → 15,5–20 s; nero 20–27 s.
+- Tag sul telefono: `tagfoto.png`, fotografia della vera tag.html sul server di prova (`foto-tag.mjs`: stile obsidian_gold, layout divider, piano GOLD), con foto `foto-sofia.png` presa dalla clip.
+- `over.html` + `rendi.mjs`: sottotitoli, barra di ricerca, telefono e chiusura sopra il video (PNG trasparenti, 30 fps).
+- Audio sintetizzato (nessun brano protetto): bassi ovattati da locale, brusio, clic a 17,3 s, nota morbida sulla chiusura.
+- «Sofia Marino» è un nome inventato.
