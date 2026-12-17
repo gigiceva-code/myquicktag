@@ -34,3 +34,5 @@ ufficiale) si vede da quale social è arrivata la visita. Si conta solo il numer
 - Scrivere sempre `https://` davanti: Instagram altrimenti rifiuta il link con la `@`.
 - Usare solo queste sigle (ig, threads, tiktok, fb, linkedin, yt, wa, email): le altre non vengono contate.
 - Il titolare non viene mai contato quando apre la sua tag.
+- Dal 17/12/2026 il `?da=` sparisce dalla barra dell'indirizzo appena la visita è contata: chi apre o copia il link vede l'indirizzo pulito.
+- Dove il social lo permette (Instagram, YouTube, LinkedIn), dare al link un titolo, per esempio «Il nuovo link in bio» o «myquicktag».
