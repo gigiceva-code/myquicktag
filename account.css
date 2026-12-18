@@ -102,11 +102,22 @@
     .azioni a { display: flex; align-items: center; justify-content: center; gap: 6px; padding: 12px 6px; border-radius: 10px; font-size: 0.8rem; font-weight: 600; text-decoration: none; color: #fff; background: rgba(255,255,255,0.05); border: 1px solid var(--card-border); min-height: 44px; box-sizing: border-box; text-align: center; }
     .azioni a i { color: var(--accent-smeraldo); }
     .azioni a:last-child:nth-child(odd) { grid-column: 1 / -1; } /* voce dispari in fondo: larga quanto la scheda */
-    /* "Completa la tua tag" (26/11/2026): in cima, larga e verde; la regola della voce dispari conta le altre */
-    .azioni a.completa-tag { grid-column: 1 / -1; background: #10b981; color: #000; border-color: #10b981; }
-    .azioni a.completa-tag i { color: #000; }
-    .azioni a.completa-tag ~ a:last-child:nth-child(odd) { grid-column: auto; }
-    .azioni a.completa-tag ~ a:last-child:nth-child(even) { grid-column: 1 / -1; }
+    /* Barra di completamento (18/12/2026, audit): quanto manca alla tag e il prossimo passo */
+    .completezza { margin-top: 14px; padding: 14px; border-radius: 12px; border: 1px solid rgba(80,200,120,0.35); background: rgba(80,200,120,0.06); }
+    .completezza .cz-testa { display: flex; justify-content: space-between; align-items: baseline; font-size: 0.85rem; font-weight: 700; }
+    .completezza .cz-testa b { color: var(--accent-smeraldo); font-size: 1.05rem; }
+    .completezza .cz-testa i { color: var(--accent-smeraldo); margin-right: 4px; }
+    .completezza .cz-barra { height: 6px; border-radius: 3px; background: rgba(255,255,255,0.1); margin-top: 10px; overflow: hidden; }
+    .completezza .cz-barra i { display: block; height: 100%; border-radius: 3px; background: var(--accent-smeraldo); transition: width .6s ease; }
+    .completezza .cz-passi { list-style: none; margin: 12px 0 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 6px 10px; font-size: 0.78rem; color: var(--text-sec); }
+    .completezza .cz-passi li.ok { color: #fff; }
+    .completezza .cz-passi i { margin-right: 6px; font-size: 0.75rem; color: rgba(255,255,255,0.25); }
+    .completezza .cz-passi li.ok i { color: var(--accent-smeraldo); }
+    .completezza .cz-nota { margin: 10px 0 0; font-size: 0.75rem; line-height: 1.45; color: var(--text-sec); }
+    .completezza .cz-tasto { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; margin-top: 12px; min-height: 44px; padding: 12px; border: 0; border-radius: 10px; background: var(--accent-smeraldo); color: #000; font: inherit; font-size: 0.85rem; font-weight: 700; text-decoration: none; cursor: pointer; box-sizing: border-box; }
+    .completezza.fatta { border-color: var(--card-border); background: rgba(255,255,255,0.03); }
+    .completezza.fatta .cz-tasto { background: transparent; color: #fff; border: 1px solid var(--accent-smeraldo); }
+    .completezza.fatta .cz-tasto i { color: var(--accent-smeraldo); }
     .pallino { display: inline-block; min-width: 18px; padding: 1px 6px; border-radius: 10px; background: var(--danger); color: #fff; font-size: 0.7rem; }
 
 /* Più tag nello stesso account (24/11/2026): scorciatoie in cima e risalto della scheda richiesta */

@@ -177,8 +177,7 @@
             const nome = t.username_display ? t.username_display.replace(/^@?/, '@') : '@' + t.username_system;
             const azioni = t.stato === 'in attesa'
                 ? `<a href="/edit.html?u=${n}" data-tag="${esc(t.username_system)}"><i class="fas fa-bolt"></i> Attiva gratis</a>`
-                : `${(t.mancanti || []).length ? `<a href="/edit.html?u=${n}" data-tag="${esc(t.username_system)}" class="completa-tag"><i class="fas fa-wand-magic-sparkles"></i> Completa la tua tag · manca ${esc(t.mancanti.map(m => ({ foto: 'la foto', bio: 'la bio', contatto: 'un contatto' })[m] || m).join(', '))}</a>` : ''}
-                   <a href="/u/${n}" data-tag="${esc(t.username_system)}"><i class="fas fa-eye"></i> Apri la tag</a>
+                : `<a href="/u/${n}" data-tag="${esc(t.username_system)}"><i class="fas fa-eye"></i> Apri la tag</a>
                    <a href="/edit.html?u=${n}" data-tag="${esc(t.username_system)}"><i class="fas fa-pen"></i> Modifica</a>
                    <a href="/analytics.html?u=${n}" data-tag="${esc(t.username_system)}"><i class="fas fa-chart-line"></i> Statistiche${t.views ? ' · ' + esc(t.views) : ''}</a>
                    <a href="/contatti.html?u=${n}" data-tag="${esc(t.username_system)}"><i class="fas fa-inbox"></i> Contatti ricevuti ${t.contatti_nuovi ? '<span class="pallino">' + t.contatti_nuovi + '</span>' : ''}</a>
@@ -188,6 +187,7 @@
             return `<div class="card tag-card" id="tag-${esc(t.username_system)}">
                 <div class="testa"><div><div class="nome">${esc(nome)}</div><div class="sub">${esc(s.sub)}${t.ha_bozza && t.stato === 'attivo' ? ' · bozza non pubblicata' : ''}</div></div>
                 <span class="badge ${s.badge}">${esc(s.testo)}</span></div>
+                ${guidaCompletezza(t, n)}
                 <div class="azioni">${azioni}</div>
                 <button type="button" class="link-elimina" data-elimina="${esc(t.username_system)}">${t.stato === 'in attesa' ? 'Annulla la prenotazione' : 'Elimina questa tag'}</button></div>`;
         }).join('');
@@ -199,10 +199,36 @@
         // Arrivo da GESTISCI di una tag: si va alla sua scheda e la si mette in risalto
         if (location.hash.startsWith('#tag-')) setTimeout(() => evidenzia(decodeURIComponent(location.hash.slice(1))), 150);
         elenco.querySelectorAll('[data-elimina]').forEach(b => b.addEventListener('click', () => chiediEliminaTag(b.dataset.elimina)));
+        elenco.querySelectorAll('[data-condividi]').forEach(b => b.addEventListener('click', () => condividiTag(b.dataset.condividi)));
         // Le pagine della singola tag ricordano quale tag stai gestendo su questo dispositivo
         elenco.querySelectorAll('a[data-tag]').forEach(a => a.addEventListener('click', () => {
             try { localStorage.setItem('mqt_logged_user', a.dataset.tag); } catch (e) {}
         }));
+    }
+
+    // BARRA DI COMPLETAMENTO (18/12/2026, audit): quanto manca e il prossimo passo, con la stessa regola delle email
+    // e della pagina Numeri (lib/email.js → partiMancanti: foto, due righe su di te, un contatto). Il prossimo passo
+    // apre l'editor direttamente nel campo giusto (edit.html?apri=foto|bio|contatto). A tag completa: condividila.
+    const PASSI_TAG = [['nome', 'Il tuo @nome'], ['foto', 'La foto o il logo'], ['bio', 'Due righe su di te'], ['contatto', 'Un contatto']];
+    function guidaCompletezza(t, n) {
+        if (t.stato !== 'attivo' || !Array.isArray(t.mancanti)) return '';
+        const fatto = k => k === 'nome' || !t.mancanti.includes(k);
+        const perc = Math.round(PASSI_TAG.filter(p => fatto(p[0])).length / PASSI_TAG.length * 100);
+        if (perc === 100) return `<div class="completezza fatta"><div class="cz-testa"><span><i class="fas fa-circle-check"></i> La tua tag è completa</span><b>100%</b></div>
+            <p class="cz-nota">Prossimo passo: <b>condividila</b>. Mettila nella bio dei tuoi social e mandala su WhatsApp a chi ti chiede il contatto.</p>
+            <button type="button" class="cz-tasto" data-condividi="${esc(t.username_system)}"><i class="fas fa-share-nodes"></i> Condividi la tua tag</button></div>`;
+        const prossimo = PASSI_TAG.find(p => !fatto(p[0]));
+        return `<div class="completezza completa-tag"><div class="cz-testa"><span>Completa la tua tag</span><b>${perc}%</b></div>
+            <div class="cz-barra" role="progressbar" aria-valuenow="${perc}" aria-valuemin="0" aria-valuemax="100" aria-label="Completamento della tag"><i style="width:${perc}%"></i></div>
+            <ul class="cz-passi">${PASSI_TAG.map(p => `<li class="${fatto(p[0]) ? 'ok' : ''}"><i class="fas ${fatto(p[0]) ? 'fa-circle-check' : 'fa-circle'}"></i>${esc(p[1])}</li>`).join('')}</ul>
+            <p class="cz-nota">Una tag completa si condivide molto di più: bastano un paio di minuti.</p>
+            <a class="cz-tasto" href="/edit.html?u=${n}&apri=${prossimo[0]}" data-tag="${esc(t.username_system)}">Prossimo passo: ${esc(prossimo[1].toLowerCase())} <i class="fas fa-arrow-right"></i></a></div>`;
+    }
+    function condividiTag(nome) {
+        const url = location.origin + '/@' + encodeURIComponent(nome);
+        if (navigator.share) { navigator.share({ title: '@' + nome, text: 'Tutti i miei contatti in un solo link:', url }).catch(() => {}); return; }
+        if (navigator.clipboard) navigator.clipboard.writeText(url).then(() => alert('Link copiato: ' + url)).catch(() => prompt('Copia il link della tua tag:', url));
+        else prompt('Copia il link della tua tag:', url);
     }
 
     function evidenzia(id) {
