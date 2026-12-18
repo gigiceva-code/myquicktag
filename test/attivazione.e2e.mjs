@@ -62,7 +62,11 @@ ok(/in preparazione/i.test(await V.textContent('#copertina-sottotitolo')) && !(a
 // 4. Identity Console: "Completa la tua tag" con cosa manca
 await L.goto(B + '/dashboard.html'); await L.waitForTimeout(2500); await shot(L, '05-console');
 const completa = await L.textContent('.completa-tag').catch(() => '');
-ok(/Completa la tua tag/.test(completa) && /foto/.test(completa) && /contatto/.test(completa), 'Identity Console: «Completa la tua tag · manca la foto, la bio, un contatto»');
+ok(/Completa la tua tag/.test(completa) && /25%/.test(completa) && /foto/.test(completa) && /contatto/.test(completa), 'Identity Console: barra «Completa la tua tag» al 25% con i passi (foto, due righe, contatto)');
+const passo = await L.getAttribute('.completa-tag .cz-tasto', 'href').catch(() => '');
+ok(passo === '/edit.html?u=lucaturle&apri=foto', 'Identity Console: il prossimo passo è la foto e apre l\'editor nel campo giusto (' + passo + ')');
+await L.goto(B + passo); await L.waitForTimeout(3000);
+ok(await L.evaluate(() => { const d = document.getElementById('drawer-identita'); return !!d && d.classList.contains('open'); }), 'editor: con ?apri=foto si apre subito «Foto e nome»');
 
 // 5. Dopo aver scritto la bio il visitatore vede la tag normale
 await L.goto(B + '/edit.html?u=lucaturle'); await L.waitForTimeout(2500);

@@ -1313,6 +1313,11 @@ const response = await fetch(`/api/get-profile?u=${NOME_SISTEMA}&token=${encodeU
                 }
                 // Computer: il pannello delle modifiche si apre subito accanto all'anteprima (edit-style.css)
                 try { if (window.matchMedia('(min-width: 1100px)').matches) setTimeout(() => apriDrawer('drawer-master'), 400); } catch (e) {}
+                // Dalla Identity Console, «Prossimo passo» (18/12/2026): ?apri=foto|bio|contatto apre subito il campo giusto
+                try {
+                    const cassetto = ({ foto: 'drawer-identita', bio: 'drawer-bio', contatto: 'drawer-contatti' })[new URLSearchParams(location.search).get('apri')];
+                    if (cassetto) setTimeout(() => apriDrawer(cassetto), 700);
+                } catch (e) {}
                 // Barra fissa in basso: "Pubblica" per una tag attiva, "Attiva" per la prima configurazione
                 const testoBarra = document.getElementById('testo-pubblica-barra');
                 if (testoBarra) testoBarra.innerText = statoUtente === 'attivo' ? 'Pubblica' : 'Attiva gratis';

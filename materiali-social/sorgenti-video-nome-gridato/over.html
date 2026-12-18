@@ -1,0 +1,93 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:Inter;src:url(inter-latin.woff2) format('woff2');font-weight:100 900}
+@font-face{font-family:Corm;src:url(corm-500.woff2) format('woff2');font-weight:500;font-style:normal}
+@font-face{font-family:Corm;src:url(corm-500i.woff2) format('woff2');font-weight:500;font-style:italic}
+html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:transparent;font-family:Inter,sans-serif;color:#fff}
+.sub{position:absolute;left:70px;right:70px;text-align:center;font-weight:700;opacity:0;text-shadow:0 4px 24px rgba(0,0,0,.75),0 2px 4px rgba(0,0,0,.9)}
+.sub .chi{display:block;font-size:24px;font-weight:600;letter-spacing:7px;text-transform:uppercase;color:rgba(255,255,255,.75);margin-bottom:14px}
+.parla{font-size:70px;line-height:1.08;letter-spacing:-.5px}
+.grida{font-size:108px;line-height:1;letter-spacing:1px;color:#fff}
+.grida b{color:#6FD898}
+#etich{position:absolute;left:0;right:0;top:118px;text-align:center;font-size:27px;font-weight:600;letter-spacing:9px;text-transform:uppercase;color:rgba(255,255,255,.85);text-shadow:0 2px 14px rgba(0,0,0,.7)}
+#etich span{color:#6FD898}
+#scena{position:absolute;inset:0;opacity:0}
+#velo{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 45%,rgba(0,0,0,.35),rgba(0,0,0,.82))}
+#tel{position:absolute;left:50%;top:250px;width:600px;margin-left:-300px;border-radius:64px;background:#0b0c0b;box-shadow:0 50px 120px rgba(0,0,0,.75),0 0 0 12px #161817,0 0 0 13px rgba(255,255,255,.18);overflow:hidden}
+#tel .isola{position:absolute;top:22px;left:50%;width:150px;height:40px;margin-left:-75px;border-radius:20px;background:#000}
+#tel .cop{position:absolute;inset:0;background:radial-gradient(circle at 50% 30%,#1d3a28 0%,#0b0c0b 62%)}
+#tel .av{position:absolute;top:210px;left:50%;width:190px;height:190px;margin-left:-95px;border-radius:50%;border:3px solid #50C878;background:linear-gradient(160deg,#2a2d2b,#141615);display:flex;align-items:center;justify-content:center;font-family:Corm;font-size:96px;font-style:italic;color:#E8F6EC}
+#tel .nome{position:absolute;top:440px;left:0;right:0;text-align:center;font-size:50px;font-weight:700;letter-spacing:-1px}
+#tel .user{position:absolute;top:510px;left:0;right:0;text-align:center;font-size:27px;color:rgba(255,255,255,.55);letter-spacing:1px}
+#tel .ruolo{position:absolute;top:560px;left:0;right:0;text-align:center;font-size:25px;color:#8FE0AC;letter-spacing:6px;text-transform:uppercase}
+#tel .riga{position:absolute;left:60px;right:60px;display:flex;gap:16px;justify-content:center}
+#tel .ic{width:84px;height:84px;border-radius:24px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.05)}
+#tel .btn{position:absolute;left:60px;right:60px;top:820px;height:110px;border-radius:55px;background:linear-gradient(135deg,#5BD688,#2E9E5B);display:flex;align-items:center;justify-content:center;font-size:34px;font-weight:700;color:#05140b;letter-spacing:.5px}
+#tel .esplora{position:absolute;left:60px;right:60px;top:955px;text-align:center;font-size:26px;color:rgba(255,255,255,.6);letter-spacing:3px}
+#anello{position:absolute;width:120px;height:120px;border-radius:50%;border:4px solid #fff;left:480px;top:1067px;opacity:0}
+#toast{position:absolute;left:50%;top:1470px;transform:translateX(-50%);white-space:nowrap;padding:24px 44px;border-radius:44px;background:rgba(255,255,255,.96);color:#0b0c0b;font-size:36px;font-weight:600;opacity:0;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+#toast i{display:inline-block;width:40px;height:40px;border-radius:50%;background:#2E9E5B;color:#fff;font-style:normal;text-align:center;line-height:40px;font-size:26px;margin-right:16px;vertical-align:2px}
+#unclic{position:absolute;left:0;right:0;top:120px;text-align:center;font-family:Corm;font-size:96px;opacity:0}
+#unclic em{color:#6FD898}
+#fine{position:absolute;inset:0;background:#040504;opacity:0}
+#fine canvas{position:absolute;inset:0}
+#fine .cont{position:absolute;left:0;right:0;top:470px;text-align:center}
+#fine svg{width:150px;height:150px;display:block;margin:0 auto;filter:drop-shadow(0 0 28px rgba(80,200,120,.45))}
+#fine .marca{font-size:52px;font-weight:700;letter-spacing:-1.5px;margin-top:18px}
+#fine .f1{font-family:Corm;font-size:90px;line-height:1;margin-top:90px}
+#fine .f2{font-family:Corm;font-style:italic;font-size:118px;line-height:1;color:#6FD898;margin-top:10px}
+#fine .tratto{width:90px;height:1.5px;background:rgba(255,255,255,.5);margin:64px auto 0}
+#fine .lib{font-size:50px;font-weight:700;letter-spacing:10px;text-transform:uppercase;margin-top:56px}
+#fine .lib span{color:#6FD898}
+#fine .sito{font-size:34px;font-weight:300;color:rgba(255,255,255,.6);margin-top:26px;letter-spacing:1px}
+</style></head><body>
+<div id="ombra" style="position:absolute;left:0;right:0;top:950px;height:750px;background:linear-gradient(to bottom,rgba(0,0,0,0),rgba(0,0,0,.5) 45%,rgba(0,0,0,.5) 70%,rgba(0,0,0,0))"></div><div id="etich">myquicktag · <span>il nuovo link in bio</span></div>
+<div class="sub" id="s1" style="top:1180px"><span class="chi">lui</span><span class="parla">«Come ti trovo?»</span></div>
+<div class="sub" id="s2" style="top:1180px"><span class="chi">lei</span><span class="parla">«Sofia Marino!»</span></div>
+<div class="sub" id="s3" style="top:1180px"><span class="chi">lui</span><span class="parla">«Come?»</span></div>
+<div class="sub" id="s4" style="top:1150px"><span class="chi">lei</span><span class="grida" style="font-size:92px;white-space:nowrap">«SOFIA MARINO!»</span></div>
+<div class="sub" id="s5" style="top:1180px"><span class="chi">lei</span><span class="parla">«Cercami sui social.»</span></div>
+<div id="cerca" style="position:absolute;left:110px;right:110px;top:1180px;opacity:0">
+ <div style="display:flex;align-items:center;gap:22px;padding:30px 38px;border-radius:46px;background:rgba(20,20,22,.72);border:1px solid rgba(255,255,255,.2);backdrop-filter:blur(14px);box-shadow:0 20px 60px rgba(0,0,0,.5)">
+  <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,.7)" stroke-width="2.2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><line x1="15.5" y1="15.5" x2="21" y2="21"/></svg>
+  <span id="digita" style="font-size:44px;font-weight:400;color:#fff"></span><span id="cursore" style="width:3px;height:48px;background:#6FD898;margin-left:-14px"></span></div>
+ <div id="esito" style="margin-top:22px;text-align:center;font-size:32px;color:rgba(255,255,255,.85);text-shadow:0 2px 12px rgba(0,0,0,.8)"></div></div>
+<div id="scena"><div id="velo"></div>
+ <div id="unclic">Basta <em>un clic.</em></div>
+ <div id="tel"><img src="tagfoto.png" style="width:100%;display:block"></div>
+ <div id="anello"></div>
+ <div id="toast"><i>✓</i>Contatto salvato</div></div>
+<div id="fine"><canvas id="c" width="1080" height="1920"></canvas><div class="cont">
+ <svg class="q" viewBox="180 180 450 450"><circle cx="388" cy="388" r="186" fill="none" stroke="#50C878" stroke-width="40"/><line x1="530" y1="530" x2="600" y2="600" stroke="#50C878" stroke-width="40" stroke-linecap="round"/><text x="388" y="388" text-anchor="middle" font-family="Inter" font-weight="500" font-size="210" fill="#fff">@</text></svg>
+ <div class="marca">myquicktag</div>
+ <div class="f1">Non gridare il tuo nome.</div><div class="f2">Fallo trovare.</div>
+ <div class="tratto"></div>
+ <div class="lib">Il nuovo <span>link in bio</span></div>
+ <div class="sito">myquicktag.it · creala gratis</div></div></div>
+<script>
+function prepara(){const c=document.createElement('canvas');c.width=600;c.height=600;const x=c.getContext('2d');x.font='500 210px Inter';x.textAlign='center';x.fillText('@',300,300);
+ const d=x.getImageData(0,0,600,600).data;let a=600,b=600,cc=0,dd=0;for(let yy=0;yy<600;yy++)for(let xx=0;xx<600;xx++)if(d[(yy*600+xx)*4+3]>60){a=Math.min(a,xx);cc=Math.max(cc,xx);b=Math.min(b,yy);dd=Math.max(dd,yy);}
+ document.querySelectorAll('svg.q text').forEach(t=>{t.setAttribute('x',388+300-(a+cc)/2);t.setAttribute('y',388+300-(b+dd)/2);});}
+const m=x=>x<=0?0:x>=1?1:x*x*(3-2*x), S=(t,a,d=.2)=>m((t-a)/d), F=(t,a,b,d=.15)=>S(t,a,d)*(1-S(t,b-d,d));
+const SUB=[['s1',0.2,2.8,0],['s2',3.0,5.2,0],['s3',5.4,6.9,0],['s4',7.0,9.0,1],['s5',9.2,11.8,0]];
+const PROVE=[['sofia marino',12.3,15.4]];
+function disegna(t){
+  SUB.forEach(([id,a,b,g])=>{const e=document.getElementById(id),v=F(t,a,b,.18);e.style.opacity=v;
+    const sc=g?(1+.18*(1-S(t,a,.25))):(.97+.03*S(t,a,.25)); const sh=g?Math.sin(t*70)*5*(1-S(t,a+.4,.4)):0;
+    e.style.transform=`translateX(${sh}px) scale(${sc})`;});
+  const ce=document.getElementById('cerca'),vc=S(t,12.1,.25)*(1-S(t,15.3,.2));ce.style.opacity=vc;
+  let txt='',es='';PROVE.forEach(([w,a,b])=>{if(t>=a&&t<b+.1){const n=Math.min(w.length,Math.floor((t-a)/1.3*w.length));txt=w.slice(0,n);if(t>a+1.6)es='Troppi profili con lo stesso nome.';}});
+  document.getElementById('digita').textContent=txt;document.getElementById('esito').textContent=es;document.getElementById('cursore').style.opacity=(Math.floor(t*3)%2)?1:.2;
+  const sv=S(t,15.5,.35)*(1-S(t,20.0,.4)); document.getElementById('scena').style.opacity=sv;
+  document.getElementById('tel').style.transform=`translateY(${(1-S(t,15.5,.6))*120}px) scale(${1-.02*S(t,17.3,.1)+.02*S(t,17.4,.1)})`;
+  document.getElementById('unclic').style.opacity=S(t,15.8,.5);
+  const an=document.getElementById('anello'),p=Math.max(0,Math.min(1,(t-17.25)/.5));an.style.opacity=t>17.25&&t<17.75?(1-p):0;an.style.transform=`scale(${.5+1.1*p})`;
+  const to=document.getElementById('toast'),vt=S(t,17.6,.3);to.style.opacity=vt;to.style.transform=`translateX(-50%) translateY(${(1-vt)*30}px)`;
+  const fi=document.getElementById('fine'),vf=S(t,20.0,.5); fi.style.opacity=vf;
+  const el=fi.querySelectorAll('.cont > *'); const tt=[20.3,20.45,20.9,21.6,22.2,22.3,22.6];
+  el.forEach((e,i)=>{const v=S(t,tt[i],.6);e.style.opacity=v;e.style.transform=`translateY(${(1-v)*24}px)`;});
+  const c=document.getElementById('c').getContext('2d');c.clearRect(0,0,1080,1920);
+  const g=c.createRadialGradient(540,860,0,540,860,800),f=.16+.04*Math.sin(t*1.1);g.addColorStop(0,`rgba(80,200,120,${f})`);g.addColorStop(1,'rgba(0,0,0,0)');c.fillStyle=g;c.fillRect(0,0,1080,1920);
+  document.getElementById('etich').style.opacity=(1-vf)*(1-S(t,15.5,.3));document.getElementById('ombra').style.opacity=1-S(t,15.5,.3);
+}
+window.prepara=prepara;window.disegna=disegna;
+</script></body></html>
