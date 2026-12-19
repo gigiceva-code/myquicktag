@@ -7,6 +7,6 @@ const FPS = 30, N = Math.round(18 * FPS), solo = process.argv[2];
 const tempi = solo ? solo.split(',').map(Number) : [...Array(N).keys()].map(i => i / FPS);
 for (let i = 0; i < tempi.length; i++) {
   await p.evaluate(t => disegna(t), tempi[i]);
-  await p.screenshot({ path: solo ? `prova-${tempi[i].toFixed(1)}.png` : `o/${String(i).padStart(4, '0')}.png`, type: solo ? 'png' : 'png' });
+  await p.screenshot({ path: solo ? `prova-${tempi[i].toFixed(1)}.png` : `o/${String(i).padStart(4, '0')}.png`, omitBackground: true });
 }
 await b.close();
