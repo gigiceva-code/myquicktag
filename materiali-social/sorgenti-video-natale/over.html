@@ -1,0 +1,122 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:Inter;src:url(inter-latin.woff2) format('woff2');font-weight:100 900}
+@font-face{font-family:Corm;src:url(corm-500.woff2) format('woff2');font-weight:500;font-style:normal}
+@font-face{font-family:Corm;src:url(corm-500i.woff2) format('woff2');font-weight:500;font-style:italic}
+html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:transparent;font-family:Inter,sans-serif;color:#fff}
+#c{position:absolute;inset:0}
+.blk{position:absolute;left:80px;right:80px;text-align:center;opacity:0;text-shadow:0 4px 30px rgba(0,0,0,.85),0 2px 6px rgba(0,0,0,.7)}
+.cor{font-family:Corm;font-weight:500;line-height:1.05}
+em{font-style:italic;color:#6FD898}
+.oro{color:#E2C07E}
+#t1{top:1290px}#t1 .a{font-size:104px}#t1 .b{font-size:124px;margin-top:8px}
+#t2{top:1120px}
+#t2 .l{opacity:0}
+#t2 .a{font-size:74px}
+#t2 .b{font-size:54px;font-family:Inter;font-weight:400;color:rgba(255,255,255,.9);margin-top:46px;line-height:1.3}
+#t2 .c{font-size:120px;margin-top:30px}
+#etich{position:absolute;left:0;right:0;top:118px;text-align:center;font-size:27px;font-weight:600;letter-spacing:9px;text-transform:uppercase;color:rgba(255,255,255,.85);text-shadow:0 2px 14px rgba(0,0,0,.8)}
+#etich span{color:#6FD898}
+#scena{position:absolute;inset:0;opacity:0}
+#cap{position:absolute;left:0;right:0;top:150px;text-align:center;font-size:80px}
+#tel{position:absolute;left:50%;top:360px;width:600px;height:1298px;margin-left:-300px;border-radius:64px;background:#0b0c0b;box-shadow:0 50px 120px rgba(0,0,0,.8),0 0 0 12px #161817,0 0 0 13px rgba(226,192,126,.35);overflow:hidden}
+#chat{position:absolute;inset:0;background:linear-gradient(#101211,#0a0b0a)}
+#chat .testa{position:absolute;top:0;left:0;right:0;height:170px;border-bottom:1px solid rgba(255,255,255,.08);display:flex;align-items:flex-end;padding:0 34px 26px;gap:20px;box-sizing:border-box}
+#chat .avc{width:64px;height:64px;border-radius:50%;background:linear-gradient(140deg,#3b3f3c,#1d201e);display:flex;align-items:center;justify-content:center;font-size:30px;font-weight:600;color:#cfd3d0}
+#chat .nm{font-size:32px;font-weight:600}
+#chat .st{font-size:22px;color:rgba(255,255,255,.45);margin-top:4px}
+.bub{position:absolute;left:34px;max-width:420px;padding:24px 30px;border-radius:30px 30px 30px 8px;background:#1f2321;font-size:32px;line-height:1.3;opacity:0}
+#card{position:absolute;left:34px;width:440px;border-radius:30px 30px 30px 8px;background:#1f2321;overflow:hidden;opacity:0}
+#card .anteprima{height:190px;background:radial-gradient(circle at 50% 40%,#24382b,#0b0c0b 70%);display:flex;align-items:center;justify-content:center}
+#card .anteprima svg{width:110px;height:110px}
+#card .tx{padding:22px 28px 26px}
+#card .u{font-size:30px;font-weight:700;color:#6FD898}
+#card .d{font-size:25px;color:rgba(255,255,255,.65);margin-top:8px;line-height:1.3}
+#tag{position:absolute;inset:0;background:#000}
+#tag img{width:100%;display:block}
+#anello{position:absolute;width:120px;height:120px;margin:-60px 0 0 -60px;border-radius:50%;border:4px solid #fff;opacity:0}
+#toast{position:absolute;left:50%;top:1720px;transform:translateX(-50%);white-space:nowrap;padding:24px 44px;border-radius:44px;background:rgba(255,255,255,.96);color:#0b0c0b;font-size:36px;font-weight:600;opacity:0;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+#toast i{display:inline-block;width:40px;height:40px;border-radius:50%;background:#2E9E5B;color:#fff;font-style:normal;text-align:center;line-height:40px;font-size:26px;margin-right:16px;vertical-align:2px}
+#fine{position:absolute;inset:0;opacity:0}
+#fine .cont{position:absolute;left:0;right:0;top:430px;text-align:center}
+#fine .cont>*{opacity:0}
+#fine svg.q{width:150px;height:150px;display:block;margin:0 auto;filter:drop-shadow(0 0 28px rgba(80,200,120,.45))}
+#fine .marca{font-size:52px;font-weight:700;letter-spacing:-1.5px;margin-top:18px}
+#fine .f1{font-family:Corm;font-size:92px;line-height:1;margin-top:100px}
+#fine .f2{font-family:Corm;font-style:italic;font-size:124px;line-height:1;color:#6FD898;margin-top:14px}
+#fine .tratto{width:90px;height:1.5px;background:#E2C07E;opacity:.8;margin:70px auto 0}
+#fine .lib{font-size:50px;font-weight:700;letter-spacing:10px;text-transform:uppercase;margin-top:60px}
+#fine .lib span{color:#6FD898}
+#fine .sito{font-size:34px;font-weight:300;color:rgba(255,255,255,.6);margin-top:26px;letter-spacing:1px}
+</style></head><body>
+<canvas id="c" width="1080" height="1920"></canvas>
+<div id="etich">myquicktag · <span>il nuovo link in bio</span></div>
+<div class="blk cor" id="t1"><div class="a">Chi consiglieresti</div><div class="b"><em>a occhi chiusi?</em></div></div>
+<div class="blk" id="t2"><div class="l cor a">A Natale ci scambiamo <span class="oro">regali.</span></div>
+ <div class="l b">Chi lavora bene<br>ne aspetta uno diverso:</div>
+ <div class="l cor c"><em>essere consigliato.</em></div></div>
+<div id="scena">
+ <div id="cap" class="cor">Ti consigliano? <em>Basta un link.</em></div>
+ <div id="tel">
+  <div id="chat"><div class="testa"><div class="avc">A</div><div><div class="nm">Anna</div><div class="st">online</div></div></div>
+   <div class="bub" id="b1" style="top:240px">Cerchi una fotografa per le foto di Natale?</div>
+   <div class="bub" id="b2" style="top:400px">Te la consiglio io, è bravissima:</div>
+   <div id="card" style="top:575px"><div class="anteprima"><svg viewBox="180 180 450 450"><circle cx="388" cy="388" r="186" fill="none" stroke="#50C878" stroke-width="40"/><line x1="530" y1="530" x2="600" y2="600" stroke="#50C878" stroke-width="40" stroke-linecap="round"/><text class="qa" x="388" y="388" text-anchor="middle" font-family="Inter" font-weight="500" font-size="210" fill="#fff">@</text></svg></div>
+    <div class="tx"><div class="u">myquicktag.it/@giuliaferri</div><div class="d">Numero, social e lavori in un solo link</div></div></div>
+  </div>
+  <div id="tag"><img src="tagfoto.png"></div>
+ </div>
+ <div id="anello"></div>
+ <div id="toast"><i>✓</i>Contatto salvato</div>
+</div>
+<div id="fine"><div class="cont">
+ <svg class="q" viewBox="180 180 450 450"><circle cx="388" cy="388" r="186" fill="none" stroke="#50C878" stroke-width="40"/><line x1="530" y1="530" x2="600" y2="600" stroke="#50C878" stroke-width="40" stroke-linecap="round"/><text class="qa" x="388" y="388" text-anchor="middle" font-family="Inter" font-weight="500" font-size="210" fill="#fff">@</text></svg>
+ <div class="marca">myquicktag</div>
+ <div class="f1">Il regalo più utile</div><div class="f2">non si incarta.</div>
+ <div class="tratto"></div>
+ <div class="lib">Il nuovo <span>link in bio</span></div>
+ <div class="sito">myquicktag.it · creala gratis</div></div></div>
+<script>
+function prepara(){const c=document.createElement('canvas');c.width=600;c.height=600;const x=c.getContext('2d');x.font='500 210px Inter';x.textAlign='center';x.fillText('@',300,300);
+ const d=x.getImageData(0,0,600,600).data;let a=600,b=600,cc=0,dd=0;for(let yy=0;yy<600;yy++)for(let xx=0;xx<600;xx++)if(d[(yy*600+xx)*4+3]>60){a=Math.min(a,xx);cc=Math.max(cc,xx);b=Math.min(b,yy);dd=Math.max(dd,yy);}
+ document.querySelectorAll('text.qa').forEach(t=>{t.setAttribute('x',388+300-(a+cc)/2);t.setAttribute('y',388+300-(b+dd)/2);});}
+// luci calde lontane (poche, sfocate) — generate una volta con seme fisso
+let r=7;const rnd=()=>(r=(r*16807)%2147483647)/2147483647;
+const LUCI=[...Array(38)].map(()=>({x:rnd()*1080,y:rnd()*1920,s:6+rnd()*26,v:.15+rnd()*.5,f:rnd()*6.28,o:rnd()<.7}));
+const m=x=>x<=0?0:x>=1?1:x*x*(3-2*x), S=(t,a,d=.3)=>m((t-a)/d), F=(t,a,b,d=.3)=>S(t,a,d)*(1-S(t,b-d,d));
+// il filo dorato: una curva morbida che attraversa lo schermo
+function filo(c,t,prog,y0,amp,alpha){c.save();c.lineCap='round';
+ const P=k=>{const x=-60+k*1200;return [x,y0+Math.sin(k*5.2+t*.6)*amp+Math.sin(k*11+t*.9)*amp*.25];};
+ const n=Math.floor(160*prog);if(n<2){c.restore();return;}
+ for(const [w,a] of [[18,.06],[8,.14],[2.6,.95]]){c.beginPath();for(let i=0;i<=n;i++){const [x,y]=P(i/160);i?c.lineTo(x,y):c.moveTo(x,y);}c.strokeStyle=`rgba(226,192,126,${a*alpha})`;c.lineWidth=w;c.stroke();}
+ const [hx,hy]=P(n/160);const g=c.createRadialGradient(hx,hy,0,hx,hy,60);g.addColorStop(0,`rgba(255,226,160,${.55*alpha*(prog<1?1:.4)})`);g.addColorStop(1,'rgba(0,0,0,0)');c.fillStyle=g;c.fillRect(hx-60,hy-60,120,120);c.restore();}
+function disegna(t){
+ const c=document.getElementById('c').getContext('2d');c.clearRect(0,0,1080,1920);const pieno=S(t,7.3,.5);
+ const vel=c.createLinearGradient(0,0,0,1920);vel.addColorStop(0,'rgba(4,5,4,.55)');vel.addColorStop(.18,'rgba(4,5,4,.1)');vel.addColorStop(.5,'rgba(4,5,4,.25)');vel.addColorStop(.66,'rgba(4,5,4,.78)');vel.addColorStop(1,'rgba(4,5,4,.92)');
+ c.fillStyle=vel;c.fillRect(0,0,1080,1920);c.fillStyle=`rgba(4,5,4,${pieno})`;c.fillRect(0,0,1080,1920);
+ const ins=t<12.6?1:0;
+ // alone caldo
+ const g=c.createRadialGradient(540,900,0,540,900,900);g.addColorStop(0,`rgba(${t<12.6?'120,90,40':'80,200,120'},${.13+.03*Math.sin(t)})`);g.addColorStop(1,'rgba(0,0,0,0)');c.fillStyle=g;c.fillRect(0,0,1080,1920);
+ LUCI.forEach(l=>{const a=(.45+.55*pieno)*l.v*(.6+.4*Math.sin(t*.8+l.f));const y=(l.y-t*14+1920)%1920;const gg=c.createRadialGradient(l.x,y,0,l.x,y,l.s);gg.addColorStop(0,l.o?`rgba(255,214,150,${a*.55})`:`rgba(255,255,255,${a*.45})`);gg.addColorStop(1,'rgba(0,0,0,0)');c.fillStyle=gg;c.fillRect(l.x-l.s,y-l.s,l.s*2,l.s*2);});
+ const vt=1-S(t,2.9,.4); // filo dorato sotto la domanda
+ filo(c,t,Math.min(1,t/2.4),1640,50,vt);
+ const fn=S(t,12.6,.6); filo(c,t,Math.min(1,Math.max(0,(t-12.8)/2)),1590,40,fn*.9);
+ document.getElementById('t1').style.opacity=F(t,.2,3.0,.35);document.getElementById('t1').style.transform=`translateY(${(1-S(t,.2,.8))*30}px)`;
+ const t2=document.getElementById('t2');t2.style.opacity=F(t,3.1,7.4,.3);
+ const ls=t2.querySelectorAll('.l');[3.2,4.4,5.6].forEach((a,i)=>{const v=S(t,a,.5);ls[i].style.opacity=v;ls[i].style.transform=`translateY(${(1-v)*26}px)`;});
+ const sc=document.getElementById('scena');sc.style.opacity=F(t,7.5,12.7,.4);
+ document.getElementById('cap').style.opacity=S(t,7.8,.5);
+ document.getElementById('tel').style.transform=`translateY(${(1-S(t,7.5,.7))*140}px) scale(${1-.015*S(t,9.85,.08)+.015*S(t,9.95,.1)})`;
+ [['b1',8.0],['b2',8.6]].forEach(([id,a])=>{const e=document.getElementById(id),v=S(t,a,.3);e.style.opacity=v;e.style.transform=`translateY(${(1-v)*20}px)`;});
+ const cd=document.getElementById('card'),vc=S(t,9.1,.3);cd.style.opacity=vc;cd.style.transform=`translateY(${(1-vc)*20}px)`;
+ const tg=document.getElementById('tag'),vg=S(t,10.15,.45);tg.style.transform=`translateY(${(1-vg)*100}%)`;
+ const an=document.getElementById('anello');let rt=null,rx=0,ry=0;
+ if(t>9.85&&t<10.35){rt=(t-9.85)/.5;rx=34+220+300-300+240;ry=360+575+100;} // sulla scheda del link
+ if(t>11.3&&t<11.8){rt=(t-11.3)/.5;rx=540;ry=360+905;}                     // su «Salva in rubrica»
+ if(rt!==null){an.style.left=rx+'px';an.style.top=ry+'px';an.style.opacity=1-rt;an.style.transform=`scale(${.5+1.1*rt})`;}else an.style.opacity=0;
+ const to=document.getElementById('toast'),vto=S(t,11.65,.3);to.style.opacity=vto;to.style.transform=`translateX(-50%) translateY(${(1-vto)*30}px)`;
+ const fi=document.getElementById('fine');fi.style.opacity=fn;
+ const el=fi.querySelectorAll('.cont > *');[12.9,13.05,13.5,14.2,14.8,14.9,15.2].forEach((a,i)=>{const v=S(t,a,.6);el[i].style.opacity=v;el[i].style.transform=`translateY(${(1-v)*24}px)`;});
+ document.getElementById('etich').style.opacity=(1-fn)*(1-S(t,7.4,.3))*S(t,.4,.6);
+}
+window.prepara=prepara;window.disegna=disegna;
+</script></body></html>

@@ -136,6 +136,21 @@ document.addEventListener("DOMContentLoaded", () => {
     avviaFlusso(usernameCorrente);
 });
 
+// TITOLO E DESCRIZIONE PER GOOGLE (19/12/2026): Google legge la tag dopo averla caricata, come un telefono.
+// Stessa regola dell'anteprima di WhatsApp (api/manifest.js): «@nome · sottotitolo» e la bio come descrizione.
+function aggiornaTitoloPerGoogle(f, stato) {
+    try {
+        if (stato !== 'attivo') return;
+        const riga = (v, max) => { const t = String(v || '').replace(/\s+/g, ' ').trim(); return t.length > max ? t.slice(0, max - 1).trim() + '…' : t; };
+        const nome = String(f.username_display || f.username_system || '').replace(/^@/, '');
+        if (!nome) return;
+        const sotto = riga(f.sottotitolo, 60);
+        document.title = '@' + nome + (sotto ? ' · ' + sotto : '') + ' | myquicktag';
+        const m = document.getElementById('meta-descrizione');
+        if (m) m.setAttribute('content', riga(f.bio, 160) || ('Scopri @' + nome + ' su myquicktag: contatti, social e lavori in un solo link.'));
+    } catch (e) {}
+}
+
 // ============================================================
 // FLUSSO PRINCIPALE E RENDERING DELLA TAG (OTTIMIZZATO MULTI-TAG)
 // ============================================================
@@ -212,6 +227,7 @@ const response = await fetch(`/api/get-profile?u=${username}&_cb=${cacheBuster}$
         if (isOwner) fields = filtraCampiPiano(fields, fields.piano_effettivo || 'BASE');
         cacheDatiUtente = fields;
         usernameCorrente = fields.username_system;
+        aggiornaTitoloPerGoogle(fields, stato);
         // Il titolare (confermato dal server) al posto di SALVA vede GESTISCI: porta alla Identity Console.
         // Serve soprattutto dall'app installata, che si apre sulla tag (19/11/2026).
         if (isOwner && data.fields.sei_proprietario) { mostraTastoGestisci(); try { mqtSessione.segnaMiaTag(username); } catch (e) {} }
