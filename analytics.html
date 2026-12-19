@@ -137,6 +137,17 @@
         .internal-top { display: flex; justify-content: space-between; align-items: center; }
         .internal-name { font-size: 0.8rem; font-weight: 600; color: var(--text-main); letter-spacing: 0.5px;}
         .internal-count { font-size: 0.9rem; font-weight: 600; color: var(--accent-gold); }
+        /* CARICAMENTO (19/12/2026, audit): mentre arrivano i dati niente zeri finti, solo segnaposto che luccicano */
+        .stato-caricamento { display: flex; align-items: center; justify-content: center; gap: 10px; margin: 0 0 18px; font-size: 0.72rem; letter-spacing: 1.5px; text-transform: uppercase; color: var(--text-sec); }
+        .stato-caricamento i { color: var(--accent-smeraldo); }
+        .stato-caricamento.errore { flex-direction: column; text-transform: none; letter-spacing: 0.3px; font-size: 0.85rem; color: #b8b8bd; text-align: center; }
+        .stato-caricamento.errore button { padding: 12px 22px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.15); background: transparent; color: #fff; font-family: inherit; font-weight: 700; font-size: 0.72rem; letter-spacing: 2px; text-transform: uppercase; cursor: pointer; }
+        .carica { color: transparent !important; border-radius: 8px; background: linear-gradient(90deg, rgba(255,255,255,0.03) 0%, rgba(255,255,255,0.09) 50%, rgba(255,255,255,0.03) 100%); background-size: 200% 100%; animation: luccica 1.4s ease-in-out infinite; }
+        .stat-big.carica { display: inline-block; min-width: 1.6em; }
+        .stat-medium.carica { display: inline-block; min-width: 5em; }
+        @keyframes luccica { 0% { background-position: 100% 0; } 100% { background-position: -100% 0; } }
+        @media (prefers-reduced-motion: reduce) { .carica { animation: none; } }
+        .vuoto-nota { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 0.75rem; color: var(--text-sec); text-align: center; }
     </style>
 </head>
 <body>
@@ -151,15 +162,17 @@
         <div class="brand-logo">LE TUE STATISTICHE</div>
     </header>
 
+    <div class="stato-caricamento" id="stato-caricamento" role="status"><i class="fas fa-circle-notch fa-spin" aria-hidden="true"></i> Caricamento delle tue statistiche…</div>
+
     <section class="hero-stats-row">
         <div class="hero-stat-box">
             <span class="stat-title">Visite</span>
-            <div class="stat-big" id="counter-views">0</div>
+            <div class="stat-big carica" id="counter-views">—</div>
         </div>
         <div class="hero-stat-box right">
             <span class="stat-title">Sezione più vista</span>
-            <div class="stat-medium" id="top-section-name">—</div>
-            <div style="font-size: 0.65rem; color: var(--text-sec); margin-top: 4px;" id="top-section-time">Picco orario: --:--</div>
+            <div class="stat-medium carica" id="top-section-name">—</div>
+            <div style="font-size: 0.65rem; color: var(--text-sec); margin-top: 4px;" id="top-section-time">Picco orario: —</div>
         </div>
     </section>
 
@@ -189,15 +202,15 @@
             <h3>Dispositivi</h3>
         </div>
         <div class="bar-group">
-            <div class="bar-labels"><span>iOS (Apple)</span><strong id="os-apple-perc">0%</strong></div>
+            <div class="bar-labels"><span>iOS (Apple)</span><strong class="carica" id="os-apple-perc">00%</strong></div>
             <div class="bar-track"><div class="bar-fill apple" id="os-apple-bar"></div></div>
         </div>
         <div class="bar-group">
-            <div class="bar-labels"><span>Android</span><strong id="os-android-perc">0%</strong></div>
+            <div class="bar-labels"><span>Android</span><strong class="carica" id="os-android-perc">00%</strong></div>
             <div class="bar-track"><div class="bar-fill android" id="os-android-bar"></div></div>
         </div>
         <div class="bar-group">
-            <div class="bar-labels"><span>Desktop / Altri</span><strong id="os-desktop-perc">0%</strong></div>
+            <div class="bar-labels"><span>Desktop / Altri</span><strong class="carica" id="os-desktop-perc">00%</strong></div>
             <div class="bar-track"><div class="bar-fill desktop" id="os-desktop-bar"></div></div>
         </div>
     </section>
@@ -208,7 +221,7 @@
             <h3 style="color: var(--accent-gold);">Dettaglio Click</h3>
         </div>
         <div class="internal-list" id="internal-list-container">
-            <div style="font-size:0.75rem; color:var(--text-sec); text-align:center;">In attesa di interazioni...</div>
+            <div style="font-size:0.75rem; color:var(--text-sec); text-align:center;">Caricamento…</div>
         </div>
     </section>
 
@@ -218,7 +231,7 @@
             <h3>Località Rilevate</h3>
         </div>
         <div class="geo-list" id="geo-list-container">
-            <div style="font-size:0.75rem; color:var(--text-sec); text-align:center;">Recupero dati...</div>
+            <div style="font-size:0.75rem; color:var(--text-sec); text-align:center;">Caricamento…</div>
         </div>
     </section>
 
@@ -258,7 +271,7 @@
             });
         }
 
-        if (!usernameCorrente) return;
+        if (!usernameCorrente) { window.location.replace('/dashboard.html'); return; }
 
         try {
             const response = await fetch(`/api/get-profile?u=${usernameCorrente}&_cb=${Date.now()}&token=${encodeURIComponent(mqtSessione.token(usernameCorrente))}`);
@@ -267,6 +280,7 @@
             if (data.success && data.fields) {
                 if (!mqtSessione.proprietarioOppureEsci(data.fields, usernameCorrente)) return;
 
+                fineCaricamento();
                 // 1. SCANSIONI (Macro)
                 const viewsReali = data.fields.views || 0;
                 animaContatore('counter-views', viewsReali);
@@ -292,11 +306,33 @@
                         if (microLog.length > 0) elaboraMicroLog(microLog);
                     } catch(e) { console.error("Errore micro log", e); }
                 }
+            } else if (!data.success) {
+                erroreCaricamento();
             }
         } catch (error) {
-            document.getElementById('counter-views').innerText = "-";
+            erroreCaricamento();
         }
     });
+
+    // I dati sono arrivati: via i segnaposto; dove non c'è niente si dice "ancora nessun dato", non "0"
+    function fineCaricamento() {
+        document.getElementById('stato-caricamento').hidden = true;
+        document.querySelectorAll('.carica').forEach(el => el.classList.remove('carica'));
+        ['apple', 'android', 'desktop'].forEach(k => { document.getElementById('os-' + k + '-perc').innerText = '—'; });
+        document.getElementById('internal-list-container').innerHTML = '<div style="font-size:0.75rem; color:var(--text-sec); text-align:center;">Ancora nessun clic sulle sezioni.</div>';
+        document.getElementById('geo-list-container').innerHTML = '<div style="font-size:0.75rem; color:var(--text-sec); text-align:center;">Dati non sufficienti.</div>';
+        const grafico = document.querySelector('.chart-wrapper');
+        if (grafico && !grafico.querySelector('.vuoto-nota')) grafico.insertAdjacentHTML('beforeend', '<div class="vuoto-nota">Gli orari compaiono con i primi clic.</div>');
+    }
+    // Connessione assente o server non raggiungibile: lo si dice chiaramente, con un tasto per riprovare
+    function erroreCaricamento() {
+        const st = document.getElementById('stato-caricamento');
+        st.classList.add('errore');
+        st.innerHTML = '<span>Non riesco a caricare le statistiche. Controlla la connessione e riprova.</span><button type="button">Riprova</button>';
+        st.querySelector('button').addEventListener('click', () => window.location.reload());
+        document.querySelectorAll('.carica').forEach(el => { el.classList.remove('carica'); });
+        document.querySelectorAll('.analytics-card').forEach(c => { if (c.id !== 'primi-passi') c.style.display = 'none'; });
+    }
 
     // Nessuna visita ancora: tag attiva → invito a condividerla; tag non attiva → invito ad attivarla
     function mostraPrimiPassi(fields, nome) {
@@ -436,13 +472,14 @@
     // --- CHART.JS GRAFICO ORARI ---
     function disegnaGrafico(mappaOrari) {
         const ctx = document.getElementById('timeChart');
-        if(!ctx) return;
+        if(!ctx || typeof Chart === 'undefined') return; // grafico da CDN non arrivato: la pagina resta comunque leggibile
 
         const labels = Object.keys(mappaOrari).map(h => `${h}:00`);
         const data = Object.values(mappaOrari);
 
         // Se tutti i valori sono 0, non disegnare (evita grafico piatto)
         if (data.every(val => val === 0)) return;
+        const nota = ctx.parentElement.querySelector('.vuoto-nota'); if (nota) nota.remove();
 
         const gradient = ctx.getContext('2d').createLinearGradient(0, 0, 0, 200);
         gradient.addColorStop(0, 'rgba(229, 193, 88, 1)');
