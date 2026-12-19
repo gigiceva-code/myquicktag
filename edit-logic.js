@@ -151,7 +151,8 @@
                 let colorHex = '#10b981'; let borderHex = 'rgba(16, 185, 129, 0.3)'; let bgHex = 'rgba(16, 185, 129, 0.05)';
                 if (statusColor === 'yellow') { colorHex = '#f59e0b'; borderHex = 'rgba(245, 158, 11, 0.3)'; bgHex = 'rgba(245, 158, 11, 0.05)'; }
                 if (statusColor === 'red') { colorHex = '#ef4444'; borderHex = 'rgba(239, 68, 68, 0.3)'; bgHex = 'rgba(239, 68, 68, 0.05)'; }
-                const displayTesto = statusText !== "" ? statusText.toUpperCase() : 'LIVE STATUS';
+                // Come sulla tag pubblica (tag-logic.js): la pillola dice ONLINE / BUSY / OFFLINE, il testo è nel dettaglio
+                const displayTesto = statusColor === 'yellow' ? 'BUSY' : (statusColor === 'red' ? 'OFFLINE' : 'ONLINE');
                 
                 previewCopertina.innerHTML += `
                 <div class="feature-pill" style="border-color: ${borderHex}; background: ${bgHex};" onclick="apriDrawer('drawer-live-status')">
@@ -160,14 +161,8 @@
                 </div>`;
             }
 
+            // Annuncio flash: sulla tag pubblica sta dentro PER TE (non in alto), qui lo stesso (19/12/2026)
             const flashText = document.getElementById('field-flash-text') ? document.getElementById('field-flash-text').value.trim() : "";
-            if (flashText !== "") {
-                previewCopertina.innerHTML += `
-                <div class="feature-pill pulsing-flash" style="border-color: rgba(229, 193, 88, 0.3); background: rgba(229, 193, 88, 0.05);" onclick="apriDrawer('drawer-flash')">
-                    <i class="fas fa-bolt" style="color: #e5c158; font-size: 0.8rem;"></i>
-                    <span style="color: #e5c158;">${flashText.toUpperCase()}</span>
-                </div>`;
-            }
 
             const qaInput = document.getElementById('field-qa-label');
             const qaCopertina = document.getElementById('input-qa-copertina') && document.getElementById('input-qa-copertina').checked;
@@ -213,7 +208,7 @@
 
             const hasQuickPass = document.getElementById('field-qp-premio-a') && document.getElementById('field-qp-premio-a').value.trim() !== "";
             const hasShop = document.getElementById('input-shop-attivo') && document.getElementById('input-shop-attivo').checked;
-            roomAction.style.display = (hasQuickPass || hasShop || hasActionInRoom) ? 'flex' : 'none';
+            roomAction.style.display = (hasQuickPass || hasShop || hasActionInRoom || flashText !== "") ? 'flex' : 'none';
             roomAction.onclick = () => apriMacroAreaAnteprima('action_center');
         }
 
@@ -305,6 +300,8 @@
                 
                 const shopAttivo = document.getElementById('input-shop-attivo') && document.getElementById('input-shop-attivo').checked;
                 if(shopAttivo) html += `<div style="${btnStyle} border: 1px solid rgba(229, 193, 88, 0.3); background: rgba(229, 193, 88, 0.05); border-radius: 14px;"><i class="fas fa-shopping-cart" style="${iconBase} color: #e5c158;"></i><span style="${spanStyle} color: #e5c158;">ACQUISTO ISTANTANEO</span></div>`;
+                const flash = document.getElementById('field-flash-text') ? document.getElementById('field-flash-text').value.trim() : "";
+                if(flash) html += `<div style="${btnStyle}" onclick="apriDrawer('drawer-flash')"><i class="fas fa-bolt" style="${iconBase} color: #e5c158;"></i><span style="${spanStyle}">PROMO FLASH</span></div>`;
             }
 
             corpo.innerHTML = html;
