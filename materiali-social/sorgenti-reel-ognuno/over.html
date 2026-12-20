@@ -1,0 +1,109 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:Inter;src:url(inter-latin.woff2) format('woff2');font-weight:100 900}
+@font-face{font-family:Corm;src:url(corm-500i.woff2) format('woff2');font-weight:500;font-style:italic}
+@font-face{font-family:Corm;src:url(corm-600i.woff2) format('woff2');font-weight:600;font-style:italic}
+html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#000;font-family:Inter,sans-serif;color:#fff}
+#luce{position:absolute;inset:0;opacity:0;background:radial-gradient(52% 34% at 50% 54%,rgba(80,200,120,.20),rgba(80,200,120,.05) 55%,transparent 75%)}
+#vign{position:absolute;inset:0;background:radial-gradient(85% 60% at 50% 50%,transparent 55%,rgba(0,0,0,.65))}
+.w{display:inline-block;opacity:0;will-change:transform,filter}
+#s1{position:absolute;left:0;right:0;top:640px;text-align:center;transform-origin:50% 0}
+#s1 .r{font-size:104px;font-weight:700;letter-spacing:3px;line-height:1.12}
+#filo1{height:2px;width:0;margin:42px auto 0;background:linear-gradient(90deg,transparent,#50C878,transparent)}
+#s2{position:absolute;left:60px;right:60px;top:820px;text-align:center}
+#s2 .i{font-size:62px;font-weight:500;line-height:1.25;letter-spacing:.5px}
+#s2 .c{font-family:Corm;font-style:italic;font-weight:600;font-size:104px;line-height:1.02;color:#6FD898}
+#s2 .w{margin:0 .12em}
+#cap{position:absolute;left:60px;right:60px;top:236px;text-align:center;opacity:0}
+#cap .a{font-size:50px;font-weight:600;letter-spacing:.5px}
+#cap .b{font-family:Corm;font-style:italic;font-weight:600;font-size:74px;color:#6FD898;margin-top:6px}
+/* TELEFONO */
+#palco{position:absolute;left:0;top:0;width:1080px;height:1920px;perspective:2600px;perspective-origin:50% 45%}
+#tel{position:absolute;left:252px;top:452px;width:576px;height:1206px;transform-style:preserve-3d;opacity:0}
+#tel .retro{position:absolute;inset:0;border-radius:84px;background:linear-gradient(100deg,#1d2220,#0b0d0c 40%,#141816);transform:translateZ(-22px);box-shadow:0 0 70px rgba(80,200,120,.35),0 60px 140px rgba(0,0,0,.9)}
+#tel .lato{position:absolute;top:30px;bottom:30px;left:-1px;width:22px;background:linear-gradient(90deg,#3b4440,#141816);transform-origin:0 50%;transform:rotateY(90deg)}
+#tel .fronte{position:absolute;inset:0;border-radius:84px;background:linear-gradient(135deg,#59625e 0%,#1a1e1c 18%,#0d0f0e 50%,#252b28 82%,#7d8a84 100%);padding:4px;box-sizing:border-box}
+#tel .cornice{position:absolute;inset:4px;border-radius:80px;background:#030303;padding:16px;box-sizing:border-box}
+#tel .schermo{position:relative;width:100%;height:100%;border-radius:66px;overflow:hidden;background:#000}
+#tel .schermo img{position:absolute;inset:0;width:100%;height:100%;display:block}
+#isola{position:absolute;left:50%;top:22px;width:150px;height:44px;margin-left:-75px;border-radius:24px;background:#000;z-index:3}
+#riflesso{position:absolute;inset:0;z-index:4;pointer-events:none;background:linear-gradient(115deg,rgba(255,255,255,0) 30%,rgba(255,255,255,.07) 44%,rgba(255,255,255,0) 58%)}
+#bordoluce{position:absolute;inset:0;border-radius:84px;z-index:5;pointer-events:none;box-shadow:inset 2px 0 0 rgba(140,240,180,.55),inset 0 2px 0 rgba(255,255,255,.18)}
+.tasto{position:absolute;width:6px;border-radius:3px;background:linear-gradient(90deg,#6c7772,#262b29)}
+#dito{position:absolute;width:92px;height:92px;margin:-46px 0 0 -46px;border-radius:50%;background:rgba(255,255,255,.32);border:2px solid rgba(255,255,255,.7);z-index:6;opacity:0}
+#onda{position:absolute;width:92px;height:92px;margin:-46px 0 0 -46px;border-radius:50%;border:3px solid #6FD898;z-index:6;opacity:0}
+#pav{position:absolute;left:190px;right:190px;top:1640px;height:120px;border-radius:50%;background:radial-gradient(closest-side,rgba(80,200,120,.22),transparent);opacity:0;filter:blur(10px)}
+/* CHIUSURA */
+#s4{position:absolute;left:0;right:0;top:470px;text-align:center}
+#s4 .r{font-size:92px;font-weight:700;letter-spacing:3px;line-height:1.18;opacity:0}
+#s4 .r span{color:#6FD898}
+#marchio{position:absolute;left:0;right:0;top:1000px;text-align:center;opacity:0}
+#marchio img{width:230px;height:230px;display:block;margin:0 auto}
+#marchio .nome{font-size:70px;font-weight:700;letter-spacing:-.5px;margin-top:-8px}
+#marchio .filo{width:120px;height:2px;margin:28px auto 26px;background:#50C878}
+#marchio .lib{font-size:34px;font-weight:600;letter-spacing:10px}
+#marchio .url{font-size:42px;font-weight:500;color:#6FD898;margin-top:22px;letter-spacing:1px}
+</style></head><body>
+<div id="luce"></div>
+<div id="s1"><div class="r"><span class="w">OGNUNO</span> <span class="w">HA</span></div><div class="r"><span class="w">QUALCOSA</span> <span class="w">DA</span></div><div class="r"><span class="w">CONDIVIDERE.</span></div><div id="filo1"></div></div>
+<div id="s2"><div class="i"><span class="w">myquicktag</span><span class="w">gli</span><span class="w">dà</span></div><div class="c"><span class="w">uno spazio digitale</span></div><div class="c"><span class="w">personale</span></div><div class="i"><span class="w">per</span><span class="w">farlo.</span></div></div>
+<div id="pav"></div>
+<div id="palco"><div id="tel">
+ <div class="retro"></div>
+ <div class="fronte"><div class="cornice"><div class="schermo"><img id="scr"><div id="isola"></div><div id="riflesso"></div><div id="dito"></div><div id="onda"></div></div></div></div>
+ <div class="tasto" style="left:-5px;top:250px;height:70px"></div><div class="tasto" style="left:-5px;top:350px;height:120px"></div><div class="tasto" style="left:-5px;top:490px;height:120px"></div><div class="tasto" style="right:-5px;top:380px;height:180px"></div>
+ <div id="bordoluce"></div>
+</div></div>
+<div id="cap"><div class="a">Contatti, social, foto e servizi.</div><div class="b">Tutto in un unico spazio.</div></div>
+<div id="s4"><div class="r">UN SOLO <span>@NOME.</span></div><div class="r">UN LINK.</div><div class="r">UN QR.</div></div>
+<div id="marchio"><img src="logo-t.png"><div class="nome">myquicktag</div><div class="filo"></div><div class="lib">IL NUOVO LINK IN BIO</div><div class="url">www.myquicktag.it</div></div>
+<div id="vign"></div>
+<script>
+let REL=[]; const TAP=9.4;
+const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)), lin=(t,a,b)=>cl((t-a)/(b-a));
+const eo=x=>1-Math.pow(1-x,3), eio=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+async function prepara(){ REL=await (await fetch('rel.json')).json(); }
+function parola(el,t,t0,d=.55){const k=eo(lin(t,t0,t0+d));el.style.opacity=k;el.style.transform=`translateY(${(1-k)*34}px)`;el.style.filter=`blur(${(1-k)*14}px)`;}
+let srcAtt='';
+async function disegna(t){
+ // SCENA 1
+ const w1=$$('#s1 .w');[0,.18,.42,.6,.86].forEach((d,i)=>parola(w1[i],t,.25+d));
+ $('#filo1').style.width=(eo(lin(t,1.5,2.4))*420)+'px';
+ const up=eio(lin(t,3.0,3.8));
+ $('#s1').style.transform=`translateY(${-up*360}px) scale(${1-up*.45})`;
+ const fuori=eio(lin(t,7.0,7.6));
+ $('#s1').style.opacity=1-fuori;
+ // SCENA 2
+ const w2=$$('#s2 .w');[0,.16,.28,.6,.95,1.4,1.55].forEach((d,i)=>parola(w2[i],t,3.55+d,.6));
+ $('#s2').style.opacity=1-fuori; $('#s2').style.transform=`translateY(${-fuori*80}px)`;
+ // TELEFONO
+ const sale=eo(lin(t,5.3,7.0)), centra=eio(lin(t,6.9,8.2)), via=eio(lin(t,14.7,15.5));
+ const y= (1-sale)*900 + (1-centra)*820 + via*260;
+ const ry=-24+eio(lin(t,7,15))*12 + via*8, rx=7-eio(lin(t,7,15))*3, sc=.96+eio(lin(t,7,15))*.06;
+ const tel=$('#tel');
+ tel.style.opacity=Math.min(sale*1.4,1)*(1-via);
+ tel.style.transform=`translateY(${y}px) rotateY(${ry}deg) rotateX(${rx}deg) scale(${sc})`;
+ tel.style.filter=`brightness(${.55+.45*centra}) blur(${via*10}px)`;
+ $('#luce').style.opacity=(sale*.5+centra*.5)*(1-via*.6);
+ $('#pav').style.opacity=centra*(1-via);
+ $('#riflesso').style.backgroundPosition=`${-200+lin(t,5,15)*400}px 0`;
+ $('#riflesso').style.backgroundSize='200% 100%';
+ // dito
+ const pr=lin(t,TAP-.25,TAP), rl=lin(t,TAP,TAP+.35);
+ const dito=$('#dito'); dito.style.left='50%'; dito.style.top='89.3%';
+ dito.style.opacity=(t<TAP? eo(pr) : 1-rl)*.95; dito.style.transform=`scale(${t<TAP?1.25-.3*eo(pr):.95})`;
+ const on=lin(t,TAP,TAP+.6), onda=$('#onda'); onda.style.left='50%'; onda.style.top='89.3%';
+ onda.style.opacity=t>=TAP?(1-on)*.9:0; onda.style.transform=`scale(${1+on*1.8})`;
+ // schermo
+ const rel=t-TAP; let i=0; while(i+1<REL.length && REL[i+1]<=rel) i++;
+ if(rel<REL[0]) i=0;
+ const src='rec/f'+String(i).padStart(4,'0')+'.jpg';
+ if(src!==srcAtt){ srcAtt=src; const im=$('#scr'); im.src=src; await im.decode(); }
+ // didascalia
+ const c=eo(lin(t,10.9,11.6)), cf=eio(lin(t,14.6,15.1));
+ $('#cap').style.opacity=c*(1-cf); $('#cap').style.transform=`translateY(${(1-c)*24}px)`; $('#cap').style.filter=`blur(${(1-c)*10}px)`;
+ // SCENA 4
+ $$('#s4 .r').forEach((r,k)=>{const q=eo(lin(t,15.35+k*.55,15.9+k*.55));r.style.opacity=q;r.style.transform=`translateY(${(1-q)*30}px)`;r.style.filter=`blur(${(1-q)*12}px)`;});
+ const m=eo(lin(t,17.1,17.9)); const mm=$('#marchio'); mm.style.opacity=m; mm.style.transform=`translateY(${(1-m)*30}px) scale(${.97+.03*m})`;
+}
+</script></body></html>

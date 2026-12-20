@@ -1,0 +1,28 @@
+import { createRequire } from 'module';
+import fs from 'fs';
+const { chromium } = createRequire('/tmp/claude-0/e2e/node_modules/')('playwright');
+const B='http://localhost:8788', OUT='/tmp/claude-0/reel1/rec';
+fs.rmSync(OUT,{recursive:true,force:true}); fs.mkdirSync(OUT);
+const b = await chromium.launch({ executablePath: '/opt/pw-browsers/chromium' });
+const p = await b.newPage({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true, locale:'it-IT' });
+await p.addInitScript(()=>{window.__mqtOggi='2027-01-08';});
+const FA='/tmp/claude-0/e2e/node_modules/@fortawesome/fontawesome-free/';
+await p.route(u=>!u.href.startsWith(B),r=>{const u=r.request().url();const m=u.match(/font-awesome\/[^/]+\/(css|webfonts)\/([^?]+)/);if(m)return r.fulfill({path:FA+m[1]+'/'+m[2]});return r.abort();});
+await p.goto(B+'/tag.html?u=myquicktag'); await p.waitForTimeout(4000);
+const box = await p.locator('.entrance-prompt').first().boundingBox();
+const c = await p.context().newCDPSession(p);
+const frames=[];
+c.on('Page.screencastFrame', async f=>{ const i=frames.length; frames.push(f.metadata.timestamp); fs.writeFileSync(`${OUT}/f${String(i).padStart(4,'0')}.jpg`, Buffer.from(f.data,'base64')); try{await c.send('Page.screencastFrameAck',{sessionId:f.sessionId});}catch(e){} });
+await c.send('Page.startScreencast',{format:'jpeg',quality:95,maxWidth:780,maxHeight:1688,everyNthFrame:1});
+await p.waitForTimeout(300);
+// piccolo movimento invisibile per avere un frame di partenza
+const t0=Date.now()/1000;
+await p.waitForTimeout(1500);
+const tClic=Date.now()/1000;
+await p.touchscreen.tap(box.x+box.width/2, box.y+box.height/2);
+await p.waitForTimeout(4000);
+await c.send('Page.stopScreencast');
+await p.waitForTimeout(300);
+fs.writeFileSync(`${OUT}/tempi.json`, JSON.stringify({frames,t0,tClic,tap:{x:box.x+box.width/2,y:box.y+box.height/2}}));
+console.log(frames.length,'frame', (frames.at(-1)-frames[0]).toFixed(2),'s');
+await b.close();
