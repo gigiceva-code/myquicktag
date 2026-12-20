@@ -6,6 +6,9 @@ Primo Reel della campagna nuova. 19,5 s, 1080×1920, 30 fps. Niente voce; la mus
 - `reel-ognuno-ha-qualcosa-senza-audio-9x16.mp4`: traccia muta, per metterci la musica.
 - `copertina-reel-ognuno-ha-qualcosa-9x16.png`: fotogramma a 2,6 s (la frase d'apertura).
 
+Versione 2 (20/12): telefono appoggiato su una superficie scura (tavolo.png, generata), ripreso dall alto, con ombra,
+bordo metallico e riflesso; la camera si avvicina piano.
+
 Lo schermo del telefono è la tag vera (tag.html del sito) con i dati pubblici di @myquicktag, vista da un visitatore
 (niente GESTISCI), con la data fissata a gennaio (niente neve) e senza l'annuncio flash di Natale.
 
