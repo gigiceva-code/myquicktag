@@ -6,7 +6,7 @@
 - `tiktok-donna-in-rosso-ep1-senza-musica-9x16.mp4`: solo voci ed effetti, per l'audio di libreria TikTok.
 
 Ordine (v2): A «Dottoressa… sono tre giorni che cerco il suo numero. Il suo Instagram. I suoi lavori. Per lavoro, eh.» ·
-B «Per lavoro. E lavori per me.» · C «Le lascio il mio link. Mi troverà ovunque.» · tag a tutto schermo con clic su
+B «Per lavoro. E lavora per me.» (forma di cortesia, clip del 21/12) · C «Le lascio il mio link. Mi troverà ovunque.» · tag a tutto schermo con clic su
 «Salva in rubrica» e «Contatto salvato» · D «Ora non la perdo più.» · E «Vedremo.» · chiusura nera con la frase madre e
 myquicktag (niente «link in bio», decisione del titolare). Montaggio: seg2.sh.
 
