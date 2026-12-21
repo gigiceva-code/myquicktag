@@ -1,0 +1,49 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:Inter;src:url(../reel1/inter-latin.woff2) format('woff2');font-weight:100 900}
+@font-face{font-family:Corm;src:url(../reel1/corm-600i.woff2) format('woff2');font-weight:600;font-style:italic}
+html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:transparent;font-family:Inter,sans-serif;color:#fff}
+#sub{position:absolute;left:90px;right:150px;top:1130px;text-align:center;font-size:56px;font-weight:700;line-height:1.22;letter-spacing:.2px;
+ text-shadow:0 0 3px #000,0 0 3px #000,0 3px 10px rgba(0,0,0,.9),0 0 26px rgba(0,0,0,.6)}
+#tag{position:absolute;inset:0;opacity:0;background:#0d0d0f}
+#tag img{position:absolute;inset:0;width:1080px;height:1920px;transform-origin:540px 1345px}
+#flash{position:absolute;inset:0;background:#fff;opacity:0}
+#dito{position:absolute;left:540px;top:1345px;width:110px;height:110px;margin:-55px 0 0 -55px;border-radius:50%;background:rgba(255,255,255,.3);border:2px solid rgba(255,255,255,.75);opacity:0}
+#onda{position:absolute;left:540px;top:1345px;width:110px;height:110px;margin:-55px 0 0 -55px;border-radius:50%;border:3px solid #e5c158;opacity:0}
+#toast{position:absolute;left:50%;top:1418px;transform:translateX(-50%);white-space:nowrap;padding:24px 44px;border-radius:44px;background:rgba(255,255,255,.96);color:#0b0c0b;font-size:38px;font-weight:600;opacity:0;box-shadow:0 20px 60px rgba(0,0,0,.6)}
+#toast i{display:inline-block;width:42px;height:42px;border-radius:50%;background:#2E9E5B;color:#fff;font-style:normal;text-align:center;line-height:42px;font-size:26px;margin-right:16px;vertical-align:2px}
+#fine{position:absolute;inset:0;background:#000;opacity:0}
+#frase{position:absolute;left:70px;right:70px;top:560px;text-align:center}
+#frase .a{font-size:60px;font-weight:600;line-height:1.25;opacity:0}
+#frase .b{font-size:52px;font-weight:400;color:rgba(255,255,255,.9);margin-top:44px;opacity:0}
+#frase .c{font-family:Corm;font-style:italic;font-weight:600;font-size:88px;line-height:1.05;color:#6FD898;margin-top:8px;opacity:0}
+#marchio{position:absolute;left:0;right:0;top:1180px;text-align:center;opacity:0}
+#marchio img{width:200px;height:200px;display:block;margin:0 auto}
+#marchio .nome{font-size:64px;font-weight:700;letter-spacing:-.5px;margin-top:-6px}
+</style></head><body>
+<div id="tag"><img src="tagimg.png" id="ti"><div id="dito"></div><div id="onda"></div><div id="toast"><i>✓</i>Contatto salvato</div><div id="flash"></div></div>
+<div id="sub"></div>
+<div id="fine"><div id="frase"><div class="a">Ognuno ha qualcosa<br>da condividere.</div><div class="b">myquicktag gli dà</div><div class="c">uno spazio digitale<br>dove farsi trovare.</div></div>
+<div id="marchio"><img src="../reel1/logo-t.png"><div class="nome">myquicktag</div></div></div>
+<script>
+const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)), lin=(t,a,b)=>cl((t-a)/(b-a)), eo=x=>1-Math.pow(1-x,3);
+const $=s=>document.querySelector(s);
+const SUB=[[0,1.7,'Dottoressa… ho cercato il suo numero.'],[1.7,3.05,'Il suo Instagram. I suoi lavori…'],
+ [3.1,4.7,'Da tre giorni.'],[4.7,6.0,'E lavori per me.'],
+ [6.2,8.15,'Ognuno ha qualcosa da condividere.'],[8.15,9.26,'Io ho un link.'],
+ [12.15,13.78,'Ora non la perdo più.'],[13.95,15.73,'Vedremo.']];
+const T0=9.26,T1=12.11,TAP=10.4,F=15.74;
+function prepara(){}
+function disegna(t){
+ const s=SUB.find(x=>t>=x[0]&&t<x[1]); $('#sub').textContent=s?s[2]:'';
+ const tg=$('#tag'); tg.style.opacity=(t>=T0&&t<T1)?1:0;
+ const k=lin(t,T0,T1); $('#ti').style.transform=`scale(${1.06-0.06*eo(k)})`;
+ $('#flash').style.opacity=t>=T0?(1-lin(t,T0,T0+.25))*.35:0;
+ const pr=lin(t,TAP-.25,TAP), rl=lin(t,TAP,TAP+.35);
+ $('#dito').style.opacity=t<TAP?eo(pr)*.95:(1-rl)*.95; $('#dito').style.transform=`scale(${t<TAP?1.25-.3*eo(pr):.95})`;
+ const on=lin(t,TAP,TAP+.6); $('#onda').style.opacity=t>=TAP?(1-on)*.9:0; $('#onda').style.transform=`scale(${1+on*1.8})`;
+ const ts=eo(lin(t,TAP+.25,TAP+.55)); $('#toast').style.opacity=ts; $('#toast').style.transform=`translateX(-50%) translateY(${(1-ts)*-30}px)`;
+ $('#fine').style.opacity=t>=F?1:0;
+ const el=[['#frase .a',F+.15],['#frase .b',F+1.0],['#frase .c',F+1.35],['#marchio',F+2.5]];
+ el.forEach(([q,a])=>{const e=$(q),v=eo(lin(t,a,a+.6));e.style.opacity=v;e.style.transform=`translateY(${(1-v)*26}px)`;e.style.filter=`blur(${(1-v)*10}px)`;});
+}
+</script></body></html>
