@@ -27,11 +27,11 @@ html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:transpa
 <script>
 const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)), lin=(t,a,b)=>cl((t-a)/(b-a)), eo=x=>1-Math.pow(1-x,3);
 const $=s=>document.querySelector(s);
-const SUB=[[0,1.7,'Dottoressa… ho cercato il suo numero.'],[1.7,3.05,'Il suo Instagram. I suoi lavori…'],
- [3.1,4.7,'Da tre giorni.'],[4.7,6.0,'E lavori per me.'],
- [6.2,8.15,'Ognuno ha qualcosa da condividere.'],[8.15,9.26,'Io ho un link.'],
- [12.15,13.78,'Ora non la perdo più.'],[13.95,15.73,'Vedremo.']];
-const T0=9.26,T1=12.11,TAP=10.4,F=15.74;
+const SUB=[[0,2.35,'Dottoressa… sono tre giorni che cerco il suo numero.'],[2.35,3.5,'Il suo Instagram. I suoi lavori.'],[3.5,4.21,'Per lavoro, eh.'],
+ [4.21,5.55,'Per lavoro.'],[5.55,6.71,'E lavori per me.'],
+ [6.71,8.3,'Le lascio il mio link.'],[8.3,9.54,'Mi troverà ovunque.'],
+ [11.84,13.25,'Ora non la perdo più.'],[13.3,14.83,'Vedremo.']];
+const T0=9.5417,T1=11.8333,TAP=10.45,F=14.8333;
 function prepara(){}
 function disegna(t){
  const s=SUB.find(x=>t>=x[0]&&t<x[1]); $('#sub').textContent=s?s[2]:'';
@@ -43,7 +43,7 @@ function disegna(t){
  const on=lin(t,TAP,TAP+.6); $('#onda').style.opacity=t>=TAP?(1-on)*.9:0; $('#onda').style.transform=`scale(${1+on*1.8})`;
  const ts=eo(lin(t,TAP+.25,TAP+.55)); $('#toast').style.opacity=ts; $('#toast').style.transform=`translateX(-50%) translateY(${(1-ts)*-30}px)`;
  $('#fine').style.opacity=t>=F?1:0;
- const el=[['#frase .a',F+.15],['#frase .b',F+1.0],['#frase .c',F+1.35],['#marchio',F+2.5]];
+ const el=[['#frase .a',F+.1],['#frase .b',F+.75],['#frase .c',F+1.05],['#marchio',F+1.95]];
  el.forEach(([q,a])=>{const e=$(q),v=eo(lin(t,a,a+.6));e.style.opacity=v;e.style.transform=`translateY(${(1-v)*26}px)`;e.style.filter=`blur(${(1-v)*10}px)`;});
 }
 </script></body></html>
