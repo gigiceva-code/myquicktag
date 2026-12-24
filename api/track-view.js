@@ -24,7 +24,22 @@ export default async function handler(req, res) {
     return res.status(200).json({ success: true });
   }
   // Passaggi intermedi (23/11/2026; "digitato" 07/12/2026: nella home qualcuno inizia a scrivere un nome): tasto "Attiva gratis" nell'editor e pagina di checkout
-  const PASSI = { digitato: 'nome_digitato', attiva: 'attiva_premuto', checkout: 'checkout_visita' };
+  // Pagina di attivazione (24/12/2026): si conta solo se dentro c'è il nome di una tag davvero in attesa di attivazione.
+  // Pagina aperta senza nome, link diretti e anteprime non contano; una tag già attiva (titolare che arriva da
+  // «Cambia piano» o «Scopri i piani») conta a parte come «piani consultati».
+  if (req.query.evento === 'checkout') {
+    const nome = nomeTag(req.query.u || '');
+    if (nome && await entroILimiti(req, 'passo-checkout', [{ nome: 'passo-checkout', per: 'ip', max: 20, finestra: 3600 }])) {
+      try {
+        const tag = await trovaTag(nome, ['stato']);
+        const stato = tag && tag.fields.stato;
+        if (stato === 'in attesa') await contaEvento('checkout_visita');
+        else if (stato === 'attivo') await contaEvento('piani_visti');
+      } catch (e) { console.error('Contatore attivazione non registrato:', e.dettagli || e.message); }
+    }
+    return res.status(200).json({ success: true });
+  }
+  const PASSI = { digitato: 'nome_digitato', attiva: 'attiva_premuto' };
   if (PASSI[req.query.evento]) {
     if (await entroILimiti(req, 'passo-' + req.query.evento, [{ nome: 'passo-' + req.query.evento, per: 'ip', max: 20, finestra: 3600 }])) await contaEvento(PASSI[req.query.evento]);
     return res.status(200).json({ success: true });
