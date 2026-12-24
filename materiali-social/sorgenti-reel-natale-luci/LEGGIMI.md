@@ -9,3 +9,4 @@ Testo approvato dal titolare il 24/12/2026. 44 secondi, 30 fps, 1080×1920.
 - Montaggio: `ffmpeg -framerate 30 -i o/%04d.jpg -i musica.wav -c:v libx264 -crf 17 -pix_fmt yuv420p -c:a aac -b:a 192k -shortest -movflags +faststart`.
 - Font: Cormorant Garamond corsivo e Inter (copiare corm-500i.woff2, corm-600i.woff2, inter-latin.woff2 accanto a over.html).
 - over45.html / rendi45.mjs: stessa animazione in 4:5 (1080×1350) per Facebook e LinkedIn.
+- overst.html / rendist.mjs: versione per le Storie (9:16 con albero e testi fuori dalle zone coperte da barra in alto e risposta in basso).
