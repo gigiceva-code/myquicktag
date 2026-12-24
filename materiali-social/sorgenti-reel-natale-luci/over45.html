@@ -1,0 +1,121 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:C5;src:url(corm-500i.woff2)}@font-face{font-family:C6;src:url(corm-600i.woff2)}@font-face{font-family:I;src:url(inter-latin.woff2)}
+html,body{margin:0;background:#000;width:1080px;height:1350px;overflow:hidden}
+canvas{position:absolute;left:0;top:0}
+.tx{position:absolute;left:70px;right:70px;text-align:center;color:#f4efe6;font-family:C5;font-size:60px;line-height:1.22;letter-spacing:.2px;text-shadow:0 0 30px rgba(0,0,0,.9),0 2px 10px rgba(0,0,0,.8);opacity:0}
+.tx b{font-family:C6;font-weight:normal;color:#e9c77b}
+#fine{position:absolute;left:0;right:0;top:850px;text-align:center;opacity:0}
+#bn{font-family:C6;font-size:118px;color:#f3d48e;text-shadow:0 0 40px rgba(233,190,100,.45)}
+#sot{font-family:C5;font-size:46px;color:#f1ece2;margin-top:6px;opacity:0}
+#brand{margin-top:40px;opacity:0;display:flex;align-items:center;justify-content:center;gap:18px}
+#brand img{width:70px;height:70px}
+#brand span{font-family:I;font-size:40px;color:#fff;letter-spacing:1px;font-weight:600}
+</style></head><body>
+<canvas id="c" width="1080" height="1350"></canvas>
+<div id="testi"></div>
+<div id="fine"><div id="bn">Buon Natale.</div><div id="sot">con umanità, serenità e speranza</div><div id="brand"><img src="logo-t.png"><span>myquicktag</span></div></div>
+<script>
+const W=1080,H=1350,cx=540;
+// [inizio, fine, testo]
+const FR=[
+ [0.8,4.6,'A Natale, il regalo più grande<br>dovrebbe essere lo stesso<br><b>per tutti.</b>'],
+ [4.9,8.0,'A chi lo passa<br>in un letto d\'ospedale.'],
+ [8.3,11.3,'Ai bambini che non troveranno<br>un regalo sotto l\'albero…'],
+ [11.4,15.8,'…e a quelli che aspettano solo<br>un po\' di tempo, una carezza,<br>qualcuno che li ascolti.'],
+ [16.1,19.0,'A chi ha una sedia vuota<br>a tavola.'],
+ [19.3,22.0,'A chi è lontano da casa.'],
+ [22.3,25.8,'A chi lavora stanotte,<br>perché gli altri<br>possano festeggiare.'],
+ [26.1,29.2,'A chi si sente solo:<br><b>non lo sei.</b>'],
+ [30.0,34.6,'Il valore di una persona<br>non si misura da ciò che possiede,<br>ma da ciò che riesce<br><b>a condividere.</b>'],
+ [34.9,37.6,'Ognuno ha qualcosa<br><b>da condividere.</b>']
+];
+const STAR=38.2, BN=38.4, END=44;
+const testi=document.getElementById('testi'); const els=[];
+FR.forEach(f=>{const d=document.createElement('div');d.className='tx';d.innerHTML=f[2];testi.appendChild(d);els.push(d);});
+const c=document.getElementById('c'),g=c.getContext('2d');
+// ---- albero: luci su spirali attorno a un cono ----
+const TOP=150,BASE=740,R=232; let L=[],BOK=[],DUST=[];
+function rnd(s){let x=Math.sin(s*9301+49297)*233280;return x-Math.floor(x);}
+function prepara(){
+  let id=0;
+  for(let s=0;s<3;s++){ // tre fili
+    const giri=6.5, n=95;
+    for(let k=0;k<n;k++){
+      const u=(k+0.5)/n; const h=Math.pow(u,0.92);
+      L.push({h, a:u*giri*2*Math.PI+s*2.094, rr:(0.9+0.2*rnd(id+3)), col:[ [255,214,140],[255,236,200],[80,200,120],[255,200,110],[255,244,225] ][Math.floor(rnd(id+7)*5)], tw:rnd(id+11)*6.28, ts:1.2+rnd(id+13)*2.2, sz:0.8+rnd(id+17)*0.6, id:id++});
+    }
+  }
+  // luci sparse dentro la chioma
+  for(let k=0;k<70;k++){L.push({h:0.08+0.9*rnd(k+500),a:rnd(k+600)*6.28,rr:rnd(k+700)*0.8,col:[255,226,170],tw:rnd(k+800)*6.28,ts:1+rnd(k+900)*2,sz:0.6+rnd(k+950)*0.4,id:id++});}
+  // ordine di accensione: dal basso verso l'alto con un po' di casualità
+  const ord=L.map((l,i)=>[ (1-l.h)*0.6+rnd(i+1234)*0.4 ,i]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
+  // tempi: piccolo gruppo all'inizio, poi un gruppo a ogni frase 2..10, il resto alla stella
+  const tappe=[0.9,5.0,8.4,11.5,16.2,19.4,22.4,26.2,30.1,35.0];
+  const quote=[0.05,0.13,0.22,0.31,0.40,0.49,0.58,0.68,0.80,0.90];
+  ord.forEach((i,j)=>{const q=j/ord.length; let t=STAR; for(let k=0;k<quote.length;k++){ if(q<quote[k]){ t=tappe[k]+ (q-(k?quote[k-1]:0))/(quote[k]-(k?quote[k-1]:0))*1.4; break;} } L[i].on=t;});
+  for(let k=0;k<46;k++) BOK.push({x:rnd(k+2000)*W,y:rnd(k+2100)*H,r:14+rnd(k+2200)*44,v:6+rnd(k+2300)*14,a:0.07+rnd(k+2400)*0.13,col:rnd(k+2500)<0.7?[230,180,100]:[70,180,110]});
+  for(let k=0;k<160;k++) DUST.push({x:rnd(k+3000)*W,y:rnd(k+3100)*H,r:0.8+rnd(k+3200)*1.8,v:14+rnd(k+3300)*26,ph:rnd(k+3400)*6.28});
+}
+const ease=x=>x<=0?0:x>=1?1:x*x*(3-2*x);
+function glow(x,y,r,col,a){const gr=g.createRadialGradient(x,y,0,x,y,r);gr.addColorStop(0,`rgba(${col[0]},${col[1]},${col[2]},${a})`);gr.addColorStop(0.25,`rgba(${col[0]},${col[1]},${col[2]},${a*0.35})`);gr.addColorStop(1,`rgba(${col[0]},${col[1]},${col[2]},0)`);g.fillStyle=gr;g.beginPath();g.arc(x,y,r,0,6.283);g.fill();}
+function disegna(t){
+  g.globalCompositeOperation='source-over'; g.fillStyle='#030302'; g.fillRect(0,0,W,H);
+  const lit=L.filter(l=>t>l.on).length/L.length;
+  const fineA=ease((t-STAR)/1.5);
+  // alone caldo dietro l'albero, cresce con le luci
+  let gr=g.createRadialGradient(cx,460,30,cx,460,640);
+  gr.addColorStop(0,`rgba(120,80,30,${0.10+0.22*lit+0.1*fineA})`);gr.addColorStop(0.5,`rgba(40,30,12,${0.08+0.1*lit})`);gr.addColorStop(1,'rgba(0,0,0,0)');
+  g.fillStyle=gr;g.fillRect(0,0,W,H);
+  // bokeh sullo sfondo
+  g.globalCompositeOperation='lighter';
+  BOK.forEach(b=>{const y=((b.y-b.v*t)%H+H)%H; glow(b.x,y,b.r,b.col,b.a*(0.5+0.6*lit));});
+  // riflesso caldo sul pavimento
+  g.save(); g.translate(cx,BASE+40); g.scale(1,0.16); glow(0,0,370,[200,150,80],0.10+0.28*lit+0.1*fineA); g.restore();
+  // sagoma dell'albero, verde scurissimo
+  g.globalCompositeOperation='source-over';
+  const sg=g.createLinearGradient(0,TOP,0,BASE); sg.addColorStop(0,'rgba(10,32,20,0.0)'); sg.addColorStop(0.3,`rgba(10,36,22,${0.35+0.25*lit})`); sg.addColorStop(1,`rgba(6,26,16,${0.45+0.25*lit})`);
+  g.fillStyle=sg; g.beginPath(); g.moveTo(cx,TOP-10);
+  for(let k=0;k<=40;k++){const u=k/40; const y=TOP+u*(BASE-TOP); const w=R*u*(1+0.06*Math.sin(u*40)); g.lineTo(cx+w,y);} 
+  for(let k=40;k>=0;k--){const u=k/40; const y=TOP+u*(BASE-TOP); const w=R*u*(1+0.06*Math.sin(u*40+1)); g.lineTo(cx-w,y);} g.closePath(); g.filter='blur(14px)'; g.fill(); g.filter='none';
+  // luci
+  g.globalCompositeOperation='lighter';
+  const rot=t*0.16;
+  const pts=L.map(l=>{const a=l.a+rot; const r=R*l.h*l.rr; return {l,x:cx+Math.sin(a)*r, y:TOP+l.h*(BASE-TOP)+Math.cos(a)*r*0.10, z:Math.cos(a)};}).sort((p,q)=>p.z-q.z);
+  pts.forEach(p=>{const l=p.l; const k=ease((t-l.on)/0.7); const flash=Math.max(0,1-Math.abs(t-l.on-0.35)/0.5);
+    const tw=0.78+0.22*Math.sin(t*l.ts+l.tw); const dep=0.45+0.55*(p.z*0.5+0.5);
+    const base=0.06*dep; const a=(base+k*0.95*tw*dep)+flash*0.6;
+    const s=l.sz*(1+0.4*fineA);
+    glow(p.x,p.y,16*s*(0.8+0.5*k),l.col,a*0.55);
+    glow(p.x,p.y,3.8*s,[255,250,235],Math.min(1,a*1.1));
+  });
+  // stella
+  const sa=ease((t-STAR)/1.0); const sx=cx, sy=TOP-26;
+  if(t>STAR-0.2){
+    glow(sx,sy,190*sa,[255,210,130],0.35*sa); glow(sx,sy,45,[255,240,210],0.9*sa);
+    g.save(); g.translate(sx,sy); g.rotate(t*0.05);
+    for(let k=0;k<8;k++){g.rotate(Math.PI/4); const len=(k%2?80:145)*sa*(0.9+0.1*Math.sin(t*2+k)); const lg=g.createLinearGradient(0,0,len,0); lg.addColorStop(0,`rgba(255,235,190,${0.8*sa})`); lg.addColorStop(1,'rgba(255,235,190,0)'); g.fillStyle=lg; g.beginPath(); g.moveTo(0,-3); g.lineTo(len,0); g.lineTo(0,3); g.fill();}
+    g.restore();
+    // stella a cinque punte
+    g.globalCompositeOperation='source-over'; g.fillStyle=`rgba(255,226,150,${sa})`; g.beginPath();
+    for(let k=0;k<10;k++){const r=k%2?11:26; const an=-Math.PI/2+k*Math.PI/5; g.lineTo(sx+Math.cos(an)*r, sy+Math.sin(an)*r);} g.closePath(); g.shadowColor='rgba(255,210,120,.9)'; g.shadowBlur=30*sa; g.fill(); g.shadowBlur=0;
+    g.globalCompositeOperation='lighter';
+  } else { glow(sx,sy,14,[255,220,160],0.15); }
+  // pulviscolo dorato che scende
+  DUST.forEach(d=>{const y=((d.y+d.v*t)%H+H)%H; const x=d.x+Math.sin(t*0.6+d.ph)*14; glow(x,y,d.r*4,[255,230,190],0.10+0.12*lit);});
+  // vignetta
+  g.globalCompositeOperation='source-over';
+  const vg=g.createRadialGradient(cx,640,380,cx,640,900); vg.addColorStop(0,'rgba(0,0,0,0)'); vg.addColorStop(1,'rgba(0,0,0,0.75)'); g.fillStyle=vg; g.fillRect(0,0,W,H);
+  // velo scuro sotto i testi per leggibilità
+  const tv=g.createLinearGradient(0,790,0,1300); tv.addColorStop(0,'rgba(0,0,0,0)'); tv.addColorStop(0.3,'rgba(0,0,0,0.45)'); tv.addColorStop(1,'rgba(0,0,0,0.25)'); g.fillStyle=tv; g.fillRect(0,790,W,560);
+  // dissolvenza d'apertura e di chiusura
+  const fa=Math.min(ease(t/0.8), ease((END-t)/0.9)); if(fa<1){g.fillStyle=`rgba(0,0,0,${1-fa})`; g.fillRect(0,0,W,H);}
+  // testi che salgono piano
+  FR.forEach((f,i)=>{const e=els[i]; const a=f[0],b=f[1]; const ti=ease((t-a)/0.7), to=ease((t-(b-0.6))/0.6); const op=ti*(1-to);
+    e.style.opacity=op; const y=985-e.offsetHeight/2 + (1-ti)*40 - to*50; e.style.top=y+'px'; e.style.filter=`blur(${(1-ti)*6+to*6}px)`;});
+  const fo=Math.min(1,ease((END-t)/0.9));
+  document.getElementById('fine').style.opacity=ease((t-BN)/1.0)*fo;
+  document.getElementById('fine').style.transform=`translateY(${(1-ease((t-BN)/1.2))*30}px)`;
+  document.getElementById('sot').style.opacity=ease((t-BN-1.1)/0.9);
+  document.getElementById('brand').style.opacity=ease((t-BN-2.4)/0.9);
+}
+</script></body></html>
