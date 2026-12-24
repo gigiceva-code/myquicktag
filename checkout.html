@@ -445,7 +445,8 @@
         // Rinnovo (dalla dashboard): stessa pagina, ma per una tag già attiva del proprietario
         const modalitaRinnovo = urlParams.get("rinnovo") === "1";
         // Contatore anonimo del passaggio "pagina di attivazione aperta" (api/track-view.js, 23/11/2026)
-        if (!modalitaRinnovo) { try { fetch('/api/track-view?evento=checkout', { method: 'POST', keepalive: true }).catch(function () {}); } catch (e) {} }
+        // Dal 24/12/2026 si manda il nome: il server conta solo se la tag è davvero in attesa (senza nome non si conta nulla)
+        if (!modalitaRinnovo && targetUserClean) { try { fetch('/api/track-view?evento=checkout&u=' + encodeURIComponent(targetUserClean), { method: 'POST', keepalive: true }).catch(function () {}); } catch (e) {} }
 
         // Data in italiano, es. "21 gennaio 2027" (AAAA-MM-GG dal server, oppure un istante in ms)
         function dataEstesa(valore) {

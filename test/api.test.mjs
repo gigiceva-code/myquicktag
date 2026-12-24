@@ -908,6 +908,16 @@ delete process.env.RINNOVO_GRATUITO;
     'contatori: home, nome provato, nome prenotato, Identity Console e condivisione contati');
   const d0=conta('nome_digitato'); await call('track-view.js',{method:'POST',query:{evento:'digitato'},ip:'9.9.9.4'});
   ok(conta('nome_digitato')===d0+1,'contatori: «nome iniziato a scrivere» nella home contato (audit home 07/12/2026)');
+  // PAGINA DI ATTIVAZIONE (24/12/2026): conta solo con il nome di una tag in attesa; tag già attiva = «piani consultati»
+  rows.push({id:'ckatt',username_system:'attesacheckout',stato:'in attesa',created_at:new Date().toISOString()});
+  const ck0=conta('checkout_visita'), pv0=conta('piani_visti');
+  await call('track-view.js',{method:'POST',query:{evento:'checkout'},ip:'9.9.8.1'});
+  await call('track-view.js',{method:'POST',query:{evento:'checkout',u:'nonesiste'},ip:'9.9.8.2'});
+  ok(conta('checkout_visita')===ck0 && conta('piani_visti')===pv0,'attivazione: pagina aperta senza nome o con un nome inesistente non si conta');
+  await call('track-view.js',{method:'POST',query:{evento:'checkout',u:'attesacheckout'},ip:'9.9.8.3'});
+  ok(conta('checkout_visita')===ck0+1,'attivazione: con il nome di una tag in attesa si conta');
+  await call('track-view.js',{method:'POST',query:{evento:'checkout',u:'contaclick'},ip:'9.9.8.4'});
+  ok(conta('checkout_visita')===ck0+1 && conta('piani_visti')===pv0+1,'attivazione: tag già attiva («Cambia piano») conta come piani consultati, non come attivazione');
   // PROVENIENZA (15/12/2026): ?da= dei link dei social, solo valori dell'elenco chiuso
   const ig0=conta('da_ig_home'), th0=conta('da_threads_tag'), tot0=contatori.size;
   await call('track-view.js',{method:'POST',query:{evento:'home',da:'IG'},ip:'9.9.9.5'});

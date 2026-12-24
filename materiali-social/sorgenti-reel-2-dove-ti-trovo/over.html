@@ -1,0 +1,54 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:Inter;src:url(../reel1/inter-latin.woff2) format('woff2');font-weight:100 900}
+@font-face{font-family:Corm;src:url(../reel1/corm-600i.woff2) format('woff2');font-weight:600;font-style:italic}
+html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:transparent;font-family:Inter,sans-serif;color:#fff}
+.t{position:absolute;left:70px;right:70px;text-align:center;opacity:0;text-shadow:0 0 2px rgba(0,0,0,.8),0 3px 14px rgba(0,0,0,.85),0 0 40px rgba(0,0,0,.55)}
+.cor{font-family:Corm;font-style:italic;font-weight:600;color:#7FE0A6}
+#gancio{top:235px;font-size:104px;font-weight:700;letter-spacing:-.5px}
+#gancio .q{color:#7FE0A6}
+.chip{position:absolute;left:0;right:0;text-align:center;font-size:50px;font-weight:600;opacity:0;text-shadow:0 0 2px rgba(0,0,0,.8),0 3px 14px rgba(0,0,0,.85),0 0 40px rgba(0,0,0,.55)}
+#troppi{top:505px;font-size:96px;font-weight:700}
+#uno{top:240px}
+#uno .a{font-size:100px;font-weight:700}
+#uno .b{font-size:84px;line-height:1}
+#qr{top:270px}
+#qr .a{font-size:76px;font-weight:700}
+#qr .b{font-size:74px;line-height:1.05;margin-top:6px}
+#fine{position:absolute;inset:0;background:#000;opacity:0}
+#frase{position:absolute;left:70px;right:70px;top:440px;text-align:center}
+#frase .a{font-size:62px;font-weight:600;line-height:1.25;opacity:0}
+#frase .b{font-size:52px;font-weight:400;color:rgba(255,255,255,.9);margin-top:42px;opacity:0}
+#frase .c{font-family:Corm;font-style:italic;font-weight:600;font-size:88px;line-height:1.05;color:#6FD898;margin-top:8px;opacity:0}
+#marchio{position:absolute;left:0;right:0;top:1040px;text-align:center;opacity:0}
+#marchio img{width:190px;height:190px;display:block;margin:0 auto}
+#marchio .nome{font-size:62px;font-weight:700;letter-spacing:-.5px;margin-top:-6px}
+#marchio .filo{width:110px;height:2px;margin:24px auto 22px;background:#50C878}
+#marchio .lib{font-size:36px;font-weight:600;letter-spacing:10px}
+#marchio .url{font-size:42px;font-weight:500;color:#6FD898;margin-top:20px;letter-spacing:1px}
+</style></head><body>
+<div class="t" id="gancio"><span class="q">“</span>Dove ti trovo?<span class="q">”</span></div>
+<div class="chip" style="top:225px">Instagram…</div><div class="chip" style="top:290px">TikTok…</div><div class="chip" style="top:355px">WhatsApp…</div><div class="chip" style="top:420px;display:none"></div>
+<div class="chip" style="top:420px">il numero…</div>
+<div class="t" id="troppi">Troppi link.</div>
+<div class="t" id="uno"><div class="a">Uno solo.</div><div class="b cor">Con dentro tutto.</div></div>
+<div class="t" id="qr"><div class="a">Un link o un QR.</div><div class="b cor">E ti trovano in un attimo.</div></div>
+<div id="fine"><div id="frase"><div class="a">Ognuno ha qualcosa<br>da condividere.</div><div class="b">myquicktag gli dà</div><div class="c">uno spazio digitale<br>dove farsi trovare.</div></div>
+<div id="marchio"><img src="../reel1/logo-t.png"><div class="nome">myquicktag</div><div class="filo"></div><div class="lib">IL NUOVO LINK IN BIO</div><div class="url">myquicktag.it</div></div></div>
+<script>
+const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)), lin=(t,a,b)=>cl((t-a)/(b-a)), eo=x=>1-Math.pow(1-x,3);
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+function mostra(el,t,a,b,d=.35){const i=eo(lin(t,a,a+d)), o=b?1-lin(t,b-.2,b):1; el.style.opacity=i*o; el.style.transform=`translateY(${(1-i)*22}px)`; el.style.filter=`blur(${(1-i)*8}px)`;}
+const S2=2.5,S3=5.5,S4=9.2917,F=12.5417;
+function prepara(){}
+function disegna(t){
+ // gancio visibile dal primo fotogramma
+ const g=$('#gancio'); g.style.opacity=t<S2?(1-lin(t,S2-.2,S2)):0; g.style.transform=`scale(${1+t*.012})`;
+ const ch=$$('.chip').filter(c=>c.style.display!=='none');
+ ch.forEach((c,i)=>mostra(c,t,S2+.15+i*.42,S3,.25));
+ mostra($('#troppi'),t,S2+1.95,S3,.3);
+ mostra($('#uno .a'),t,S3+.95,S4,.35); mostra($('#uno .b'),t,S3+1.6,S4,.4); $('#uno').style.opacity=1;
+ mostra($('#qr .a'),t,S4+.3,F,.35); mostra($('#qr .b'),t,S4+1.0,F,.4); $('#qr').style.opacity=1;
+ $('#fine').style.opacity=t>=F?1:0;
+ [['#frase .a',F+.15],['#frase .b',F+.85],['#frase .c',F+1.15],['#marchio',F+2.1]].forEach(([q,a])=>{const e=$(q),v=eo(lin(t,a,a+.6));e.style.opacity=v;e.style.transform=`translateY(${(1-v)*26}px)`;e.style.filter=`blur(${(1-v)*10}px)`;});
+}
+</script></body></html>
