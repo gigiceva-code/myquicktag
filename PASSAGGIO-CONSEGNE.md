@@ -1,7 +1,7 @@
 # Passaggio di consegne — myquicktag
 
 Da leggere all'inizio di ogni nuova sessione di lavoro, insieme a `PRE-LANCIO.md`
-(decisioni aperte e cose da fare prima del lancio). Aggiornato al 10/12/2026.
+(decisioni aperte e cose da fare prima del lancio). Aggiornato al 25/12/2026.
 
 ---
 
@@ -27,6 +27,28 @@ Da leggere all'inizio di ogni nuova sessione di lavoro, insieme a `PRE-LANCIO.md
 - Il titolare non vuole spese: piano gratuito di Supabase e di Vercel.
 - ChatGPT fa da "product strategist": il titolare a volte incolla i suoi messaggi. Valutarli nel merito
   (si può dissentire motivando); l'ultima parola è del titolare.
+- **Chi fa cosa (dicembre 2026):** Claude fa immagini, video, testi e codice; **Muse** (assistente AI del titolare,
+  lo chiama «Luigi») genera clip AI, pubblica sui social e scrive didascalie e SEO; ChatGPT manda brief da «product
+  strategist». **Prima di eseguire un brief di ChatGPT o di Muse se ne parla col titolare** (sua richiesta del 20/12).
+  Claude non pubblica mai sui social al posto del titolare.
+- **Unione al sito:** si unisce solo quando il titolare scrive «unisci». Il 25/12 ha detto «unisci direttamente senza
+  chiedermelo» per la sola PR del passaggio di consegne: non vale come regola generale.
+- **Regole del tono e dei contenuti (dicembre 2026, tutte del titolare):**
+  - sempre **lusso**, mai «fatto in casa»; colori nero, smeraldo `#50C878`, bianco (oro per i video delle feste);
+  - «**IL NUOVO LINK IN BIO**» ben visibile nei video promozionali (eccezioni decise dal titolare: TikTok «donna in rosso»
+    e gli auguri di Natale, che sono un augurio e non una pubblicità);
+  - le sezioni della tag si chiamano **ambienti**, mai «stanze»;
+  - prima il **linguaggio della gente** (numero, Instagram, lavori, «dove ti trovo»), il @nome solo dopo;
+  - il titolare **non mostra mai il volto**; niente volti o voci di persone famose; le scene AI su TikTok hanno
+    l'etichetta AI (la mette Muse);
+  - niente nomi di persone o attività reali senza permesso; i nomi inventati (es. @sofiaranieri, @vittoriadelmar)
+    vanno indicati come esempi nei materiali;
+  - **mai nominare i concorrenti** nei materiali pubblici;
+  - **mai prezzi di Premium/Gold** e **mai «gratis per sempre»**; mai numeri o storie di utenti inventati;
+  - **QuickGift resta spento** (decisione del 19/12): non mostrarlo come attivo;
+  - niente dettagli della famiglia del titolare nei materiali.
+- **Frase madre (scelta dal titolare il 20/12):** «Ognuno ha qualcosa da condividere. myquicktag gli dà uno spazio
+  digitale personale per farlo.» Negli auguri si usa solo la prima metà.
 
 ## Scelte volute (non segnalarle come errori negli audit)
 
@@ -522,6 +544,46 @@ Da leggere all'inizio di ogni nuova sessione di lavoro, insieme a `PRE-LANCIO.md
   le fa il titolare, poi si controllano i log/dati su Supabase.
 
 ## Prossimi passi (in ordine)
+
+**Stato al 25/12/2026:** online fino alla PR #112 (`main` = `sviluppo-v2`).
+- **PR #99–#111 (10–19/12):** brano dentro la tag; copertina col testo ingrandito e contatore social 0/5; cornice della
+  foto nella copertina stretta; `materiali-social/` esclusa dal sito (`.vercelignore`); **provenienza delle visite con
+  `?da=`** (ig, threads, tiktok, fb, linkedin, yt, wa, email, x → eventi `da_<sigla>_home` / `da_<sigla>_tag`, poi
+  l'indirizzo torna pulito); barra di completamento con il prossimo passo nella Identity Console; statistiche con
+  «Caricamento…» invece degli zeri; descrizione per Google e titolo personale della tag; editor senza «campanello»;
+  anteprima dell'editor uguale alla tag pubblica (semaforo e PER TE).
+- **PR #112 (24/12) — contatore della pagina di attivazione:** il titolare aveva visto «Pagina di attivazione aperta: 1»
+  senza nessun nome nuovo prenotato. Prima si contava appena la pagina si apriva (anche senza nome, da link diretti, da
+  anteprime e da «Cambia piano»/«Scopri i piani» di chi ha già la tag). Ora `api/track-view.js?evento=checkout&u=…`
+  conta `checkout_visita` solo se il nome è di una tag **in attesa**; se la tag è già attiva conta `piani_visti`
+  («Piani consultati da chi ha già la tag» nei Numeri). Nessuna migrazione: la tabella `contatori` accetta qualsiasi
+  evento dell'elenco `EVENTI` di `lib/contatori.js`. I numeri vecchi restano.
+- **Visite (controllo del 24/12):** il conteggio funziona (@myquicktag 211 → 217 visite dal 20/12; home e tag contate
+  ogni giorno). Il titolare non vede le proprie visite (voluto). «Oggi» di mattina è quasi sempre vuoto: guardare 7 giorni.
+- **Supabase:** il titolare non riusciva a entrare. Spiegato: supabase.com → Sign in con lo stesso metodo usato alla
+  creazione (probabilmente GitHub) o «Forgot password». I Numeri si vedono comunque dalla pagina `numeri.html`.
+- **Video fatti a dicembre (in `materiali-social/`, sorgenti nelle cartelle `sorgenti-…` con un LEGGIMI ciascuna):**
+  - «Ognuno ha qualcosa da condividere» (telefono vero appoggiato sul tavolo, tag @myquicktag che si apre sugli ambienti);
+  - TikTok «La donna in rosso: il boss» ep. 1 (clip di Muse, sottotitoli e tag di esempio @vittoriadelmar);
+  - Reel 2/10 «Dove ti trovo?» (clip di Muse, tag di esempio @sofiaranieri inserita sullo schermo con il tracciamento
+    OpenCV, **QR vero** verso myquicktag.it);
+  - **Auguri di Natale «L'albero che si accende»** (24/12): albero di luci oro e smeraldo che si accende a ogni dedica,
+    44 s, in tre formati: 9:16 Reel/TikTok, **4:5 Facebook/LinkedIn**, **Storie** (testi fuori dalle zone coperte).
+    Il titolare l'ha trovato «bellissimo e commovente» e sta facendo molte visualizzazioni. Hashtag consigliati per
+    Facebook: #BuonNatale #Natale2026 #Condividere #UnaLuceInPiù #myquicktag.
+- **Come si fanno i video (metodo usato a dicembre):** pagina HTML con `prepara()`/`disegna(t)` → fotogrammi con
+  Playwright (Chromium in `/opt/pw-browsers/chromium`) → ffmpeg (libx264 crf 17, aac 192k, `+faststart`). La tag vera
+  si registra dal finto server (`test/finto-supabase.mjs`, porta 8788) con dati di esempio. La musica si sintetizza in
+  Python (numpy). **Claude non può ascoltare l'audio:** il titolare deve sempre ascoltare prima di pubblicare.
+- **Da fare / da ricordare al titolare:**
+  - la **bio di @myquicktag** finisce ancora con «resta resta gratis per sempre il piano base»: da correggere
+    (doppio «resta» e niente «gratis per sempre»);
+  - serie del fotografo «Dove ti trovo?», ep. 1 da pubblicare dal **27/12**; altri reel della serie 2/10 secondo i brief
+    di Muse;
+  - nel Reel «donna in rosso» la finestra della clip A ha un cielo al tramonto mentre le altre sono di notte (piccolo,
+    da rifare solo se il titolare vuole);
+  - rinnovo del dominio su register.it: controllare verso **marzo 2027**;
+  - parlare di prezzi e partita IVA prima di incassare (commercialista).
 
 **Stato al 10/12/2026:** online fino alla PR #97 (`main` = `sviluppo-v2`).
 - **PR #97** passaggio di consegne al 09/12 + «Attiva gratis» sempre a portata (caso Edoardo) + Listino prezzi e
