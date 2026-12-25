@@ -468,6 +468,12 @@ Da leggere all'inizio di ogni nuova sessione di lavoro, insieme a `PRE-LANCIO.md
   la X e il pulsante sotto), orizzontale 16:9 per gli altri. Mentre YouTube carica gira una **rotellina oro**
   (`#video-vault-attesa`, CSS in fondo a style.css): sparisce all'evento `load` del lettore o dopo 10 secondi.
   Prova: `test/video.e2e.mjs` (7).
+- **Home nuova (25/12/2026, sul ramo di lavoro finché il titolare non scrive «unisci»):** sostituisce la cima del 07/12
+  descritta qui sotto. Stesso percorso di Linktree, Beacons e Link.bio (video del titolare): titolo, campo bianco
+  `myquicktag.it/@`, pulsante, poi una tag che cambia esempio e prende il nome scritto (`avviaTagHome`); sotto foto, tre
+  passi, esempi, domande, barra con l'invito che segue. Sfondo nero scelto dal titolare. Prenotazione, contatori e
+  finestre sono quelli di prima. Foto in `icons/home/` (persone generate con l'AI, detto in fondo alla pagina): il
+  titolare vuole queste, non clienti veri. Bozza: `_studio/home-bozza/`. Prova: `test/home.e2e.mjs` (12).
 - **Cima della home (audit del 07/12/2026, PR #94):** su 35 visite della home solo 9 provavano un nome. Tolte le 3 spunte
   (ripetevano i 3 passi) per alzare il campo; testo «Il tuo biglietto da visita digitale: contatti, lavori e recensioni
   in un link e un QR…»; sopra il campo «Esiste un solo @tuonome. È ancora libero?» (`#solo-uno`); «3 mesi tutto
@@ -531,7 +537,7 @@ Da leggere all'inizio di ogni nuova sessione di lavoro, insieme a `PRE-LANCIO.md
   prova, sito `https://`, telefono doppio).
 - `test/biografia.e2e.mjs` → 16 prove della Biografia (leggibilità, prima frase, filo nei 4 stili colorati, editor).
 - `test/video.e2e.mjs` → 7 prove del video (link YouTube/Shorts/Vimeo, riquadro verticale per gli Shorts, rotellina).
-- `test/home.e2e.mjs` → 8 prove della cima della home (pulsante visibile senza scorrere, testi, contatore `nome_digitato`).
+- `test/home.e2e.mjs` → 12 prove della home nuova (pulsante visibile senza scorrere, testi, nome sulla tag, barra che segue, contatore `nome_digitato`).
 - `test/guida-attiva.e2e.mjs` → 10 prove di «Attiva gratis» nel cassetto e della mini guida (caso Edoardo).
 - `test/listino-pagamenti.e2e.mjs` → 24 prove di Listino e Pagamenti (tag, piano Base escluso, editor e anteprima).
 - **Attenzione:** il finto server tiene le prenotazioni in memoria e un nome prenotato resta bloccato 24 ore. Le prove
