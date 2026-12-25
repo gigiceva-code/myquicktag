@@ -54,52 +54,8 @@
         overflow-x: hidden;
     }
 
-   /* SCROLL ENGINE: LIBERO, FLUIDO E PROFESSIONALE */
-    .container {
-        width: 100%;
-        display: flex;
-        flex-direction: column;
-        margin: 0 auto;
-        scroll-behavior: smooth;
-    }
-
-    .container::-webkit-scrollbar { display: none; }
-
-    section {
-        width: 100%;
-        min-height: 100vh; 
-        position: relative;
-        box-sizing: border-box;
-        overflow: hidden;
-    }
-    /* ============================================================
-       TABLET E COMPUTER (21/11/2026): sezioni senza grandi vuoti, testi più grandi, home a due colonne
-       ============================================================ */
-    #hero-anteprima { display: none; }
-    #solo-uno { margin: 0 0 12px; font-size: 14px; color: #cfcfcf; letter-spacing: .2px; font-weight: 400; }
-    #solo-uno b { color: #fff; font-weight: 600; }
-    @media (min-width: 768px) {
-        section, #s1, #s2, #s3, #s4 { min-height: 0 !important; height: auto !important; }
-        #s1 { padding: 140px 40px 90px !important; }
-        #s2 { padding: 90px 40px !important; }
-        #s3 { padding: 90px 0 !important; gap: 40px; }
-        #s4 { padding: 90px 40px 60px !important; }
-        #s1 h1 { font-size: 46px !important; }
-        #s1 #hero-testo > p { font-size: 18px !important; }
-        #s2 h2, #s3 h2 { font-size: 34px !important; max-width: none !important; }
-    }
-    @media (min-width: 1024px) {
-        #s1 { gap: 90px; }
-        #hero-testo { align-items: flex-start !important; text-align: left !important; max-width: 560px !important; }
-        #hero-testo > div:not(#search-widget) { justify-content: flex-start !important; }
-        #s1 h1 { font-size: 54px !important; }
-        #hero-anteprima { display: flex; flex-direction: column; align-items: center; gap: 14px; z-index: 2; flex-shrink: 0; }
-        #hero-anteprima img { width: 270px; height: auto; border-radius: 34px; box-shadow: 0 40px 90px rgba(0,0,0,0.8), 0 0 60px rgba(80,200,120,0.12); }
-        #hero-anteprima span { font-size: 11px; letter-spacing: 1.5px; color: #6e6e73; text-transform: uppercase; }
-    }
-
     /* BOTTONI ELITE */
-    button, .btn-cyber, .btn-verifica {
+    button:not(.casa button) {
         transition: all 0.2s ease-in-out !important;
         cursor: pointer;
         border-radius: 4px !important; 
@@ -107,129 +63,85 @@
         border: none;
     }
 
-    button:active, .btn-cyber:active, .btn-verifica:active {
+    button:active {
         transform: scale(0.98);
         filter: brightness(0.9);
     }
 
-    @keyframes bounce {
-        0%, 20%, 50%, 80%, 100% {transform: translateY(0);}
-        40% {transform: translateY(-5px);}
-        60% {transform: translateY(-3px);}
-    }
-
-    /* DETOX VISIVO: DARK GLASSMORPHISM */
-    .glass-panel {
-        border: 1px solid rgba(255, 255, 255, 0.04) !important;
-        background: linear-gradient(145deg, rgba(255,255,255,0.03) 0%, rgba(0,0,0,0) 100%) !important;
-        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.8), inset 0 1px 0 0 rgba(255,255,255,0.03) !important;
-        backdrop-filter: blur(15px) !important;
-        -webkit-backdrop-filter: blur(15px) !important;
-        transition: all 0.4s ease !important;
-    }
-
-    .glass-panel:active {
-        border-color: rgba(80, 200, 120, 0.2) !important;
-        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.8), 0 0 20px rgba(80, 200, 120, 0.05), inset 0 1px 0 0 rgba(255,255,255,0.05) !important;
-        transform: scale(0.98);
-    }
-
-    /* EMOJI MONOCROMATICHE E TRATTAMENTO VERDE */
-    .emoji-luxury {
-        filter: grayscale(100%) brightness(1.2) sepia(100%) hue-rotate(90deg) saturate(350%);
-        display: inline-block;
-        vertical-align: middle;
-    }
-
-    /* REVEAL ENGINE */
-    .reveal-item {
-        opacity: 0;
-        transform: translateY(15px);
-        transition: opacity 1.2s cubic-bezier(0.16, 1, 0.3, 1), transform 1.2s cubic-bezier(0.16, 1, 0.3, 1);
-        will-change: opacity, transform;
-    }
-    .reveal-item.active {
-        opacity: 1;
-        transform: translateY(0);
-    }
-    .delay-1 { transition-delay: 0.15s; }
-    .delay-2 { transition-delay: 0.3s; }
-
-    /* DESKTOP VETRINA ELITE */
-    @media (min-width: 1024px) {
-        .container {
-            max-width: 1100px !important;
-            padding: 0 40px !important;
-            box-sizing: border-box;
-        }
-
-     #s4 {
-            display: grid !important;
-            grid-template-columns: 1fr 1fr;
-            align-content: center;
-            align-items: center;
-            gap: 60px;
-        } 
-        
-        /* S3: Allineamento orizzontale card */
-        #s3 { justify-content: center !important; }
-        .s3-scroll-container {
-            padding: 0 !important;
-            justify-content: center !important;
-            overflow: hidden !important; 
-            gap: 40px !important;
-            width: 100% !important;
-        }
-    }
-/* CSS PER I PALLINI DI SCORRIMENTO */
-.s3-dot {
-    height: 3px;
-    background: rgba(255, 255, 255, 0.15);
-    border-radius: 2px;
-    width: 8px;
-    transition: all 0.3s ease;
-}
-.s3-dot.active {
-    background: rgba(80, 200, 120, 0.8);
-    width: 18px;
-}
-    
-
-    /* Esempio e 3 passi sotto la ricerca (audit 21/11/2026) */
-    #link-esempio { margin-top: 22px; color: #50C878; font-size: 14px; font-weight: 600; text-decoration: none; letter-spacing: 0.3px; border-bottom: 1px solid rgba(80,200,120,0.35); padding-bottom: 2px; }
-    #link-esempio:hover { border-bottom-color: #50C878; }
-    #tre-passi { list-style: none; margin: 30px 0 0; padding: 0; display: flex; gap: 10px; justify-content: center; width: 100%; max-width: 480px; }
-    #tre-passi li { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 14px 6px; border: 1px solid rgba(255,255,255,0.08); border-radius: 12px; background: rgba(255,255,255,0.02); }
-    #tre-passi b { width: 26px; height: 26px; border-radius: 50%; border: 1px solid rgba(80,200,120,0.5); color: #50C878; font-size: 12px; display: flex; align-items: center; justify-content: center; }
-    #tre-passi span { color: #cfcfcf; font-size: 12px; line-height: 1.35; text-align: center; }
-    @media (min-width: 1024px) { #tre-passi { justify-content: flex-start; } #link-esempio { align-self: flex-start; } }
     /* Social ufficiali (22/11/2026) */
     .social-ufficiali a { color: #cfcfcf; text-decoration: none; border-bottom: 1px solid rgba(80,200,120,0.35); padding-bottom: 2px; }
     .social-ufficiali a:hover { color: #50C878; }
 
-    /* Fascia esempi (audit 22/11/2026) */
-    #esempi { background: #000; padding: 70px 0 60px; text-align: center; overflow: hidden; }
-    .esempi-etichetta { color: #50C878; font-size: 11px; font-weight: 700; letter-spacing: 3px; margin: 0 0 12px; }
-    #esempi h2 { font-size: 28px; font-weight: 300; line-height: 1.25; color: #fff; margin: 0 0 34px; letter-spacing: -0.5px; padding: 0 20px; }
-    #esempi h2 span { font-weight: 700; }
-    .esempi-fascia { display: flex; gap: 18px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 6px calc(50% - 120px) 18px; scrollbar-width: none; -webkit-overflow-scrolling: touch; outline: none; }
-    .esempi-fascia::-webkit-scrollbar { display: none; }
-    .esempio-card { flex: 0 0 240px; margin: 0; scroll-snap-align: center; }
-    .esempio-card img { display: block; width: 240px; height: auto; border-radius: 26px; box-shadow: 0 18px 40px rgba(0,0,0,0.6); }
-    .esempio-card figcaption { margin-top: 14px; color: #cfcfcf; font-size: 12px; font-weight: 500; letter-spacing: 2px; text-transform: uppercase; }
-    .esempio-tua { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; height: 498px; border: 1px dashed rgba(80,200,120,0.5); border-radius: 26px; text-decoration: none; background: rgba(80,200,120,0.04); }
-    .esempio-tua span { font-size: 54px; color: #50C878; line-height: 1; }
-    .esempio-tua b { color: #fff; font-size: 20px; font-weight: 700; }
-    .esempio-tua em { color: #50C878; font-style: normal; font-size: 12px; letter-spacing: 2px; text-transform: uppercase; }
-    .esempi-nota { margin: 10px 0 0; color: #8a8a8f; font-size: 11px; letter-spacing: 1px; }
-    .esempi-fascia { -webkit-mask-image: linear-gradient(to right, transparent 0, #000 7%, #000 93%, transparent 100%); mask-image: linear-gradient(to right, transparent 0, #000 7%, #000 93%, transparent 100%); }
-    .esempi-frecce { display: none; }
-    @media (min-width: 1024px) {
-        .esempi-fascia { padding: 6px 80px 18px; } #esempi h2 { font-size: 34px; }
-        .esempi-frecce { display: flex; justify-content: center; gap: 14px; margin-top: 6px; }
-        .esempi-frecce button { width: 44px; height: 44px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.18); background: rgba(255,255,255,0.03); color: #fff; font-size: 22px; line-height: 1; cursor: pointer; }
-        .esempi-frecce button:hover { border-color: #50C878; color: #50C878; }
+    /* ============================================================
+       HOME NUOVA (25/12/2026, approvata dal titolare): stesso percorso di Linktree, Beacons e Link.bio
+       (titolo, campo bianco con l'indirizzo, prodotto subito sotto), nero e smeraldo.
+       Bozza di partenza: _studio/home-bozza/
+       ============================================================ */
+    .casa { --v: #50C878; width: 100%; font-size: 17px; line-height: 1.5; background: #000; color: #fff; }
+    .casa *, .casa *::before, .casa *::after { box-sizing: border-box; min-width: 0; }
+    .casa .w { max-width: 1040px; margin: auto; padding: 0 18px; }
+    #s1 { text-align: center; overflow: hidden; padding-top: 78px; }
+    #s1 h1 { margin: 18px auto 10px; font-size: clamp(35px, 10.2vw, 64px); line-height: 1.03; font-weight: 800; letter-spacing: -1.6px; max-width: 12.5em; text-wrap: balance; }
+    #s1 .sub { margin: 0 auto 18px; max-width: 33em; }
+    #search-widget { max-width: 460px; margin: auto; scroll-margin-top: 70px; }
+    .campo, .finto { display: flex; align-items: center; background: #fff; color: #333; border-radius: 14px; padding: 0 16px; font-size: 18px; }
+    #search-widget:focus-within .campo { outline: 3px solid var(--v); outline-offset: 2px; }
+    #tag-input { flex: 1; width: 100%; height: 60px; border: 0; background: none; color: #000; font: 700 18px Inter, sans-serif; outline: 0; padding: 0 0 0 1px; border-radius: 0; -webkit-appearance: none; }
+    #tag-input::placeholder { color: #777; font-weight: 500; opacity: 1; }
+    #btn-verifica-principale { width: 100%; min-height: 58px; margin-top: 10px; padding: 8px 14px; border: 0; border-radius: 14px; background: var(--v); color: #00140a; font: 700 18px Inter, sans-serif; cursor: pointer; overflow-wrap: anywhere; }
+    #s1 .micro { margin: 12px auto 22px; font-size: 15px; max-width: 30em; }
+    #tel { width: min(300px, 80vw); margin: 0 auto -90px; border: 9px solid #111; border-bottom: 0; border-radius: 44px 44px 0 0; background: #000; padding: 34px 16px 120px; box-shadow: 0 0 0 1px #3a3a3a; }
+    #tel-foto { width: 104px; height: 104px; margin: 0 auto 16px; border-radius: 26px; border: 1.5px solid var(--v); display: grid; place-items: center; font-size: 34px; font-weight: 700; color: #c9f5d7; background: #0c2415 center/cover; }
+    #tel-nome { font-weight: 600; font-size: 20px; letter-spacing: .8px; text-transform: uppercase; overflow-wrap: anywhere; line-height: 1.25; }
+    #tel-filo { display: flex; align-items: center; gap: 10px; width: 170px; margin: 12px auto; }
+    #tel-filo::before, #tel-filo::after { content: ""; flex: 1; height: 1px; background: var(--v); opacity: .5; }
+    #tel-filo i { width: 7px; height: 7px; background: var(--v); transform: rotate(45deg); }
+    #tel-lavoro { color: #c0c0c0; font-size: 14px; }
+    #tel-azione { display: inline-block; margin: 16px 0 12px; padding: 12px 22px; border: 1px solid var(--v); border-radius: 24px; font-weight: 600; font-size: 15px; }
+    #tel small { display: block; color: #aaa; font-size: 14px; }
+    /* mentre si scrive (tastiera aperta) il nome sul telefono resta visibile sotto il pulsante */
+    #s1:has(#tag-input:focus) .micro { display: none; }
+    #s1:has(#tag-input:focus) #tel { margin-top: 14px; padding-top: 16px; }
+    #s1:has(#tag-input:focus) #tel-foto { width: 62px; height: 62px; font-size: 22px; margin-bottom: 10px; border-radius: 17px; }
+    .casa section { padding: 60px 0; position: relative; scroll-margin-top: 58px; }
+    .casa .nero { background: #000; } .casa .bianco { background: #fff; color: #0a0a0a; }
+    .casa h2 { margin: 0 0 14px; font-size: clamp(31px, 8.4vw, 50px); line-height: 1.05; font-weight: 800; letter-spacing: -1.2px; text-wrap: balance; }
+    .due { display: grid; gap: 26px; align-items: center; }
+    .due img { width: 100%; height: auto; display: block; border-radius: 24px; }
+    .due p { margin: 0; color: #c9c9c9; }
+    .casa ul { margin: 18px 0 0; padding: 0; list-style: none; }
+    .casa ul li { padding: 13px 0; border-top: 1px solid #2a2a2a; color: #c0c0c0; }
+    .casa ul b { display: block; color: #fff; font-size: 18px; }
+    .casa ol { margin: 26px 0 0; padding: 0; list-style: none; counter-reset: p; display: grid; gap: 24px; }
+    .casa ol li { counter-increment: p; position: relative; padding-left: 62px; color: #444; }
+    .casa ol b { display: block; color: #000; font-size: 20px; }
+    .casa ol li::before { content: counter(p); position: absolute; left: 0; top: 2px; width: 46px; height: 46px; border-radius: 50%; background: var(--v); color: #00140a; display: grid; place-items: center; font-weight: 800; font-size: 20px; }
+    .fascia { display: flex; gap: 18px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 12px calc(50% - 125px) 8px; scrollbar-width: none; }
+    .fascia::-webkit-scrollbar { display: none; }
+    .fascia figure { flex: 0 0 250px; margin: 0; scroll-snap-align: center; text-align: center; }
+    .fascia img { width: 250px; height: auto; display: block; border-radius: 28px; }
+    .fascia figcaption { margin-top: 12px; font-weight: 600; }
+    .casa details { border-bottom: 1px solid #ddd; }
+    .casa summary { padding: 17px 0; font-weight: 700; cursor: pointer; }
+    .casa details p { margin: 0 0 18px; color: #444; }
+    .finto { width: 100%; max-width: 460px; margin: auto; border: 0; padding: 6px 6px 6px 16px; font-family: inherit; cursor: pointer; font-size: 16px; text-align: left; }
+    .finto span { flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .finto b { padding: 13px 18px; font-size: 16px; border-radius: 14px; background: #000; color: #fff; }
+    #fine { background: var(--v); color: #04150b; text-align: center; }
+    #fine p { margin: 0 0 22px; }
+    #piede { text-align: center; padding: 34px 18px 40px; font-size: 14px; color: #a0a0a5; }
+    #piede p { margin: 0 0 16px; display: flex; flex-wrap: wrap; gap: 10px 20px; justify-content: center; }
+    #piede a { color: #cfcfcf; }
+    #fissa { position: fixed; left: 12px; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom)); z-index: 1500; transform: translateY(140%); transition: transform .25s, visibility .25s; visibility: hidden; }
+    #fissa.su { transform: none; visibility: visible; }
+    #fissa .finto { box-shadow: 0 10px 34px #000a, 0 0 0 1px #0002; }
+    .casa button:focus-visible, .casa summary:focus-visible { outline: 3px solid #1a73e8; outline-offset: 2px; }
+    @media (min-width: 800px) {
+        .due { grid-template-columns: 1fr 1fr; gap: 56px; } .due.inv img { order: 2; }
+        .casa ol { grid-template-columns: repeat(3, 1fr); }
+        .casa section { padding: 96px 0; }
     }
+    @media (prefers-reduced-motion: reduce) { #fissa { transition: none; } }
 </style>
     </head>
 <body>
@@ -259,356 +171,55 @@
             </div>
         </div>
     </header>
-    <div class="container" style="background: #000; font-family: 'Inter', sans-serif; position: relative;">
+<main class="casa">
+<div id="s1"><div class="w">
+<h1>Un solo link per tutto quello che fai.</h1>
+<p class="sub">Contatti, social, lavori e recensioni in una pagina tutta tua. Mettila nella bio o mostrala con il QR.</p>
+<div id="search-widget">
+<label class="campo" for="tag-input">myquicktag.it/@<input type="text" id="tag-input" maxlength="30" placeholder="tuonome" autocomplete="off" autocapitalize="none" spellcheck="false" enterkeyhint="go"></label>
+<button type="button" id="btn-verifica-principale" onclick="vaiAllaVerifica()">Crea la mia tag gratis</button>
+</div>
+<p class="micro">Senza carta. Per 3 mesi hai tutte le funzioni sbloccate, poi decidi tu.</p>
+<!-- La tag di esempio cambia da sola; appena si scrive prende il nome di chi scrive -->
+<div id="tel" role="img" aria-label="Esempio di tag"><div id="tel-foto" style="background-image:url(/icons/home/a1.jpg)"></div><div id="tel-nome">@Sofia Ranieri</div><div id="tel-filo"><i></i></div><div id="tel-lavoro">Interior designer</div><div id="tel-azione">Fissa un appuntamento</div><small>Salva in rubrica</small></div>
+</div></div>
 
-       <section id="s1" class="section-1" style="display: flex; justify-content: center; align-items: center; padding: 120px 20px 80px 20px; box-sizing: border-box; background: #000000; overflow: hidden; position: relative; min-height: 100vh;">
-            
-            <!-- GLOW DI SFONDO CENTRALE -->
-            <div style="position: absolute; top: 40%; left: 50%; transform: translate(-50%, -50%); width: 400px; height: 400px; background: #50C878; filter: blur(180px); opacity: 0.12; border-radius: 50%; z-index: 1;"></div>
+<section class="nero"><div class="w due"><img loading="lazy" decoding="async" src="/icons/home/tag-in-mano.jpg" width="860" height="996" alt="Una persona mostra la sua tag sul telefono durante un incontro"><div><h2>«Dove ti trovo?» Una risposta sola.</h2><p>Non più il numero, poi Instagram, poi il sito. Dai la tua tag e dentro c'è tutto.</p>
+<ul><li><b>Contatti</b>Si salvano in rubrica con un clic.</li><li><b>Social e sito</b>Tutti insieme, sempre aggiornati.</li><li><b>Lavori e servizi</b>Foto, prezzi e il pulsante per prenotare o scriverti.</li></ul></div></div></section>
 
-            <div id="hero-testo" style="width: 100%; max-width: 700px; display: flex; flex-direction: column; align-items: center; text-align: center; z-index: 2;">
-                
-                <h1 class="reveal-item" style="font-size: 36px; font-weight: 300; line-height: 1.2; color: #ffffff; margin: 0 0 16px 0; letter-spacing: -0.5px;">
-                    Tutto ciò che sei,<br><span style="font-weight: 700;">in un solo @nome.</span>
-                </h1>
-                
-                <p class="reveal-item delay-1" style="color: #A0A0A0; font-size: 16px; font-weight: 300; line-height: 1.6; margin: 0 0 30px 0; max-width: 550px;">
-                    Il tuo biglietto da visita digitale: contatti, lavori e recensioni in un link e un QR. Lo crei in un minuto, dal telefono.
-                </p> 
+<section class="bianco"><div class="w"><h2>Pronta in un minuto.</h2><ol><li><b>Scegli il tuo nome</b>Ne esiste uno solo: se è libero, è tuo.</li><li><b>Aggiungi ciò che vuoi mostrare</b>Dal telefono, senza saper fare un sito.</li><li><b>Condividila</b>Nella bio, su WhatsApp, sul biglietto da visita.</li></ol></div></section>
 
-                <!-- AUDIT HOME 07/12/2026: tolte le 3 spunte (ripetevano i 3 passi) per alzare il campo del nome;
-                     sopra il campo, l'urgenza che funziona sulla tag @myquicktag -->
-                <p id="solo-uno" class="reveal-item delay-1">Esiste un solo <b>@tuonome</b>. È ancora libero?</p>
+<section class="nero"><div class="w due inv"><img loading="lazy" decoding="async" src="/icons/home/qr.jpg" width="860" height="876" alt="Un telefono inquadra il QR mostrato su un altro telefono"><div><h2>Dal vivo basta il QR.</h2><p>Sul bancone, in vetrina, sul furgone o sul tuo telefono. Chi lo inquadra apre la tua tag, senza scaricare nessuna app.</p></div></div></section>
 
-                <!-- WIDGET DI RICERCA -->
-                <div class="reveal-item delay-2" id="search-widget" style="width: 100%; max-width: 480px; background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 16px; padding: 6px; display: flex; flex-direction: column; box-shadow: 0 15px 35px rgba(0,0,0,0.4); transition: all 0.3s ease; margin-bottom: 16px;">
-                    <div style="display: flex; align-items: center; padding: 14px 15px;">
-                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#A0A0A0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0; margin-right: 12px; opacity: 0.7;">
-                            <circle cx="11" cy="11" r="8"></circle>
-                            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-                        </svg>
-                        <div style="display: flex; align-items: center; flex-grow: 1;">
-                            <span style="color: #ffffff; font-size: 18px; font-weight: 400; line-height: 1; opacity: 0.8;">@</span>
-                         <input type="text" id="tag-input" maxlength="30" placeholder="tuonome" autocomplete="off" spellcheck="false" style="width: 100%; padding: 0; margin: 0; background-color: transparent !important; background: transparent !important; border: none !important; color: #ffffff; font-size: 18px; font-weight: 400; outline: none !important; box-shadow: none !important; -webkit-appearance: none; border-radius: 0; line-height: 1;"> 
-                        </div>
-                    </div>
-                    <button id="btn-verifica-principale" onclick="vaiAllaVerifica()" class="btn-verifica" style="width: 100%; padding: 18px 0; background: #50C878; color: #000; border: none; border-radius: 12px; font-weight: 900; font-size: 14px; letter-spacing: 1.5px; text-transform: uppercase; cursor: pointer; transition: all 0.3s ease;">
-                        VERIFICA DISPONIBILITÀ
-                    </button>
-                </div>
+<section class="nero" id="s2" style="padding-top:0"><div class="w" style="text-align:center"><h2>Una tag per ogni mestiere.</h2></div><div class="fascia" tabindex="0" aria-label="Esempi di tag, scorri di lato">
+<figure><img src="/icons/esempi/parrucchiera.webp" alt="Esempio di tag: Parrucchiere" width="480" height="997" loading="lazy" decoding="async"><figcaption>Parrucchiere</figcaption></figure>
+<figure><img src="/icons/esempi/pizzeria.webp" alt="Esempio di tag: Pizzeria" width="480" height="997" loading="lazy" decoding="async"><figcaption>Pizzeria</figcaption></figure>
+<figure><img src="/icons/esempi/studio.webp" alt="Esempio di tag: Studio di architettura" width="480" height="997" loading="lazy" decoding="async"><figcaption>Studio di architettura</figcaption></figure>
+<figure><img src="/icons/esempi/trainer.webp" alt="Esempio di tag: Personal trainer" width="480" height="997" loading="lazy" decoding="async"><figcaption>Personal trainer</figcaption></figure>
+<figure><img src="/icons/esempi/avvocato.webp" alt="Esempio di tag: Studio legale" width="480" height="997" loading="lazy" decoding="async"><figcaption>Studio legale</figcaption></figure>
+<figure><img src="/icons/esempi/caffetteria.webp" alt="Esempio di tag: Caffetteria" width="480" height="997" loading="lazy" decoding="async"><figcaption>Caffetteria</figcaption></figure>
+<figure><img src="/icons/esempi/fotografa.webp" alt="Esempio di tag: Fotografia" width="480" height="997" loading="lazy" decoding="async"><figcaption>Fotografia</figcaption></figure>
+<figure><img src="/icons/esempi/musicista.webp" alt="Esempio di tag: Musicista" width="480" height="997" loading="lazy" decoding="async"><figcaption>Musicista</figcaption></figure>
+<figure><img src="/icons/esempi/influencer.webp" alt="Esempio di tag: Influencer" width="480" height="997" loading="lazy" decoding="async"><figcaption>Influencer</figcaption></figure>
+</div></section>
 
-                <!-- MICRO-TESTO -->
-               <div class="reveal-item delay-2" style="display: flex; align-items: center; gap: 8px;">
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#50C878" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
-                    <p style="margin: 0; font-size: 12px; color: #ffffff; font-weight: 500; letter-spacing: 0.5px;">3 mesi tutto sbloccato, senza carta. Poi gratis.</p>
-                </div>
+<section class="bianco" id="s4"><div class="w" style="max-width:720px"><h2>Domande frequenti</h2>
+<details open><summary>È davvero gratis?</summary><p>Sì. Attivi il piano gratuito senza carta e per 3 mesi hai tutte le funzioni sbloccate.</p></details>
+<details><summary>E dopo i 3 mesi?</summary><p>Decidi tu. La tag resta online con il piano gratuito Base: nessun rinnovo automatico, nessun addebito. Le funzioni avanzate vengono nascoste, non cancellate.</p></details>
+<details><summary>Chi la apre deve avere un'app?</summary><p>No. Si apre su qualsiasi smartphone, con un link o inquadrando il QR.</p></details></div></section>
 
-                <!-- ESEMPIO E 3 PASSI (audit 21/11/2026): chi arriva capisce subito cosa ottiene e come -->
-                <a id="link-esempio" class="reveal-item delay-2" href="/@myquicktag" target="_blank" rel="noopener">Guarda una tag dal vivo <span aria-hidden="true">→</span></a>
-                <ol id="tre-passi" class="reveal-item delay-2" aria-label="Come funziona">
-                    <li><b>1</b><span>Scegli il tuo @nome</span></li>
-                    <li><b>2</b><span>Personalizzala dal telefono</span></li>
-                    <li><b>3</b><span>Condividi link e QR</span></li>
-                </ol>
+<section id="fine"><div class="w"><h2>Il tuo nome è ancora libero?</h2><p>Ne esiste uno solo.</p><button type="button" class="finto" data-vai><span>myquicktag.it/@tuonome</span><b>Crea gratis</b></button></div></section>
 
-            </div>
-
-            <!-- ANTEPRIMA DI UNA TAG (solo tablet in orizzontale e computer, 21/11/2026): chi arriva dal computer vede il prodotto -->
-            <div id="hero-anteprima" aria-hidden="true">
-                <img src="/icons/anteprima-tag.jpg" alt="" width="270" height="576" loading="lazy">
-                <span>Esempio di tag · @STUDIO ROSSI</span>
-            </div>
-        </section> 
-        <!-- ============================================================ -->
-        <!-- FASCIA ESEMPI (audit 22/11/2026): chi arriva vede subito come può essere la sua tag -->
-        <!-- ============================================================ -->
-        <section id="esempi" class="reveal-item" aria-labelledby="esempi-titolo">
-            <p class="esempi-etichetta">UNA TAG PER OGNI MESTIERE</p>
-            <h2 id="esempi-titolo">Ecco come può essere<br><span>la tua.</span></h2>
-            <div class="esempi-fascia" tabindex="0" aria-label="Esempi di tag, scorri di lato">
-                <figure class="esempio-card"><img src="/icons/esempi/studio.webp" alt="Esempio di tag: Studio di architettura" width="240" height="498" loading="lazy" decoding="async"><figcaption>Studio di architettura</figcaption></figure>
-                <figure class="esempio-card"><img src="/icons/esempi/pizzeria.webp" alt="Esempio di tag: Pizzeria" width="240" height="498" loading="lazy" decoding="async"><figcaption>Pizzeria</figcaption></figure>
-                <figure class="esempio-card"><img src="/icons/esempi/fotografa.webp" alt="Esempio di tag: Fotografa" width="240" height="498" loading="lazy" decoding="async"><figcaption>Fotografa</figcaption></figure>
-                <figure class="esempio-card"><img src="/icons/esempi/trainer.webp" alt="Esempio di tag: Personal trainer" width="240" height="498" loading="lazy" decoding="async"><figcaption>Personal trainer</figcaption></figure>
-                <figure class="esempio-card"><img src="/icons/esempi/parrucchiera.webp" alt="Esempio di tag: Parrucchiera" width="240" height="498" loading="lazy" decoding="async"><figcaption>Parrucchiera</figcaption></figure>
-                <figure class="esempio-card"><img src="/icons/esempi/avvocato.webp" alt="Esempio di tag: Studio legale" width="240" height="498" loading="lazy" decoding="async"><figcaption>Studio legale</figcaption></figure>
-                <figure class="esempio-card"><img src="/icons/esempi/caffetteria.webp" alt="Esempio di tag: Caffetteria" width="240" height="498" loading="lazy" decoding="async"><figcaption>Caffetteria</figcaption></figure>
-                <figure class="esempio-card"><img src="/icons/esempi/musicista.webp" alt="Esempio di tag: Musicista" width="240" height="498" loading="lazy" decoding="async"><figcaption>Musicista</figcaption></figure>
-                <figure class="esempio-card"><img src="/icons/esempi/influencer.webp" alt="Esempio di tag: Influencer" width="240" height="498" loading="lazy" decoding="async"><figcaption>Influencer</figcaption></figure>
-                <a class="esempio-card esempio-tua" href="#s1" onclick="event.preventDefault(); scrollToSection('s1')"><span>@</span><b>La tua?</b><em>Scegli il tuo nome</em></a>
-            </div>
-            <div class="esempi-frecce" aria-hidden="true">
-                <button type="button" tabindex="-1" onclick="document.querySelector('.esempi-fascia').scrollBy({left: -280, behavior: 'smooth'})">‹</button>
-                <button type="button" tabindex="-1" onclick="document.querySelector('.esempi-fascia').scrollBy({left: 280, behavior: 'smooth'})">›</button>
-            </div>
-            <p class="esempi-nota">Scorri di lato · Esempi creati con myquicktag</p>
-        </section>
-
-                     <!-- ============================================================ -->
-        <!-- SECTION 2: ARCHITETTURA TARGET E CASI D'USO (MINIMAL LUXURY)  -->
-        <!-- ============================================================ -->
-        <section id="s2" class="section-2 reveal-item" style="display: flex; justify-content: center; align-items: center; padding: 80px 20px; box-sizing: border-box; background: #000000; position: relative; min-height: 100vh; scroll-snap-align: start;">
-            
-            <div style="width: 100%; max-width: 900px; display: flex; flex-direction: column; align-items: center; gap: 40px; z-index: 2;">
-                
-                <!-- INTESTAZIONE SEZIONE -->
-                <div style="text-align: center; max-width: 550px;">
-                    <p style="color: #50C878; font-size: 11px; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; margin-bottom: 12px;">
-                        PER CHI LAVORA
-                    </p>
-                    <h2 style="font-size: 28px; font-weight: 300; line-height: 1.25; color: #ffffff; margin: 0; letter-spacing: -0.5px;">
-                        Per ogni mestiere,<br><span style="font-weight: 700;">la tag che lavora per te.</span>
-                    </h2>
-                </div>
-
-            <!-- SELETTORE A PILLOLE (TABS) -->
-                <div id="s2-tab-container" style="display: flex; gap: 8px; width: 100%; max-width: 600px; overflow-x: auto; padding-bottom: 5px; scrollbar-width: none; -ms-overflow-style: none; scroll-behavior: smooth;">
-                    
-                    <button class="target-tab active-tab" onclick="switchTarget('pro', this, 1)" style="flex: 1 0 auto; padding: 12px 18px; background: rgba(80, 200, 120, 0.1); border: 1px solid rgba(80, 200, 120, 0.4); border-radius: 8px; cursor: pointer; color: #ffffff; font-size: 13px; font-weight: 600; letter-spacing: 0.5px; transition: all 0.25s ease; white-space: nowrap;">
-                        Professionisti & Aziende
-                    </button>
-                    
-                    <button class="target-tab" onclick="switchTarget('local', this, 2)" style="flex: 1 0 auto; padding: 12px 18px; background: transparent; border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 8px; cursor: pointer; color: #888888; font-size: 13px; font-weight: 500; letter-spacing: 0.5px; transition: all 0.25s ease; white-space: nowrap;">
-                        Negozi & Locali
-                    </button>
-                    
-                    <button class="target-tab" onclick="switchTarget('creator', this, 3)" style="flex: 1 0 auto; padding: 12px 18px; background: transparent; border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 8px; cursor: pointer; color: #888888; font-size: 13px; font-weight: 500; letter-spacing: 0.5px; transition: all 0.25s ease; white-space: nowrap;">
-                        Creator & Freelance
-                    </button>
-                    
-                </div>
-
-                <!-- TRATTINI GUIDA CON ID SPECIFICI -->
-                <div style="display: flex; justify-content: center; gap: 6px; margin-top: 5px; margin-bottom: 25px; width: 100%;">
-                    <div id="s2-dot-1" style="height: 3px; background: rgba(80, 200, 120, 0.8); border-radius: 2px; width: 18px; transition: all 0.3s ease;"></div>
-                    <div id="s2-dot-2" style="height: 3px; background: rgba(255, 255, 255, 0.15); border-radius: 2px; width: 8px; transition: all 0.3s ease;"></div>
-                    <div id="s2-dot-3" style="height: 3px; background: rgba(255, 255, 255, 0.15); border-radius: 2px; width: 8px; transition: all 0.3s ease;"></div>
-                </div>
-
-                <!-- PANNELLO MASTER CASI D'USO -->
-                <div class="glass-panel" style="width: 100%; border-radius: 16px; padding: 35px 30px; box-sizing: border-box; background: rgba(10, 10, 12, 0.8); border: 1px solid rgba(255, 255, 255, 0.06); position: relative;">
-                    
-                    <!-- TAB 1: PROFESSIONISTI -->
-                    <div id="content-pro" class="target-content" style="display: block;">
-                        <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 20px;">
-                            <span style="display: inline-block; width: 6px; height: 6px; background: #50C878; border-radius: 50%; box-shadow: 0 0 8px #50C878;"></span>
-                            <span style="color: #50C878; font-size: 11px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase;">Studi e aziende</span>
-                        </div>
-                        <h3 style="color: #ffffff; font-size: 18px; font-weight: 600; margin: 0 0 12px 0; letter-spacing: -0.3px;">
-                            Il biglietto da visita che non finisce mai
-                        </h3>
-                        <p style="color: #A0A0A0; font-size: 14px; line-height: 1.6; font-weight: 300; margin: 0 0 25px 0;">
-                            Addio alla carta. Chi inquadra il tuo QR salva i tuoi contatti in rubrica con un clic, scarica brochure e listini in PDF e ti scrive su WhatsApp o via email.
-                        </p>
-                        
-                        <div style="display: flex; flex-wrap: wrap; gap: 15px; border-top: 1px solid rgba(255,255,255,0.05); padding-top: 20px;">
-                            <span style="color: #ffffff; font-size: 12px; font-weight: 400; opacity: 0.8;">✓ Contatto da salvare in rubrica</span>
-                            <span style="color: #ffffff; font-size: 12px; font-weight: 400; opacity: 0.8;">✓ Brochure e listini PDF</span>
-                            <span style="color: #ffffff; font-size: 12px; font-weight: 400; opacity: 0.8;">✓ Il tuo @nome riservato</span>
-                        </div>
-                    </div>
-
-                    <!-- TAB 2: ATTIVITÀ LOCALI -->
-                    <div id="content-local" class="target-content" style="display: none;">
-                        <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 20px;">
-                            <span style="display: inline-block; width: 6px; height: 6px; background: #e5c158; border-radius: 50%; box-shadow: 0 0 8px #e5c158;"></span>
-                            <span style="color: #e5c158; font-size: 11px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase;">Negozi, bar e ristoranti</span>
-                        </div>
-                        <h3 style="color: #ffffff; font-size: 18px; font-weight: 600; margin: 0 0 12px 0; letter-spacing: -0.3px;">
-                            Il tuo locale, sul telefono dei clienti
-                        </h3>
-                        <p style="color: #A0A0A0; font-size: 14px; line-height: 1.6; font-weight: 300; margin: 0 0 25px 0;">
-                            Pensata per B&B, ristoranti, negozi e saloni. Metti il QR sul bancone o sui tavoli: i clienti vedono menu e servizi, ti trovano su Maps, prenotano e scoprono le tue proposte del momento.
-                        </p>
-
-                        <div style="display: flex; flex-wrap: wrap; gap: 15px; border-top: 1px solid rgba(255,255,255,0.05); padding-top: 20px;">
-                            <span style="color: #ffffff; font-size: 12px; font-weight: 400; opacity: 0.8;">✓ Annuncio flash in evidenza</span>
-                            <span style="color: #ffffff; font-size: 12px; font-weight: 400; opacity: 0.8;">✓ Indicazioni Maps e prenotazioni</span>
-                            <span style="color: #ffffff; font-size: 12px; font-weight: 400; opacity: 0.8;">✓ Bottone principale a tua scelta</span>
-                        </div>
-                    </div>
-
-                    <!-- TAB 3: CREATOR -->
-                    <div id="content-creator" class="target-content" style="display: none;">
-                        <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 20px;">
-                            <span style="display: inline-block; width: 6px; height: 6px; background: #3b82f6; border-radius: 50%; box-shadow: 0 0 8px #3b82f6;"></span>
-                            <span style="color: #3b82f6; font-size: 11px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase;">Creator e personal brand</span>
-                        </div>
-                        <h3 style="color: #ffffff; font-size: 18px; font-weight: 600; margin: 0 0 12px 0; letter-spacing: -0.3px;">
-                            Tutto il tuo mondo, in un posto solo
-                        </h3>
-                        <p style="color: #A0A0A0; font-size: 14px; line-height: 1.6; font-weight: 300; margin: 0 0 25px 0;">
-                            Riunisci tutti i tuoi social, mostra le foto più belle in alta qualità e tieni i contenuti speciali in un'area riservata protetta da PIN, solo per chi vuoi tu.
-                        </p>
-
-                        <div style="display: flex; flex-wrap: wrap; gap: 15px; border-top: 1px solid rgba(255,255,255,0.05); padding-top: 20px;">
-                            <span style="color: #ffffff; font-size: 12px; font-weight: 400; opacity: 0.8;">✓ Area riservata con PIN</span>
-                            <span style="color: #ffffff; font-size: 12px; font-weight: 400; opacity: 0.8;">✓ Galleria foto dedicata</span>
-                            <span style="color: #ffffff; font-size: 12px; font-weight: 400; opacity: 0.8;">✓ Tutti i social insieme</span>
-                        </div>
-                    </div>
-
-                </div>
-
-            </div>
-
-            <!-- JAVASCRIPT SWITCHER INFALLIBILE -->
-            <script src="migrate-storage.js"></script>
-            <script src="/session.js"></script>
-            <script>
-                function switchTarget(targetId, clickedBtn, dotNumber) {
-                    // 1. Reset stile di tutti i bottoni
-                    const tabs = document.querySelectorAll('.target-tab');
-                    tabs.forEach(tab => {
-                        tab.style.background = 'transparent';
-                        tab.style.border = '1px solid rgba(255, 255, 255, 0.1)';
-                        tab.style.color = '#888888';
-                        tab.style.fontWeight = '500';
-                    });
-
-                    // 2. Accendi il bottone cliccato
-                    clickedBtn.style.background = 'rgba(80, 200, 120, 0.1)';
-                    clickedBtn.style.border = '1px solid rgba(80, 200, 120, 0.4)';
-                    clickedBtn.style.color = '#ffffff';
-                    clickedBtn.style.fontWeight = '600';
-
-                    // 3. Centra fluidamente il bottone nello schermo
-                    clickedBtn.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
-
-                    // 4. Cambia i contenuti del pannello master
-                    const contents = document.querySelectorAll('.target-content');
-                    contents.forEach(content => content.style.display = 'none');
-                    const targetContent = document.getElementById('content-' + targetId);
-                    if (targetContent) targetContent.style.display = 'block';
-
-                    // 5. Aggiornamento chirurgico dei trattini tramite ID
-                    for (let i = 1; i <= 3; i++) {
-                        const dot = document.getElementById('s2-dot-' + i);
-                        if (dot) {
-                            if (i === dotNumber) {
-                                dot.style.background = 'rgba(80, 200, 120, 0.8)';
-                                dot.style.width = '18px';
-                            } else {
-                                dot.style.background = 'rgba(255, 255, 255, 0.15)';
-                                dot.style.width = '8px';
-                            }
-                        }
-                    }
-                }
-            </script>
-        </section>
-  
-
-<section id="s3" class="section-3" style="display: flex; flex-direction: column; align-items: center; justify-content: space-between; padding: 70px 0 50px 0; box-sizing: border-box; position: relative; height: 100dvh; scroll-snap-align: start; background: #000;">
-
-            <div class="reveal-item" style="text-align: center; padding: 0 20px;">
-                <p style="color: #50C878; font-size: 13px; font-weight: 700; letter-spacing: 4px; text-transform: uppercase; margin-bottom: 15px;">
-                    TUTTO IN UNA TAG
-                </p>
-                <h2 style="font-size: 24px; font-weight: 300; line-height: 1.3; color: #ffffff; max-width: 320px; margin: 0 auto; letter-spacing: 0.5px;">
-                    Molto più di un link.<br>
-                    <span style="font-weight: 800;">Uno spazio tutto tuo.</span>
-                </h2>
-            </div>
-              
-            <div class="s3-scroll-container reveal-item delay-1" style="width: 100%; display: flex; align-items: center; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; -webkit-overflow-scrolling: touch; scrollbar-width: none; -ms-overflow-style: none; margin: 20px 0; gap: 20px; padding: 0 50vw; box-sizing: border-box;">
-                
-                <div style="min-width: calc(50vw - 160px); flex-shrink: 0;"></div>
-
-                <div class="glass-panel" style="width: 280px; height: 320px; scroll-snap-align: center; flex-shrink: 0; border-radius: 16px; padding: 40px 25px; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; box-sizing: border-box;">
-                    <div class="emoji-luxury" style="margin-bottom: 25px; font-size: 32px;">✨</div>
-                    <h3 style="color: #ffffff; font-size: 15px; font-weight: 800; margin-bottom: 15px; letter-spacing: 2px; text-transform: uppercase;">Farsi trovare</h3>
-                    <div style="width: 30px; height: 2px; background: #50C878; margin: 0 auto 20px auto;"></div>
-                    <p style="color: #ffffff; font-size: 14px; font-weight: 600; margin: 0 0 8px 0;">Ovunque ti cerchino.</p>
-                    <p style="color: #A0A0A0; font-size: 13px; line-height: 1.6; font-weight: 300; margin: 0;">Contatti, social, sito e indirizzo in una sola pagina che si apre con un clic.</p>
-                </div>
-
-                <div class="glass-panel" style="width: 280px; height: 320px; scroll-snap-align: center; flex-shrink: 0; border-radius: 16px; padding: 40px 25px; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; box-sizing: border-box;">
-                    <div class="emoji-luxury" style="margin-bottom: 25px; font-size: 32px;">📱</div>
-                    <h3 style="color: #ffffff; font-size: 15px; font-weight: 800; margin-bottom: 15px; letter-spacing: 2px; text-transform: uppercase;">Mostrare il meglio</h3>
-                    <div style="width: 30px; height: 2px; background: #50C878; margin: 0 auto 20px auto;"></div>
-                    <p style="color: #ffffff; font-size: 14px; font-weight: 600; margin: 0 0 8px 0;">Presenta il meglio di te.</p>
-                    <p style="color: #A0A0A0; font-size: 13px; line-height: 1.6; font-weight: 300; margin: 0;">Servizi, prezzi, foto e catalogo presentati con un'eleganza che si nota.</p>
-                </div>
-
-                <div class="glass-panel" style="width: 280px; height: 320px; scroll-snap-align: center; flex-shrink: 0; border-radius: 16px; padding: 40px 25px; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; box-sizing: border-box;">
-                    <div class="emoji-luxury" style="margin-bottom: 25px; font-size: 32px;">⭐</div>
-                    <h3 style="color: #ffffff; font-size: 15px; font-weight: 800; margin-bottom: 15px; letter-spacing: 2px; text-transform: uppercase;">Farsi scegliere</h3>
-                    <div style="width: 30px; height: 2px; background: #50C878; margin: 0 auto 20px auto;"></div>
-                    <p style="color: #ffffff; font-size: 14px; font-weight: 600; margin: 0 0 8px 0;">La fiducia che fa la differenza.</p>
-                    <p style="color: #A0A0A0; font-size: 13px; line-height: 1.6; font-weight: 300; margin: 0;">Recensioni autentiche e proposte esclusive: la fiducia si vede al primo sguardo.</p>
-                </div>
-
-                <div style="min-width: calc(50vw - 160px); flex-shrink: 0;"></div>
-            </div>
-         <div class="reveal-item delay-2" style="display: flex; justify-content: center; width: 100%; margin-top: 15px; z-index: 10;">
-    <div style="display: flex; gap: 6px;" id="s3-dots-container">
-        <div class="s3-dot active" id="dot-1"></div>
-        <div class="s3-dot" id="dot-2"></div>
-        <div class="s3-dot" id="dot-3"></div>
-    </div>
-</div> 
-              
-            
-        </section>
-<section id="s4" style="display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 90px 20px 40px; min-height: 100dvh; box-sizing: border-box; background: #000; scroll-snap-align: start; position: relative;">
-
-            <div class="reveal-item" style="text-align: center; margin-bottom: 50px; width: 100%; max-width: 340px;">
-                <div style="width: 60px; height: 60px; margin: 0 auto 20px auto; background: rgba(80, 200, 120, 0.1); border-radius: 16px; display: flex; align-items: center; justify-content: center; border: 1px solid rgba(80, 200, 120, 0.3);">
-                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#50C878" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                        <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
-                        <rect x="7" y="7" width="3" height="3"></rect>
-                        <rect x="14" y="7" width="3" height="3"></rect>
-                        <rect x="7" y="14" width="3" height="3"></rect>
-                        <rect x="14" y="14" width="3" height="3"></rect>
-                    </svg>
-                </div>
-                
-                <p style="color: #50C878; font-size: 12px; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; margin-bottom: 12px;">
-                    CONNESSIONE REALE
-                </p>
-                <h2 style="color: #ffffff; font-size: 26px; font-weight: 300; margin: 0 auto 15px auto; line-height: 1.2; letter-spacing: -0.5px;">
-                    Fatti trovare, ricordare e<br><span style="font-weight: 800;">contattare in un istante.</span>
-                </h2>
-                <p style="color: #A0A0A0; font-size: 15px; line-height: 1.5; font-weight: 300;">
-                    Il tuo QR dinamico integrato è la chiave per condividere il tuo @nome ovunque: su carta, su schermo o sui social.
-                </p>
-            </div>
-
-            <div class="reveal-item delay-1" style="width: 100%; max-width: 340px; display: flex; flex-direction: column; align-items: center; gap: 20px;">
-                
-               <!-- MICRO FAQ PRE-CHECKOUT -->
-                <div class="glass-panel" style="width: 100%; padding: 25px 20px; border-radius: 12px; text-align: left; display: flex; flex-direction: column; gap: 18px; margin-bottom: 10px;">
-                    
-                    <div style="border-bottom: 1px solid rgba(255,255,255,0.06); padding-bottom: 15px;">
-                        <p style="color: #ffffff; font-size: 13px; font-weight: 600; margin: 0 0 6px 0;">Cosa succede dopo i 3 mesi?</p>
-                        <p style="color: #A0A0A0; font-size: 12px; margin: 0; line-height: 1.5; font-weight: 300;">La tua tag resta online gratis con il piano Base: nessun rinnovo automatico e nessun addebito. Se vorrai di nuovo le funzioni avanzate, potrai scegliere Premium o Gold.</p>
-                    </div>
-
-                    <div>
-                        <p style="color: #ffffff; font-size: 13px; font-weight: 600; margin: 0 0 6px 0;">Chi scansiona la tag deve avere un'app?</p>
-                        <p style="color: #A0A0A0; font-size: 12px; margin: 0; line-height: 1.5; font-weight: 300;">Assolutamente no. myquicktag si apre all'istante su qualsiasi smartphone tramite il browser nativo.</p>
-                    </div>
-
-                </div> 
-                <button onclick="scrollToSection('s1')" class="btn-cyber" style="background: #50C878; color: #000; border: none; padding: 22px; font-weight: 900; font-size: 15px; letter-spacing: 2px; text-transform: uppercase; border-radius: 10px; width: 100%; transition: all 0.2s ease; box-shadow: 0 6px 15px rgba(80, 200, 120, 0.25);">
-                    BLOCCA IL TUO NOME ORA
-                </button>
-                
-                <p class="social-ufficiali" style="font-size: 10px; font-weight: 600; letter-spacing: 2px; margin: 14px 0 0; display: flex; flex-wrap: wrap; gap: 10px 16px; justify-content: center;">
-                    <a href="https://www.instagram.com/myquicktag.it/" target="_blank" rel="noopener">INSTAGRAM</a>
-                    <a href="https://www.tiktok.com/@myquicktag" target="_blank" rel="noopener">TIKTOK</a>
-                    <a href="https://www.facebook.com/share/18vkstt3DY/" target="_blank" rel="noopener">FACEBOOK</a>
-                    <a href="https://pin.it/1rAJ9491C" target="_blank" rel="noopener">PINTEREST</a>
-                </p>
-                <p style="color: #8a8a8f; font-size: 10px; letter-spacing: 2px; margin-top: 10px;">MYQUICKTAG © 2026</p>
-                <p style="font-size: 10px; letter-spacing: 1px; margin: 4px 0 0; display: flex; gap: 14px; justify-content: center; flex-wrap: wrap;">
-                    <a href="/privacy.html" style="color: #a0a0a5; text-decoration: none;">PRIVACY</a>
-                    <a href="/cookie.html" style="color: #a0a0a5; text-decoration: none;">COOKIE</a>
-                    <a href="/termini.html" style="color: #a0a0a5; text-decoration: none;">TERMINI DI SERVIZIO</a>
-                </p>
-            </div>
-        </section>
+<footer id="piede">
+<p class="social-ufficiali"><a href="https://www.instagram.com/myquicktag.it/" target="_blank" rel="noopener">Instagram</a><a href="https://www.tiktok.com/@myquicktag" target="_blank" rel="noopener">TikTok</a><a href="https://www.facebook.com/share/18vkstt3DY/" target="_blank" rel="noopener">Facebook</a><a href="https://pin.it/1rAJ9491C" target="_blank" rel="noopener">Pinterest</a></p>
+<p><a href="/privacy.html">Privacy</a><a href="/cookie.html">Cookie</a><a href="/termini.html">Termini di servizio</a></p>
+<p>Nomi e attività sono esempi. Le persone nelle foto sono generate con l'AI.</p>
+<div>© 2026 myquicktag</div>
+</footer>
+<div id="fissa"><button type="button" class="finto" data-vai><span>myquicktag.it/@tuonome</span><b>Crea gratis</b></button></div>
+</main>
+<script src="migrate-storage.js"></script>
+<script src="/session.js"></script>
 <div id="menu-overlay" style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.98); backdrop-filter: blur(25px); -webkit-backdrop-filter: blur(25px); z-index: 2500; display: none; flex-direction: column; padding: clamp(30px, 6vh, 60px) 40px clamp(16px, 3vh, 60px); box-sizing: border-box; overflow-y: auto; transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);">
     
 <div onclick="toggleMenu()" style="position: absolute; top: 25px; right: 25px; cursor: pointer; background: rgba(0,0,0,0.6); padding: 12px 10px; border-radius: 4px; backdrop-filter: blur(8px); border: 1px solid rgba(255,255,255,0.1); display: flex; flex-direction: column; gap: 6px; z-index: 3000;">
@@ -619,12 +230,12 @@
     
     <a href="javascript:void(0)" onclick="chiudiOverlay('menu-overlay'); scrollToSection('s1')" style="color: #ffffff; text-decoration: none; display: flex; flex-direction: column; gap: 4px;">
         <span style="font-size: 18px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase;">Prenota Nome</span>
-        <span style="color: #A0A0A0; font-size: 11px; font-weight: 400; text-transform: uppercase; letter-spacing: 1px;">Verifica la disponibilità</span>
+        <span style="color: #A0A0A0; font-size: 11px; font-weight: 400; text-transform: uppercase; letter-spacing: 1px;">Crea la tua tag gratis</span>
     </a>
 
     <a href="javascript:void(0)" onclick="chiudiOverlay('menu-overlay'); scrollToSection('s2')" style="color: #ffffff; text-decoration: none; display: flex; flex-direction: column; gap: 4px;">
-        <span style="font-size: 18px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase;">Per chi è</span>
-        <span style="color: #A0A0A0; font-size: 11px; font-weight: 400; text-transform: uppercase; letter-spacing: 1px;">Professionisti, negozi e creator</span>
+        <span style="font-size: 18px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase;">Esempi</span>
+        <span style="color: #A0A0A0; font-size: 11px; font-weight: 400; text-transform: uppercase; letter-spacing: 1px;">Una tag per ogni mestiere</span>
     </a>
 
     <a href="javascript:void(0)" onclick="chiudiOverlay('menu-overlay'); scrollToSection('s4')" style="color: #ffffff; text-decoration: none; display: flex; flex-direction: column; gap: 4px;">
@@ -754,7 +365,6 @@
         </button> 
     </div>
 </div>
-</div>
 <script>
 // 1. NAVIGAZIONE UNIFICATA
 function scrollToSection(id) {
@@ -793,7 +403,7 @@ async function vaiAllaVerifica() {
     const btn = document.getElementById('btn-verifica-principale');
 
     if (tagValue === "") {
-        alert("Inserisci un nome prima di verificare la disponibilità.");
+        inputField.focus(); // campo vuoto: si apre la tastiera, niente avviso (25/12/2026)
         return;
     }
 
@@ -976,32 +586,41 @@ function toggleMenu() {
     else apriOverlay('menu-overlay');
 }
 
-// 6. MOTORE PALLINI SECTION 3
-document.addEventListener('DOMContentLoaded', () => {
-    const scrollContainer = document.querySelector('.s3-scroll-container');
-    const dots = [
-        document.getElementById('dot-1'),
-        document.getElementById('dot-2'),
-        document.getElementById('dot-3')
-    ];
-
-    if (scrollContainer && dots[0]) {
-        scrollContainer.addEventListener('scroll', () => {
-            const maxScroll = scrollContainer.scrollWidth - scrollContainer.clientWidth;
-            const scrollLeft = scrollContainer.scrollLeft;
-            const percent = scrollLeft / maxScroll;
-
-            dots.forEach(dot => dot.classList.remove('active'));
-
-            if (percent < 0.3) dots[0].classList.add('active');
-            else if (percent > 0.7) dots[2].classList.add('active');
-            else dots[1].classList.add('active');
-        });
+// 6. LA TAG DELLA HOME (25/12/2026): cambia esempio da sola; quando si scrive prende il nome di chi scrive.
+// La vecchia memoria dello scorrimento è stata tolta: chi tornava si ritrovava a metà pagina, senza vedere il campo.
+function avviaTagHome() {
+    const $ = i => document.getElementById(i), campo = $('tag-input'), widget = $('search-widget');
+    const calmo = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const esempi = [['Sofia Ranieri', 'Interior designer', 'Fissa un appuntamento', 'a1'], ['Sofia Marino', 'DJ e producer', 'Prenota una serata', 'a2'], ['Vittoria Del Mar', 'Consulente', 'Chiedi una consulenza', 'a3']];
+    let k = 0;
+    const iniziali = t => { const p = t.split(/[\s._-]+/).filter(Boolean); return (p.length > 1 ? p[0][0] + p[1][0] : (p[0] || '').slice(0, 2)).toUpperCase(); };
+    const mostra = () => {
+        const scritto = campo ? campo.value.trim() : '', nome = scritto ? (mqtNome.canonico(scritto).nome || '') : '';
+        if (campo) $('btn-verifica-principale').textContent = nome ? 'Crea @' + nome : 'Crea la mia tag gratis';
+        document.querySelectorAll('.finto span').forEach(s => { s.textContent = 'myquicktag.it/@' + (nome || 'tuonome'); });
+        const x = nome ? [scritto.replace(/^@+/, ''), 'Quello che fai, in due parole', 'Contattami'] : esempi[k];
+        $('tel-foto').style.backgroundImage = nome ? 'none' : 'url(/icons/home/' + x[3] + '.jpg)';
+        $('tel-foto').textContent = nome ? iniziali(x[0]) : '';
+        $('tel-nome').textContent = '@' + x[0]; $('tel-lavoro').textContent = x[1]; $('tel-azione').textContent = x[2];
+    };
+    const inAlto = () => widget.scrollIntoView({ block: 'start', behavior: calmo ? 'auto' : 'smooth' });
+    const giro = calmo ? 0 : setInterval(() => { k = (k + 1) % esempi.length; mostra(); }, 3200);
+    if (campo) {
+        campo.addEventListener('input', mostra);
+        campo.addEventListener('focus', () => { clearInterval(giro); setTimeout(inAlto, 300); });
+        if (campo.value) mostra();
     }
-});
-
-// 7. REVEAL ENGINE E MEMORIA SCROLL
-window.addEventListener('beforeunload', () => localStorage.setItem('mqt_scroll_pos', window.scrollY));
+    // Barra che segue e pulsante finale: portano al campo (o alla prenotazione in sospeso, se c'è)
+    document.querySelectorAll('[data-vai]').forEach(b => b.addEventListener('click', () => {
+        const c = $('tag-input'); if (c) c.focus({ preventScroll: true }); inAlto();
+    }));
+    const vista = { 'search-widget': true, fine: false };
+    const segui = new IntersectionObserver(v => {
+        v.forEach(x => { vista[x.target.id] = x.isIntersecting; });
+        $('fissa').classList.toggle('su', !vista['search-widget'] && !vista.fine);
+    });
+    segui.observe(widget); segui.observe($('fine'));
+}
 
 function controllaMemoriaProprieta() {
     const reservedDataStr = localStorage.getItem('mqt_reserved');
@@ -1054,10 +673,8 @@ function controllaMemoriaProprieta() {
     }
 }
     function initMyquicktag() {
-    const scrollPos = localStorage.getItem('mqt_scroll_pos');
-    if (scrollPos) setTimeout(() => { window.scrollTo(0, parseInt(scrollPos)); }, 50);
-
     controllaMemoriaProprieta();
+    avviaTagHome();
 
     // Vecchi collegamenti "?login=nome": l'accesso ora è con l'account
     if (new URLSearchParams(window.location.search).get('login')) {
@@ -1089,24 +706,6 @@ function controllaMemoriaProprieta() {
             if (e.key === 'Enter') { e.preventDefault(); vaiAllaVerifica(); }
         });
     }
-
-    setTimeout(() => {
-        const elementiS1 = document.querySelectorAll('#s1 .reveal-item');
-        elementiS1.forEach(el => el.classList.add('active'));
-    }, 50);
-
-    const revealObserver = new IntersectionObserver((entries, observer) => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                entry.target.classList.add('active');
-                observer.unobserve(entry.target); 
-            }
-        });
-    }, { root: null, rootMargin: '0px', threshold: 0.15 });
-
-    document.querySelectorAll('.reveal-item').forEach(el => {
-        if (!el.closest('#s1')) revealObserver.observe(el);
-    });
 }
 
 if (document.readyState === 'loading') {
