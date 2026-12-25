@@ -3,142 +3,118 @@
 <head>
 <meta charset="utf-8">
 <title>Bozza nuova home</title>
-<meta name="claude:search" content="Bozza della home di myquicktag. Si scrive un nome e compare subito su una tag di esempio; si può cambiare mestiere. Sotto: come funziona, esempi e domande frequenti. Sfondo nero e verde smeraldo, per telefono. Prototipo di landing page: non prenota nulla.">
+<meta name="claude:search" content="Bozza della home di myquicktag: titolo, campo con l'indirizzo e pulsante, poi una tag di esempio che prende il nome scritto, foto, tre passi, esempi per mestiere e domande frequenti. Si sceglie tra sfondo smeraldo e nero. Prototipo di landing page link in bio: non prenota nulla.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <style>
-/* BOZZA (25/12/2026): cima della home in cui la tag prende il nome di chi scrive. Non è collegata al sito. */
+/* BOZZA 3 (25/12/2026): stesso percorso di Linktree, Beacons e Link.bio (titolo, campo, prodotto), con i colori del marchio. Non collegata al sito. */
 @font-face{font-family:Inter;src:url(fonts/inter-latin.woff2) format('woff2');font-weight:100 900;font-display:swap}
-:root{color-scheme:dark;--v:#50C878;--c:#50C878}
+:root{color-scheme:light;--v:#50C878;--hb:#50C878;--hi:#04150b;--bb:#000;--bi:#fff}
+:root[data-sfondo=nero]{--hb:#000;--hi:#fff;--bb:#50C878;--bi:#00140a}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:#000;color:#fff;font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
-header{display:flex;align-items:center;gap:10px;padding:13px 20px;border-bottom:1px solid #161616;font-weight:800;letter-spacing:.6px}
-main{max-width:440px;margin:auto;padding:20px 16px 28px;text-align:center}
-h1{margin:0 0 6px;font-size:clamp(24px,6.9vw,34px);line-height:1.15;font-weight:300;letter-spacing:-.5px}
-h1 b{font-weight:700;display:block}
-.sub{margin:0 0 14px;color:#b4b4b4;font-size:15px;line-height:1.45}
-#mestieri{display:flex;gap:8px;overflow-x:auto;margin:0 -16px 12px;padding:2px 16px;scrollbar-width:none}
-#mestieri::-webkit-scrollbar{display:none}
-#mestieri button{flex:none;min-height:44px;padding:0 16px;border-radius:22px;border:1px solid #2c2c2c;background:#0b0b0b;color:#c4c4c4;font:500 14px Inter,sans-serif;cursor:pointer}
-#mestieri button[aria-pressed=true]{border-color:var(--v);color:#fff;background:#0c1d13}
-#tag{scroll-margin-top:10px;position:relative;border:1px solid var(--c);border-radius:24px;padding:20px 16px 16px;background:radial-gradient(circle at 50% 0,color-mix(in srgb,var(--c) 17%,#000),#000 68%);transition:border-color .5s}
-#foto{width:62px;height:62px;margin:0 auto 12px;border-radius:17px;border:1px solid var(--c);display:grid;place-items:center;font-weight:700;font-size:21px;color:color-mix(in srgb,var(--c) 45%,#fff);background:color-mix(in srgb,var(--c) 16%,#000);box-shadow:0 0 22px color-mix(in srgb,var(--c) 26%,transparent)}
-#nome{min-height:30px;font-weight:500;letter-spacing:1px;line-height:30px;text-transform:uppercase;overflow-wrap:anywhere}
-#filo{display:flex;align-items:center;gap:10px;width:170px;margin:7px auto 9px}
-#filo::before,#filo::after{content:"";flex:1;height:1px;background:var(--c);opacity:.45}
-#filo i{width:7px;height:7px;background:var(--c);transform:rotate(45deg)}
-#lavoro{color:#b9b9b9;font-size:13px;letter-spacing:.8px}
-#azione{display:inline-block;margin-top:12px;padding:10px 20px;border:1px solid var(--c);border-radius:22px;font-weight:600;font-size:13px;letter-spacing:.6px}
-#didascalia{margin:8px 0 12px;font-size:13px;color:#9a9a9a;min-height:20px;overflow-wrap:anywhere}
-#didascalia b{color:var(--v);font-weight:600}
-form{border:1px solid #333;border-radius:18px;padding:6px;background:#0c0c0c}
-form:focus-within{border-color:var(--v)}
-label{display:flex;align-items:center;padding:0 14px;font-size:17px;color:#cfcfcf}
-input{flex:1;height:52px;border:0;background:none;color:#fff;font:600 17px Inter,sans-serif;outline:0;padding:0 0 0 1px}
-input::placeholder{color:#8a8a8a}
-form button,#foglio button{width:100%;min-height:54px;border:0;border-radius:13px;background:var(--v);color:#00140a;font:800 16px Inter,sans-serif;cursor:pointer;overflow-wrap:anywhere;padding:8px 14px}
-.micro{margin:12px 0 0;font-size:13px;color:#d8d8d8}
-.micro b{color:#fff}
-.giu{display:inline-block;margin-top:8px;padding:10px;color:var(--v);font-weight:600;font-size:15px}
-.s{max-width:640px;margin:auto;padding:44px 20px;border-top:1px solid #161616}
-h2{margin:0 0 22px;font-size:28px;line-height:1.15;font-weight:600;letter-spacing:-.4px;text-align:center}
-ol{margin:0;padding:0;list-style:none;counter-reset:p;display:grid;gap:20px}
-li{counter-increment:p;position:relative;padding-left:52px;color:#b4b4b4}li b,dt{display:block;color:#fff;font-weight:600;font-size:18px}
-li::before{content:counter(p);position:absolute;left:0;top:2px;width:36px;height:36px;border:1px solid var(--v);border-radius:50%;display:grid;place-items:center;color:var(--v);font-weight:600}
-.fascia{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -20px;padding:0 calc(50% - 110px) 6px}
-figure{flex:0 0 220px;margin:0;scroll-snap-align:center;text-align:center}figure img{width:220px;height:auto;display:block;border-radius:24px}figcaption{margin-top:10px;color:#cfcfcf;font-size:15px}
-dl{margin:0}dd{margin:2px 0 20px;color:#b4b4b4}
-details{border-bottom:1px solid #222}summary{padding:14px 0;font-weight:600;cursor:pointer}details p{margin:0 0 16px;color:#b4b4b4}
-.su{display:block;margin-top:28px;padding:16px;border-radius:13px;background:var(--v);color:#00140a;font-weight:800;text-align:center;text-decoration:none}
-.nota{text-align:center;margin:22px 0 0;font-size:13px;color:#8a8a8a}
-button:focus-visible{outline:2px solid #fff;outline-offset:2px}
-#foglio{border:1px solid #2f6b44;border-radius:22px;background:#0a0f0c;color:#fff;max-width:min(380px,calc(100vw - 32px));padding:24px 20px;text-align:center}
-#foglio::backdrop{background:#000c}
-#foglio h2{margin:0 0 8px;font-size:22px;overflow-wrap:anywhere}#foglio p{margin:0 0 18px;color:#c4c4c4;font-size:15px}
-@media(max-height:440px){#tag{padding:12px 16px}#foto{width:48px;height:48px;font-size:17px;margin-bottom:6px}#azione{margin-top:8px}}
-@media(max-height:640px){.sub{display:none}main{padding-top:14px}h1{margin-bottom:12px}}
+body{margin:0;background:#000;color:#fff;font:17px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+#prova{display:flex;align-items:center;justify-content:center;gap:8px;background:#1a1a1a;color:#ddd;font-size:13px;padding:4px 12px}
+#prova button{min-height:36px;padding:0 14px;border:1px solid #555;border-radius:18px;background:none;color:#ddd;font:600 13px Inter,sans-serif;cursor:pointer}
+#prova button[aria-pressed=true]{background:#fff;color:#000;border-color:#fff}
+#cima{background:var(--hb);color:var(--hi);text-align:center;overflow:hidden}
+header{display:flex;align-items:center;gap:9px;padding:14px 18px;font-weight:800;font-size:18px}
+header span{margin-left:auto;font-size:15px;font-weight:600}
+.w{max-width:1040px;margin:auto;padding:0 18px}
+h1{margin:18px auto 10px;font-size:clamp(35px,10.2vw,64px);line-height:1.03;font-weight:800;letter-spacing:-1.6px;max-width:12.5em;text-wrap:balance}
+.sub{margin:0 auto 18px;max-width:33em}
+form{max-width:460px;margin:auto;scroll-margin-top:12px}
+label,.finto{display:flex;align-items:center;background:#fff;color:#333;border-radius:14px;padding:0 16px;font-size:18px}
+form:focus-within label{outline:3px solid var(--hi);outline-offset:2px}
+input{flex:1;height:60px;border:0;background:none;color:#000;font:700 18px Inter,sans-serif;outline:0;padding:0 0 0 1px}
+input::placeholder{color:#777;font-weight:500;opacity:1}
+form button,.finto b{border:0;background:var(--bb);color:var(--bi);font:700 18px Inter,sans-serif;border-radius:14px;cursor:pointer}
+form button{width:100%;min-height:58px;margin-top:10px;padding:8px 14px;overflow-wrap:anywhere}
+.micro{margin:12px auto 22px;font-size:15px;max-width:30em}
+#tel{width:min(300px,80vw);margin:0 auto -90px;border:9px solid #111;border-bottom:0;border-radius:44px 44px 0 0;background:#000;color:#fff;padding:34px 16px 120px;box-shadow:0 0 0 1px #3a3a3a,0 24px 60px #0006}
+#foto{width:104px;height:104px;margin:0 auto 16px;border-radius:26px;border:1.5px solid var(--v);object-fit:cover;display:grid;place-items:center;font-size:34px;font-weight:700;color:#c9f5d7;background:#0c2415 center/cover}
+#nome{font-weight:600;font-size:20px;letter-spacing:.8px;text-transform:uppercase;overflow-wrap:anywhere;line-height:1.25}
+#filo{display:flex;align-items:center;gap:10px;width:170px;margin:12px auto}#filo::before,#filo::after{content:"";flex:1;height:1px;background:var(--v);opacity:.5}#filo i{width:7px;height:7px;background:var(--v);transform:rotate(45deg)}
+#lavoro{color:#c0c0c0;font-size:14px}
+#azione{display:inline-block;margin:16px 0 12px;padding:12px 22px;border:1px solid var(--v);border-radius:24px;font-weight:600;font-size:15px}
+.salva{color:#aaa;font-size:14px}
+section{padding:60px 0;position:relative}
+.nero{background:#000}.bianco{background:#fff;color:#0a0a0a}
+h2{margin:0 0 14px;font-size:clamp(31px,8.4vw,50px);line-height:1.05;font-weight:800;letter-spacing:-1.2px;text-wrap:balance}
+.due{display:grid;gap:26px;align-items:center}.due img{width:100%;height:auto;display:block;border-radius:24px}
+.due p{margin:0;color:#c9c9c9}
+ul{margin:18px 0 0;padding:0;list-style:none}ul li{padding:13px 0;border-top:1px solid #2a2a2a;color:#c0c0c0}ul b{display:block;color:#fff;font-size:18px}
+ol{margin:26px 0 0;padding:0;list-style:none;counter-reset:p;display:grid;gap:24px}
+ol li{counter-increment:p;position:relative;padding-left:62px;color:#444}ol b{display:block;color:#000;font-size:20px}
+ol li::before{content:counter(p);position:absolute;left:0;top:2px;width:46px;height:46px;border-radius:50%;background:var(--v);color:#00140a;display:grid;place-items:center;font-weight:800;font-size:20px}
+.fascia{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:12px calc(50% - 125px) 8px;scrollbar-width:none}
+figure{flex:0 0 250px;margin:0;scroll-snap-align:center;text-align:center}figure img{width:250px;height:auto;display:block;border-radius:28px}figcaption{margin-top:12px;font-weight:600}
+details{border-bottom:1px solid #ddd}summary{padding:17px 0;font-weight:700;cursor:pointer}details p{margin:0 0 18px;color:#444}
+.finto{width:100%;max-width:460px;margin:auto;border:0;padding:6px 6px 6px 16px;font-family:inherit;cursor:pointer;font-size:16px;text-align:left}
+.finto span{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.finto b{padding:13px 18px;font-size:16px;background:#000;color:#fff}
+#fine{background:var(--v);color:#04150b;text-align:center;padding-bottom:120px}#fine p{margin:0 0 22px}
+.nota{font-size:13px;margin:26px 0 0!important}
+#fissa{position:fixed;left:12px;right:12px;bottom:12px;z-index:5;transform:translateY(140%);transition:transform .25s;visibility:hidden}
+#fissa.su{transform:none;visibility:visible}#fissa .finto{box-shadow:0 10px 34px #000a,0 0 0 1px #0002}
+/* mentre si scrive (tastiera aperta) il nome sul telefono resta visibile sotto il pulsante */
+#cima:has(#campo:focus) .micro{display:none}#cima:has(#campo:focus) #tel{margin-top:14px;padding-top:16px}#cima:has(#campo:focus) #foto{width:62px;height:62px;font-size:22px;margin-bottom:10px;border-radius:17px}
+button:focus-visible,summary:focus-visible{outline:3px solid #1a73e8;outline-offset:2px}
+dialog{border:0;border-radius:22px;max-width:min(380px,calc(100vw - 32px));padding:26px 22px;text-align:center;color:#111;background:#fff}dialog::backdrop{background:#000b}
+dialog h2{font-size:26px;overflow-wrap:anywhere}dialog p{margin:0 0 18px;color:#444}dialog button{width:100%;min-height:52px;border:0;border-radius:14px;background:#000;color:#fff;font:700 16px Inter,sans-serif;cursor:pointer}
+@media(min-width:800px){.due{grid-template-columns:1fr 1fr;gap:56px}.due.inv img{order:2}ol{grid-template-columns:repeat(3,1fr)}section{padding:96px 0}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
-<header>
-<svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><circle cx="13" cy="13" r="11.5" fill="none" stroke="#50C878" stroke-width="2.5"/><path d="M21.5 21.5l5 5" stroke="#50C878" stroke-width="3" stroke-linecap="round"/><text x="13" y="18" text-anchor="middle" font-size="15" font-weight="700" fill="#fff" font-family="sans-serif">@</text></svg>
-myquicktag
-</header>
-<main>
-<h1>La tua tag è pronta.<b>Manca solo il tuo nome.</b></h1>
-<p class="sub">Contatti, lavori e recensioni in un solo link e QR. Si apre su ogni telefono, senza app.</p>
-<div id="mestieri" role="group" aria-label="Scegli un mestiere"></div>
-<section id="tag" aria-label="Anteprima della tag">
-<div id="foto"></div><div id="nome"></div><div id="filo"><i></i></div><div id="lavoro"></div><div id="azione"></div>
-</section>
-<p id="didascalia"></p>
-<form id="modulo">
-<label for="campo">myquicktag.it/@<input id="campo" maxlength="30" placeholder="tuonome" autocomplete="off" autocapitalize="none" spellcheck="false" enterkeyhint="go"></label>
-<button id="crea">Crea la mia tag gratis</button>
-</form>
-<p class="micro"><b>Attivi il piano gratuito, senza carta.</b><br>Per 3 mesi hai tutte le funzioni sbloccate. Poi decidi tu.</p>
-<a class="giu" href="#come">Come funziona</a>
-</main>
-<section class="s" id="come"><h2>Pronta in tre passi.</h2>
-<ol><li><b>Scegli il tuo @nome</b>Ne esiste uno solo: se è libero, è tuo.</li><li><b>Personalizzala dal telefono</b>Foto, contatti, lavori e servizi. La vedi prendere forma mentre scrivi.</li><li><b>Condividi link e QR</b>Nella bio dei social, sul biglietto da visita, sul bancone.</li></ol></section>
-<section class="s" id="esempi"><h2>Una tag per ogni mestiere.</h2><div class="fascia" id="fascia" tabindex="0" aria-label="Esempi di tag, scorri di lato"></div></section>
-<section class="s"><h2>Molto più di un link.</h2>
-<dl><dt>Farsi trovare</dt><dd>Contatti, social, sito e indirizzo in una sola pagina che si apre con un clic.</dd><dt>Mostrare il meglio</dt><dd>Servizi, prezzi, foto e catalogo presentati con eleganza.</dd><dt>Farsi scegliere</dt><dd>Recensioni e proposte in vista, e il pulsante giusto per prenotare, chiamare o scriverti.</dd></dl></section>
-<section class="s"><h2>Domande frequenti</h2>
-<details open><summary>Cosa succede dopo i 3 mesi?</summary><p>Decidi tu. La tua tag resta online con il piano gratuito Base: nessun rinnovo automatico, nessun addebito. Le funzioni avanzate vengono nascoste, non cancellate.</p></details>
-<details><summary>Devo inserire la carta?</summary><p>No. Per attivare la tag non ti chiediamo nessuna carta.</p></details>
-<details><summary>Chi apre la mia tag deve avere un'app?</summary><p>No. Si apre su qualsiasi smartphone, con un link o inquadrando il QR.</p></details>
-<a class="su" href="#campo" id="risali">Crea la mia tag gratis</a>
-<p class="nota">Bozza di prova: nomi e attività sono esempi e non si prenota nulla.</p></section>
-<dialog id="foglio" aria-labelledby="ft"><h2 id="ft"></h2><p>Qui il sito vero controlla se il nome è libero e apre la tua tag da completare. Nella bozza ci fermiamo qui.</p><button id="chiudi">Torna alla bozza</button></dialog>
+<div id="prova" role="group" aria-label="Sfondo della bozza">Bozza, prova lo sfondo:<button type="button" data-s="smeraldo">Smeraldo</button><button type="button" data-s="nero">Nero</button></div>
+<div id="cima">
+<header><svg width="30" height="30" viewBox="0 0 28 28" fill="none" stroke="currentColor" aria-hidden="true"><circle cx="13" cy="13" r="11.5" stroke-width="2.5"/><path d="M21.5 21.5l5 5" stroke-width="3" stroke-linecap="round"/><text x="13" y="18" text-anchor="middle" font-size="15" font-weight="700" fill="currentColor" stroke="none" font-family="sans-serif">@</text></svg>myquicktag<span>Accedi</span></header>
+<div class="w">
+<h1>Un solo link per tutto quello che fai.</h1>
+<p class="sub">Contatti, social, lavori e recensioni in una pagina tutta tua. Mettila nella bio o mostrala con il QR.</p>
+<form id="modulo"><label for="campo">myquicktag.it/@<input id="campo" maxlength="30" placeholder="tuonome" autocomplete="off" autocapitalize="none" spellcheck="false" enterkeyhint="go"></label>
+<button id="crea">Crea la mia tag gratis</button></form>
+<p class="micro">Senza carta. Per 3 mesi hai tutte le funzioni sbloccate, poi decidi tu.</p>
+<div id="tel" aria-label="Esempio di tag"><div id="foto"></div><div id="nome"></div><div id="filo"><i></i></div><div id="lavoro"></div><div id="azione"></div><div class="salva">Salva in rubrica</div></div>
+</div></div>
+<section class="nero"><div class="w due"><img src="foto/tag-in-mano.jpg" width="860" height="996" alt="Una persona mostra la sua tag sul telefono durante un incontro"><div><h2>«Dove ti trovo?» Una risposta sola.</h2><p>Non più il numero, poi Instagram, poi il sito. Dai la tua tag e dentro c'è tutto.</p>
+<ul><li><b>Contatti</b>Si salvano in rubrica con un clic.</li><li><b>Social e sito</b>Tutti insieme, sempre aggiornati.</li><li><b>Lavori e servizi</b>Foto, prezzi e il pulsante per prenotare o scriverti.</li></ul></div></div></section>
+<section class="bianco"><div class="w"><h2>Pronta in un minuto.</h2><ol><li><b>Scegli il tuo nome</b>Ne esiste uno solo: se è libero, è tuo.</li><li><b>Aggiungi ciò che vuoi mostrare</b>Dal telefono, senza saper fare un sito.</li><li><b>Condividila</b>Nella bio, su WhatsApp, sul biglietto da visita.</li></ol></div></section>
+<section class="nero"><div class="w due inv"><img src="foto/qr.jpg" width="860" height="876" alt="Un telefono inquadra il QR mostrato su un altro telefono"><div><h2>Dal vivo basta il QR.</h2><p>Sul bancone, in vetrina, sul furgone o sul tuo telefono. Chi lo inquadra apre la tua tag, senza scaricare nessuna app.</p></div></div></section>
+<section class="nero" style="padding-top:0"><div class="w" style="text-align:center"><h2>Una tag per ogni mestiere.</h2></div><div class="fascia" id="fascia" tabindex="0" aria-label="Esempi di tag, scorri di lato"></div></section>
+<section class="bianco"><div class="w" style="max-width:720px"><h2>Domande frequenti</h2>
+<details open><summary>È davvero gratis?</summary><p>Sì. Attivi il piano gratuito senza carta e per 3 mesi hai tutte le funzioni sbloccate.</p></details>
+<details><summary>E dopo i 3 mesi?</summary><p>Decidi tu. La tag resta online con il piano gratuito Base: nessun rinnovo automatico, nessun addebito. Le funzioni avanzate vengono nascoste, non cancellate.</p></details>
+<details><summary>Chi la apre deve avere un'app?</summary><p>No. Si apre su qualsiasi smartphone, con un link o inquadrando il QR.</p></details></div></section>
+<section id="fine"><div class="w"><h2>Il tuo nome è ancora libero?</h2><p>Ne esiste uno solo.</p><button type="button" class="finto" data-vai><span>myquicktag.it/@tuonome</span><b>Crea gratis</b></button>
+<p class="nota">Bozza di prova: non si prenota nulla. Nomi, attività e persone sono esempi; le persone nelle foto sono generate con l'AI.</p></div></section>
+<div id="fissa"><button type="button" class="finto" data-vai><span>myquicktag.it/@tuonome</span><b>Crea gratis</b></button></div>
+<dialog id="foglio" aria-labelledby="ft"><h2 id="ft"></h2><p>Qui il sito vero controlla se il nome è libero e apre la tua tag da completare. La bozza si ferma qui.</p><button id="chiudi">Torna alla bozza</button></dialog>
 <script>
 {
-const $=i=>document.getElementById(i);
-const M=[
- ['Parrucchiere','Salone Chiara','Parrucchiere · Bologna','Prenota un taglio','#d3a196'],
- ['Edilizia','Edil Moretti','Scavi e ristrutturazioni · Cuneo','Chiedi un preventivo','#e0b84f'],
- ['Ristorante','Da Luigi','Pizzeria napoletana','Prenota un tavolo','#50C878'],
- ['Studio','Studio Rossi','Architettura e interni · Torino','Fissa un appuntamento','#b9c0c8'],
- ['Fotografo','Giulia Foto','Matrimoni e ritratti','Guarda i miei lavori','#d3a196'],
- ['Musicista','Luca Music','Cantautore · Live e concerti','Ascolta il mio brano','#b9c0c8']];
-$('fascia').innerHTML=[['studio','Studio di architettura'],['pizzeria','Pizzeria'],['fotografa','Fotografia'],['trainer','Personal trainer'],['parrucchiera','Parrucchiere'],['avvocato','Studio legale'],['caffetteria','Caffetteria'],['musicista','Musicista']].map(([f,t])=>`<figure><img src="esempi/${f}.webp" width="480" height="997" alt="Esempio di tag: ${t}"><figcaption>${t}</figcaption></figure>`).join('');
-$('risali').onclick=e=>{e.preventDefault();$('campo').focus()};
-let m=0,fermo=false,giro=0,lettere=0;
+const $=i=>document.getElementById(i),R=document.documentElement;
 const calmo=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const E=[['Sofia Ranieri','Interior designer','Fissa un appuntamento','a1'],['Sofia Marino','DJ e producer','Prenota una serata','a2'],['Vittoria Del Mar','Consulente','Chiedi una consulenza','a3']];
+let k=0,scritto=false,giro=0;
 const indirizzo=t=>t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]/g,'');
-const iniziali=t=>{const p=t.trim().split(/[\s._-]+/).filter(Boolean);return(p.length>1?p[0][0]+p[1][0]:(p[0]||'@').slice(0,2)).toUpperCase()};
-$('mestieri').innerHTML=M.map((x,i)=>`<button type="button" data-i="${i}">${x[0]}</button>`).join('');
-function scrivi(t){
- $('nome').textContent='@'+t;$('foto').textContent=iniziali(t);
- $('nome').style.fontSize=(t.length>20?15:t.length>14?17:21)+'px';
-}
+const iniziali=t=>{const p=t.split(/[\s._-]+/).filter(Boolean);return(p.length>1?p[0][0]+p[1][0]:p[0].slice(0,2)).toUpperCase()};
+$('fascia').innerHTML=[['parrucchiera','Parrucchiere'],['pizzeria','Pizzeria'],['studio','Studio di architettura'],['trainer','Personal trainer'],['avvocato','Studio legale'],['caffetteria','Caffetteria'],['fotografa','Fotografia'],['musicista','Musicista']].map(([f,t])=>`<figure><img src="esempi/${f}.webp" width="480" height="997" alt="Esempio di tag: ${t}"><figcaption>${t}</figcaption></figure>`).join('');
 function mostra(){
- clearInterval(lettere);
- const x=M[m],t=$('campo').value.trim(),a=indirizzo(t);
- document.documentElement.style.setProperty('--c',x[4]);
- $('lavoro').textContent=x[2];$('azione').textContent=x[3];
- [...$('mestieri').children].forEach((b,i)=>b.setAttribute('aria-pressed',i===m));
+ const t=$('campo').value.trim(),a=indirizzo(t),f=$('foto');
  $('crea').textContent=a?'Crea @'+a:'Crea la mia tag gratis';
- const d=$('didascalia');
- if(a){scrivi(t);d.textContent='Ecco come può diventare la tua.'}
- else{scrivi(x[1]);d.textContent='Esempio: scrivi il tuo nome e diventa tua.'}
+ document.querySelectorAll('.finto span').forEach(s=>s.textContent='myquicktag.it/@'+(a||'tuonome'));
+ if(a){f.style.backgroundImage='none';f.textContent=iniziali(t);$('nome').textContent='@'+t;$('lavoro').textContent='Quello che fai, in due parole';$('azione').textContent='Contattami'}
+ else{const x=E[k];f.textContent='';f.style.backgroundImage=`url(foto/${x[3]}.jpg)`;$('nome').textContent='@'+x[0];$('lavoro').textContent=x[1];$('azione').textContent=x[2]}
 }
-function ferma(){fermo=true;clearInterval(giro);clearInterval(lettere)}
-function avanti(){ // finché nessuno tocca, la tag cambia mestiere e il nome si scrive da solo
- m=(m+1)%M.length;mostra();
- const n=M[m][1];let k=1;scrivi(n.slice(0,1));
- lettere=setInterval(()=>{k++;scrivi(n.slice(0,k));if(k>=n.length)clearInterval(lettere)},70);
-}
-$('mestieri').onclick=e=>{const b=e.target.closest('button');if(!b)return;ferma();m=+b.dataset.i;mostra()};
-$('campo').oninput=()=>{ferma();mostra()};
-$('campo').onfocus=()=>{ferma();mostra();setTimeout(()=>$('tag').scrollIntoView({block:'start',behavior:calmo?'auto':'smooth'}),300)};
-// con la tastiera aperta tag e campo restano visibili insieme
-(window.visualViewport||window).addEventListener('resize',()=>{if(document.activeElement===$('campo'))$('tag').scrollIntoView({block:'start'})});
-$('modulo').onsubmit=e=>{e.preventDefault();const a=indirizzo($('campo').value);if(!a){$('campo').focus();return}
- $('campo').blur();$('ft').textContent='@'+a;$('foglio').showModal()};
+const scegli=s=>{R.dataset.sfondo=s;document.querySelectorAll('#prova button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.s===s))};
+$('prova').onclick=e=>{const b=e.target.closest('button');if(b)scegli(b.dataset.s)};
+const inAlto=()=>$('modulo').scrollIntoView({block:'start',behavior:calmo?'auto':'smooth'});
+$('campo').oninput=mostra;$('campo').onfocus=()=>{clearInterval(giro);setTimeout(inAlto,300)};
+document.querySelectorAll('[data-vai]').forEach(b=>b.onclick=()=>{$('campo').focus({preventScroll:true});inAlto()});
+$('modulo').onsubmit=e=>{e.preventDefault();const a=indirizzo($('campo').value);if(!a){$('campo').focus();return}$('campo').blur();$('ft').textContent='@'+a;$('foglio').showModal()};
 $('chiudi').onclick=()=>$('foglio').close();
-const parti=d=>{if(d&&d.t){$('campo').value=d.t;m=d.m||0;fermo=true}mostra();if(!fermo&&!calmo)giro=setInterval(avanti,3600)};
-const h=window.claude?.hot;h?.snapshot?.(()=>({t:$('campo').value,m}));
+const vista={cima:true,fine:false},segui=new IntersectionObserver(v=>{v.forEach(x=>vista[x.target.id==='modulo'?'cima':'fine']=x.isIntersecting);$('fissa').classList.toggle('su',!vista.cima&&!vista.fine)});
+segui.observe($('modulo'));segui.observe($('fine'));
+const parti=d=>{scegli(d?.s||'smeraldo');if(d?.t)$('campo').value=d.t;mostra();if(!calmo)giro=setInterval(()=>{k=(k+1)%E.length;mostra()},3200)};
+const h=window.claude?.hot;h?.snapshot?.(()=>({t:$('campo').value,s:R.dataset.sfondo}));
 h?.ready?h.ready(parti):parti(h?.data);
 }
 </script>
