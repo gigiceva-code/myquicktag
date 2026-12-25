@@ -147,7 +147,8 @@ premio a chi condivide) può rientrare nelle "operazioni a premio"; verificare c
 - [x] **VIP Vault** verificato sul server (prima PIN e link erano visibili a chiunque).
 - [x] **Privacy e cookie:** Cloudinary e video YouTube/Vimeo dichiarati.
 - [x] **Contatori anonimi del percorso** (17/11/2026): pagina `numeri.html` per l'account ufficiale (info@myquicktag.it, o le email in `NUMERI_EMAIL`).
-- [ ] Entro ~60 giorni dal lancio: email di scadenza (30/7/0 giorni), schermata di scelta alla fine della prova, Stripe
+- [ ] Entro ~60 giorni dal lancio (l'email di scadenza serve entro metà marzo 2027, vedi `PASSAGGIO-CONSEGNE.md` →
+      "Decisioni del 25/12/2026"): email di scadenza (30/7/0 giorni), schermata di scelta alla fine della prova, Stripe
       (dopo il commercialista), preset Cloudinary firmato, backup settimanale del database, home riscritta.
 - [x] **Tablet e computer (segnalato il 20/11/2026, fatto il 21/11 con le PR #50 e #51; il titolare lo ricontrolla dal vivo):** il sito è stato pensato e provato quasi solo sul telefono.
       Da fare: schermate di home, tag, editor, Identity Console, checkout e pagine legali a 768 px (tablet) e
@@ -220,7 +221,8 @@ premio a chi condivide) può rientrare nelle "operazioni a premio"; verificare c
   influencer, e vuole che quegli account siano **senza obbligo di rinnovo** per un anno o per sempre.
 - Da fare nel codice **solo quando il titolare lo chiede** (es. una data di scadenza "omaggio" decisa dal server).
 - **Come si fa oggi (18/11/2026):** colonna `plan` = `GOLD` sulla tag (Supabase, tabella `tags`). Fatto per
-  `@myquicktag` e `@massimogiachino` (amico scrittore, tag omaggio).
+  `@myquicktag` e `@massimogiachino` (amico scrittore, tag omaggio). Dal 25/12/2026 **Gold a vita** (promessa del titolare)
+  per `@massimogiachino`, `@enricopistone` e `@zfcostruzioni`.
 - **Nomi della famiglia del titolare riservati (18/11/2026)** in `nomi_riservati` (tipo `gold`, regola `esatto`,
   categoria `famiglia`): Martina (`martinamicelli`, `marty`; ha già `@martina`), Matteo (`matteomicelli`, `matteo`,
   `matte`, `matti`), Daniela (`danielasito`, `daniela`, `dani`, `dany`), assegnati alle loro email. Maia (`maiamicelli`, `maia`) ha 9 anni:
