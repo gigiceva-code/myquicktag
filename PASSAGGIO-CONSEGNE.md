@@ -545,7 +545,36 @@ Da leggere all'inizio di ogni nuova sessione di lavoro, insieme a `PRE-LANCIO.md
 
 ## Prossimi passi (in ordine)
 
-**Stato al 25/12/2026:** online fino alla PR #112 (`main` = `sviluppo-v2`).
+**Decisioni del 25/12/2026 (sera), già applicate al database di produzione (nessuna modifica al codice):**
+- **Gold a vita (promessa del titolare, da non togliere):** @enricopistone, @zfcostruzioni e @massimogiachino, gli unici che
+  usano davvero la tag (`plan` = `GOLD`). Hanno `GOLD` anche le tag del titolare: @myquicktag, @luigimicelli, @tradingvision.
+- **Altri 3 mesi con tutto sbloccato alle altre 14 tag attive:** `data_scadenza` già spostata di 90 giorni (**non rifarlo
+  alla vecchia scadenza**). Nuove scadenze dal 23/04 (@martina) al 10/06/2027, più i 14 giorni di tolleranza. Sono amici
+  iscritti su richiesta del titolare, più la famiglia (@martina, @danielasito); @martina non la usa ma si tiene.
+  Vale solo per queste 14: le nuove tag hanno i normali 90 + 14 giorni.
+- **Eliminate @boh e @ciao** (tag di prova). Resta il loro account di prova, senza tag.
+- **Bio di @myquicktag corretta:** il finale ora è «Tre mesi con tutto sbloccato, senza carta. Poi la tua tag resta online,
+  gratis con il piano Base.»
+- **Prima la strategia, poi altri rinnovi (richiesta del titolare):** niente altri 3 mesi gratis generalizzati senza un
+  obiettivo.
+
+**Strategia fino a fine marzo 2027 (proposta di Claude, il titolare non l'ha ancora confermata):**
+- Dati del 25/12: ultimi 14 giorni contro i 14 precedenti: visite alla home 44 (61), nomi prenotati 3 (10), tag attivate
+  2 (7), visite alle tag 94 (184). Tra le tag degli altri nessuno usa listino, pagamenti, video, Vasetto o QuickGift; la più
+  usata è la galleria. Gli iscritti sono arrivati per invito del titolare: non si sa ancora se il prodotto convince uno
+  sconosciuto.
+- Obiettivo proposto: **10 attività locali che non siano amici del titolare**, con la tag usata davvero (QR esposto, link in
+  bio); a marzo chiedere a loro se pagherebbero (es. 4,90 €/mese), senza incassare. Nel frattempo niente funzioni nuove.
+- Primo passo: messaggio WhatsApp ai tre con il Gold a vita (dove usano la tag? è mai servita davvero?). Testo dato in chat;
+  **si aspettano le risposte**, da cui ricavare la frase per presentarsi agli sconosciuti.
+
+**Da fare, emerso il 25/12:**
+- **Email di avviso di fine prova: non esiste.** `emailScadenza` riguarda solo le prenotazioni non attivate. Serve entro
+  metà marzo 2027, quando finisce la prova di chi si è iscritto dopo il 12/12.
+- «Gratis per sempre» compare ancora in `dashboard.html` (domande frequenti) e `edit-logic.js` (scelta del piano): chiedere
+  al titolare se la regola «mai gratis per sempre» vale anche lì.
+
+**Stato al 25/12/2026:** online fino alla PR #113 (`main` = `sviluppo-v2`).
 - **PR #99–#111 (10–19/12):** brano dentro la tag; copertina col testo ingrandito e contatore social 0/5; cornice della
   foto nella copertina stretta; `materiali-social/` esclusa dal sito (`.vercelignore`); **provenienza delle visite con
   `?da=`** (ig, threads, tiktok, fb, linkedin, yt, wa, email, x → eventi `da_<sigla>_home` / `da_<sigla>_tag`, poi
@@ -576,8 +605,6 @@ Da leggere all'inizio di ogni nuova sessione di lavoro, insieme a `PRE-LANCIO.md
   si registra dal finto server (`test/finto-supabase.mjs`, porta 8788) con dati di esempio. La musica si sintetizza in
   Python (numpy). **Claude non può ascoltare l'audio:** il titolare deve sempre ascoltare prima di pubblicare.
 - **Da fare / da ricordare al titolare:**
-  - la **bio di @myquicktag** finisce ancora con «resta resta gratis per sempre il piano base»: da correggere
-    (doppio «resta» e niente «gratis per sempre»);
   - serie del fotografo «Dove ti trovo?», ep. 1 da pubblicare dal **27/12**; altri reel della serie 2/10 secondo i brief
     di Muse;
   - nel Reel «donna in rosso» la finestra della clip A ha un cielo al tramonto mentre le altre sono di notte (piccolo,
