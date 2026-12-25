@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Bozza nuova home</title>
-<meta name="claude:search" content="Bozza della cima della home di myquicktag. Si scrive un nome e compare subito, lettera per lettera, su una tag di esempio; si può cambiare mestiere. Sfondo nero e verde smeraldo, per telefono. Prototipo di landing page: non prenota nulla.">
+<meta name="claude:search" content="Bozza della home di myquicktag. Si scrive un nome e compare subito su una tag di esempio; si può cambiare mestiere. Sotto: come funziona, esempi e domande frequenti. Sfondo nero e verde smeraldo, per telefono. Prototipo di landing page: non prenota nulla.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <style>
 /* BOZZA (25/12/2026): cima della home in cui la tag prende il nome di chi scrive. Non è collegata al sito. */
@@ -13,7 +13,7 @@
 body{margin:0;background:#000;color:#fff;font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
 header{display:flex;align-items:center;gap:10px;padding:13px 20px;border-bottom:1px solid #161616;font-weight:800;letter-spacing:.6px}
 main{max-width:440px;margin:auto;padding:20px 16px 28px;text-align:center}
-h1{margin:0 0 6px;font-size:clamp(25px,7.2vw,34px);line-height:1.15;font-weight:300;letter-spacing:-.5px}
+h1{margin:0 0 6px;font-size:clamp(24px,6.9vw,34px);line-height:1.15;font-weight:300;letter-spacing:-.5px}
 h1 b{font-weight:700;display:block}
 .sub{margin:0 0 14px;color:#b4b4b4;font-size:15px;line-height:1.45}
 #mestieri{display:flex;gap:8px;overflow-x:auto;margin:0 -16px 12px;padding:2px 16px;scrollbar-width:none}
@@ -32,12 +32,24 @@ h1 b{font-weight:700;display:block}
 #didascalia b{color:var(--v);font-weight:600}
 form{border:1px solid #333;border-radius:18px;padding:6px;background:#0c0c0c}
 form:focus-within{border-color:var(--v)}
-label{display:flex;align-items:center;padding:0 14px;font-size:19px}
-input{flex:1;height:52px;border:0;background:none;color:#fff;font:400 19px Inter,sans-serif;outline:0;padding:0 0 0 2px}
+label{display:flex;align-items:center;padding:0 14px;font-size:17px;color:#cfcfcf}
+input{flex:1;height:52px;border:0;background:none;color:#fff;font:600 17px Inter,sans-serif;outline:0;padding:0 0 0 1px}
 input::placeholder{color:#8a8a8a}
 form button,#foglio button{width:100%;min-height:54px;border:0;border-radius:13px;background:var(--v);color:#00140a;font:800 16px Inter,sans-serif;cursor:pointer;overflow-wrap:anywhere;padding:8px 14px}
 .micro{margin:12px 0 0;font-size:13px;color:#d8d8d8}
-.nota{margin:22px 0 0;font-size:13px;color:#8a8a8a}
+.micro b{color:#fff}
+.giu{display:inline-block;margin-top:8px;padding:10px;color:var(--v);font-weight:600;font-size:15px}
+.s{max-width:640px;margin:auto;padding:44px 20px;border-top:1px solid #161616}
+h2{margin:0 0 22px;font-size:28px;line-height:1.15;font-weight:600;letter-spacing:-.4px;text-align:center}
+ol{margin:0;padding:0;list-style:none;counter-reset:p;display:grid;gap:20px}
+li{counter-increment:p;position:relative;padding-left:52px;color:#b4b4b4}li b,dt{display:block;color:#fff;font-weight:600;font-size:18px}
+li::before{content:counter(p);position:absolute;left:0;top:2px;width:36px;height:36px;border:1px solid var(--v);border-radius:50%;display:grid;place-items:center;color:var(--v);font-weight:600}
+.fascia{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -20px;padding:0 calc(50% - 110px) 6px}
+figure{flex:0 0 220px;margin:0;scroll-snap-align:center;text-align:center}figure img{width:220px;height:auto;display:block;border-radius:24px}figcaption{margin-top:10px;color:#cfcfcf;font-size:15px}
+dl{margin:0}dd{margin:2px 0 20px;color:#b4b4b4}
+details{border-bottom:1px solid #222}summary{padding:14px 0;font-weight:600;cursor:pointer}details p{margin:0 0 16px;color:#b4b4b4}
+.su{display:block;margin-top:28px;padding:16px;border-radius:13px;background:var(--v);color:#00140a;font-weight:800;text-align:center;text-decoration:none}
+.nota{text-align:center;margin:22px 0 0;font-size:13px;color:#8a8a8a}
 button:focus-visible{outline:2px solid #fff;outline-offset:2px}
 #foglio{border:1px solid #2f6b44;border-radius:22px;background:#0a0f0c;color:#fff;max-width:min(380px,calc(100vw - 32px));padding:24px 20px;text-align:center}
 #foglio::backdrop{background:#000c}
@@ -61,12 +73,23 @@ myquicktag
 </section>
 <p id="didascalia"></p>
 <form id="modulo">
-<label for="campo">@<input id="campo" maxlength="30" placeholder="scrivi il tuo nome" autocomplete="off" autocapitalize="none" spellcheck="false" enterkeyhint="go"></label>
-<button id="crea">Crea la mia tag</button>
+<label for="campo">myquicktag.it/@<input id="campo" maxlength="30" placeholder="tuonome" autocomplete="off" autocapitalize="none" spellcheck="false" enterkeyhint="go"></label>
+<button id="crea">Crea la mia tag gratis</button>
 </form>
-<p class="micro">3 mesi tutto sbloccato, senza carta. Poi gratis.</p>
-<p class="nota">Bozza di prova: nomi e attività sono esempi e non si prenota nulla.</p>
+<p class="micro"><b>Attivi il piano gratuito, senza carta.</b><br>Per 3 mesi hai tutte le funzioni sbloccate. Poi decidi tu.</p>
+<a class="giu" href="#come">Come funziona</a>
 </main>
+<section class="s" id="come"><h2>Pronta in tre passi.</h2>
+<ol><li><b>Scegli il tuo @nome</b>Ne esiste uno solo: se è libero, è tuo.</li><li><b>Personalizzala dal telefono</b>Foto, contatti, lavori e servizi. La vedi prendere forma mentre scrivi.</li><li><b>Condividi link e QR</b>Nella bio dei social, sul biglietto da visita, sul bancone.</li></ol></section>
+<section class="s" id="esempi"><h2>Una tag per ogni mestiere.</h2><div class="fascia" id="fascia" tabindex="0" aria-label="Esempi di tag, scorri di lato"></div></section>
+<section class="s"><h2>Molto più di un link.</h2>
+<dl><dt>Farsi trovare</dt><dd>Contatti, social, sito e indirizzo in una sola pagina che si apre con un clic.</dd><dt>Mostrare il meglio</dt><dd>Servizi, prezzi, foto e catalogo presentati con eleganza.</dd><dt>Farsi scegliere</dt><dd>Recensioni e proposte in vista, e il pulsante giusto per prenotare, chiamare o scriverti.</dd></dl></section>
+<section class="s"><h2>Domande frequenti</h2>
+<details open><summary>Cosa succede dopo i 3 mesi?</summary><p>Decidi tu. La tua tag resta online con il piano gratuito Base: nessun rinnovo automatico, nessun addebito. Le funzioni avanzate vengono nascoste, non cancellate.</p></details>
+<details><summary>Devo inserire la carta?</summary><p>No. Per attivare la tag non ti chiediamo nessuna carta.</p></details>
+<details><summary>Chi apre la mia tag deve avere un'app?</summary><p>No. Si apre su qualsiasi smartphone, con un link o inquadrando il QR.</p></details>
+<a class="su" href="#campo" id="risali">Crea la mia tag gratis</a>
+<p class="nota">Bozza di prova: nomi e attività sono esempi e non si prenota nulla.</p></section>
 <dialog id="foglio" aria-labelledby="ft"><h2 id="ft"></h2><p>Qui il sito vero controlla se il nome è libero e apre la tua tag da completare. Nella bozza ci fermiamo qui.</p><button id="chiudi">Torna alla bozza</button></dialog>
 <script>
 {
@@ -78,6 +101,8 @@ const M=[
  ['Studio','Studio Rossi','Architettura e interni · Torino','Fissa un appuntamento','#b9c0c8'],
  ['Fotografo','Giulia Foto','Matrimoni e ritratti','Guarda i miei lavori','#d3a196'],
  ['Musicista','Luca Music','Cantautore · Live e concerti','Ascolta il mio brano','#b9c0c8']];
+$('fascia').innerHTML=[['studio','Studio di architettura'],['pizzeria','Pizzeria'],['fotografa','Fotografia'],['trainer','Personal trainer'],['parrucchiera','Parrucchiere'],['avvocato','Studio legale'],['caffetteria','Caffetteria'],['musicista','Musicista']].map(([f,t])=>`<figure><img src="esempi/${f}.webp" width="480" height="997" alt="Esempio di tag: ${t}"><figcaption>${t}</figcaption></figure>`).join('');
+$('risali').onclick=e=>{e.preventDefault();$('campo').focus()};
 let m=0,fermo=false,giro=0,lettere=0;
 const calmo=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const indirizzo=t=>t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]/g,'');
@@ -93,9 +118,9 @@ function mostra(){
  document.documentElement.style.setProperty('--c',x[4]);
  $('lavoro').textContent=x[2];$('azione').textContent=x[3];
  [...$('mestieri').children].forEach((b,i)=>b.setAttribute('aria-pressed',i===m));
- $('crea').textContent=a?'Crea @'+a:'Crea la mia tag';
+ $('crea').textContent=a?'Crea @'+a:'Crea la mia tag gratis';
  const d=$('didascalia');
- if(a){scrivi(t);d.textContent='Il tuo indirizzo: ';const b=document.createElement('b');b.textContent='myquicktag.it/@'+a;d.append(b)}
+ if(a){scrivi(t);d.textContent='Ecco come può diventare la tua.'}
  else{scrivi(x[1]);d.textContent='Esempio: scrivi il tuo nome e diventa tua.'}
 }
 function ferma(){fermo=true;clearInterval(giro);clearInterval(lettere)}
