@@ -468,7 +468,7 @@ Da leggere all'inizio di ogni nuova sessione di lavoro, insieme a `PRE-LANCIO.md
   la X e il pulsante sotto), orizzontale 16:9 per gli altri. Mentre YouTube carica gira una **rotellina oro**
   (`#video-vault-attesa`, CSS in fondo a style.css): sparisce all'evento `load` del lettore o dopo 10 secondi.
   Prova: `test/video.e2e.mjs` (7).
-- **Accessi (26/12/2026, sul ramo di lavoro finché il titolare non scrive «unisci»):** 1) eliminare una tag o l'account
+- **Accessi (online dal 26/12/2026, PR #116):** 1) eliminare una tag o l'account
   chiede la password: il browser apre con Supabase una sessione nuova e il server accetta solo una sessione aperta con la
   password da meno di 5 minuti (`passwordAppenaScritta`, campo `amr` del JWT); la password non passa dal nostro server.
   Anche «Cambia email» la chiede, ma lì il controllo è solo nella pagina. 2) `accesso.html` ha «Resta collegato»,
@@ -479,7 +479,8 @@ Da leggere all'inizio di ogni nuova sessione di lavoro, insieme a `PRE-LANCIO.md
   descritta qui sotto. Stesso percorso di Linktree, Beacons e Link.bio (video del titolare): titolo, campo bianco
   `myquicktag.it/@`, pulsante, poi una tag che cambia esempio e prende il nome scritto (`avviaTagHome`); sotto foto, tre
   passi, esempi, domande, barra con l'invito che segue. Sfondo nero scelto dal titolare. Prenotazione, contatori e
-  finestre sono quelli di prima. Foto in `icons/home/` (persone generate con l'AI, detto in fondo alla pagina): il
+  finestre sono quelli di prima. Barbiere aggiunto il 26/12 (sorgenti in
+  `materiali-social/sorgenti-home-barbiere/`). Foto in `icons/home/` (persone generate con l'AI, detto in fondo alla pagina): il
   titolare vuole queste, non clienti veri. Bozza: `_studio/home-bozza/`. Prova: `test/home.e2e.mjs` (12).
 - **Cima della home (audit del 07/12/2026, PR #94):** su 35 visite della home solo 9 provavano un nome. Tolte le 3 spunte
   (ripetevano i 3 passi) per alzare il campo; testo «Il tuo biglietto da visita digitale: contatti, lavori e recensioni
