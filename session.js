@@ -693,7 +693,8 @@
         if (v && typeof v === 'object') return v;
         try { const x = JSON.parse(String(v || '')); return x && typeof x === 'object' ? x : vuoto; } catch (e) { return vuoto; }
     }
-    function voci(v) { const l = leggi(v, []); return Array.isArray(l) ? l.filter(r => r && String(r.nome || '').trim()) : []; }
+    // Il listino è un elenco di voci oppure { titolo, voci } quando il titolare gli dà un nome suo (26/12/2026)
+    function voci(v) { const d = leggi(v, []), l = Array.isArray(d) ? d : d.voci; return Array.isArray(l) ? l.filter(r => r && String(r.nome || '').trim()) : []; }
     function linkSicuro(u) { return /^https:\/\/[^\s]+$/i.test(String(u || '')) ? String(u) : ''; }
     function pagamenti(v) {
         const p = leggi(v, {});
@@ -772,5 +773,34 @@
     }
     function haPagamenti(dati) { return Object.keys(pagamenti(dati)).length > 0; }
     function haListino(dati) { return voci(dati).length > 0; }
-    window.mqtSezioni = { disegnaPagamenti, disegnaListino, haPagamenti, haListino };
+    function titoloListino(dati) {
+        const d = leggi(dati, []);
+        return (!Array.isArray(d) && String(d.titolo || '').trim().slice(0, 24)) || 'Listino prezzi';
+    }
+    // LINK IN EVIDENZA (26/12/2026): i primi 3 con la stella; mai quelli chiusi con il PIN
+    const MAX_EVIDENZA = 3;
+    function vero(x) { return x === true || x === 'true'; }
+    function inEvidenza(canali) {
+        const l = leggi(canali, []);
+        return Array.isArray(l) ? l.filter(c => c && vero(c.evidenza) && !vero(c.vip) && String(c.nome || '').trim() && c.url).slice(0, MAX_EVIDENZA) : [];
+    }
+    // opzioni: { link: fn(url) → indirizzo sicuro, alClic: fn(canale), anteprima: true = non si apre il link }
+    function disegnaEvidenza(box, canali, opzioni = {}) {
+        if (!box) return;
+        box.textContent = '';
+        inEvidenza(canali).forEach(c => {
+            const indirizzo = opzioni.anteprima ? '' : (opzioni.link ? opzioni.link(c.url) : linkSicuro(c.url));
+            if (!indirizzo && !opzioni.anteprima) return;
+            const a = el(opzioni.anteprima ? 'button' : 'a', 'mqt-evidenza');
+            if (opzioni.anteprima) a.type = 'button';
+            else { a.href = indirizzo; a.target = '_blank'; a.rel = 'noopener noreferrer'; }
+            a.appendChild(icona(/^[a-z0-9 -]{3,60}$/i.test(c.iconClass || '') ? c.iconClass : 'fas fa-link'));
+            a.appendChild(el('span', '', String(c.nome).trim()));
+            a.appendChild(icona('fas fa-chevron-right mqt-evidenza-freccia'));
+            a.onclick = () => { if (opzioni.alClic) opzioni.alClic(c); };
+            box.appendChild(a);
+        });
+        box.hidden = !box.children.length;
+    }
+    window.mqtSezioni = { disegnaPagamenti, disegnaListino, haPagamenti, haListino, titoloListino, inEvidenza, disegnaEvidenza, MAX_EVIDENZA };
 })();
