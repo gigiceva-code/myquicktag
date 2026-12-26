@@ -1,5 +1,5 @@
 // ============================================================
-// PROVA NEL BROWSER: CIMA DELLA HOME (audit 07/12/2026)
+// PROVA NEL BROWSER: CIMA DELLA HOME (audit 07/12/2026, home nuova 25/12/2026)
 // ============================================================
 // Su 35 visite della home solo 9 provavano un nome: testo più chiaro, campo del nome più in alto, urgenza
 // «Esiste un solo @tuonome» e contatore anonimo «nome iniziato a scrivere» (una volta per apertura).
@@ -20,17 +20,25 @@ for (const [w, h, nome] of [[390, 844, 'telefono normale'], [375, 640, 'telefono
   p.on('request', r => { if (/track-view\?evento=digitato/.test(r.url())) digitati.push(r.method()); });
   await p.goto(B + '/'); await p.waitForTimeout(1200);
   const fondo = await p.evaluate(() => document.getElementById('btn-verifica-principale').getBoundingClientRect().bottom);
-  ok(fondo <= h, `${nome}: il pulsante VERIFICA si vede senza scorrere (${Math.round(fondo)} ≤ ${h})`);
+  ok(fondo <= h, `${nome}: il pulsante per creare la tag si vede senza scorrere (${Math.round(fondo)} ≤ ${h})`);
   if (w === 390) {
-    const testo = await p.textContent('#hero-testo');
-    ok(/biglietto da visita digitale/.test(testo) && !/porta la tua firma/.test(testo), 'il testo sotto il titolo dice subito cos\'è');
-    ok(/Esiste un solo @tuonome\. È ancora libero\?/.test(await p.textContent('#solo-uno')), 'sopra il campo: «Esiste un solo @tuonome. È ancora libero?»');
-    ok(/3 mesi tutto sbloccato, senza carta\. Poi gratis\./.test(testo) && !/Pronta in un minuto/.test(testo), 'frase dei 3 mesi nuova, niente spunte doppie');
-    ok(await p.getAttribute('#link-esempio', 'href') === '/@myquicktag', '«Guarda una tag dal vivo» porta ancora alla tag @myquicktag');
+    const testo = await p.textContent('#s1');
+    ok(/Un solo link per tutto quello che fai\./.test(testo), 'titolo nuovo');
+    ok(/Senza carta\. Per 3 mesi hai tutte le funzioni sbloccate, poi decidi tu\./.test(testo), 'frase dei 3 mesi chiara');
+    ok(!/per sempre|€/.test(await p.textContent('main')), 'nessun «per sempre» e nessun prezzo');
+    ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'niente scorrimento di lato');
+    await p.click('#btn-verifica-principale');
+    ok(await p.evaluate(() => document.activeElement.id) === 'tag-input', 'pulsante a campo vuoto: porta a scrivere il nome');
     ok(digitati.length === 0, 'aprire la home non conta come «nome iniziato a scrivere»');
     await p.type('#tag-input', 'pro'); await p.waitForTimeout(300);
     await p.fill('#tag-input', ''); await p.type('#tag-input', 'va'); await p.waitForTimeout(300);
     ok(digitati.length === 1 && digitati[0] === 'POST', 'scrivere un nome conta una volta sola per apertura');
+    await p.fill('#tag-input', 'Mario Rossi');
+    ok(await p.textContent('#btn-verifica-principale') === 'Crea @mariorossi' && await p.textContent('#tel-nome') === '@Mario Rossi', 'il nome scritto compare sul pulsante e sulla tag');
+    await p.evaluate(() => { document.activeElement.blur(); document.querySelector('#s2').scrollIntoView(); }); await p.waitForTimeout(900);
+    ok(await p.isVisible('#fissa button'), 'scorrendo, la barra con l\'invito resta visibile');
+    await p.click('#fissa button'); await p.waitForTimeout(1500);
+    ok(await p.evaluate(() => { const r = document.getElementById('tag-input').getBoundingClientRect(); return document.activeElement.id === 'tag-input' && r.top >= 50 && r.bottom < innerHeight; }), 'la barra riporta al campo');
   }
   await c.close();
 }
