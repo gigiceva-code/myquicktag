@@ -92,6 +92,7 @@
                  visibili appena si apre la tag. Spariscono quando si entra nelle stanze -->
             <div id="copertina-azioni" class="copertina-azioni" hidden>
                 <p id="copertina-sottotitolo" hidden></p>
+                <button type="button" id="copertina-stato" hidden onclick="event.stopPropagation(); apriDettaglio('status')"></button>
                 <button type="button" id="copertina-cta" hidden onclick="event.stopPropagation(); eseguiQuickAction()"></button>
                 <button type="button" id="copertina-rubrica" hidden onclick="event.stopPropagation(); salvaRubricaCopertina()"><i class="fas fa-address-book" aria-hidden="true"></i> Salva in rubrica</button>
             </div>
@@ -114,12 +115,8 @@
     <!-- ============================================================ -->
     <div id="mainGrid">
         
-        <!-- CONTENITORE PILLOLE IN ALTO -->
+        <!-- SOCIAL CON LA STELLA, come icone (27/12/2026; il Live Status ora è in copertina) -->
         <div id="action-bar-features" class="action-bar-container">
-            <div class="feature-pill" id="pill-live-status" style="display:none;" onclick="apriDettaglio('status')">
-                <div class="led-dot" id="pill-status-dot"></div>
-                <span id="pill-status-text">ONLINE</span>
-            </div>
 
         </div>
         

@@ -14,7 +14,9 @@ const seme = b => fetch(B + '/__seed', { method: 'POST', body: JSON.stringify({ 
 await seme({ username_system: 'evidenza', review_url: 'https://g.page/r/x', lead_capture_attivo: 'true', pagamenti_data: '{"paypal":"https://paypal.me/x"}',
   listino_data: JSON.stringify({ titolo: '<img src=x onerror="window.violato=1">', voci: [{ nome: 'Voce', prezzo: '1' }] }),
   config_canali: JSON.stringify([link('I miei lavori', 'www.example.com/lavori', { evidenza: true }), link('Cattivo', 'javascript:window.violato=1', { evidenza: true }),
-    link('Riservato', 'https://example.com/r', { evidenza: true, vip: true, pin: '1234' }), link('<b onclick=x>Due</b>', 'https://example.com/2', { evidenza: true }), link('Normale', 'https://example.com/n')]) });
+    link('Riservato', 'https://example.com/r', { evidenza: true, vip: true, pin: '1234' }), link('<b onclick=x>Due</b>', 'https://example.com/2', { evidenza: true }), link('Normale', 'https://example.com/n'),
+    ...['instagram', 'facebook-f', 'tiktok', 'youtube', 'linkedin-in', 'pinterest-p'].map(n => link(n, 'https://example.com/' + n, { iconClass: 'fab fa-' + n, evidenza: true })), link('telegram', 'https://example.com/t', { iconClass: 'fab fa-telegram-plane' })]),
+  live_status_color: 'yellow', live_status_text: 'In cantiere, <b>lasciami</b> un vocale' });
 await seme({ username_system: 'comeprima', listino_data: '[{"nome":"Voce","prezzo":"1"}]', config_canali: JSON.stringify([link('Uno', 'https://example.com/1')]) });
 
 const browser = await chromium.launch(process.env.CHROMIUM_PATH ? { executablePath: process.env.CHROMIUM_PATH } : {});
@@ -24,11 +26,20 @@ await ctx.route(/fonts\.googleapis|cdnjs\.cloudflare|cdn\.jsdelivr|example\.com/
 // 1. Tag pubblica
 let p = await ctx.newPage();
 await p.goto(B + '/tag.html?u=evidenza'); await p.waitForTimeout(2200);
+ok((await p.textContent('#copertina-stato')).trim() === 'In cantiere, ‹b›lasciami‹/b› un vocale' && !(await p.$('#copertina-stato b')) && await p.isVisible('#copertina-stato'), 'copertina: il Live Status si legge con le parole del titolare');
+await p.click('#copertina-stato'); await p.waitForTimeout(500);
+ok(await p.evaluate(() => document.getElementById('feature-bottom-sheet').classList.contains('active') && document.getElementById('profile-content').classList.contains('locked')), 'copertina: un clic sullo stato apre il dettaglio, non gli ambienti');
+await p.reload(); await p.waitForTimeout(2200);
 await p.click('#entrance-prompt'); await p.waitForTimeout(1800);
+const soc = await p.$$eval('#action-bar-features .mqt-social', x => x.map(a => a.getAttribute('aria-label')));
+ok(soc.join() === 'instagram,facebook-f,tiktok,youtube,linkedin-in', 'tag: al massimo 5 social come icone, solo quelli con la stella');
 const v = await p.$$eval('#in-evidenza .mqt-evidenza', x => x.map(a => ({ t: a.textContent, h: a.href, rel: a.rel })));
 ok(v.length === 2 && v[0].t === 'I miei lavori' && v[0].h === 'https://www.example.com/lavori' && /noopener/.test(v[0].rel), 'tag: i link con la stella si vedono subito dopo «Esplora tag»');
 ok(!(await p.evaluate(() => window.violato)) && !v.some(x => /^javascript/i.test(x.h) || x.t === 'Riservato'), 'tag: mai link pericolosi né riservati (PIN)');
 ok(await p.evaluate(() => document.getElementById('in-evidenza').compareDocumentPosition(document.getElementById('room-identity')) === 4 && getComputedStyle(document.getElementById('in-evidenza')).opacity === '1'), 'tag: stanno prima degli ambienti e sono visibili');
+const riga = (pg, k) => pg.$eval('#room-' + k, e => { const r = e.querySelector('.ambiente-riga'); return r && !r.hidden ? r.textContent : ''; });
+ok(await riga(p, 'business') === '‹img src=x onerror=”wind · Fatti ricontattare · Recensioni' && !(await p.$('#mainGrid img')), 'ambienti: sotto BUSINESS le prime 3 cose che ci sono davvero, come testo');
+ok(await riga(p, 'identity') === 'Biografia · QR' && await riga(p, 'network') === 'Social e link', 'ambienti: IDENTITY e NETWORK dicono cosa contengono');
 const [richiesta] = await Promise.all([p.waitForRequest(/track-click/), p.click('#in-evidenza .mqt-evidenza')]);
 ok(JSON.parse(richiesta.postData()).sezione === 'LINK I MIEI LAVORI', 'tag: il clic sul link si conta nelle statistiche');
 for (const h of [560, 700, 892]) {
@@ -43,9 +54,10 @@ await p.close();
 p = await ctx.newPage();
 await p.goto(B + '/tag.html?u=comeprima'); await p.waitForTimeout(2200);
 await p.click('#entrance-prompt'); await p.waitForTimeout(1000);
+ok(await riga(p, 'business') === 'Listino prezzi' && await riga(p, 'network') === 'Uno', 'ambienti: con un solo link si legge il suo nome');
 ok(!(await p.isVisible('#in-evidenza')), 'tag senza stelle: nessun link in evidenza');
 await p.click('#room-business'); await p.waitForTimeout(900);
-ok(await p.isVisible('text=LISTINO PREZZI'), 'tag senza nome del listino: resta «Listino prezzi»');
+ok(await p.isVisible('#corpoSezione >> text=LISTINO PREZZI'), 'tag senza nome del listino: resta «Listino prezzi»');
 await p.close();
 
 // «Chiama» in copertina: solo se scelto, mai al posto dell'Azione rapida, anche nel piano Base
@@ -79,6 +91,15 @@ ok(await quanti() === 4, 'editor: si aggiungono link propri, non solo social');
 for (const s of await p.$$('.stella-evidenza')) await s.click();
 ok(await p.evaluate(() => document.querySelectorAll('.social-block-live[data-evidenza="true"]').length) === 3 && /3 link/.test(avvisi.at(-1)), 'editor: al massimo 3 in evidenza, il quarto avvisa');
 if (FOTO) await p.screenshot({ path: `${FOTO}/editor-link.png` });
+const nomi = {};
+for (const u of ['https://www.hotelphoenix.com/camere', 'https://esempio.it/?da=instagram.com', 'https://x.com/a', 'www.threads.com/@a', 'https://it-it.facebook.com/a', 'https://www.tripadvisor.it/R1', 'https://music.youtube.com/a', 'https://open.spotify.com/a', 'https://music.amazon.it/a', 'https://wa.me/39']) { await p.fill('#smart-link-name', ''); await p.fill('#smart-link-url', u); nomi[u] = await p.inputValue('#smart-link-name'); }
+ok(Object.values(nomi).join() === ',,X,Threads,Facebook,TripAdvisor,YouTube Music,Spotify,Amazon Music,WhatsApp', 'editor: i social si riconoscono dal dominio, non da un pezzo qualsiasi dell\'indirizzo');
+ok(await p.evaluate(() => ['x-twitter', 'threads', 'tripadvisor'].every(n => { const i = document.createElement('i'); i.className = 'fab fa-' + n; document.body.appendChild(i); const c = getComputedStyle(i, '::before'); const m = c.maskImage || c.webkitMaskImage; i.remove(); return /svg/.test(m); })), 'editor: X, Threads e TripAdvisor hanno la loro icona');
+await p.fill('#smart-link-name', '');
+for (const u of ['instagram.com/a', 'facebook.com/a', 'tiktok.com/@a', 'youtube.com/a', 'linkedin.com/a', 'pinterest.com/a', 'x.com/a']) { await p.fill('#smart-link-url', 'https://' + u); await p.click('#btn-add-social'); await p.waitForTimeout(120); }
+ok(await p.evaluate(() => quantiInEvidenza(true) === 5 && quantiInEvidenza(false) === 3 && document.querySelectorAll('.social-block-live').length === 11 && document.querySelectorAll('#preview-copertina .mqt-social').length === 5), 'editor: i primi 5 social hanno già la stella, gli altri no');
+await p.evaluate(() => [...document.querySelectorAll('.social-block-live')].at(-1).querySelector('.stella-evidenza').click()); await p.waitForTimeout(200);
+ok(/5 social/.test(avvisi.at(-1)), 'editor: il sesto social avvisa');
 await p.evaluate(() => apriDrawer('drawer-listino')); await p.waitForTimeout(500);
 await p.fill('#field-listino-titolo', 'Trattamenti'); await p.fill('#listino-righe .pl-nome', 'Piega');
 if (FOTO) await p.screenshot({ path: `${FOTO}/editor-nome-listino.png` });
@@ -86,6 +107,7 @@ await p.evaluate(() => { chiudiSenzaSalvare(); chiudiGuidaAttiva && chiudiGuidaA
 ok((await p.$$eval('#in-evidenza .mqt-evidenza', x => x.map(e => e.textContent))).join() === 'I miei lavori,Prenota,Negozio', 'editor: l\'anteprima mostra i link in evidenza');
 await p.evaluate(() => { sbloccaTagPreview(); }); await p.waitForTimeout(1200);
 if (FOTO) await p.screenshot({ path: `${FOTO}/editor-anteprima.png` });
+ok(await riga(p, 'business') === 'Trattamenti' && await riga(p, 'network') === 'Social e link', 'editor: le stesse righe nell\'anteprima');
 await p.evaluate(() => apriMacroAreaAnteprima('business')); await p.waitForTimeout(400);
 ok(await p.isVisible('#corpoSezione >> text=TRATTAMENTI'), 'editor: l\'anteprima usa il nome scelto per il listino');
 await p.evaluate(() => { chiudiSezioneAnteprima(); apriDrawer('drawer-contatti'); }); await p.waitForTimeout(600);
@@ -96,7 +118,7 @@ ok(await p.evaluate(() => !('chiama' in JSON.parse(raccogliDatiDalForm().modulo_
 await p.waitForTimeout(500);
 await p.reload(); await p.waitForTimeout(2500);
 ok(!(await p.isChecked('#input-chiama')), 'editor: ricaricando resta spento');
-ok(await p.evaluate(() => { const d = raccogliDatiDalForm(), l = JSON.parse(d.listino_data); return l.titolo === 'Trattamenti' && l.voci.length === 1 && JSON.parse(d.config_canali).filter(c => c.evidenza).length === 3; }), 'editor: ricaricando la pagina stelle e nome restano');
+ok(await p.evaluate(() => { const d = raccogliDatiDalForm(), l = JSON.parse(d.listino_data); return l.titolo === 'Trattamenti' && l.voci.length === 1 && JSON.parse(d.config_canali).filter(c => c.evidenza).length === 8; }), 'editor: ricaricando la pagina stelle e nome restano');
 await p.evaluate(() => eliminaAsset('listino')); await p.waitForTimeout(300);
 ok(await p.evaluate(() => raccogliDatiDalForm().listino_data === '[]' && !document.getElementById('field-listino-titolo').value), 'editor: «Elimina listino» toglie anche il nome');
 ok(errori.length === 0, 'editor: nessun errore nella pagina' + (errori.length ? ' → ' + errori.join(' | ') : ''));

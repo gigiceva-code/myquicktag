@@ -425,33 +425,13 @@ function renderizzaTagCompleta(fields) {
 function testoSicuro(t) { return String(t || '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
 function gestisciVisibilitaCaselle(fields) {
     // 0. LINK IN EVIDENZA (26/12/2026): disegnati da session.js → mqtSezioni
-    if (window.mqtSezioni) mqtSezioni.disegnaEvidenza(document.getElementById('in-evidenza'), fields.config_canali,
-        { link: linkEsterno, alClic: c => tracciaClickSezione('LINK ' + String(c.nome).toUpperCase()) });
-
-    // 1. GESTIONE LIVE STATUS (Rimane in alto, unico e centrato)
-    const pillStatus = document.getElementById('pill-live-status');
-    if (pillStatus && fields.live_status_color) {
-        const dot = document.getElementById('pill-status-dot');
-        const txt = document.getElementById('pill-status-text');
-
-        let colorHex = '#10b981'; let label = 'ONLINE';
-        if (fields.live_status_color === 'yellow') { colorHex = '#f59e0b'; label = 'BUSY'; }
-        if (fields.live_status_color === 'red') { colorHex = '#ef4444'; label = 'OFFLINE'; }
-
-        dot.style.backgroundColor = colorHex;
-        dot.style.boxShadow = `0 0 8px ${colorHex}`;
-
-        let microCopy = label;
-        if (fields.live_status_micro && fields.live_status_micro.trim() !== '') {
-            microCopy = fields.live_status_micro.trim();
-        }
-        txt.innerText = microCopy.toUpperCase();
-        txt.style.color = colorHex;
-
-        pillStatus.style.display = 'flex';
-    } else if (pillStatus) {
-        pillStatus.style.display = 'none';
+    if (window.mqtSezioni) {
+        const opzioni = { link: linkEsterno, alClic: c => tracciaClickSezione('LINK ' + String(c.nome).toUpperCase()) };
+        mqtSezioni.disegnaEvidenza(document.getElementById('in-evidenza'), fields.config_canali, opzioni);
+        mqtSezioni.disegnaSocial(document.getElementById('action-bar-features'), fields.config_canali, opzioni);
     }
+
+    // 1. Il LIVE STATUS è in copertina dal 27/12/2026 (renderizzaCopertina → mqtSezioni.disegnaStato)
 
     // 2. GESTIONE STANZE STANDARD
     const elIdentity = document.getElementById('room-identity');
@@ -509,6 +489,8 @@ function gestisciVisibilitaCaselle(fields) {
     if (fields.flash_text && !isFlashExpired) {
         hasActionCenter = true;
     }
+
+    if (window.mqtSezioni) mqtSezioni.descriviAmbienti(fields);
 
     // Accensione Action Center
     const elActionCenter = document.getElementById('room-action-center');
@@ -1053,9 +1035,10 @@ function renderizzaCopertina(fields) {
     const haRubrica = piano !== 'BASE' && (['telefono1', 'telefono2', 'email1'].some(k => String(vcf[k] || '').trim() !== '') || String(fields.email || '').trim() !== '');
     document.getElementById('copertina-rubrica').hidden = !haRubrica;
 
-    box.hidden = !(sottotitolo || haBottone || haRubrica);
+    const haStato = !!window.mqtSezioni && mqtSezioni.disegnaStato(document.getElementById('copertina-stato'), fields);
+    box.hidden = !(sottotitolo || haStato || haBottone || haRubrica);
     const container = document.getElementById('profile-content');
-    if (container) container.classList.toggle('con-copertina', haBottone || haRubrica);
+    if (container) container.classList.toggle('con-copertina', haStato || haBottone || haRubrica);
     controllaSpazioCopertina();
     [400, 1100, 2000].forEach(ms => setTimeout(controllaSpazioCopertina, ms));
 }
@@ -1081,7 +1064,7 @@ function misuraSpazioCopertina(c, testa, esplora) {
     if (!c.classList.contains('locked') || !c.classList.contains('con-copertina')) return;
     const fondo = () => {
         let b = 0;
-        ['copertina-rubrica', 'copertina-cta', 'copertina-sottotitolo', 'name-capsule-wrapper'].forEach(id => {
+        ['copertina-rubrica', 'copertina-cta', 'copertina-stato', 'copertina-sottotitolo', 'name-capsule-wrapper'].forEach(id => {
             const e = document.getElementById(id);
             if (e && !e.hidden && e.getClientRects().length) b = Math.max(b, e.getBoundingClientRect().bottom);
         });

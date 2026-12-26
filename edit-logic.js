@@ -85,9 +85,10 @@
             const haRubrica = !!(val('field-tel1') || val('field-tel2') || val('field-email'));
             document.getElementById('copertina-rubrica').hidden = !haRubrica;
 
-            box.hidden = !(sotto || haBottone || haRubrica);
+            const haStato = !!window.mqtSezioni && mqtSezioni.disegnaStato(document.getElementById('copertina-stato'), { live_status_color: val('field-status-color'), live_status_text: val('field-status-text') });
+            box.hidden = !(sotto || haStato || haBottone || haRubrica);
             const container = document.getElementById('profile-content');
-            if (container) container.classList.toggle('con-copertina', haBottone || haRubrica);
+            if (container) container.classList.toggle('con-copertina', haStato || haBottone || haRubrica);
         }
 
         // GUIDA IN 3 TAPPE (audit 22/11/2026): Foto · Bio · Un contatto, spuntate guardando i campi
@@ -151,23 +152,6 @@
             previewCopertina.innerHTML = '';
             aggiornaCopertinaAnteprima();
             
-            // --- 1. ZONA COPERTINA (Design Pillole Luxury) ---
-            const statusColor = document.getElementById('field-status-color') ? document.getElementById('field-status-color').value : "";
-            const statusText = document.getElementById('field-status-text') ? document.getElementById('field-status-text').value.trim() : "";
-            if (statusColor !== "") {
-                let colorHex = '#10b981'; let borderHex = 'rgba(16, 185, 129, 0.3)'; let bgHex = 'rgba(16, 185, 129, 0.05)';
-                if (statusColor === 'yellow') { colorHex = '#f59e0b'; borderHex = 'rgba(245, 158, 11, 0.3)'; bgHex = 'rgba(245, 158, 11, 0.05)'; }
-                if (statusColor === 'red') { colorHex = '#ef4444'; borderHex = 'rgba(239, 68, 68, 0.3)'; bgHex = 'rgba(239, 68, 68, 0.05)'; }
-                // Come sulla tag pubblica (tag-logic.js): la pillola dice ONLINE / BUSY / OFFLINE, il testo è nel dettaglio
-                const displayTesto = statusColor === 'yellow' ? 'BUSY' : (statusColor === 'red' ? 'OFFLINE' : 'ONLINE');
-                
-                previewCopertina.innerHTML += `
-                <div class="feature-pill" style="border-color: ${borderHex}; background: ${bgHex};" onclick="apriDrawer('drawer-live-status')">
-                    <div class="led-dot" style="background-color: ${colorHex}; box-shadow: 0 0 8px ${colorHex};"></div>
-                    <span style="color: ${colorHex};">${displayTesto}</span>
-                </div>`;
-            }
-
             // Annuncio flash: sulla tag pubblica sta dentro PER TE (non in alto), qui lo stesso (19/12/2026)
             const flashText = document.getElementById('field-flash-text') ? document.getElementById('field-flash-text').value.trim() : "";
 
@@ -184,10 +168,13 @@
                 }
             }
 
-            // --- LINK IN EVIDENZA (26/12/2026): come sulla tag pubblica; un clic apre «Social e link» ---
-            if (window.mqtSezioni) mqtSezioni.disegnaEvidenza(document.getElementById('in-evidenza'),
-                [...document.querySelectorAll('#social-internal-track .social-block-live')].map(b => ({ nome: b.getAttribute('data-nome'), url: b.getAttribute('data-url'), iconClass: b.getAttribute('data-icon'), vip: b.getAttribute('data-vip'), evidenza: b.getAttribute('data-evidenza') })),
-                { anteprima: true, alClic: () => apriDrawer('drawer-social') });
+            // --- IN EVIDENZA (26-27/12/2026): come sulla tag pubblica; un clic apre «Social e link» ---
+            if (window.mqtSezioni) {
+                const canali = [...document.querySelectorAll('#social-internal-track .social-block-live')].map(b => ({ nome: b.getAttribute('data-nome'), url: b.getAttribute('data-url'), iconClass: b.getAttribute('data-icon'), vip: b.getAttribute('data-vip'), evidenza: b.getAttribute('data-evidenza') }));
+                const opzioni = { anteprima: true, alClic: () => apriDrawer('drawer-social') };
+                mqtSezioni.disegnaEvidenza(document.getElementById('in-evidenza'), canali, opzioni);
+                mqtSezioni.disegnaSocial(previewCopertina, canali, opzioni);
+            }
 
             // --- 2. ACCENSIONE STANZE (Puntano al nuovo overlay 1:1) ---
             const hasBio = document.getElementById('field-bio') && document.getElementById('field-bio').value.trim() !== "";
@@ -222,6 +209,7 @@
             const hasShop = document.getElementById('input-shop-attivo') && document.getElementById('input-shop-attivo').checked;
             roomAction.style.display = (hasQuickPass || hasShop || hasActionInRoom || flashText !== "") ? 'flex' : 'none';
             roomAction.onclick = () => apriMacroAreaAnteprima('action_center');
+            if (window.mqtSezioni) mqtSezioni.descriviAmbienti(raccogliDatiDalForm());
         }
 
        let anteprimaMacroAreaCorrente = '';
@@ -1561,16 +1549,22 @@ function gestisciVIPSwitch(checkbox) {
                 'twitch.tv': { n: 'Twitch', i: 'fab fa-twitch' }, 'strava.com': { n: 'Strava', i: 'fab fa-strava' },
                 'pinterest.com': { n: 'Pinterest', i: 'fab fa-pinterest-p' }, 'discord.com': { n: 'Discord', i: 'fab fa-discord' },
                 'discord.gg': { n: 'Discord', i: 'fab fa-discord' }, 'snapchat.com': { n: 'Snapchat', i: 'fab fa-snapchat-ghost' },
-                'threads.net': { n: 'Threads', i: 'fab fa-threads' }, 'calendly.com': { n: 'Calendly', i: 'far fa-calendar-check' },
+                'threads.net': { n: 'Threads', i: 'fab fa-threads' }, 'threads.com': { n: 'Threads', i: 'fab fa-threads' }, 'calendly.com': { n: 'Calendly', i: 'far fa-calendar-check' },
                 'patreon.com': { n: 'Patreon', i: 'fab fa-patreon' }, 'behance.net': { n: 'Behance', i: 'fab fa-behance' },
                 'dribbble.com': { n: 'Dribbble', i: 'fab fa-dribbble' }, 'vimeo.com': { n: 'Vimeo', i: 'fab fa-vimeo-v' },
                 'reddit.com': { n: 'Reddit', i: 'fab fa-reddit-alien' }, 'medium.com': { n: 'Medium', i: 'fab fa-medium-m' },
                 'soundcloud.com': { n: 'SoundCloud', i: 'fab fa-soundcloud' }, 'apple.com/it/music': { n: 'Apple Music', i: 'fab fa-apple' }
             };
 
+            // Si guarda il dominio, non tutto l'indirizzo (27/12/2026): «hotelphoenix.com» contiene «x.com» ma non è X
+            const senzaInizio = urlStr.trim().replace(/^[a-z]+:\/\//, '');
+            const dominio = senzaInizio.split(/[/?#]/)[0].split(':')[0];
+            const combacia = key => key.includes('/') ? ('.' + senzaInizio).includes('.' + key)
+                : /\.(com|net|me|tv|gg)$/.test(key) ? dominio === key || dominio.endsWith('.' + key)
+                : ('.' + dominio).includes('.' + key + '.');
             let trovato = false;
             for (const [key, val] of Object.entries(mappa)) {
-                if (urlStr.includes(key)) {
+                if (combacia(key)) {
                     nameInput.value = val.n; 
                     iconEl.className = val.i + " smart-detected-icon"; 
                     iconEl.style.color = "#10b981";
@@ -1629,6 +1623,8 @@ function gestisciVIPSwitch(checkbox) {
             const block = document.createElement('div');
             block.className = 'social-block-live'; block.id = blockId;
 
+            // I primi 5 social nuovi nascono con la stella: chi non tocca niente ha già le icone nella tag
+            if (!isVip && mqtSezioni.eSocial({ iconClass }) && quantiInEvidenza(true) < mqtSezioni.MAX_SOCIAL) block.setAttribute('data-evidenza', 'true');
             block.setAttribute('data-nome', nome); block.setAttribute('data-url', url); block.setAttribute('data-vip', isVip); block.setAttribute('data-pin', vipPin); block.setAttribute('data-official', isOfficial); block.setAttribute('data-icon', iconClass);
 
             block.style.cssText = "display: flex; align-items: center; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); padding: 14px 16px; border-radius: 12px;";
@@ -1661,12 +1657,16 @@ function gestisciVIPSwitch(checkbox) {
         function stellaEvidenza(id) {
             return `<button type="button" class="stella-evidenza" aria-label="Metti in evidenza" onclick="cambiaEvidenza('${id}')"><i class="fas fa-star"></i></button>`;
         }
+        function quantiInEvidenza(social) {
+            return [...document.querySelectorAll('#social-internal-track .social-block-live[data-evidenza="true"]')].filter(b => mqtSezioni.eSocial({ iconClass: b.getAttribute('data-icon') }) === social).length;
+        }
         function cambiaEvidenza(id) {
             const block = document.getElementById(id);
             if (!block) return;
             const accesa = block.getAttribute('data-evidenza') === 'true';
-            const quante = document.querySelectorAll('#social-internal-track .social-block-live[data-evidenza="true"]').length;
-            if (!accesa && quante >= mqtSezioni.MAX_EVIDENZA) { alert("Hai già 3 link in evidenza\n\nTogli la stella a uno di quelli scelti per mettere questo."); return; }
+            const social = mqtSezioni.eSocial({ iconClass: block.getAttribute('data-icon') });
+            const max = social ? mqtSezioni.MAX_SOCIAL : mqtSezioni.MAX_EVIDENZA;
+            if (!accesa && quantiInEvidenza(social) >= max) { alert(`Hai già ${max} ${social ? 'social' : 'link'} in evidenza\n\nTogli la stella a uno di quelli scelti per mettere questo.`); return; }
             block.setAttribute('data-evidenza', !accesa);
             aggiornaAnteprimaLive(); eseguiAutoSaveInvisibile();
         }
