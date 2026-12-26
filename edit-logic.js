@@ -73,14 +73,21 @@
                 const t = document.createElement('span'); t.textContent = val('field-qa-label');
                 cta.append(i, t);
             }
-            cta.hidden = !haCta;
+            const haChiama = !haCta && !!val('field-tel1') && !!document.getElementById('input-chiama')?.checked;
+            if (haChiama) {
+                cta.insertAdjacentHTML('afterbegin', '<i class="fas fa-phone-alt"></i>');
+                cta.appendChild(Object.assign(document.createElement('span'), { textContent: 'Chiama' }));
+            }
+            cta.onclick = e => { e.stopPropagation(); apriDrawer(haChiama ? 'drawer-contatti' : 'drawer-quick'); };
+            const haBottone = haCta || haChiama;
+            cta.hidden = !haBottone;
 
             const haRubrica = !!(val('field-tel1') || val('field-tel2') || val('field-email'));
             document.getElementById('copertina-rubrica').hidden = !haRubrica;
 
-            box.hidden = !(sotto || haCta || haRubrica);
+            box.hidden = !(sotto || haBottone || haRubrica);
             const container = document.getElementById('profile-content');
-            if (container) container.classList.toggle('con-copertina', haCta || haRubrica);
+            if (container) container.classList.toggle('con-copertina', haBottone || haRubrica);
         }
 
         // GUIDA IN 3 TAPPE (audit 22/11/2026): Foto · Bio · Un contatto, spuntate guardando i campi
@@ -744,6 +751,9 @@
                 indirizzo: document.getElementById('field-indirizzo')?.value.trim() || ""
             };
 
+            // «Chiama» in copertina (26/12/2026): si salva solo se c'è un numero
+            if (vcfObject.telefono1 && document.getElementById('input-chiama')?.checked) vcfObject.chiama = 'true';
+
             const canaliSocial = [];
             const internalTrack = document.getElementById('social-internal-track');
             if (internalTrack) {
@@ -1235,6 +1245,8 @@ const response = await fetch(`/api/get-profile?u=${NOME_SISTEMA}&token=${encodeU
                     if (f.modulo_vcf) {
                         try {
                             const vcf = typeof f.modulo_vcf === 'string' ? JSON.parse(f.modulo_vcf) : f.modulo_vcf;
+                            // Chi aveva già il numero prima del 26/12/2026 non si trova «Chiama» in copertina senza averlo scelto
+                            if (vcf.telefono1 && document.getElementById('input-chiama')) document.getElementById('input-chiama').checked = String(vcf.chiama) === 'true';
                             if (vcf.telefono1 && document.getElementById('field-tel1')) document.getElementById('field-tel1').value = vcf.telefono1;
                             if (vcf.telefono2 && document.getElementById('field-tel2')) document.getElementById('field-tel2').value = vcf.telefono2;
                             if (vcf.indirizzo && document.getElementById('field-indirizzo')) document.getElementById('field-indirizzo').value = vcf.indirizzo;

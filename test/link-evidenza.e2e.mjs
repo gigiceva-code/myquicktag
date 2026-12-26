@@ -1,5 +1,5 @@
 // ============================================================
-// PROVA NEL BROWSER: LINK IN EVIDENZA, LINK PROPRI, NOME DEL LISTINO, ELENCHI LUNGHI (26/12/2026)
+// PROVA NEL BROWSER: LINK IN EVIDENZA, LINK PROPRI, NOME DEL LISTINO, ELENCHI LUNGHI, «CHIAMA» (26/12/2026)
 // ============================================================
 // Uso: node test/finto-supabase.mjs &   poi
 //   NODE_PATH=$PWD/node_modules CHROMIUM_PATH=/opt/pw-browsers/chromium node test/link-evidenza.e2e.mjs [cartella-foto]
@@ -48,6 +48,20 @@ await p.click('#room-business'); await p.waitForTimeout(900);
 ok(await p.isVisible('text=LISTINO PREZZI'), 'tag senza nome del listino: resta «Listino prezzi»');
 await p.close();
 
+// «Chiama» in copertina: solo se scelto, mai al posto dell'Azione rapida, anche nel piano Base
+const tel = (chiama, altro = {}) => ({ modulo_vcf: JSON.stringify({ telefono1: '+39 333 1234567', ...(chiama ? { chiama: 'true' } : {}) }), ...altro });
+await seme({ username_system: 'chiamasi', ...tel(true), plan: 'BASE', data_scadenza: '2020-01-01' });
+await seme({ username_system: 'chiamano', ...tel(false) });
+await seme({ username_system: 'chiamaqa', ...tel(true), quick_action_tipo: 'whatsapp', quick_action_label: 'Prenota', quick_action_url: '+393331234567', quick_action_copertina: 'true' });
+const copertina = async u => { p = await ctx.newPage(); await p.goto(B + '/tag.html?u=' + u); await p.waitForTimeout(2200); const t = await p.isVisible('#copertina-cta') ? (await p.textContent('#copertina-cta')).trim() : ''; if (u !== 'chiamasi') await p.close(); return t; };
+ok(await copertina('chiamano') === '', 'copertina: chi aveva solo il numero non si trova «Chiama» senza averlo scelto');
+ok(await copertina('chiamaqa') === 'Prenota', 'copertina: l\'Azione rapida fissata ha la precedenza');
+ok(await copertina('chiamasi') === 'Chiama', 'copertina: «Chiama» c\'è anche nel piano Base');
+if (FOTO) await p.screenshot({ path: `${FOTO}/copertina-chiama.png` });
+const [clic] = await Promise.all([p.waitForRequest(/track-click/), p.click('#copertina-cta')]);
+ok(JSON.parse(clic.postData()).sezione === 'CHIAMA' && await p.evaluate(() => document.getElementById('profile-content').classList.contains('locked')), 'copertina: il clic su «Chiama» si conta e non apre gli ambienti');
+await p.close();
+
 // 3. Editor
 p = await ctx.newPage(); const avvisi = []; p.on('dialog', d => { avvisi.push(d.message()); d.accept(); });
 const errori = []; p.on('pageerror', e => { if (!/Sortable/.test(e.message)) errori.push(e.message); }); // Sortable arriva dal CDN, bloccato qui
@@ -74,7 +88,14 @@ await p.evaluate(() => { sbloccaTagPreview(); }); await p.waitForTimeout(1200);
 if (FOTO) await p.screenshot({ path: `${FOTO}/editor-anteprima.png` });
 await p.evaluate(() => apriMacroAreaAnteprima('business')); await p.waitForTimeout(400);
 ok(await p.isVisible('#corpoSezione >> text=TRATTAMENTI'), 'editor: l\'anteprima usa il nome scelto per il listino');
+await p.evaluate(() => { chiudiSezioneAnteprima(); apriDrawer('drawer-contatti'); }); await p.waitForTimeout(600);
+await p.fill('#field-tel1', '3331234567'); if (FOTO) await p.screenshot({ path: `${FOTO}/editor-chiama.png` });
+ok(await p.evaluate(() => { const c = document.getElementById('copertina-cta'); return JSON.parse(raccogliDatiDalForm().modulo_vcf).chiama === 'true' && !c.hidden && c.textContent.trim() === 'Chiama'; }), 'editor: chi scrive il numero trova «Chiama» già acceso, anche nell\'anteprima');
+await p.click('#input-chiama');
+ok(await p.evaluate(() => !('chiama' in JSON.parse(raccogliDatiDalForm().modulo_vcf)) && document.getElementById('copertina-cta').hidden), 'editor: si può spegnere');
+await p.waitForTimeout(500);
 await p.reload(); await p.waitForTimeout(2500);
+ok(!(await p.isChecked('#input-chiama')), 'editor: ricaricando resta spento');
 ok(await p.evaluate(() => { const d = raccogliDatiDalForm(), l = JSON.parse(d.listino_data); return l.titolo === 'Trattamenti' && l.voci.length === 1 && JSON.parse(d.config_canali).filter(c => c.evidenza).length === 3; }), 'editor: ricaricando la pagina stelle e nome restano');
 await p.evaluate(() => eliminaAsset('listino')); await p.waitForTimeout(300);
 ok(await p.evaluate(() => raccogliDatiDalForm().listino_data === '[]' && !document.getElementById('field-listino-titolo').value), 'editor: «Elimina listino» toglie anche il nome');

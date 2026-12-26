@@ -1037,16 +1037,25 @@ function renderizzaCopertina(fields) {
         testo.textContent = String(fields.quick_action_label || '').trim() || cfg.label;
         cta.appendChild(testo);
     }
-    cta.hidden = !haCta;
-
+    // «CHIAMA» IN COPERTINA (26/12/2026, tutti i piani): se non c'è già un'azione fissata e il titolare l'ha accesa nei contatti
     const vcf = vcfDellaTag(fields);
+    const numero = String(vcf.telefono1 || '').replace(/[^\d+]/g, '');
+    const haChiama = !haCta && String(vcf.chiama) === 'true' && numero.length >= 5;
+    if (haChiama) {
+        cta.insertAdjacentHTML('afterbegin', '<i class="fas fa-phone-alt"></i>');
+        cta.appendChild(Object.assign(document.createElement('span'), { textContent: 'Chiama' }));
+    }
+    cta.onclick = e => { e.stopPropagation(); haChiama ? chiamaDallaCopertina(numero) : eseguiQuickAction(); };
+    const haBottone = haCta || haChiama;
+    cta.hidden = !haBottone;
+
     // Come la stanza dei contatti: vale anche l'email del campo Email, non solo quella della scheda (21/11/2026)
     const haRubrica = piano !== 'BASE' && (['telefono1', 'telefono2', 'email1'].some(k => String(vcf[k] || '').trim() !== '') || String(fields.email || '').trim() !== '');
     document.getElementById('copertina-rubrica').hidden = !haRubrica;
 
-    box.hidden = !(sottotitolo || haCta || haRubrica);
+    box.hidden = !(sottotitolo || haBottone || haRubrica);
     const container = document.getElementById('profile-content');
-    if (container) container.classList.toggle('con-copertina', haCta || haRubrica);
+    if (container) container.classList.toggle('con-copertina', haBottone || haRubrica);
     controllaSpazioCopertina();
     [400, 1100, 2000].forEach(ms => setTimeout(controllaSpazioCopertina, ms));
 }
@@ -1097,6 +1106,12 @@ function salvaRubricaCopertina() {
     if (!tagAttiva()) { mostraToast('Funzionerà quando la tag sarà attiva'); return; }
     tracciaClickSezione('SALVA RUBRICA');
     scaricaVCF(vcfDellaTag(cacheDatiUtente), cacheDatiUtente);
+}
+
+function chiamaDallaCopertina(numero) {
+    if (!tagAttiva()) { mostraToast('Funzionerà quando la tag sarà attiva'); return; }
+    tracciaClickSezione('CHIAMA');
+    window.location.href = 'tel:' + numero;
 }
 
 function eseguiQuickAction() {

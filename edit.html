@@ -942,6 +942,14 @@
                 <label style="font-size: 0.7rem; color: rgba(255,255,255,0.5); margin-bottom: 4px; display: block; letter-spacing: 1px;">TELEFONO PRINCIPALE</label>
                 <input type="tel" id="field-tel1" placeholder="+39 333 1234567" style="width: 100%; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); color: #fff; padding: 14px 16px; border-radius: 12px; font-family: 'Inter', sans-serif; outline: none;">
             </div>
+            <!-- «CHIAMA» IN COPERTINA (26/12/2026): tutti i piani; l'Azione rapida fissata in copertina ha la precedenza -->
+            <label for="input-chiama" style="display: flex; align-items: center; justify-content: space-between; gap: 14px; background: rgba(16, 185, 129, 0.05); border: 1px solid rgba(16, 185, 129, 0.2); padding: 14px 16px; border-radius: 12px; cursor: pointer;">
+                <span style="display: flex; flex-direction: column;">
+                    <span style="font-size: 0.8rem; color: #10b981; font-weight: 700; letter-spacing: 1px;">«CHIAMA» IN COPERTINA</span>
+                    <span style="font-size: 0.7rem; color: rgba(255,255,255,0.6); margin-top: 4px; line-height: 1.4;">Chi apre la tag ti chiama con un clic. Se hai già fissato un'Azione rapida, resta quella.</span>
+                </span>
+                <input type="checkbox" id="input-chiama" checked style="accent-color: #10b981; width: 20px; height: 20px; flex-shrink: 0; cursor: pointer;" onchange="aggiornaAnteprimaLive()">
+            </label>
             <!-- Avviso privacy (21/11/2026, idea del titolare): compare al clic su un campo del telefono -->
             <div id="avviso-telefono" role="note" style="display: none; padding: 12px 14px; border-radius: 12px; background: rgba(229, 193, 88, 0.07); border: 1px solid rgba(229, 193, 88, 0.3); color: rgba(255,255,255,0.85); font-size: 0.75rem; line-height: 1.5;">
                 <b style="color: #e5c158;">Il numero sarà visibile a tutti.</b> Chiunque apra la tua tag o ne inquadri il QR potrà vederlo e chiamarti. Se preferisci, usa un numero di lavoro, oppure lascia solo WhatsApp o l'email.
