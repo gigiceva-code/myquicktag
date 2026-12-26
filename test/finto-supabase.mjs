@@ -11,7 +11,7 @@ const refresh=new Map(); // refresh_token → {email, sid}
 const inbox=[]; // email inviate (finte)
 const b64=o=>Buffer.from(JSON.stringify(o)).toString('base64url');
 function utentePubblico(u){ return {id:u.id,aud:'authenticated',role:'authenticated',email:u.email,email_confirmed_at:u.confermato||null,confirmed_at:u.confermato||null,user_metadata:u.data||{},app_metadata:{provider:'email'},identities:[{id:u.id,provider:'email'}],created_at:u.creato}; }
-function apri(u,sid=crypto.randomUUID()){ const exp=Math.floor(Date.now()/1000)+3600; const at=`${b64({alg:'HS256',typ:'JWT'})}.${b64({sub:u.id,email:u.email,exp,session_id:sid,role:'authenticated',aud:'authenticated'})}.${crypto.randomBytes(12).toString('base64url')}`; const rt=crypto.randomBytes(16).toString('hex'); sessioni.set(at,{email:u.email,sid}); refresh.set(rt,{email:u.email,sid}); return {access_token:at,token_type:'bearer',expires_in:3600,expires_at:exp,refresh_token:rt,user:utentePubblico(u)}; }
+function apri(u,sid=crypto.randomUUID(),amr=[]){ const exp=Math.floor(Date.now()/1000)+3600; const at=`${b64({alg:'HS256',typ:'JWT'})}.${b64({sub:u.id,email:u.email,exp,session_id:sid,amr,role:'authenticated',aud:'authenticated'})}.${crypto.randomBytes(12).toString('base64url')}`; const rt=crypto.randomBytes(16).toString('hex'); sessioni.set(at,{email:u.email,sid}); refresh.set(rt,{email:u.email,sid}); return {access_token:at,token_type:'bearer',expires_in:3600,expires_at:exp,refresh_token:rt,user:utentePubblico(u)}; }
 function chiudi(fn){ for(const m of [sessioni,refresh]) for(const [k,v] of m) if(fn(v)) m.delete(k); }
 function utenteDaBearer(h){ const t=String(h||'').replace(/^Bearer /,''); const s=sessioni.get(t); return s?{u:utenti.get(s.email),s}:null; }
 const codice=()=>String(100000+crypto.randomInt(900000));
@@ -27,7 +27,7 @@ function gotrue(metodo,url,headers,body){
     if(body.type==='recovery'){ if(!u||!u.codiceRec||u.codiceRec!==body.token) return err(403,'otp_expired','Token has expired or is invalid'); u.codiceRec=null; return [200,apri(u)]; }
     if(!u||!u.codice||u.codice!==body.token) return err(403,'otp_expired','Token has expired or is invalid'); u.codice=null; u.confermato=new Date().toISOString(); return [200,apri(u)]; }
   if(p==='/token'){ const g=url.searchParams.get('grant_type');
-    if(g==='password'){ const u=utenti.get(String(body.email).toLowerCase()); if(!u||u.pwd!==body.password) return err(400,'invalid_credentials','Invalid login credentials'); if(!u.confermato) return err(400,'email_not_confirmed','Email not confirmed'); return [200,apri(u)]; }
+    if(g==='password'){ const u=utenti.get(String(body.email).toLowerCase()); if(!u||u.pwd!==body.password) return err(400,'invalid_credentials','Invalid login credentials'); if(!u.confermato) return err(400,'email_not_confirmed','Email not confirmed'); return [200,apri(u,undefined,[{method:'password',timestamp:Math.floor(Date.now()/1000)}])]; }
     if(g==='refresh_token'){ const r=refresh.get(body.refresh_token); if(!r) return err(400,'refresh_token_not_found','Invalid Refresh Token'); refresh.delete(body.refresh_token); for(const [k,v] of sessioni) if(v.sid===r.sid) sessioni.delete(k); return [200,apri(utenti.get(r.email),r.sid)]; } }
   if(p==='/recover'){ const u=utenti.get(String(body.email).toLowerCase()); if(u){u.codiceRec=codice(); inbox.push({a:u.email,tipo:'recovery',codice:u.codiceRec});} return [200,{}]; }
   if(p==='/user'){ const x=utenteDaBearer(headers.authorization); if(!x) return err(401,'bad_jwt','invalid JWT');

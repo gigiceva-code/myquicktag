@@ -80,7 +80,10 @@ await L.goto(B + '/dashboard.html'); await L.waitForTimeout(2500);
 await L.click('[data-elimina="lucaturle"]'); await L.waitForTimeout(300); await shot(L, '06-conferma-tag');
 ok(await L.isDisabled('#ce-conferma'), 'elimina tag: il pulsante resta spento finché non si scrive il nome');
 await L.fill('#ce-campo', 'luca'); ok(await L.isDisabled('#ce-conferma'), 'elimina tag: un nome diverso non basta');
-await L.fill('#ce-campo', 'LucaTurle'); await L.click('#ce-conferma'); await L.waitForTimeout(2000); await shot(L, '07-tag-eliminata');
+await L.fill('#ce-campo', 'LucaTurle'); ok(await L.isDisabled('#ce-conferma'), 'elimina tag: senza password il pulsante resta spento');
+await L.fill('#ce-pwd', 'Sbagliata1'); await L.click('#ce-conferma'); await L.waitForTimeout(1200);
+ok(/password non è corretta/i.test(await L.textContent('#ce-msg')) && (await db()).rows.some(r => r.username_system === 'lucaturle'), 'elimina tag: password sbagliata, non si cancella niente');
+await L.fill('#ce-pwd', 'Password123'); await L.click('#ce-conferma'); await L.waitForTimeout(2000); await shot(L, '07-tag-eliminata');
 d = await db();
 ok(!d.rows.some(r => r.username_system === 'lucaturle') && await L.isHidden('#conferma-elimina') && /nessuna tag/i.test(await L.textContent('#elenco')), 'elimina tag: cancellata, la Console non la mostra più');
 await V.reload(); await V.waitForTimeout(2000);
@@ -88,7 +91,7 @@ ok(!/Agente di commercio/.test(await V.textContent('body')), 'elimina tag: il vi
 
 // 7. Elimina l'account: serve scrivere ELIMINA
 await L.click('#btn-elimina-account'); await L.waitForTimeout(300); await shot(L, '08-conferma-account');
-await L.fill('#ce-campo', 'elimina'); await L.click('#ce-conferma');
+await L.fill('#ce-campo', 'elimina'); await L.fill('#ce-pwd', 'Password123'); await L.click('#ce-conferma');
 await L.waitForURL(u => u.pathname === '/', { timeout: 8000 }).catch(() => {}); await L.waitForTimeout(1200); await shot(L, '09-home-saluto');
 ok(/account è stato eliminato/.test(await L.textContent('body')) && !/account=/.test(L.url()), 'elimina account: si torna alla home con il saluto');
 d = await db();
