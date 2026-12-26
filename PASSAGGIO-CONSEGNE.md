@@ -468,7 +468,7 @@ Da leggere all'inizio di ogni nuova sessione di lavoro, insieme a `PRE-LANCIO.md
   la X e il pulsante sotto), orizzontale 16:9 per gli altri. Mentre YouTube carica gira una **rotellina oro**
   (`#video-vault-attesa`, CSS in fondo a style.css): sparisce all'evento `load` del lettore o dopo 10 secondi.
   Prova: `test/video.e2e.mjs` (7).
-- **Home nuova (25/12/2026, sul ramo di lavoro finché il titolare non scrive «unisci»):** sostituisce la cima del 07/12
+- **Home nuova (online dal 26/12/2026, PR #115; numero da battere: 5 nomi iniziati su 55 visite, riguardare dopo altre 50):** sostituisce la cima del 07/12
   descritta qui sotto. Stesso percorso di Linktree, Beacons e Link.bio (video del titolare): titolo, campo bianco
   `myquicktag.it/@`, pulsante, poi una tag che cambia esempio e prende il nome scritto (`avviaTagHome`); sotto foto, tre
   passi, esempi, domande, barra con l'invito che segue. Sfondo nero scelto dal titolare. Prenotazione, contatori e
