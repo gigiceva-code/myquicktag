@@ -287,7 +287,7 @@ function tagHaContenuti(f) {
     return pieno(f.avatar_url) || pieno(f.bio) || pieno(f.sottotitolo) || pieno(f.email) || pieno(f.sito_web) || rubrica ||
         lista(f.config_canali) || lista(f.gallery_data) || pieno(f.video_url) || pieno(f.pdf_url) ||
         (pieno(f.quick_action_tipo) && pieno(f.quick_action_url)) || pieno(f.flash_text) || pieno(f.review_url) ||
-        lista(f.listino_data) || (pieno(f.pagamenti_data) && f.pagamenti_data !== '{}');
+        (window.mqtSezioni && mqtSezioni.haListino(f.listino_data)) || (pieno(f.pagamenti_data) && f.pagamenti_data !== '{}');
 }
 function segnaInPreparazione() {
     const box = document.getElementById('copertina-azioni');
@@ -422,7 +422,12 @@ function renderizzaTagCompleta(fields) {
 // ============================================================
 // MOTORE VISIVO: VISIBILITÀ STANZE E ACTION CENTER
 // ============================================================
+function testoSicuro(t) { return String(t || '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
 function gestisciVisibilitaCaselle(fields) {
+    // 0. LINK IN EVIDENZA (26/12/2026): disegnati da session.js → mqtSezioni
+    if (window.mqtSezioni) mqtSezioni.disegnaEvidenza(document.getElementById('in-evidenza'), fields.config_canali,
+        { link: linkEsterno, alClic: c => tracciaClickSezione('LINK ' + String(c.nome).toUpperCase()) });
+
     // 1. GESTIONE LIVE STATUS (Rimane in alto, unico e centrato)
     const pillStatus = document.getElementById('pill-live-status');
     if (pillStatus && fields.live_status_color) {
@@ -729,7 +734,7 @@ function sbloccaTag() {
 
     // Anima la riga intera delle pillole seguita dalle stanze
     setTimeout(() => {
-        const caselle = document.querySelectorAll('#action-bar-features, #mainGrid .room-link');
+        const caselle = document.querySelectorAll('#action-bar-features, #in-evidenza, #mainGrid .room-link');
         let moduliVisibili = 0;
         caselle.forEach((casella) => {
             if (window.getComputedStyle(casella).display !== 'none') {
@@ -755,7 +760,7 @@ function eseguiBloccoVisivo() {
     const container = document.getElementById('profile-content');
     
     // Fai sprofondare nel buio il blocco pillole e le stanze
-    const caselle = document.querySelectorAll('#action-bar-features, #mainGrid .room-link');
+    const caselle = document.querySelectorAll('#action-bar-features, #in-evidenza, #mainGrid .room-link');
     caselle.forEach(c => {
         c.classList.remove('boot-module-active');
         c.classList.add('boot-module-closing');
@@ -1032,16 +1037,25 @@ function renderizzaCopertina(fields) {
         testo.textContent = String(fields.quick_action_label || '').trim() || cfg.label;
         cta.appendChild(testo);
     }
-    cta.hidden = !haCta;
-
+    // «CHIAMA» IN COPERTINA (26/12/2026, tutti i piani): se non c'è già un'azione fissata e il titolare l'ha accesa nei contatti
     const vcf = vcfDellaTag(fields);
+    const numero = String(vcf.telefono1 || '').replace(/[^\d+]/g, '');
+    const haChiama = !haCta && String(vcf.chiama) === 'true' && numero.length >= 5;
+    if (haChiama) {
+        cta.insertAdjacentHTML('afterbegin', '<i class="fas fa-phone-alt"></i>');
+        cta.appendChild(Object.assign(document.createElement('span'), { textContent: 'Chiama' }));
+    }
+    cta.onclick = e => { e.stopPropagation(); haChiama ? chiamaDallaCopertina(numero) : eseguiQuickAction(); };
+    const haBottone = haCta || haChiama;
+    cta.hidden = !haBottone;
+
     // Come la stanza dei contatti: vale anche l'email del campo Email, non solo quella della scheda (21/11/2026)
     const haRubrica = piano !== 'BASE' && (['telefono1', 'telefono2', 'email1'].some(k => String(vcf[k] || '').trim() !== '') || String(fields.email || '').trim() !== '');
     document.getElementById('copertina-rubrica').hidden = !haRubrica;
 
-    box.hidden = !(sottotitolo || haCta || haRubrica);
+    box.hidden = !(sottotitolo || haBottone || haRubrica);
     const container = document.getElementById('profile-content');
-    if (container) container.classList.toggle('con-copertina', haCta || haRubrica);
+    if (container) container.classList.toggle('con-copertina', haBottone || haRubrica);
     controllaSpazioCopertina();
     [400, 1100, 2000].forEach(ms => setTimeout(controllaSpazioCopertina, ms));
 }
@@ -1092,6 +1106,12 @@ function salvaRubricaCopertina() {
     if (!tagAttiva()) { mostraToast('Funzionerà quando la tag sarà attiva'); return; }
     tracciaClickSezione('SALVA RUBRICA');
     scaricaVCF(vcfDellaTag(cacheDatiUtente), cacheDatiUtente);
+}
+
+function chiamaDallaCopertina(numero) {
+    if (!tagAttiva()) { mostraToast('Funzionerà quando la tag sarà attiva'); return; }
+    tracciaClickSezione('CHIAMA');
+    window.location.href = 'tel:' + numero;
 }
 
 function eseguiQuickAction() {
@@ -1214,7 +1234,7 @@ function apriMacroArea(area, skipHistory = false) {
         }
         // Listino prezzi e Pagamenti (10/12/2026, Premium e Gold): li disegna session.js → mqtSezioni
         if (window.mqtSezioni && mqtSezioni.haListino(cacheDatiUtente.listino_data)) {
-            sottomenuHTML += `<button class="btn-social cascade-item" onclick="apriSezione('listino')"><i class="fas fa-list-ul" style="font-size:1.2rem; width:25px; color:#e5c158;"></i> <span style="flex:1; text-align:left;">LISTINO PREZZI</span></button>`;
+            sottomenuHTML += `<button class="btn-social cascade-item" onclick="apriSezione('listino')"><i class="fas fa-list-ul" style="font-size:1.2rem; width:25px; color:#e5c158;"></i> <span style="flex:1; text-align:left;">${testoSicuro(mqtSezioni.titoloListino(cacheDatiUtente.listino_data).toUpperCase())}</span></button>`;
         }
         if (window.mqtSezioni && mqtSezioni.haPagamenti(cacheDatiUtente.pagamenti_data)) {
             sottomenuHTML += `<button class="btn-social cascade-item" onclick="apriSezione('pagamenti')"><i class="fas fa-credit-card" style="font-size:1.2rem; width:25px; color:#e5c158;"></i> <span style="flex:1; text-align:left;">PAGAMENTI</span></button>`;
@@ -1635,7 +1655,7 @@ function apriSezione(tipo) {
     }
 
     if ((tipo === 'listino' || tipo === 'pagamenti') && window.mqtSezioni) {
-        titolo.textContent = tipo === 'listino' ? 'Listino prezzi' : 'Pagamenti';
+        titolo.textContent = tipo === 'listino' ? mqtSezioni.titoloListino(cacheDatiUtente.listino_data) : 'Pagamenti';
         corpo.innerHTML = '';
         const nome = '@' + String(cacheDatiUtente.username_display || cacheDatiUtente.username_system || '').replace(/^@+/, '');
         corpo.appendChild(tipo === 'listino'

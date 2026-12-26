@@ -547,6 +547,14 @@ Da leggere all'inizio di ogni nuova sessione di lavoro, insieme a `PRE-LANCIO.md
 - `test/video.e2e.mjs` → 7 prove del video (link YouTube/Shorts/Vimeo, riquadro verticale per gli Shorts, rotellina).
 - `test/home.e2e.mjs` → 12 prove della home nuova (pulsante visibile senza scorrere, testi, nome sulla tag, barra che segue, contatore `nome_digitato`).
 - `test/guida-attiva.e2e.mjs` → 10 prove di «Attiva gratis» nel cassetto e della mini guida (caso Edoardo).
+- `test/link-evidenza.e2e.mjs` → 26 prove di link in evidenza, link propri, nome del listino, elenchi lunghi e «Chiama». **Approvato dal
+  titolare il 26/12/2026, per tutti i piani** (regola: struttura uguale per tutte le attività, parole e priorità le sceglie chi usa la tag):
+  - fino a 3 link con la stella (`config_canali[].evidenza`), subito dopo «Esplora tag» e prima degli ambienti (`mqtSezioni.disegnaEvidenza`);
+  - in «Social e link» si aggiunge qualsiasi pagina web con un nome, non solo i social riconosciuti;
+  - il listino può avere un nome (Menu, Trattamenti…): `listino_data` diventa `{ titolo, voci }`, senza nome resta un elenco;
+  - «Chiama» in copertina per tutti (`modulo_vcf.chiama`, interruttore in «Contatti»): acceso per chi inserisce il numero da ora, spento per chi
+    lo aveva già; l'Azione rapida fissata in copertina ha la precedenza;
+  - gli elenchi più alti dello schermo non si tagliano più in alto. Nessuna modifica al database.
 - `test/listino-pagamenti.e2e.mjs` → 24 prove di Listino e Pagamenti (tag, piano Base escluso, editor e anteprima).
 - **Attenzione:** il finto server tiene le prenotazioni in memoria e un nome prenotato resta bloccato 24 ore. Le prove
   che prenotano nomi fissi (attivazione, account…) vanno lanciate con il finto server **appena avviato**

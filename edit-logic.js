@@ -73,14 +73,21 @@
                 const t = document.createElement('span'); t.textContent = val('field-qa-label');
                 cta.append(i, t);
             }
-            cta.hidden = !haCta;
+            const haChiama = !haCta && !!val('field-tel1') && !!document.getElementById('input-chiama')?.checked;
+            if (haChiama) {
+                cta.insertAdjacentHTML('afterbegin', '<i class="fas fa-phone-alt"></i>');
+                cta.appendChild(Object.assign(document.createElement('span'), { textContent: 'Chiama' }));
+            }
+            cta.onclick = e => { e.stopPropagation(); apriDrawer(haChiama ? 'drawer-contatti' : 'drawer-quick'); };
+            const haBottone = haCta || haChiama;
+            cta.hidden = !haBottone;
 
             const haRubrica = !!(val('field-tel1') || val('field-tel2') || val('field-email'));
             document.getElementById('copertina-rubrica').hidden = !haRubrica;
 
-            box.hidden = !(sotto || haCta || haRubrica);
+            box.hidden = !(sotto || haBottone || haRubrica);
             const container = document.getElementById('profile-content');
-            if (container) container.classList.toggle('con-copertina', haCta || haRubrica);
+            if (container) container.classList.toggle('con-copertina', haBottone || haRubrica);
         }
 
         // GUIDA IN 3 TAPPE (audit 22/11/2026): Foto · Bio · Un contatto, spuntate guardando i campi
@@ -177,6 +184,11 @@
                 }
             }
 
+            // --- LINK IN EVIDENZA (26/12/2026): come sulla tag pubblica; un clic apre «Social e link» ---
+            if (window.mqtSezioni) mqtSezioni.disegnaEvidenza(document.getElementById('in-evidenza'),
+                [...document.querySelectorAll('#social-internal-track .social-block-live')].map(b => ({ nome: b.getAttribute('data-nome'), url: b.getAttribute('data-url'), iconClass: b.getAttribute('data-icon'), vip: b.getAttribute('data-vip'), evidenza: b.getAttribute('data-evidenza') })),
+                { anteprima: true, alClic: () => apriDrawer('drawer-social') });
+
             // --- 2. ACCENSIONE STANZE (Puntano al nuovo overlay 1:1) ---
             const hasBio = document.getElementById('field-bio') && document.getElementById('field-bio').value.trim() !== "";
             const hasCV = document.getElementById('field-cv') && document.getElementById('field-cv').value.trim() !== "";
@@ -245,7 +257,7 @@
                 titolo.textContent = 'BUSINESS';
                 const review = document.getElementById('field-review-url') ? document.getElementById('field-review-url').value.trim() : "";
                 if(review) html += `<div style="${btnStyle}" onclick="apriSezioneAnteprima('review')"><i class="fas fa-star" style="${iconBase} color: #e5c158;"></i><span style="${spanStyle}">LASCIA UN FEEDBACK</span></div>`;
-                if (window.mqtSezioni && mqtSezioni.haListino(leggiListinoEditor())) html += `<div style="${btnStyle}" onclick="apriSezioneAnteprima('listino')"><i class="fas fa-list-ul" style="${iconBase} color: #e5c158;"></i><span style="${spanStyle}">LISTINO PREZZI</span></div>`;
+                if (window.mqtSezioni && mqtSezioni.haListino(leggiListinoEditor())) html += `<div style="${btnStyle}" onclick="apriSezioneAnteprima('listino')"><i class="fas fa-list-ul" style="${iconBase} color: #e5c158;"></i><span style="${spanStyle}">${escListino(mqtSezioni.titoloListino(leggiListinoEditor()).toUpperCase())}</span></div>`;
                 if (window.mqtSezioni && mqtSezioni.haPagamenti(pagamentiPerAnteprima())) html += `<div style="${btnStyle}" onclick="apriSezioneAnteprima('pagamenti')"><i class="fas fa-credit-card" style="${iconBase} color: #e5c158;"></i><span style="${spanStyle}">PAGAMENTI</span></div>`;
                 
                 const leadAttivo = document.getElementById('input-lead-attivo') && document.getElementById('input-lead-attivo').checked;
@@ -341,7 +353,7 @@
 
            if ((tipo === 'listino' || tipo === 'pagamenti') && window.mqtSezioni) {
                 // Stesso disegno della tag pubblica (session.js → mqtSezioni)
-                titolo.textContent = tipo === 'listino' ? 'LISTINO PREZZI' : 'PAGAMENTI';
+                titolo.textContent = tipo === 'listino' ? mqtSezioni.titoloListino(leggiListinoEditor()) : 'PAGAMENTI';
                 corpo.innerHTML = '';
                 const nomeTag = '@' + String(document.getElementById('field-username_display')?.value || NOME_SISTEMA || '').trim().replace(/^@+/, '');
                 corpo.appendChild(tipo === 'listino'
@@ -739,6 +751,9 @@
                 indirizzo: document.getElementById('field-indirizzo')?.value.trim() || ""
             };
 
+            // «Chiama» in copertina (26/12/2026): si salva solo se c'è un numero
+            if (vcfObject.telefono1 && document.getElementById('input-chiama')?.checked) vcfObject.chiama = 'true';
+
             const canaliSocial = [];
             const internalTrack = document.getElementById('social-internal-track');
             if (internalTrack) {
@@ -746,7 +761,8 @@
                     canaliSocial.push({ 
                         nome: block.getAttribute('data-nome'), url: block.getAttribute('data-url'),
                         vip: block.getAttribute('data-vip') === 'true', pin: block.getAttribute('data-pin') || "",
-                        official: block.getAttribute('data-official') === 'true', iconClass: block.getAttribute('data-icon') || "fas fa-link"
+                        official: block.getAttribute('data-official') === 'true', iconClass: block.getAttribute('data-icon') || "fas fa-link",
+                        ...(block.getAttribute('data-evidenza') === 'true' ? { evidenza: true } : {})
                     });
                 });
             }
@@ -1229,6 +1245,8 @@ const response = await fetch(`/api/get-profile?u=${NOME_SISTEMA}&token=${encodeU
                     if (f.modulo_vcf) {
                         try {
                             const vcf = typeof f.modulo_vcf === 'string' ? JSON.parse(f.modulo_vcf) : f.modulo_vcf;
+                            // Chi aveva già il numero prima del 26/12/2026 non si trova «Chiama» in copertina senza averlo scelto
+                            if (vcf.telefono1 && document.getElementById('input-chiama')) document.getElementById('input-chiama').checked = String(vcf.chiama) === 'true';
                             if (vcf.telefono1 && document.getElementById('field-tel1')) document.getElementById('field-tel1').value = vcf.telefono1;
                             if (vcf.telefono2 && document.getElementById('field-tel2')) document.getElementById('field-tel2').value = vcf.telefono2;
                             if (vcf.indirizzo && document.getElementById('field-indirizzo')) document.getElementById('field-indirizzo').value = vcf.indirizzo;
@@ -1261,7 +1279,7 @@ const response = await fetch(`/api/get-profile?u=${NOME_SISTEMA}&token=${encodeU
                                     const isVip = canale.vip === true || canale.vip === 'true';
                                     const isOfficial = canale.official === true || canale.official === 'true';
 
-                                    block.setAttribute('data-nome', canale.nome); block.setAttribute('data-url', canale.url); block.setAttribute('data-vip', isVip); block.setAttribute('data-pin', canale.pin || ""); block.setAttribute('data-official', isOfficial); block.setAttribute('data-icon', canale.iconClass || "fas fa-link");
+                                    block.setAttribute('data-nome', canale.nome); block.setAttribute('data-url', canale.url); block.setAttribute('data-vip', isVip); block.setAttribute('data-pin', canale.pin || ""); block.setAttribute('data-official', isOfficial); block.setAttribute('data-icon', canale.iconClass || "fas fa-link"); block.setAttribute('data-evidenza', !isVip && (canale.evidenza === true || canale.evidenza === 'true'));
 
                                     // Stessa icona della tag pubblica (niente icone caricate da servizi esterni)
                                     const iconaVisualizzata = `<i class="${canale.iconClass || 'fas fa-link'}" style="color: #fff; font-size: 1.2rem; width: 24px; text-align: center;"></i>`;
@@ -1280,6 +1298,7 @@ const response = await fetch(`/api/get-profile?u=${NOME_SISTEMA}&token=${encodeU
                                             </div>
                                         </div>
                                         <div class="block-actions" style="padding-left: 10px;">
+                                            ${isVip ? '' : stellaEvidenza(blockId)}
                                             <i class="fas fa-trash" style="color: #ff4444; cursor: pointer; font-size: 1.1rem; opacity: 0.8;" onclick="rimuoviBlocco('${blockId}')"></i>
                                         </div>
                                     `;
@@ -1561,7 +1580,6 @@ function gestisciVIPSwitch(checkbox) {
             }
 
             if(!trovato && urlStr.length > 5) {
-                if(nameInput.value === "") nameInput.value = "Visita il link";
                 iconEl.className = "fas fa-link smart-detected-icon"; 
                 iconEl.style.color = "#d4af37";
                 iconEl.setAttribute('data-official', 'false');
@@ -1594,11 +1612,13 @@ function gestisciVIPSwitch(checkbox) {
             }
             const isOfficial = iconEl.getAttribute('data-official') === 'true';
 
+            // LINK PROPRI (26/12/2026): oltre ai social si può aggiungere qualsiasi pagina web (lavori, negozio, prenotazioni…),
+            // purché sia un indirizzo vero e abbia un nome che dica a chi guarda che cosa trova
             if (!isOfficial) {
-                alert("Validazione Link\n\nIn questa sezione è consentito unicamente l'inserimento di piattaforme social riconosciute.\nPer inserire link a siti web o domini aziendali, si prega di utilizzare il modulo dedicato 'SITO WEB'.");
-                document.getElementById('smart-link-url').value = ""; document.getElementById('smart-link-name').value = "";
-                iconEl.className = "fas fa-link"; iconEl.style.color = "#86868b";
-                return; 
+                let valido = false;
+                try { const u = new URL(/^[a-z][a-z0-9+.-]*:/i.test(url) ? url : 'https://' + url); valido = /^https?:$/.test(u.protocol) && /\.[a-z]{2,}$/i.test(u.hostname); } catch (e) {}
+                if (!valido) { alert("Controlla il link\n\nDeve essere l'indirizzo di una pagina web, per esempio www.iltuosito.it/lavori."); return; }
+                if (nome === "") { alert("Dai un nome al link\n\nScrivi cosa trova chi lo apre, per esempio «I miei lavori» o «Prenota»."); document.getElementById('smart-link-name').focus(); return; }
             }
 
             if(nome === "") nome = "Visita il link";
@@ -1624,6 +1644,7 @@ function gestisciVIPSwitch(checkbox) {
                     <div style="display:flex; align-items:center;"><span style="font-size: 0.95rem; color: #fff; font-weight: 500;">${nome}</span>${officialBadge} ${vipBadge}</div>
                 </div>
                 <div class="block-actions" style="padding-left: 10px;">
+                    ${isVip ? '' : stellaEvidenza(blockId)}
                     <i class="fas fa-trash" style="color: #ff4444; cursor: pointer; font-size: 1.1rem; opacity: 0.8;" onclick="rimuoviBlocco('${blockId}')"></i>
                 </div>
             `;
@@ -1634,6 +1655,20 @@ function gestisciVIPSwitch(checkbox) {
             iconEl.className = "fas fa-link"; iconEl.style.color = "#86868b"; iconEl.removeAttribute('data-official');
 
             aggiornaLimitiSocial(); aggiornaAnteprimaLive(); eseguiAutoSaveInvisibile();
+        }
+
+        // STELLA «IN EVIDENZA» (26/12/2026): fino a 3 link subito visibili dopo «Esplora tag»
+        function stellaEvidenza(id) {
+            return `<button type="button" class="stella-evidenza" aria-label="Metti in evidenza" onclick="cambiaEvidenza('${id}')"><i class="fas fa-star"></i></button>`;
+        }
+        function cambiaEvidenza(id) {
+            const block = document.getElementById(id);
+            if (!block) return;
+            const accesa = block.getAttribute('data-evidenza') === 'true';
+            const quante = document.querySelectorAll('#social-internal-track .social-block-live[data-evidenza="true"]').length;
+            if (!accesa && quante >= mqtSezioni.MAX_EVIDENZA) { alert("Hai già 3 link in evidenza\n\nTogli la stella a uno di quelli scelti per mettere questo."); return; }
+            block.setAttribute('data-evidenza', !accesa);
+            aggiornaAnteprimaLive(); eseguiAutoSaveInvisibile();
         }
 
         function rimuoviBlocco(id) {
@@ -1754,7 +1789,7 @@ function gestisciVIPSwitch(checkbox) {
             else if (tipo === 'review') { if(document.getElementById('field-review-url')) document.getElementById('field-review-url').value = ''; if(document.getElementById('field-review-contact')) document.getElementById('field-review-contact').value = ''; } 
             else if (tipo === 'video') { if(document.getElementById('field-video-url')) document.getElementById('field-video-url').value = ''; if(document.getElementById('field-video-cta-text')) document.getElementById('field-video-cta-text').value = ''; if(document.getElementById('field-video-cta-url')) document.getElementById('field-video-cta-url').value = ''; } 
             else if (tipo === 'shop') { const checkShop = document.getElementById('input-shop-attivo'); if(checkShop) checkShop.checked = false; if(document.getElementById('input-shop-titolo')) document.getElementById('input-shop-titolo').value = ''; if(document.getElementById('input-shop-prezzo')) document.getElementById('input-shop-prezzo').value = ''; if(document.getElementById('input-shop-link')) document.getElementById('input-shop-link').value = ''; if(document.getElementById('input-shop-scadenza')) document.getElementById('input-shop-scadenza').value = ''; } 
-            else if (tipo === 'listino') { disegnaListinoEditor([]); }
+            else if (tipo === 'listino') { document.getElementById('field-listino-titolo').value = ''; disegnaListinoEditor([]); }
             else if (tipo === 'pagamenti') { ['intestatario', 'iban', 'paypal', 'satispay', 'revolut'].forEach(k => { const c = document.getElementById('field-pag-' + k); if (c) c.value = ''; }); controllaIbanEditor(); }
             else if (tipo === 'partners') { document.getElementById('field-partners-data').value = '[]'; const trackP = document.getElementById('partners-internal-track'); if (trackP) trackP.innerHTML = ''; }
             
@@ -2633,17 +2668,23 @@ function aggiungiVoceListino() {
     aggiornaBottoneListino();
     riga.querySelector('.pl-nome')?.focus();
 }
+function escListino(t) { return String(t || '').replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';'); }
 function leggiListinoEditor() {
-    return Array.from(document.querySelectorAll('#listino-righe .pl-voce')).map(r => {
+    const titolo = document.getElementById('field-listino-titolo')?.value.trim() || '';
+    const voci = Array.from(document.querySelectorAll('#listino-righe .pl-voce')).map(r => {
         const v = { nome: r.querySelector('.pl-nome')?.value.trim() || '', durata: r.querySelector('.pl-durata')?.value.trim() || '', prezzo: r.querySelector('.pl-prezzo')?.value.trim() || '' };
         if (r.dataset.nota) v.nota = r.dataset.nota;
         if (!v.durata) delete v.durata;
         return v;
     }).filter(v => v.nome);
+    return titolo && voci.length ? { titolo, voci } : voci;
 }
 function caricaListinoEditor(valore) {
     let voci = [];
     try { voci = typeof valore === 'string' ? JSON.parse(valore || '[]') : (valore || []); } catch (e) {}
+    const t = document.getElementById('field-listino-titolo');
+    if (t) t.value = (!Array.isArray(voci) && voci && voci.titolo) || '';
+    if (voci && !Array.isArray(voci)) voci = voci.voci;
     disegnaListinoEditor(Array.isArray(voci) ? voci : []);
 }
 function ibanPulito(v) { return String(v || '').replace(/[\s-]+/g, '').toUpperCase(); }
@@ -2684,6 +2725,7 @@ function caricaPagamentiEditor(valore) {
     controllaIbanEditor();
 }
 document.addEventListener('input', e => {
+    if (e.target && e.target.id === 'field-listino-titolo') aggiornaAnteprimaLive();
     if (e.target && e.target.id === 'field-pag-iban') controllaIbanEditor();
     if (e.target && /^field-pag-/.test(e.target.id || '')) aggiornaAnteprimaLive();
 });
