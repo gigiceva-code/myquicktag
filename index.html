@@ -191,7 +191,7 @@
 
 <section class="nero"><div class="w due inv"><img loading="lazy" decoding="async" src="/icons/home/qr.jpg" width="860" height="876" alt="Un telefono inquadra il QR mostrato su un altro telefono"><div><h2>Dal vivo basta il QR.</h2><p>Sul bancone, in vetrina, sul furgone o sul tuo telefono. Chi lo inquadra apre la tua tag, senza scaricare nessuna app.</p></div></div></section>
 
-<section class="nero" id="s2" style="padding-top:0"><div class="w" style="text-align:center"><h2>Una tag per ogni mestiere.</h2></div><div class="fascia" tabindex="0" aria-label="Esempi di tag, scorri di lato">
+<section class="nero" id="s2" style="padding-top:0"><div class="w due" style="margin-bottom:34px"><img loading="lazy" decoding="async" src="/icons/home/barbiere.jpg" width="1000" height="1158" alt="Un barbiere mostra la sua tag a un cliente"><div><h2>Una tag per ogni mestiere.</h2><p>Il cliente la apre, vede chi sei e prenota. Che tu tagli capelli, progetti case o suoni la sera.</p></div></div><div class="fascia" tabindex="0" aria-label="Esempi di tag, scorri di lato">
 <figure><img src="/icons/esempi/parrucchiera.webp" alt="Esempio di tag: Parrucchiere" width="480" height="997" loading="lazy" decoding="async"><figcaption>Parrucchiere</figcaption></figure>
 <figure><img src="/icons/esempi/pizzeria.webp" alt="Esempio di tag: Pizzeria" width="480" height="997" loading="lazy" decoding="async"><figcaption>Pizzeria</figcaption></figure>
 <figure><img src="/icons/esempi/studio.webp" alt="Esempio di tag: Studio di architettura" width="480" height="997" loading="lazy" decoding="async"><figcaption>Studio di architettura</figcaption></figure>
@@ -591,7 +591,7 @@ function toggleMenu() {
 function avviaTagHome() {
     const $ = i => document.getElementById(i), campo = $('tag-input'), widget = $('search-widget');
     const calmo = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const esempi = [['Sofia Ranieri', 'Interior designer', 'Fissa un appuntamento', 'a1'], ['Sofia Marino', 'DJ e producer', 'Prenota una serata', 'a2'], ['Vittoria Del Mar', 'Consulente', 'Chiedi una consulenza', 'a3']];
+    const esempi = [['Sofia Ranieri', 'Interior designer', 'Fissa un appuntamento', 'a1'], ['Marco Ferri', 'Barbiere', 'Prenota un taglio', 'a4'], ['Sofia Marino', 'DJ e producer', 'Prenota una serata', 'a2'], ['Vittoria Del Mar', 'Consulente', 'Chiedi una consulenza', 'a3']];
     let k = 0;
     const iniziali = t => { const p = t.split(/[\s._-]+/).filter(Boolean); return (p.length > 1 ? p[0][0] + p[1][0] : (p[0] || '').slice(0, 2)).toUpperCase(); };
     const mostra = () => {
