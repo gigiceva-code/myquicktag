@@ -11,7 +11,7 @@
 // azione 'elimina-account' → cancella tutte le sue tag e l'account (conferma: ELIMINA)
 import { tagDelProprietario, tagDaRicordare, aggiornaTag, emailDelProprietario, prenotazioniInScadenza, eliminaTagAccount, eliminaAccount, normalizzaUsername } from '../lib/db.js';
 import { emailPromemoria, emailScadenza, emailAccountEliminato, inviaEmail, partiMancanti } from '../lib/email.js';
-import { tokenAccount, utenteDaToken } from '../lib/sessione.js';
+import { passwordAppenaScritta, tokenAccount, utenteDaToken } from '../lib/sessione.js';
 import { calcolaAbbonamento, pianoEffettivo, puoAggiungereTag } from '../lib/abbonamento.js';
 import { contaEvento, numeriLancio, puoVedereNumeri } from '../lib/contatori.js';
 
@@ -135,10 +135,12 @@ export default async function handler(req, res) {
     }
 
     // CANCELLAZIONE (26/11/2026, richiesta del titolare: "l'utente deve potersi disiscrivere in qualsiasi momento").
-    // Serve la sessione dell'account e una conferma scritta, così un clic sbagliato non cancella niente.
+    // Serve la conferma scritta (un clic sbagliato non cancella niente) e una sessione appena aperta con la password
+    // (26/12/2026: chi trova un telefono già collegato non cancella niente). La password la controlla Supabase.
     if (azione === 'elimina-tag') {
       const tag = normalizzaUsername(body.u || '');
       if (!tag || normalizzaUsername(body.conferma || '') !== tag) return res.status(400).json({ success: false, error: 'Per confermare scrivi il nome della tag.' });
+      if (!passwordAppenaScritta(jwt)) return res.status(403).json({ success: false, error: 'Per sicurezza scrivi la password del tuo account.' });
       const fatto = await eliminaTagAccount(utente.id, tag);
       if (!fatto) return res.status(404).json({ success: false, error: 'Questa tag non è nel tuo account.' });
       console.log('ELIMINA TAG: una tag cancellata dal suo titolare');
@@ -146,6 +148,7 @@ export default async function handler(req, res) {
     }
     if (azione === 'elimina-account') {
       if (String(body.conferma || '').trim().toUpperCase() !== 'ELIMINA') return res.status(400).json({ success: false, error: 'Per confermare scrivi ELIMINA.' });
+      if (!passwordAppenaScritta(jwt)) return res.status(403).json({ success: false, error: 'Per sicurezza scrivi la password del tuo account.' });
       const email = utente.email;
       const nomi = (await tagDelProprietario(utente.id)).map(r => r.fields.username_system).filter(Boolean);
       const cancellate = await eliminaAccount(utente.id);

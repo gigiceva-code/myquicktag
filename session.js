@@ -41,16 +41,47 @@
     function normalizza(tag) {
         return String(tag || '').replace('@', '').trim().toLowerCase();
     }
+    // ============================================================
+    // ACCESSO TEMPORANEO (26/12/2026, richiesta del titolare: demo sul telefono di un altro)
+    // ============================================================
+    // Senza la spunta «Resta collegato» (accesso.html) la sessione sta in sessionStorage: vale solo per quella scheda,
+    // non lascia nel telefono né l'accesso né l'elenco delle tag, e finisce dopo 30 minuti senza usarla
+    // (Chrome può riaprire una scheda chiusa con la sua memoria: la scadenza serve per questo).
+    const TEMP = 'mqt_accesso_temporaneo', TEMP_MS = 30 * 60 * 1000;
+    function temporaneo() { try { return sessionStorage.getItem(TEMP) !== null; } catch (e) { return false; } }
+    function memorie() { const m = []; try { m.push(sessionStorage); } catch (e) {} try { m.push(localStorage); } catch (e) {} return m; }
+    const memoriaSessione = {
+        getItem: function (k) { for (const m of memorie()) { const v = m.getItem(k); if (v !== null) return v; } return null; },
+        setItem: function (k, v) {
+            const temp = temporaneo();
+            (temp ? sessionStorage : localStorage).setItem(k, v);
+            (temp ? localStorage : sessionStorage).removeItem(k);
+        },
+        removeItem: function (k) { memorie().forEach(function (m) { m.removeItem(k); }); }
+    };
+    // Accesso temporaneo fermo da troppo: si cancella. true = appena scaduto
+    function scadenzaTemporaneo() {
+        if (!temporaneo() || Date.now() - Number(sessionStorage.getItem(TEMP)) < TEMP_MS) return false;
+        chiaviSessione().forEach(function (k) { memoriaSessione.removeItem(k); });
+        sessionStorage.removeItem(TEMP);
+        return true;
+    }
+    function usatoOra() { if (!scadenzaTemporaneo() && temporaneo()) try { sessionStorage.setItem(TEMP, String(Date.now())); } catch (e) {} }
+    ['pointerdown', 'keydown'].forEach(function (ev) { document.addEventListener(ev, usatoOra, { capture: true, passive: true }); });
+    document.addEventListener('visibilitychange', function () { if (!document.hidden && scadenzaTemporaneo()) location.reload(); });
+    window.addEventListener('pageshow', function (e) { if (e.persisted && scadenzaTemporaneo()) location.reload(); });
+
     // C'è una sessione dell'account salvata su questo dispositivo? (la validità la decide Supabase)
     function chiaviSessione() {
         const out = [];
-        try { for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (/^sb-.+-auth-token$/.test(k)) out.push(k); } } catch (e) {}
+        memorie().forEach(function (m) { for (let i = 0; i < m.length; i++) { const k = m.key(i); if (/^sb-.+-auth-token$/.test(k) && !out.includes(k)) out.push(k); } });
         return out;
     }
     function haSessioneSalvata() {
+        scadenzaTemporaneo();
         return chiaviSessione().some(function (k) {
             try {
-                const s = JSON.parse(localStorage.getItem(k) || 'null');
+                const s = JSON.parse(memoriaSessione.getItem(k) || 'null');
                 return !!(s && (s.refresh_token || (s.currentSession && s.currentSession.refresh_token)));
             } catch (e) { return false; }
         });
@@ -66,7 +97,7 @@
                 try {
                     const chiave = 'sb-' + new URL(config.url).hostname.split('.')[0] + '-auth-token';
                     risolvi(window.supabase.createClient(config.url, config.chiave, {
-                        auth: { flowType: 'implicit', persistSession: true, autoRefreshToken: true, detectSessionInUrl: true, storageKey: chiave }
+                        auth: { flowType: 'implicit', persistSession: true, autoRefreshToken: true, detectSessionInUrl: true, storageKey: chiave, storage: memoriaSessione }
                     }));
                 } catch (e) { rifiuta(e); }
             }
@@ -78,6 +109,25 @@
             document.head.appendChild(s);
         });
         return promessaClient;
+    }
+
+    // CONFERMA CON LA PASSWORD (26/12/2026): per eliminare una tag o l'account e per cambiare email. Apre con Supabase una
+    // sessione nuova, solo in memoria: il server accetta l'eliminazione solo da una sessione appena aperta con la password
+    // (lib/sessione.js → passwordAppenaScritta). La password non passa mai dal nostro server.
+    // { token, chiudi } oppure { errore }
+    async function confermaPassword(password) {
+        const { data } = await (await client()).auth.getSession();
+        if (!data || !data.session) return { errore: 'Accesso scaduto: entra di nuovo.', scaduta: true };
+        const config = await leggiConfig();
+        const sb = window.supabase.createClient(config.url, config.chiave, { auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false, storageKey: 'mqt-conferma' } });
+        const r = await sb.auth.signInWithPassword({ email: data.session.user.email, password: password });
+        if (r.error || !r.data || !r.data.session) {
+            const m = String((r.error && r.error.message) || '');
+            if (/rate|security|many/i.test(m)) return { errore: 'Troppi tentativi: riprova tra qualche minuto.' };
+            if (/fetch|network/i.test(m)) return { errore: 'Errore di connessione. Riprova.' };
+            return { errore: 'La password non è corretta.' };
+        }
+        return { token: r.data.session.access_token, chiudi: async function () { try { await sb.auth.signOut({ scope: 'local' }); } catch (e) {} } };
     }
 
     // Token di accesso aggiornato (la libreria lo rinnova da sola se è scaduto), oppure null
@@ -110,7 +160,7 @@
 
     function aggiungiChiave(tag) {
         tag = normalizza(tag);
-        if (!tag) return;
+        if (!tag || temporaneo()) return;
         let chiavi = [];
         try { chiavi = JSON.parse(localStorage.getItem('mqt_keys') || '[]'); } catch (e) {}
         if (!chiavi.includes(tag)) chiavi.push(tag);
@@ -128,7 +178,8 @@
     const nomeValido = u => /^[a-z0-9_-]{1,40}$/.test(String(u || ''));
     const riga = v => ({ username: v.username, nome: String(v.nome || '').slice(0, 80) || null, salvata_il: v.dataSalvataggio || new Date().toISOString() });
     async function sessionePocket() {
-        if (!haSessioneSalvata()) return null;
+        // Accesso temporaneo: il Pocket del telefono (di un'altra persona) non si mescola con quello dell'account
+        if (!haSessioneSalvata() || temporaneo()) return null;
         try {
             const sb = await client();
             const { data } = await sb.auth.getSession();
@@ -169,6 +220,7 @@
         aggiungi: async function (email, password) {
             email = String(email || '').trim().toLowerCase();
             if (!haSessioneSalvata()) return { errore: 'Prima accedi con il tuo account principale.' };
+            if (temporaneo()) return { errore: 'Con un accesso temporaneo non si possono collegare altri account.' };
             if (email === await emailPrincipale()) return { errore: 'È già l\'account con cui sei entrato.' };
             if (elencoAltri().some(x => x.email === email)) return { errore: 'Questo account è già collegato.' };
             const id = Date.now().toString(36);
@@ -273,6 +325,11 @@
         client: client,
         tokenAccount: tokenAccount,
         haAccount: haSessioneSalvata,
+        confermaPassword: confermaPassword,
+        // Da chiamare prima dell'accesso: false = accesso temporaneo, solo in questa scheda
+        restaCollegato: function (si) {
+            try { if (si) sessionStorage.removeItem(TEMP); else sessionStorage.setItem(TEMP, String(Date.now())); } catch (e) {}
+        },
 
         // Ricevuta di prenotazione della tag (le vecchie sessioni "@nome + password" non valgono più)
         token: function (tag) {
@@ -303,7 +360,7 @@
         // TAG DEL TITOLARE SU QUESTO TELEFONO (02/12/2026): memoria che resta anche dopo "Esci", così le visite del
         // titolare alla propria tag non si contano nelle statistiche nemmeno senza accesso. Solo sul telefono, mai inviata.
         segnaMiaTag: function (tag) {
-            tag = normalizza(tag); if (!tag) return;
+            tag = normalizza(tag); if (!tag || temporaneo()) return;
             const l = leggiJson('mqt_mie_tag_dispositivo', []);
             if (Array.isArray(l) && !l.includes(tag)) { l.push(tag); scriviJson('mqt_mie_tag_dispositivo', l.slice(-20)); }
         },
@@ -335,7 +392,9 @@
         esci: async function (ovunque) {
             try { const sb = await client(); await sb.auth.signOut({ scope: ovunque ? 'global' : 'local' }); } catch (e) {}
             try {
-                chiaviSessione().forEach(function (k) { localStorage.removeItem(k); });
+                chiaviSessione().forEach(function (k) { memoriaSessione.removeItem(k); });
+                // Accesso temporaneo sul telefono di un altro: i suoi dati (Pocket, tag, altri account) non si toccano
+                if (temporaneo()) { sessionStorage.removeItem(TEMP); return; }
                 localStorage.removeItem('mqt_keys');
                 localStorage.removeItem('mqt_logged_user');
                 // Il Pocket già unito all'account resta nell'account: su questo browser non si lascia una copia

@@ -80,6 +80,7 @@
                 <summary style="cursor: pointer; font-size: 0.85rem;">Cambia email</summary>
                 <form id="f-email" style="margin-top: 12px;">
                     <div class="field"><label for="e-nuova">Nuova email</label><input type="email" id="e-nuova" autocomplete="email" required></div>
+                    <div class="field"><label for="e-pwd">Password del tuo account</label><input type="password" id="e-pwd" autocomplete="current-password" required></div>
                     <p class="note">La nuova email vale solo dopo la conferma dal link che ti mandiamo.</p>
                     <button class="btn btn-secondary" type="submit">Cambia email</button>
                     <div class="messaggio" role="status"></div>
@@ -123,6 +124,7 @@
                 <h2 class="card-title" id="ce-titolo" style="color: #ff8a8a;">Elimina</h2>
                 <p class="note" id="ce-testo" style="margin: 0 0 12px;"></p>
                 <div class="field"><label for="ce-campo" id="ce-etichetta"></label><input type="text" id="ce-campo" autocomplete="off" autocapitalize="off" spellcheck="false"></div>
+                <div class="field"><label for="ce-pwd">Password del tuo account</label><input type="password" id="ce-pwd" autocomplete="current-password"></div>
                 <button type="button" class="btn btn-danger" id="ce-conferma" disabled>Elimina per sempre</button>
                 <button type="button" class="btn btn-secondary" id="ce-annulla">Annulla</button>
                 <div class="messaggio" id="ce-msg" role="status"></div>
@@ -315,6 +317,9 @@
         e.preventDefault();
         const m = this.querySelector('.messaggio');
         const nuova = document.getElementById('e-nuova').value.trim().toLowerCase();
+        const c = await mqtSessione.confermaPassword(document.getElementById('e-pwd').value);
+        if (c.errore) return msg(m, c.errore, false);
+        await c.chiudi(); this.reset();
         const { error } = await sb.auth.updateUser({ email: nuova }, { emailRedirectTo: location.origin + '/dashboard.html' });
         if (error) return msg(m, /rate|security/i.test(error.message) ? 'Troppi tentativi: riprova tra qualche minuto.' : 'Non è stato possibile cambiare email. Controlla l\'indirizzo.', false);
         msg(m, 'Ti abbiamo mandato un link di conferma: la nuova email vale dopo il clic sul link.', true);
@@ -344,21 +349,27 @@
 
     // ELIMINA TAG / ACCOUNT (26/11/2026): conferma scritta, poi il server cancella tutto (api/account.js)
     function apriConferma({ titolo, testo, etichetta, parola, confronta, azione }) {
-        const box = document.getElementById('conferma-elimina'), campo = document.getElementById('ce-campo');
+        const box = document.getElementById('conferma-elimina'), campo = document.getElementById('ce-campo'), pwd = document.getElementById('ce-pwd');
         const btn = document.getElementById('ce-conferma'), m = document.getElementById('ce-msg');
         document.getElementById('ce-titolo').textContent = titolo;
         document.getElementById('ce-testo').textContent = testo;
         document.getElementById('ce-etichetta').textContent = etichetta;
-        campo.value = ''; campo.placeholder = parola; btn.disabled = true; m.textContent = ''; m.className = 'messaggio';
-        campo.oninput = () => { btn.disabled = !confronta(campo.value); };
+        campo.value = pwd.value = ''; campo.placeholder = parola; btn.disabled = true; m.textContent = ''; m.className = 'messaggio';
+        const pronto = () => confronta(campo.value) && !!pwd.value;
+        campo.oninput = pwd.oninput = () => { btn.disabled = !pronto(); };
         btn.onclick = async () => {
             btn.disabled = true; btn.textContent = 'Eliminazione…';
-            try { await azione(campo.value, m); } catch (e) { msg(m, 'Errore di connessione. Riprova.', false); }
-            btn.textContent = 'Elimina per sempre'; btn.disabled = !confronta(campo.value);
+            try {
+                const c = await mqtSessione.confermaPassword(pwd.value);
+                if (c.scaduta) { mqtSessione.scaduta(); return; }
+                if (c.errore) msg(m, c.errore, false);
+                else { try { await azione(campo.value, m, c.token); } finally { await c.chiudi(); } }
+            } catch (e) { msg(m, 'Errore di connessione. Riprova.', false); }
+            btn.textContent = 'Elimina per sempre'; btn.disabled = !pronto();
         };
         box.hidden = false; setTimeout(() => campo.focus(), 50);
     }
-    function chiudiConferma() { document.getElementById('conferma-elimina').hidden = true; }
+    function chiudiConferma() { document.getElementById('ce-pwd').value = ''; document.getElementById('conferma-elimina').hidden = true; }
     document.getElementById('ce-annulla').addEventListener('click', chiudiConferma);
     const soloLettere = v => String(v || '').toLowerCase().normalize('NFD').replace(/[^a-z0-9]/g, '');
 
@@ -369,8 +380,8 @@
             etichetta: 'Per confermare scrivi ' + nome,
             parola: nome,
             confronta: v => soloLettere(v) === nome,
-            azione: async (v, m) => {
-                const r = await fetch('/api/account', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ azione: 'elimina-tag', u: nome, conferma: v }) });
+            azione: async (v, m, token) => {
+                const r = await fetch('/api/account', { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + token }, body: JSON.stringify({ azione: 'elimina-tag', u: nome, conferma: v }) });
                 if (r.status === 401) { mqtSessione.scaduta(); return; }
                 const d = await r.json();
                 if (!d.success) return msg(m, d.error || 'Eliminazione non riuscita. Riprova.', false);
@@ -388,8 +399,8 @@
         etichetta: 'Per confermare scrivi ELIMINA',
         parola: 'ELIMINA',
         confronta: v => v.trim().toUpperCase() === 'ELIMINA',
-        azione: async (v, m) => {
-            const r = await fetch('/api/account', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ azione: 'elimina-account', conferma: v }) });
+        azione: async (v, m, token) => {
+            const r = await fetch('/api/account', { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + token }, body: JSON.stringify({ azione: 'elimina-account', conferma: v }) });
             if (r.status === 401) { mqtSessione.scaduta(); return; }
             const d = await r.json();
             if (!d.success) return msg(m, d.error || 'Eliminazione non riuscita. Riprova.', false);

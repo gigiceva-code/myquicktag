@@ -468,7 +468,14 @@ Da leggere all'inizio di ogni nuova sessione di lavoro, insieme a `PRE-LANCIO.md
   la X e il pulsante sotto), orizzontale 16:9 per gli altri. Mentre YouTube carica gira una **rotellina oro**
   (`#video-vault-attesa`, CSS in fondo a style.css): sparisce all'evento `load` del lettore o dopo 10 secondi.
   Prova: `test/video.e2e.mjs` (7).
-- **Home nuova (25/12/2026, sul ramo di lavoro finché il titolare non scrive «unisci»):** sostituisce la cima del 07/12
+- **Accessi (26/12/2026, sul ramo di lavoro finché il titolare non scrive «unisci»):** 1) eliminare una tag o l'account
+  chiede la password: il browser apre con Supabase una sessione nuova e il server accetta solo una sessione aperta con la
+  password da meno di 5 minuti (`passwordAppenaScritta`, campo `amr` del JWT); la password non passa dal nostro server.
+  Anche «Cambia email» la chiede, ma lì il controllo è solo nella pagina. 2) `accesso.html` ha «Resta collegato»,
+  spuntato: senza spunta la sessione sta in sessionStorage, vale per quella scheda e scade dopo 30 minuti di inattività,
+  senza lasciare tag o Pocket sul telefono. Nessuna scadenza per chi resta collegato (scelta voluta).
+  Prova: `test/accesso-temporaneo.e2e.mjs` (13).
+- **Home nuova (online dal 26/12/2026, PR #115; numero da battere: 5 nomi iniziati su 55 visite, riguardare dopo altre 50):** sostituisce la cima del 07/12
   descritta qui sotto. Stesso percorso di Linktree, Beacons e Link.bio (video del titolare): titolo, campo bianco
   `myquicktag.it/@`, pulsante, poi una tag che cambia esempio e prende il nome scritto (`avviaTagHome`); sotto foto, tre
   passi, esempi, domande, barra con l'invito che segue. Sfondo nero scelto dal titolare. Prenotazione, contatori e

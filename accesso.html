@@ -24,6 +24,7 @@
         <form class="card" id="f-accedi">
             <div class="field"><label for="a-email">Email</label><input type="email" id="a-email" autocomplete="email" inputmode="email" required></div>
             <div class="field mostra"><label for="a-pwd">Password</label><input type="password" id="a-pwd" autocomplete="current-password" required><button type="button" data-mostra="a-pwd">Mostra</button></div>
+            <label class="check"><input type="checkbox" id="a-resta" checked><span>Resta collegato su questo dispositivo. Se non è tuo, togli la spunta: l'accesso vale solo per questa scheda. Quando hai finito premi comunque «Esci».</span></label>
             <button class="btn btn-primary" type="submit">Accedi</button>
             <div class="messaggio" role="status"></div>
             <div class="riga-link">
@@ -243,9 +244,11 @@
         e.preventDefault();
         const email = document.getElementById('a-email').value.trim().toLowerCase();
         occupato(this, true);
+        mqtSessione.restaCollegato(document.getElementById('a-resta').checked);
         const { error } = await sb.auth.signInWithPassword({ email, password: document.getElementById('a-pwd').value });
         occupato(this, false);
         if (error) {
+            mqtSessione.restaCollegato(true);
             if ((error.code || '') === 'email_not_confirmed') { emailInCorso = email; passwordInCorso = document.getElementById('a-pwd').value; ricordaPasso('codice', email); mostra('codice'); return; }
             return msg(this, spiega(error), false);
         }

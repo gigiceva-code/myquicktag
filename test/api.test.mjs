@@ -24,7 +24,7 @@ const nomiProtetti=[
 const sessioni=new Map(); // jwt → { id, email, email_confirmed_at }
 const b64=o=>Buffer.from(JSON.stringify(o)).toString('base64url');
 let nSess=0;
-function apriSessione(utente){ const jwt=`${b64({alg:'ES256',typ:'JWT'})}.${b64({sub:utente.id,email:utente.email,n:++nSess})}.${crypto.randomBytes(16).toString('base64url')}`; sessioni.set(jwt,utente); return jwt; }
+function apriSessione(utente,extra={}){ const jwt=`${b64({alg:'ES256',typ:'JWT'})}.${b64({sub:utente.id,email:utente.email,n:++nSess,...extra})}.${crypto.randomBytes(16).toString('base64url')}`; sessioni.set(jwt,utente); return jwt; }
 const anna={id:'11111111-1111-1111-1111-111111111111',email:'anna@esempio.it',email_confirmed_at:'2026-10-01T00:00:00Z'};
 const bruno={id:'22222222-2222-2222-2222-222222222222',email:'bruno@esempio.it',email_confirmed_at:'2026-10-01T00:00:00Z'};
 const nonConfermato={id:'33333333-3333-3333-3333-333333333333',email:'carla@esempio.it',email_confirmed_at:null};
@@ -980,9 +980,17 @@ delete process.env.RINNOVO_GRATUITO;
   ok(r.code===400 && riga('dariouno'),'elimina tag: senza la conferma scritta non cancella niente');
   r=await call('account.js',{method:'POST',body:{azione:'elimina-tag',u:'dariouno',conferma:'dariouno'}});
   ok(r.code===401 && riga('dariouno'),'elimina tag: senza accesso non cancella niente');
-  r=await call('account.js',{method:'POST',headers:conSessione(jwtDario),body:{azione:'elimina-tag',u:'annaresta',conferma:'annaresta'}});
+  const adesso=Math.floor(Date.now()/1000), pwdDario=apriSessione(dario,{amr:[{method:'password',timestamp:adesso}]});
+  r=await call('account.js',{method:'POST',headers:conSessione(pwdDario),body:{azione:'elimina-tag',u:'annaresta',conferma:'annaresta'}});
   ok(r.code===404 && riga('annaresta'),'elimina tag: la tag di un altro account non si può cancellare');
-  r=await call('account.js',{method:'POST',headers:conSessione(jwtDario),body:{azione:'elimina-tag',u:'@DarioUno',conferma:'dario uno'}});
+  // Serve la password appena scritta (26/12/2026): sessione vecchia, o entrata senza password → niente
+  for (const [amr,caso] of [[undefined,'senza password'],[[{method:'password',timestamp:adesso-3600}],'password di un\'ora fa'],[[{method:'otp',timestamp:adesso}],'solo codice email']]) {
+    const j=apriSessione(dario,{amr});
+    r=await call('account.js',{method:'POST',headers:conSessione(j),body:{azione:'elimina-tag',u:'dariouno',conferma:'dariouno'}});
+    const r2=await call('account.js',{method:'POST',headers:conSessione(j),body:{azione:'elimina-account',conferma:'ELIMINA'}});
+    ok(r.code===403 && r2.code===403 && riga('dariouno') && accountEliminati.length===0,'elimina tag e account: '+caso+' → rifiutato');
+  }
+  r=await call('account.js',{method:'POST',headers:conSessione(pwdDario),body:{azione:'elimina-tag',u:'@DarioUno',conferma:'dario uno'}});
   ok(r.code===200 && !riga('dariouno') && !tabelleQP.quickpass_inviti.some(x=>x.tag==='dariouno') && !tabelleQP.quickpass_pass.some(x=>x.tag==='dariouno') && riga('dariodue'),'elimina tag: cancellata con contenuti e QuickGift, le altre tag restano');
   r=await call('check-and-create.js',{method:'POST',body:{tag:'dariouno'}});
   ok(r.code===200 && r.body.success,'elimina tag: il nome torna libero');
@@ -990,7 +998,7 @@ delete process.env.RINNOVO_GRATUITO;
   r=await call('account.js',{method:'POST',headers:conSessione(jwtDario),body:{azione:'elimina-account',conferma:'si'}});
   ok(r.code===400 && accountEliminati.length===0,'elimina account: senza «ELIMINA» non cancella niente');
   process.env.RESEND_API_KEY='re_test'; const primaEmail=emailInviate.length;
-  r=await call('account.js',{method:'POST',headers:conSessione(jwtDario),body:{azione:'elimina-account',conferma:'elimina'}});
+  r=await call('account.js',{method:'POST',headers:conSessione(pwdDario),body:{azione:'elimina-account',conferma:'elimina'}});
   ok(r.code===200 && accountEliminati.includes(dario.id) && !rows.some(x=>x.proprietario_id===dario.id) && riga('annaresta'),'elimina account: cancellati account e tutte le sue tag, gli altri account restano');
   const conferma=emailInviate.slice(primaEmail).find(e=>[].concat(e.to).includes('dario@esempio.it'));
   ok(conferma && /eliminato/.test(conferma.subject) && conferma.html.includes('@dariodue'),'elimina account: arriva l\'email di conferma con i nomi delle tag');
