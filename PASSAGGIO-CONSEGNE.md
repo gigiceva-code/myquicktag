@@ -689,6 +689,11 @@ Da leggere all'inizio di ogni nuova sessione di lavoro, insieme a `PRE-LANCIO.md
   dei link su Facebook (vedi «Anteprima dei link»).
 - **PR #89** passaggio di consegne; **PR #90** Biografia da leggere (vedi «Biografia» in «Come è fatto il codice»);
   **PR #91** consiglio sulla prima frase sotto il campo Biografia dell'editor.
+- **Tag ufficiale @myquicktag rifatta (27/12, applicata da Claude sul database con l'OK del titolare):** stile Emerald come il
+  logo, frase «Un solo link per tutto quello che fai», stato «3 mesi con tutto sbloccato», pulsante «Crea la tua tag»; in
+  evidenza «Esempi di tag» (`/#s2`) e «Domande frequenti» (`/#s4`): se cambiano quegli id nella home, aggiornare i link.
+  Galleria con 4 esempi inventati (`icons/esempi/tag-*.jpg`), quattro social in vista, listino tolto. Valori di prima in
+  `materiali-social/tag-ufficiale-prima-del-27-12.json`. Sostituisce la versione del 07/12 qui sotto.
 - **Tag ufficiale @myquicktag rifatta per la conversione (07/12, applicata da Claude sul database con l'OK del titolare):**
   pulsante in copertina «Prenota il tuo @nome»; sottotitolo «Esiste un solo @tuonome. Prenotalo.»; bio corta con
   «3 mesi con tutto sbloccato, senza carta. Poi resta tuo, gratis per sempre.»; testo del pallino ONLINE «Nomi ancora
