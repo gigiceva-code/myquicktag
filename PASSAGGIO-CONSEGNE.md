@@ -45,8 +45,8 @@ Da leggere all'inizio di ogni nuova sessione di lavoro, insieme a `PRE-LANCIO.md
     vanno indicati come esempi nei materiali;
   - **mai nominare i concorrenti** nei materiali pubblici;
   - **mai prezzi di Premium/Gold** e **mai «gratis per sempre»**; mai numeri o storie di utenti inventati;
-  - **QuickGift resta spento** (decisione del 19/12): non mostrarlo come attivo; dal 27/12, su richiesta del titolare, compare
-    però tra le funzioni della scheda in `materiali-social/scheda-tecnica/` (se il legale lo sconsiglia, toglierlo anche da lì);
+  - **QuickGift resta spento** (decisione del 19/12): non mostrarlo come attivo; confermato il
+    27/12: si propone solo dopo il parere legale **e** la prova con tre telefoni;
   - niente dettagli della famiglia del titolare nei materiali.
 - **Frase madre (scelta dal titolare il 20/12):** «Ognuno ha qualcosa da condividere. myquicktag gli dà uno spazio
   digitale personale per farlo.» Negli auguri si usa solo la prima metà.
