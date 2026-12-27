@@ -283,7 +283,7 @@
         elencoAzioni(azioni, cli, vis);
         const F = { ig: 'Instagram', threads: 'Threads', tiktok: 'TikTok', fb: 'Facebook', linkedin: 'LinkedIn', yt: 'YouTube', wa: 'WhatsApp', email: 'Email', x: 'X', qr: 'QR', google: 'Google', altro: 'Altri siti', diretto: 'Link diretto' };
         elenco('fonti', Object.entries(somma(nel(fonti), v => v.f)).map(([f, n]) => ({ nome: F[f] || 'Altri siti', n })),
-            'La provenienza si conta dal 27 dicembre 2026: comparirà qui con le prossime visite.',
+            'La provenienza comparirà qui con le prossime visite.',
             { nota: '«Link diretto» è chi apre un link ricevuto in chat, salvato o scritto a mano.' });
     }
 
@@ -291,7 +291,7 @@
         const p = $('confronto'); p.hidden = true;
         const primaVisita = visite.length ? Math.min(...visite.map(v => v.giorno)) : null;
         if (primaVisita > da && clic.some(c => c.giorno >= da && c.giorno < primaVisita)) {
-            p.textContent = `Le visite si contano giorno per giorno dal ${dataBreve(primaVisita)}; prima c'era solo il totale.`; p.hidden = false; return;
+            p.textContent = `Visite giorno per giorno dal ${dataBreve(primaVisita)}.`; p.hidden = false; return;
         }
         if (!periodo || primo > da - periodo) return; // il periodo prima non è coperto per intero: nessun confronto
         const ora = totale(tutta.filter(v => v.giorno >= da)), prima = totale(tutta.filter(v => v.giorno >= da - periodo && v.giorno < da));
@@ -341,7 +341,7 @@
         frase.append('Soprattutto ', crea('b', '', `tra le ${inizio} e le ${inizio + 3}`));
         if (spicca) frase.append(', e il giorno più forte è ', crea('b', '', SETTIMANA[altaG]));
         frase.append(`. Se devi dire qualcosa, un annuncio o una storia, fallo poco prima.`);
-        if (!conVisite) frase.append(' Per ora contiamo gli orari dei clic; con le prossime visite conteremo quelli delle visite.');
+        if (!conVisite) frase.append(' Orari calcolati sui clic.');
     }
 
     function elencoAzioni(azioni, cli, vis) {
@@ -372,12 +372,12 @@
             m[mostra] = (m[mostra] || 0) + n;
         });
         elenco('geo-list-container', Object.entries(m).map(([nome, n]) => ({ nome, n })), 'Le città compaiono con le prime visite.',
-            { nota: 'Dall\'inizio. La città è approssimativa: con la rete del telefono può risultarne una vicina.' + (automatici ? ` ${automatici === 1 ? 'Una visita del totale è' : intero(automatici) + ' visite del totale sono'} probabilmente controlli automatici dei motori di ricerca e dei social: dal 27 dicembre 2026 non si contano più.` : '') });
+            { nota: 'Dall\'inizio' + (automatici ? ', esclusi gli accessi automatici' : '') + '. La città è approssimativa.' });
     }
     function dispositivi(os) {
         os = os || {};
-        elenco('dispositivi', [['iPhone e iPad', os.iOS], ['Android', os.Android], ['Computer', os.Desktop], ['Altri', os.Other]].filter(([, n]) => n > 0).map(([nome, n]) => ({ nome, n })),
-            'I dispositivi compaiono con le prime visite.', { percento: true, nota: os.Other > 0 ? 'Dall\'inizio. Fino al 27 dicembre 2026 gli iPhone finivano per errore in «Altri».' : 'Dall\'inizio.' });
+        elenco('dispositivi', [['iPhone e iPad', os.iOS], ['Android', os.Android], ['Computer', os.Desktop], ['Non rilevato', os.Other]].filter(([, n]) => n > 0).map(([nome, n]) => ({ nome, n })),
+            'I dispositivi compaiono con le prime visite.', { percento: true, nota: 'Dall\'inizio.' });
     }
 
     // --- STATI DELLA PAGINA ---

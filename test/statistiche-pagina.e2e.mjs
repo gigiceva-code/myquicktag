@@ -46,7 +46,7 @@ const azioni = await testo(p, 'internal-list-container');
 ok(/Contatti/.test(azioni) && /Chiamate|Listino|Galleria foto/.test(azioni) && !/GALLERY|LEAD|ESPLORA|SCUDO/i.test(azioni), 'clic: nomi in italiano, niente sigle interne');
 ok(/Instagram/.test(await testo(p, 'fonti')) && /QR/.test(await testo(p, 'fonti')), 'provenienza: Instagram e QR');
 const geo = await testo(p, 'geo-list-container');
-ok(/Torino/.test(geo) && /Nice, Francia/.test(geo) && !/Hamina/.test(geo) && /19 visite del totale/.test(geo), 'città: nomi italiani, controlli automatici fuori dall\'elenco e spiegati');
+ok(/Torino/.test(geo) && /Nice, Francia/.test(geo) && !/Hamina/.test(geo) && /esclusi gli accessi automatici/.test(geo), 'città: nomi italiani, controlli automatici fuori dall\'elenco e spiegati');
 if (FOTO) await p.screenshot({ path: FOTO + '/stat-nuova.png', fullPage: true });
 const prima = await testo(p, 'n-visite');
 await p.click('#periodi [data-giorni="7"]');
@@ -59,7 +59,7 @@ ok(await p.locator('#g-andamento button').count() === 10, 'tutto: 70 giorni dive
 // Prima del 27/12/2026 le visite non avevano data: gli orari parlano dei clic e lo dicono
 const v = await pagina({ ...campi, analytics_data: JSON.stringify({ os: { iOS: 0, Android: 9, Other: 3 }, geo: { 'Turin, IT': 12 } }) });
 await v.click('#periodi [data-giorni="0"]');
-ok(!(await v.isVisible('#n-visite')) && /tra le 18 e le 21/.test(await testo(v, 'frase-orari')) && /orari dei clic/.test(await testo(v, 'frase-orari')) && /27 dicembre/.test(await testo(v, 'fonti')), 'dati vecchi: orari dai clic e detto chiaramente');
+ok(!(await v.isVisible('#n-visite')) && /tra le 18 e le 21/.test(await testo(v, 'frase-orari')) && /calcolati sui clic/.test(await testo(v, 'frase-orari')) && /prossime visite/.test(await testo(v, 'fonti')) && !/errore|27 dicembre/.test(await testo(v, 'dettaglio')), 'dati vecchi: orari dai clic e detto chiaramente');
 if (FOTO) await v.screenshot({ path: FOTO + '/stat-vecchi.png', fullPage: true });
 
 // Piano Base: andamento e orari degli ultimi 30 giorni, il resto con l'invito
