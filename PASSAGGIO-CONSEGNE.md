@@ -1,7 +1,7 @@
 # Passaggio di consegne — myquicktag
 
 Da leggere all'inizio di ogni nuova sessione di lavoro, insieme a `PRE-LANCIO.md`
-(decisioni aperte e cose da fare prima del lancio). Aggiornato al 25/12/2026.
+(decisioni aperte e cose da fare prima del lancio). Aggiornato al 27/12/2026.
 
 ---
 
@@ -615,6 +615,24 @@ Da leggere all'inizio di ogni nuova sessione di lavoro, insieme a `PRE-LANCIO.md
   metà marzo 2027, quando finisce la prova di chi si è iscritto dopo il 12/12.
 - «Gratis per sempre» compare ancora in `dashboard.html` (domande frequenti) e `edit-logic.js` (scelta del piano): chiedere
   al titolare se la regola «mai gratis per sempre» vale anche lì.
+
+**Stato al 27/12/2026:** online fino alla PR #123.
+- **Fatto il 26–27/12:** accessi (#116), home nuova (#115), link in evidenza per tutti, interno della tag «centrata» (#119),
+  statistiche rifatte (#120, #121), tolto l'invito «Crea anche tu la tua tag» sotto le tag su computer e tablet (#122),
+  @myquicktag rifatta e nuova galleria (#123, provata dal titolare sul telefono).
+- **Niente spiegazioni tecniche o scuse nelle pagine dei titolari** (27/12: una nota su un errore passato gli è sembrata
+  «poco professionale»). Numeri e testi si correggono in silenzio, a lui si spiega in chat.
+- **Materiale per presentarsi, in `materiali-social/scheda-tecnica/`:** `scheda.png` (una sola immagine verticale, per i
+  messaggi) e `myquicktag-scheda-tecnica.pdf` (A4, 2 pagine, link e QR verso la home; per email, WhatsApp e stampa). I
+  testi stanno solo in `scheda.html`: si cambia lì e si rilanciano `crea.mjs` e `pdf.mjs`. Senza QuickGift e senza prezzi.
+- **Come ci si presenta (regole del titolare):** si dice cosa fa myquicktag, senza confronti con altri servizi; ogni voce
+  spiegata dal punto di vista dell'attività e dei **suoi** clienti; l'immagine con la tag dell'attività si intitola «Ecco un
+  esempio di come potrebbe essere la vostra tag» (mai «bozza»: penserebbero che la configuri lui). Non si vende: si chiede
+  un parere. Gli esempi con nomi e foto di attività vere restano privati, **mai nel progetto né online** senza permesso.
+- **Primo contatto fuori dagli amici:** il titolare ha scritto il 27/12 a un'attività conosciuta di persona; **si aspetta la
+  risposta** (guardarla insieme prima che risponda). Proposta di Claude, non ancora confermata: altre 4 attività di mestieri
+  diversi, conosciute o raggiungibili di persona, e intanto niente funzioni nuove.
+- **Home:** non toccarla finché non ci sono circa 50 visite nuove.
 
 **Stato al 25/12/2026:** online fino alla PR #113 (`main` = `sviluppo-v2`).
 - **PR #99–#111 (10–19/12):** brano dentro la tag; copertina col testo ingrandito e contatore social 0/5; cornice della
