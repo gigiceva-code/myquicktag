@@ -8,7 +8,7 @@ import { nomeTag } from '../lib/nome-canonico.js';
 // "myquicktag". vercel.json manda QUI solo questi programmi (riconosciuti dallo user-agent), con
 // ?anteprima=1: ricevono una pagina minima con nome, bio e foto della tag. Le persone ricevono
 // sempre tag.html come prima. Sta in questo file per non superare le 12 funzioni del piano gratuito.
-const SITO = 'https://myquicktag.it';
+const SITO = 'https://www.myquicktag.it';
 // Link condivisi di una sezione (/u/<nome>?sezione=network.contatti): l'anteprima dice quale
 const NOMI_SEZIONI = {
   identity: 'Identity', business: 'Business', media: 'Vetrina', network: 'Network', action_center: 'Action Center',
