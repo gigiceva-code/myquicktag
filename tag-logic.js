@@ -532,7 +532,7 @@ function apriDettaglio(tipo) {
 
             // Mappatura dei protocolli in base alla scelta dell'editor
             if (actionType === 'whatsapp') {
-                destinazione = `https://wa.me/${actionUrl.replace(/\D/g,'')}`;
+                destinazione = linkWhatsApp(actionUrl);
                 iconaBottone = '<i class="fab fa-whatsapp"></i>';
             } else if (actionType === 'chiamata') {
                 destinazione = `tel:${actionUrl}`;
@@ -832,6 +832,12 @@ function indirizzoWeb(url) {
 
 // Link esterno scritto a mano (bottone rapido, social, recensioni, video, shop): "www.sito.it" o "instagram.com/x"
 // diventano https://…; tel:, mailto:, sms: restano; javascript: e simili vengono scartati.
+// WhatsApp vuole il prefisso internazionale (27/12/2026): "329 1234567" senza +39 non apriva la chat.
+// Si aggiunge solo ai cellulari italiani scritti senza prefisso (3xx, 9-10 cifre).
+function linkWhatsApp(numero) {
+    const testo = String(numero || '').trim(), n = testo.replace(/\D/g, '').replace(/^00/, '');
+    return 'https://wa.me/' + (!/^(\+|00)/.test(testo) && /^3\d{8,9}$/.test(n) ? '39' + n : n);
+}
 function linkEsterno(url) {
     url = String(url || '').trim();
     if (!url) return '';
@@ -1109,7 +1115,7 @@ function eseguiQuickAction() {
     // senza https:// finivano su una pagina 404 di myquicktag (20/11/2026).
     const telefono = `tel:${url.replace(/[^\d+]/g, '')}`;
     const mappaProtocollo = {
-        'whatsapp':  `https://wa.me/${url.replace(/\D/g,'')}`,
+        'whatsapp':  linkWhatsApp(url),
         'calling':   telefono,
         'chiamata':  telefono,
         'maps':      /^https?:\/\//i.test(url) ? url : `https://maps.google.com/?q=${encodeURIComponent(url)}`,
@@ -2369,7 +2375,7 @@ function selezionaStelle(valore) {
             iconaBtn = '<i class="fas fa-envelope"></i>';
             testoBtn = 'INVIACI UN MESSAGGIO';
         } else {
-            destinazione = `https://wa.me/${contatto.replace(/\D/g,'')}`;
+            destinazione = linkWhatsApp(contatto);
             iconaBtn = '<i class="fab fa-whatsapp"></i>';
             testoBtn = 'SCRIVICI SU WHATSAPP';
         }

@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#000000">
+<title>Configura la tua tag - myquicktag</title>
+<!-- GUIDA DI CONFIGURAZIONE (27/12/2026): si apre solo dopo l'attivazione e solo al titolare della tag (vedi avvia()).
+     Ogni risposta si salva subito con /api/update-profile, inviando solo i campi di quella schermata.
+     «Salta» non cancella mai niente. Chi è in attesa di attivazione torna all'editor, come prima. -->
+<link href="/fonts/inter.css" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+:root{color-scheme:dark;--e:#50C878;--s:255,255,255}*{box-sizing:border-box;min-width:0;margin:0}
+body{background:#000;color:#fff;font:17px/1.5 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+#app{max-width:480px;min-height:100vh;min-height:100dvh;margin:auto;padding:calc(22px + env(safe-area-inset-top)) 26px calc(26px + env(safe-area-inset-bottom));display:flex;flex-direction:column}
+.su{display:flex;justify-content:space-between;align-items:center;min-height:44px}.su b{font-weight:600}.su b span{color:var(--e)}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;min-height:44px;-webkit-tap-highlight-color:transparent}
+button:focus-visible,.foto:focus-within b{outline:2px solid var(--e);outline-offset:4px;border-radius:6px}
+.su button{color:#c9c9ce}.filo{height:2px;background:#26262a;margin:14px 0 46px}.filo i{display:block;height:100%;background:var(--e);transition:width .4s}
+h1{font-size:35px;line-height:1.12;font-weight:600;letter-spacing:-.9px;text-wrap:balance;outline:0}.sub{color:#c9c9ce;margin-top:14px}
+.corpo{flex:1;margin-top:34px}
+.sc{display:flex;width:100%;justify-content:space-between;align-items:center;text-align:left;font-size:20px;padding:15px 0;border-bottom:1px solid #26262a}
+.sc.on{color:var(--e);font-weight:600}.sc.on::after{content:'✓'}
+input[type=text]{width:100%;font:inherit;font-size:21px;color:#fff;background:none;border:0;border-bottom:1px solid #55555c;border-radius:0;padding:12px 0;outline:0}input[type=text]:focus{border-color:var(--e)}input::placeholder{color:#8b8b93;opacity:1}
+.riga{display:flex;align-items:center;gap:16px;border-bottom:1px solid #26262a}.riga:focus-within{border-color:var(--e)}.riga span{width:96px;font-size:17px}.riga input[type=text]{border:0;flex:1;font-size:18px;padding:17px 0}
+.idea{color:#c9c9ce;margin-top:26px}.idea button{display:block;color:var(--e);text-align:left;font-size:18px;padding:9px 0}
+.foto{display:flex;flex-direction:column;align-items:center;gap:26px;padding-top:12px;cursor:pointer}.foto input{position:absolute;opacity:0;width:1px;height:1px}
+.av{width:132px;height:132px;border-radius:38px;border:1px solid rgba(var(--s),.8);box-shadow:0 0 24px rgba(var(--s),.28);padding:9px;background:#000}
+.av i,.av img{display:grid;place-items:center;width:100%;height:100%;border-radius:29px;background:rgba(var(--s),.12);font:600 40px Inter,sans-serif;object-fit:cover}
+.foto b{color:var(--e);font-weight:600;font-size:19px}
+.via{width:100%;background:var(--e);color:#04140a;font-weight:600;font-size:18px;border-radius:999px;min-height:58px;margin-top:20px}.via:disabled{background:#1c1c20;color:#8b8b93;cursor:default}
+.dopo{width:100%;color:#c9c9ce;margin-top:8px}
+#nota{min-height:26px;margin-top:22px;text-align:center}
+.tag{border:1px solid rgba(var(--s),.8);border-radius:34px;padding:36px 20px 32px;text-align:center;display:flex;flex-direction:column;align-items:center}
+.no{font-size:19px;letter-spacing:1px;text-transform:uppercase;overflow-wrap:anywhere;max-width:100%}.av+.no{margin-top:30px}.lo{width:180px;height:1px;margin:15px 0 20px;background:linear-gradient(90deg,transparent,rgba(var(--s),.7),transparent)}
+.fr{font-size:13px;letter-spacing:2.2px;text-transform:uppercase;color:#c9c9ce;max-width:260px;overflow-wrap:anywhere}.az{border:1px solid rgba(var(--s),.8);border-radius:999px;padding:15px 26px;margin-top:28px;font-size:14px;letter-spacing:1.6px;text-transform:uppercase;font-weight:600}
+.so{margin-top:28px;font-size:23px;display:flex;flex-wrap:wrap;justify-content:center;gap:6px 26px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<script src="migrate-storage.js"></script>
+<script src="session.js"></script>
+<script>
+{
+const $ = i => document.getElementById(i), app = $('app');
+const esc = t => String(t == null ? '' : t).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
+const TAG = String(new URLSearchParams(location.search).get('u') || '').toLowerCase().replace(/[^a-z0-9]/g, '');
+
+// Mestieri: esempi di frase, ordine delle azioni e testo del pulsante «Prenotare»
+const M = {
+'Ristorante o bar': { idee: ['Cucina tipica e pizza', 'Colazioni e aperitivi'], az: ['prenota', 'chiama', 'wa', 'mappa'], p: 'Prenota un tavolo' },
+'Parrucchiere o estetista': { idee: ['Taglio, colore e piega', 'Estetica e benessere'], az: ['wa', 'prenota', 'chiama', 'mappa'], p: 'Prenota un appuntamento' },
+'Artigiano o impresa': { idee: ['Lavori edili e ristrutturazioni', 'Idraulico, anche urgenze'], az: ['chiama', 'wa', 'prenota', 'mappa'], p: 'Chiedi un sopralluogo' },
+'Negozio': { idee: ['Abbigliamento e accessori', 'Prodotti locali'], az: ['mappa', 'wa', 'chiama', 'prenota'], p: 'Prenota una visita' },
+'Professionista': { idee: ['Consulenza per privati e imprese', 'Studio di architettura'], az: ['chiama', 'prenota', 'wa', 'mappa'], p: 'Fissa un appuntamento' },
+'Artista o creator': { idee: ['Musica dal vivo ed eventi', 'Foto e video'], az: ['wa', 'prenota', 'chiama', 'mappa'], p: 'Prenota una data' },
+'Altro': { idee: [], az: ['chiama', 'wa', 'prenota', 'mappa'], p: 'Prenota' } };
+// Azioni: [voce, campo, testo del pulsante, tastiera, tipo salvato (gli stessi dell'editor)]
+const A = {
+chiama: ['Chiamarmi', 'Il tuo numero', 'Chiama ora', 'tel', 'calling'],
+wa: ['Scrivermi su WhatsApp', 'Il tuo numero WhatsApp', 'Scrivimi su WhatsApp', 'tel', 'whatsapp'],
+prenota: ['Prenotare', 'Il link per prenotare', '', 'url', 'appointment'],
+mappa: ['Venire da me', 'Il tuo indirizzo', 'Portami qui', 'text', 'maps'] };
+const SO = {
+Instagram: { icona: 'fab fa-instagram', dominio: /(^|\.)(instagram\.com|instagr\.am)$/, base: 'https://www.instagram.com/' },
+Facebook: { icona: 'fab fa-facebook-f', dominio: /(^|\.)(facebook\.com|fb\.com|fb\.me)$/, base: 'https://www.facebook.com/' },
+TikTok: { icona: 'fab fa-tiktok', dominio: /(^|\.)tiktok\.com$/, base: 'https://www.tiktok.com/@' } };
+// Colore dell'anteprima finale: lo stile scelto; senza scelta la tag è nera e bianca
+const STILI = { emerald: '0,230,128', titanium: '176,176,181', obsidian_gold: '229,193,88', satin_rose: '200,150,142' };
+
+let F = {}, passi = 0, occupato = false;            // F = quello che c'è già sulla tag
+const s = { n: 0, mest: '', frase: '', foto: '', az: '', dato: '', so: {} };
+const FINE = 5;
+
+const json = (v, vuoto) => { try { const x = typeof v === 'string' ? JSON.parse(v || 'null') : v; return x == null ? vuoto : x; } catch (e) { return vuoto; } };
+const canali = () => { const l = json(F.config_canali, []); return Array.isArray(l) ? l.filter(Boolean) : []; };
+const vero = x => x === true || x === 'true';
+const ospite = u => { try { return new URL(/^https?:\/\//i.test(u) ? u : 'https://' + u).hostname.toLowerCase(); } catch (e) { return ''; } };
+const canaleDi = k => canali().find(c => !vero(c.vip) && SO[k].dominio.test(ospite(c.url || '')));
+const inEvidenza = () => canali().filter(c => vero(c.evidenza) && !vero(c.vip) && c.url && mqtSezioni.eSocial(c)).slice(0, mqtSezioni.MAX_SOCIAL);
+const nome = () => '@' + String(F.username_display || TAG).replace(/^@+/, '');
+const iniziali = () => { const p = nome().slice(1).split(/[\s._-]+/).filter(Boolean); return (p[1] ? p[0][0] + p[1][0] : (p[0] || '').slice(0, 2)).toUpperCase(); };
+const chiaveMemoria = 'mqt_guida_' + TAG;           // solo a che punto si è arrivati e il mestiere: niente dati personali
+const memoria = () => json(localStorage.getItem(chiaveMemoria), {}) || {};
+const ricorda = o => { try { localStorage.setItem(chiaveMemoria, JSON.stringify(Object.assign(memoria(), o))); } catch (e) {} };
+const conta = (evento, segno) => { if (memoria()[segno]) return; ricorda({ [segno]: 1 }); fetch('/api/track-view?evento=' + evento, { method: 'POST', keepalive: true }).catch(() => {}); };
+
+// Le risposte già date (nell'editor o in un giro precedente) compaiono riempite
+function riempi() {
+    s.frase = F.sottotitolo || ''; s.foto = F.avatar_url || '';
+    s.az = Object.keys(A).find(a => A[a][4] === String(F.quick_action_tipo || '').toLowerCase() && F.quick_action_url) || '';
+    s.dato = s.az ? F.quick_action_url : '';
+    s.so = {};
+    for (const k in SO) {
+        const c = canaleDi(k); if (!c) continue;
+        const m = String(c.url).match(/^https?:\/\/(?:www\.|m\.)?[^/]+\/@?([A-Za-z0-9._-]+)\/?$/);
+        s.so[k] = m ? '@' + m[1] : c.url;
+    }
+}
+
+async function salva(campi) {
+    const cambiati = Object.keys(campi).some(k => String(campi[k] || '') !== String(F[k] || ''));
+    if (!cambiati) return true;
+    const invio = Object.assign({ username_system: TAG }, campi);
+    // Una bozza non pubblicata (sul server o su questo telefono) non deve riportare indietro queste risposte
+    const bozza = json(F.draft_json, null);
+    if (bozza && typeof bozza === 'object') invio.draft_json = JSON.stringify(Object.assign(bozza, campi));
+    let r;
+    try { r = await fetch('/api/update-profile', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(invio) }); }
+    catch (e) { nota('Connessione assente. Riprova tra poco.'); return false; }
+    if (r.status === 401) { mqtSessione.scaduta(TAG); return false; }
+    const d = await r.json().catch(() => ({}));
+    if (!r.ok || !d.success) { nota('Salvataggio non riuscito. Riprova.'); return false; }
+    Object.assign(F, campi); if (invio.draft_json) F.draft_json = invio.draft_json;
+    try {
+        const k = 'mqt_draft_full_' + TAG, locale = json(localStorage.getItem(k), null);
+        if (locale) localStorage.setItem(k, JSON.stringify(Object.assign(locale, campi)));
+    } catch (e) {}
+    return true;
+}
+
+// Numeri: WhatsApp ha bisogno del prefisso internazionale, che quasi nessuno scrive
+function numero(v) {
+    let n = String(v).replace(/[^\d+]/g, '').replace(/^00/, '+');
+    if (!/^\+?\d{6,15}$/.test(n)) return '';
+    if (!n.startsWith('+')) n = /^39\d{9,10}$/.test(n) && n.length === 12 ? '+' + n : '+39' + n;
+    return n.replace(/^\+39(3\d\d)(\d+)$/, '+39 $1 $2').replace(/^\+39(0\d+)$/, '+39 $1');
+}
+function linkSocial(k, v) {
+    const t = String(v).trim(), d = SO[k];
+    if (/^@?[A-Za-z0-9._-]+$/.test(t) && !d.dominio.test(ospite(t))) return d.base + t.replace(/^@/, '');
+    const u = /^https?:\/\//i.test(t) ? t.replace(/^http:/i, 'https:') : 'https://' + t;
+    if (/\s/.test(t) || !d.dominio.test(ospite(u))) return '';
+    return k === 'Facebook' ? u : u.split(/[?#]/)[0];
+}
+
+// Cosa si salva in ogni schermata. Restituisce i campi, oppure una frase che spiega cosa correggere
+const SALVA = [
+    () => ({}),
+    () => ({ sottotitolo: s.frase.trim() }),
+    () => ({ avatar_url: s.foto }),
+    () => {
+        const a = A[s.az], tel = a[3] === 'tel', prima = F.quick_action_url || '';
+        let v = s.dato.trim();
+        // Il testo scritto a mano nell'editor resta; quello proposto dalla guida segue il mestiere scelto
+        const mio = F.quick_action_tipo === a[4] && F.quick_action_label && !Object.values(M).some(m => m.p === F.quick_action_label);
+        const testo = mio ? F.quick_action_label : (a[2] || (M[s.mest] || M.Altro).p);
+        if (v === prima && F.quick_action_tipo === a[4]) return { quick_action_copertina: 'true', quick_action_label: testo };
+        if (tel && !(v = numero(v))) return 'Controlla il numero: sembra incompleto.';
+        if (s.az === 'prenota') {
+            if (/\s/.test(v) || !/^[a-z0-9-]+(\.[a-z0-9-]+)*\.[a-z]{2,}$/.test(ospite(v))) return 'Serve un link, per esempio miosito.it/prenota.';
+            if (!/^https?:\/\//i.test(v)) v = 'https://' + v;
+        }
+        const campi = { quick_action_tipo: a[4], quick_action_url: v, quick_action_copertina: 'true', quick_action_label: testo };
+        // Numero e indirizzo entrano anche nella rubrica, solo se lì non c'è già altro
+        const campo = tel ? 'telefono1' : s.az === 'mappa' ? 'indirizzo' : '';
+        if (campo) {
+            const r = json(F.modulo_vcf, {});
+            if (!r[campo] || r[campo] === prima) campi.modulo_vcf = JSON.stringify(Object.assign({}, r, { [campo]: v }));
+        }
+        return campi;
+    },
+    () => {
+        let l = canali(), cambiato = false;
+        for (const k in SO) {
+            const v = (s.so[k] || '').trim(), c = canaleDi(k);
+            if (!v) { if (c) { l = l.filter(x => x.url !== c.url || vero(x.vip)); cambiato = true; } continue; }
+            const url = linkSocial(k, v);
+            if (!url) return 'Per ' + k + ' scrivi il tuo @nome oppure incolla il link della pagina.';
+            if (c) { if (c.url.replace(/\/$/, '') !== url.replace(/\/$/, '')) { l = l.map(x => x.url === c.url && !vero(x.vip) ? Object.assign({}, x, { url }) : x); cambiato = true; } }
+            else {
+                const posto = l.filter(x => vero(x.evidenza) && !vero(x.vip) && mqtSezioni.eSocial(x)).length < mqtSezioni.MAX_SOCIAL;
+                l = l.concat(Object.assign({ nome: k, url, vip: false, pin: '', official: true, iconClass: SO[k].icona }, posto ? { evidenza: true } : {})); cambiato = true;
+            }
+        }
+        return cambiato ? { config_canali: JSON.stringify(l) } : {};
+    }
+];
+
+const avatar = () => `<div class="av">${/^(https|blob):/.test(s.foto) ? `<img src="${esc(s.foto)}" alt="">` : `<i>${esc(iniziali())}</i>`}</div>`;
+const campo = (id, v, ph, mode, max) => `<input type="text" id="${id}" value="${esc(v)}" placeholder="${esc(ph)}" inputmode="${mode || 'text'}" maxlength="${max || 300}" autocomplete="off" aria-label="${esc(ph)}">`;
+const P = [
+{ t: 'Di cosa ti occupi?', d: 'Cinque domande brevi e la tua tag è pronta.', c: () => Object.keys(M).map(m => `<button class="sc ${s.mest === m ? 'on' : ''}" data-m="${m}" aria-pressed="${s.mest === m}">${m}</button>`).join(''), ok: () => s.mest },
+{ t: 'Dillo in poche parole.', d: 'È la frase che si legge sotto il tuo nome.', c: () => campo('frase', s.frase, 'Cosa fai', 'text', 60) + (M[s.mest] && M[s.mest].idee.length ? `<div class="idea">Per esempio${M[s.mest].idee.map(i => `<button data-i="${i}">${i}</button>`).join('')}</div>` : ''), salta: 1 },
+{ t: 'Una foto o il tuo logo.', d: 'Chi ti cerca ti riconosce subito.', c: () => `<label class="foto"><input type="file" id="file" accept="image/*">${avatar()}<b>${s.foto ? 'Cambia immagine' : 'Scegli un’immagine'}</b></label>`, salta: 1 },
+{ t: 'Cosa vuoi che facciano i clienti?', d: 'Diventa il pulsante principale della tua tag.', c: () => (M[s.mest] || M.Altro).az.map(a => `<button class="sc ${s.az === a ? 'on' : ''}" data-a="${a}" aria-pressed="${s.az === a}">${A[a][0]}</button>${s.az === a ? campo('dato', s.dato, A[a][1], A[a][3]) : ''}`).join(''), salta: 1, ok: () => s.az && s.dato.trim() },
+{ t: 'Dove ti seguono?', d: 'Scrivi solo quelli che usi.', c: () => Object.keys(SO).map(k => `<label class="riga"><span>${k}</span><input type="text" id="so-${k}" value="${esc(s.so[k] || '')}" placeholder="@nome" maxlength="300" autocomplete="off" autocapitalize="none" spellcheck="false"></label>`).join(''), salta: 1 }];
+
+function disegna(fuoco) {
+    const x = P[s.n];
+    if (!x) {
+        app.innerHTML = `<div class="su"><button data-x="-1">Indietro</button></div><h1 tabindex="-1" style="margin:8px 0 22px">Ecco la tua tag.</h1>
+<div class="tag">${F.avatar_url ? avatar() : ''}<div class="no">${esc(nome())}</div><div class="lo"></div>${F.sottotitolo ? `<div class="fr">${esc(F.sottotitolo)}</div>` : ''}${F.quick_action_url && F.quick_action_label && F.quick_action_copertina === 'true' ? `<div class="az">${esc(F.quick_action_label)}</div>` : ''}<div class="so">${inEvidenza().map(c => `<i class="${esc(c.iconClass)}" role="img" aria-label="${esc(c.nome)}"></i>`).join('')}</div></div>
+<button class="via" id="guarda" style="margin-top:26px">Guarda la tua tag</button><button class="dopo" id="editor">Aggiungi foto, prezzi e altro</button>`;
+        conta('guidafine', 'finita');
+    } else {
+        app.innerHTML = `<div class="su">${s.n ? '<button data-x="-1">Indietro</button><button data-x="1">Salta</button>' : '<b>my<span>quick</span>tag</b><button id="dopo">Più tardi</button>'}</div><div class="filo"><i style="width:${(s.n + 1) / (FINE + 1) * 100}%"></i></div><h1 tabindex="-1">${x.t}</h1>${x.d ? `<p class="sub">${x.d}</p>` : ''}<div class="corpo">${x.c()}</div><p id="nota" role="alert"></p><button class="via" id="via">Continua</button>`;
+    }
+    stato(); if (fuoco) { const e = $(fuoco); if (e) e.focus(); }
+}
+const nota = t => { const e = $('nota'); if (e) e.textContent = t; };
+const stato = () => { const v = $('via'), x = P[s.n]; if (v) { v.disabled = occupato || !!(x.ok && !x.ok()); v.textContent = occupato || 'Continua'; } };
+function mostra(n) { s.n = Math.max(0, Math.min(FINE, n)); ricorda({ n: s.n === FINE ? 0 : s.n, mest: s.mest }); disegna(); scrollTo(0, 0); const h = app.querySelector('h1'); if (h) h.focus({ preventScroll: true }); }
+function avanti() { passi++; history.pushState({ n: s.n + 1 }, ''); mostra(s.n + 1); }
+function indietro() { if (occupato) return; if (passi > 0) history.back(); else { history.replaceState({ n: s.n - 1 }, ''); riempi(); mostra(s.n - 1); } }
+// Anche il tasto Indietro del telefono torna alla schermata prima
+addEventListener('popstate', e => { const n = e.state && Number.isInteger(e.state.n) ? e.state.n : 0; passi += n < s.n ? -1 : 1; if (passi < 0) passi = 0; riempi(); mostra(n); });
+
+async function continua() {
+    const x = P[s.n]; if (!x || occupato || (x.ok && !x.ok())) return;
+    const campi = SALVA[s.n](); nota('');
+    if (typeof campi === 'string') { nota(campi); return; }
+    occupato = 'Salvo…'; stato();
+    const fatto = await salva(campi);
+    occupato = false; stato();
+    if (fatto) { riempi(); avanti(); }
+}
+function allaTag() {   // come il pulsante finale dell'attivazione (checkout.html → vaiAllaTag)
+    try { localStorage.setItem('mqt_logged_user', TAG); sessionStorage.setItem('mqt_benvenuto', TAG); } catch (e) {}
+    location.href = '/u/' + TAG;
+}
+
+app.addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b || occupato) return; const d = b.dataset;
+    if (d.m) { s.mest = d.m; ricorda({ mest: s.mest }); disegna(); occupato = 'Continua'; setTimeout(() => { occupato = false; if (s.n === 0) avanti(); }, 260); }
+    else if (d.i) { s.frase = d.i; disegna(); }
+    else if (d.a) {
+        if (s.az !== d.a) { if (!A[s.az] || A[s.az][3] !== 'tel' || A[d.a][3] !== 'tel') s.dato = ''; s.az = d.a; }
+        disegna('dato');
+    }
+    else if (d.x === '-1') indietro();
+    else if (d.x === '1') { riempi(); avanti(); }      // Salta: resta tutto com'era
+    else if (b.id === 'via') continua();
+    else if (b.id === 'guarda' || b.id === 'dopo') allaTag();
+    else if (b.id === 'editor') location.href = '/edit.html?u=' + TAG;
+    else if (b.id === 'riprova') location.reload();
+});
+app.addEventListener('input', e => { const i = e.target.id, v = e.target.value; if (i.startsWith('so-')) s.so[i.slice(3)] = v; else if (i === 'frase' || i === 'dato') s[i] = v; else return; nota(''); stato(); });
+app.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.type === 'text') { e.preventDefault(); continua(); } });
+app.addEventListener('change', async e => {             // stesso caricamento dell'editor (Cloudinary)
+    const f = e.target.files && e.target.files[0]; if (!f || occupato) return;
+    const prima = s.foto; s.foto = URL.createObjectURL(f); occupato = 'Carico l’immagine…'; disegna();
+    let url = '';
+    try {
+        const dati = new FormData(); dati.append('file', f); dati.append('upload_preset', 'myquicktag_upload');
+        const r = await fetch('https://api.cloudinary.com/v1_1/etgsaztr/image/upload', { method: 'POST', body: dati });
+        url = (await r.json()).secure_url || '';
+    } catch (err) {}
+    occupato = false; URL.revokeObjectURL(s.foto); s.foto = url || prima;
+    if (s.n !== 2) { riempi(); return; }
+    disegna(); if (!url) nota('Immagine non caricata. Riprova.');
+});
+
+// CHI PUÒ ENTRARE: solo il titolare di una tag già attiva. Decide il server (stato e sei_proprietario)
+async function avvia() {
+    if (!TAG) { location.replace('/dashboard.html'); return; }
+    let r, d;
+    try { r = await fetch('/api/get-profile?u=' + TAG, { cache: 'no-store' }); if (r.status === 404) { location.replace('/'); return; } d = await r.json(); } catch (e) {}
+    if (!d || !d.success) { app.innerHTML = '<h1 style="margin-top:80px">Connessione assente.</h1><button class="via" id="riprova" style="margin-top:32px">Riprova</button>'; return; }
+    const stato = String(d.fields.stato || 'in attesa').toLowerCase().trim();
+    if (stato === 'in attesa') { location.replace('/edit.html?u=' + TAG); return; }
+    if (!d.fields.sei_proprietario) {
+        location.replace(mqtSessione.haAccount() ? '/u/' + TAG : '/accesso.html?torna=' + encodeURIComponent('/guida.html?u=' + TAG)); return;
+    }
+    if (stato !== 'attivo') { location.replace('/dashboard.html'); return; }
+    F = d.fields; if (F.modulo_vcf && typeof F.modulo_vcf === 'object') F.modulo_vcf = JSON.stringify(F.modulo_vcf);
+    const stile = STILI[String(F.digital_style || '').toLowerCase()]; if (stile) document.documentElement.style.setProperty('--s', stile);
+    const m = memoria(); s.mest = M[m.mest] ? m.mest : ''; riempi();
+    conta('guida', 'aperta');
+    const n = s.mest && Number.isInteger(m.n) ? m.n : 0;
+    history.replaceState({ n }, ''); mostra(n);
+}
+avvia();
+}
+</script>
+</body>
+</html>
