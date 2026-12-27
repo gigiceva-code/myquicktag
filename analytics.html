@@ -97,24 +97,18 @@
         <button type="button" class="azione" id="primi-passi-btn">Condividi la tua tag</button>
     </section>
 
-    <section id="invito-piano" hidden>
-        <h2>Statistiche complete</h2>
-        <p class="frase">Giorni, orari, provenienza, città e clic su ogni sezione sono inclusi nei piani Premium e Gold.</p>
-        <a class="azione" id="invito-piano-btn">Scopri i piani</a>
-    </section>
-
     <div id="dettaglio" hidden>
         <nav class="periodi" id="periodi" aria-label="Periodo">
             <button type="button" data-giorni="7">7 giorni</button>
             <button type="button" data-giorni="30">30 giorni</button>
-            <button type="button" data-giorni="90">90 giorni</button>
-            <button type="button" data-giorni="0">Tutto</button>
+            <button type="button" data-completo data-giorni="90">90 giorni</button>
+            <button type="button" data-completo data-giorni="0">Tutto</button>
         </nav>
 
         <div class="numeri">
             <div><strong id="n-visite">—</strong><span>visite</span></div>
             <div><strong id="n-clic">—</strong><span>clic</span></div>
-            <div><strong id="n-contatti">—</strong><span>contatti</span></div>
+            <div data-completo><strong id="n-contatti">—</strong><span>contatti</span></div>
         </div>
         <p class="confronto" id="confronto" hidden></p>
 
@@ -139,27 +133,34 @@
             </div>
         </section>
 
-        <section class="blocco">
+        <section class="blocco" data-completo>
             <h2>Cosa fanno sulla tua tag</h2>
             <p class="frase" id="frase-azioni" hidden></p>
             <div id="internal-list-container"></div>
         </section>
 
-        <section class="blocco">
+        <section class="blocco" data-completo>
             <h2>Da dove arrivano</h2>
             <div id="fonti"></div>
         </section>
 
-        <section class="blocco">
+        <section class="blocco" data-completo>
             <h2>Città</h2>
             <div id="geo-list-container"></div>
         </section>
 
-        <section class="blocco">
+        <section class="blocco" data-completo>
             <h2>Con quale telefono</h2>
             <div id="dispositivi"></div>
         </section>
     </div>
+
+    <!-- Piano Base: andamento e orari degli ultimi 30 giorni; il resto è di Premium e Gold -->
+    <section class="blocco" id="invito-piano" hidden>
+        <h2>Statistiche complete</h2>
+        <p class="frase">Cosa fanno sulla tua tag, da dove arrivano, città, telefoni e lo storico oltre i 30 giorni sono inclusi nei piani Premium e Gold.</p>
+        <a class="azione" id="invito-piano-btn">Scopri i piani</a>
+    </section>
 </main>
 <script src="migrate-storage.js"></script>
 <script src="/session.js"></script>
@@ -424,10 +425,11 @@
             $('totale-testo').textContent = viste === 1 ? 'visita dall\'inizio' : 'visite dall\'inizio';
             if (!viste) { mostraPrimiPassi(f, nome); return; }
 
-            // Piano Base: le visite si vedono, il dettaglio è di Premium e Gold
+            // Piano Base (27/12/2026, deciso dal titolare): andamento e orari degli ultimi 30 giorni; il resto è di Premium e Gold
             if (String(f.piano_effettivo || 'BASE').toUpperCase() === 'BASE' && String(f.stato || '').toLowerCase().trim() === 'attivo') {
                 $('invito-piano-btn').href = '/checkout.html?u=' + encodeURIComponent(nome);
-                $('invito-piano').hidden = false; return;
+                $('invito-piano').hidden = false;
+                document.querySelectorAll('[data-completo]').forEach(e => { e.hidden = true; });
             }
             dati = leggi(f.analytics_data) || {};
             leggiVisite(dati.giorni);

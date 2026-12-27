@@ -62,9 +62,11 @@ await v.click('#periodi [data-giorni="0"]');
 ok(!(await v.isVisible('#n-visite')) && /tra le 18 e le 21/.test(await testo(v, 'frase-orari')) && /orari dei clic/.test(await testo(v, 'frase-orari')) && /27 dicembre/.test(await testo(v, 'fonti')), 'dati vecchi: orari dai clic e detto chiaramente');
 if (FOTO) await v.screenshot({ path: FOTO + '/stat-vecchi.png', fullPage: true });
 
-// Piano Base: solo le visite e l'invito
+// Piano Base: andamento e orari degli ultimi 30 giorni, il resto con l'invito
 const b = await pagina({ ...campi, piano_effettivo: 'BASE' });
-ok(await b.isVisible('#invito-piano') && !(await b.isVisible('#dettaglio')) && await testo(b, 'counter-views') === '912', 'piano Base: visite e invito, niente dettaglio');
+ok(await b.isVisible('#g-andamento') && await b.isVisible('#g-ore') && await b.locator('#g-andamento button').count() === 30 && await b.isVisible('#invito-piano'), 'piano Base: andamento e orari di 30 giorni, più l\'invito');
+ok(!(await b.isVisible('#internal-list-container')) && !(await b.isVisible('#fonti')) && !(await b.isVisible('#geo-list-container')) && !(await b.isVisible('#dispositivi')) && !(await b.isVisible('[data-giorni="90"]')) && !(await b.isVisible('[data-giorni="0"]')) && !(await b.isVisible('#n-contatti')), 'piano Base: azioni, provenienza, città, telefoni e storico lungo restano fuori');
+if (FOTO) await b.screenshot({ path: FOTO + '/stat-base.png', fullPage: true });
 const n = await pagina({ ...campi, views: 0, analytics_data: '', analytics_log: '' });
 ok(await n.isVisible('#primi-passi') && !(await n.isVisible('#dettaglio')), 'nessuna visita: invito a condividere');
 for (const w of [320, 1280]) { const q = await pagina(campi, w); ok(await q.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'niente scorrimento di lato a ' + w); }

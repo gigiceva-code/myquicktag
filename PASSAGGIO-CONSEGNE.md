@@ -164,7 +164,8 @@ Da leggere all'inizio di ogni nuova sessione di lavoro, insieme a `PRE-LANCIO.md
   Nel Pocket le linguette scelgono quale Pocket guardare; «Scollega» toglie l'account solo dal telefono; uscendo dal
   principale si scollegano tutti. Nessuna tabella o funzione nuova (RLS della tabella `pocket`). Prova:
   `test/pocket-account.e2e.mjs` (15). Lista e riquadri del Pocket ora scorrono insieme (`.area-scorrevole`). **Provato dal titolare sul telefono il 28/11: salva su entrambi gli account.**
-- **Statistiche rifatte (27/12/2026, richiesta del titolare: «gli orari sono poco chiari»; bozza sul ramo, da approvare):**
+- **Statistiche rifatte (27/12/2026, richiesta del titolare: «gli orari sono poco chiari»; approvata il 27/12/2026):**
+  piano Base = visite, clic, andamento e orari degli ultimi 30 giorni; il resto è Premium e Gold (deciso dal titolare).
   `analytics.html` in un solo stile (nero, bianco, smeraldo solo per il valore più alto; niente più Chart.js da CDN): periodo
   7/30/90 giorni/tutto, andamento, frase sugli orari (solo da 20 dati in su), ore, fasce del giorno, settimana, azioni con nomi
   in italiano, provenienza, città, dispositivi. Il server (`lib/visite.js`, da `api/track-view.js`) salva in `analytics_data.giorni`
