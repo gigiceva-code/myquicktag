@@ -73,20 +73,21 @@
         <!-- IL NUOVO MOTORE DI ANTEPRIMA (100% IDENTICO ALLA TAG PUBBLICA) -->
         <div id="mainGrid">
             
-            <!-- CONTENITORE PILLOLE IN ALTO (Semaforo, Flash, Action) -->
-            <div id="preview-copertina" class="action-bar-container" style="display: flex; flex-direction: row; flex-wrap: wrap; justify-content: center; gap: 12px; width: 100%;"></div>
             
             <!-- LE STANZE STANDARD (Design Pulito, Testo Fluttuante) -->
             <!-- LINK IN EVIDENZA (26/12/2026): fino a 3, scelti in «Social e link» -->
             <div id="in-evidenza" hidden></div>
-            <button class="room-link" id="room-identity" onclick="apriDrawer('view-identity')">IDENTITY</button>
-            <button class="room-link" id="room-business" onclick="apriDrawer('view-business')">BUSINESS</button>
+            <button class="room-link" id="room-identity" onclick="apriDrawer('view-identity')">PROFILO</button>
+            <button class="room-link" id="room-business" onclick="apriDrawer('view-business')">SERVIZI</button>
             <button class="room-link" id="room-media" onclick="apriDrawer('view-media')">VETRINA</button>
-            <button class="room-link" id="room-network" onclick="apriDrawer('view-network')">NETWORK</button>
+            <button class="room-link" id="room-network" onclick="apriDrawer('view-network')">CONTATTI</button>
             
             <!-- QUINTA STANZA: ACTION CENTER -->
             <button class="room-link" id="room-action-center" onclick="apriDrawer('view-action')" style="color: var(--theme-border, #d4af37) !important; font-weight: 500 !important;">PER TE</button>
         
+            <!-- SOCIAL CON LA STELLA, come icone (27/12/2026; il Live Status ora è in copertina) -->
+            <div id="preview-copertina" class="action-bar-container"></div>
+
             <!-- TASTO DI RITORNO HOME -->
             <div id="exit-prompt" class="exit-prompt room-link" onclick="bloccaTagPreview()">
                 <span>HOME</span>
@@ -163,9 +164,9 @@
             
             <div class="edit-menu-item" style="justify-content: space-between; padding-right: 0 !important;">
                 <div style="display: flex; align-items: center; flex: 1;" onclick="apriDrawer('env-identity')">
-                    <i class="far fa-user-circle pillar-icon"></i><span class="pillar-text">IDENTITY<small class="pillar-sub">Nome, foto, bio, curriculum</small></span>
+                    <i class="far fa-user-circle pillar-icon"></i><span class="pillar-text">PROFILO<small class="pillar-sub">Nome, foto, bio, curriculum</small></span>
                 </div>
-                <div class="info-click-area" style="padding: 10px; cursor: pointer;" onclick="mostraInsight('IDENTITY', '<b>La prima impressione.</b><br><br>Foto o logo, biografia, curriculum e il tuo Pass Digitale con il QR: in pochi secondi chi ti apre capisce chi sei e perché fidarsi di te.', event)">
+                <div class="info-click-area" style="padding: 10px; cursor: pointer;" onclick="mostraInsight('PROFILO', '<b>La prima impressione.</b><br><br>Foto o logo, biografia, curriculum e il tuo Pass Digitale con il QR: in pochi secondi chi ti apre capisce chi sei e perché fidarsi di te.', event)">
                     <div class="luxury-info-icon">i</div>
                 </div>
             </div>
@@ -181,9 +182,9 @@
             
             <div class="edit-menu-item" style="justify-content: space-between; padding-right: 0 !important;">
                 <div style="display: flex; align-items: center; flex: 1;" onclick="apriDrawer('env-network')">
-                    <i class="fas fa-globe pillar-icon"></i><span class="pillar-text">NETWORK<small class="pillar-sub">Telefono, email, social, sito</small></span>
+                    <i class="fas fa-globe pillar-icon"></i><span class="pillar-text">CONTATTI<small class="pillar-sub">Telefono, email, social, sito</small></span>
                 </div>
-                <div class="info-click-area" style="padding: 10px; cursor: pointer;" onclick="mostraInsight('NETWORK', '<b>Tutti i modi per raggiungerti.</b><br><br>Sito web, canali social, recapiti da salvare in rubrica con un clic e i partner della tua Cerchia di Fiducia. Ogni strada in più è un contatto in più.', event)">
+                <div class="info-click-area" style="padding: 10px; cursor: pointer;" onclick="mostraInsight('CONTATTI', '<b>Tutti i modi per raggiungerti.</b><br><br>Sito web, canali social, recapiti da salvare in rubrica con un clic e i partner della tua Cerchia di Fiducia. Ogni strada in più è un contatto in più.', event)">
                     <div class="luxury-info-icon">i</div>
                 </div>
             </div>
@@ -200,9 +201,9 @@
 
             <div class="edit-menu-item" style="justify-content: space-between; padding-right: 0 !important;">
                 <div style="display: flex; align-items: center; flex: 1;" onclick="apriDrawer('env-business')">
-                    <i class="fas fa-briefcase pillar-icon"></i><span class="pillar-text">BUSINESS<small class="pillar-sub">Recensioni Google e raccolta contatti</small></span>
+                    <i class="fas fa-briefcase pillar-icon"></i><span class="pillar-text">SERVIZI<small class="pillar-sub">Recensioni Google e raccolta contatti</small></span>
                 </div>
-                <div class="info-click-area" style="padding: 10px; cursor: pointer;" onclick="mostraInsight('BUSINESS', '<b>Reputazione e nuovi contatti.</b><br><br>Lo Scudo Reputazione ti aiuta a raccogliere recensioni su Google e ad ascoltare in privato chi ha avuto un problema; il Vasetto raccoglie i contatti di chi è interessato a te.', event)">
+                <div class="info-click-area" style="padding: 10px; cursor: pointer;" onclick="mostraInsight('SERVIZI', '<b>Reputazione e nuovi contatti.</b><br><br>Lo Scudo Reputazione ti aiuta a raccogliere recensioni su Google e ad ascoltare in privato chi ha avuto un problema; il Vasetto raccoglie i contatti di chi è interessato a te.', event)">
                     <div class="luxury-info-icon">i</div>
                 </div>
             </div>
@@ -273,7 +274,7 @@
     <div class="drawer-glass" id="env-identity">
         <div class="drawer-header-liquido" style="margin-bottom: 20px;">
             <div class="header-back" onclick="apriDrawer('drawer-master')"><i class="fas fa-chevron-left"></i></div>
-            <div class="header-title" style="font-weight: 400;">IDENTITY</div>
+            <div class="header-title" style="font-weight: 400;">PROFILO</div>
             <div class="header-close" onclick="chiudiSenzaSalvare()"><i class="fas fa-times"></i></div>
         </div>
         <div style="display: flex; flex-direction: column; overflow-y: auto; flex: 1; padding: 0 5px;">
@@ -307,7 +308,7 @@
  <div class="drawer-glass" id="env-business">
         <div class="drawer-header-liquido" style="margin-bottom: 20px;">
             <div class="header-back" onclick="apriDrawer('drawer-master')"><i class="fas fa-chevron-left"></i></div>
-            <div class="header-title" style="font-weight: 400;">BUSINESS</div>
+            <div class="header-title" style="font-weight: 400;">SERVIZI</div>
             <div class="header-close" onclick="chiudiSenzaSalvare()"><i class="fas fa-times"></i></div>
         </div>
         <div style="display: flex; flex-direction: column; overflow-y: auto; flex: 1; padding: 0 5px;">
@@ -398,7 +399,7 @@
     <div class="drawer-glass" id="env-network">
         <div class="drawer-header-liquido" style="margin-bottom: 20px;">
             <div class="header-back" onclick="apriDrawer('drawer-master')"><i class="fas fa-chevron-left"></i></div>
-            <div class="header-title" style="font-weight: 400;">NETWORK</div>
+            <div class="header-title" style="font-weight: 400;">CONTATTI</div>
             <div class="header-close" onclick="chiudiSenzaSalvare()"><i class="fas fa-times"></i></div>
         </div>
         <div style="display: flex; flex-direction: column; overflow-y: auto; flex: 1; padding: 0 5px;">

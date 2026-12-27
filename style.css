@@ -1054,44 +1054,30 @@ body[data-qr-theme="satin_rose"] #overlaySezione { border: 1px solid rgba(200, 1
 #overlaySezione #corpoSezione > * { flex-shrink: 0; }
 .app-container.unlocked #mainGrid { justify-content: flex-start !important; }
 
-/* IN EVIDENZA (26/12/2026): fino a 3 link scelti dal titolare, subito dopo «Esplora tag» e prima degli ambienti */
-#in-evidenza { width: 100%; display: flex; flex-direction: column; gap: 10px; flex-shrink: 0; box-sizing: border-box; padding: 0 4px; opacity: 0; }
-#in-evidenza[hidden] { display: none; }
-.mqt-evidenza {
-    display: flex; align-items: center; gap: 14px; width: 100%; box-sizing: border-box; min-height: 54px; padding: 13px 18px;
-    border: 1px solid var(--theme-border, rgba(255, 255, 255, 0.35)); border-radius: 16px; background: rgba(255, 255, 255, 0.04);
-    color: #ffffff; text-decoration: none; text-align: left; font-family: inherit; cursor: pointer; transition: transform 0.2s ease, background 0.2s ease;
+/* DENTRO LA TAG, UN SOLO STILE (27/12/2026, layout «centrata»): prima i link scelti dal titolare in bianco pieno, una lineetta
+   nel colore della tag, gli ambienti e in fondo i social come icone senza bordi. Niente riquadri, cerchi o testi piccoli. */
+.app-container #mainGrid, .app-container.unlocked #mainGrid { gap: 0 !important; padding-top: 14px !important; }
+#mainGrid .exit-prompt { border: none !important; }
+#in-evidenza { width: 100%; display: flex; flex-direction: column; align-items: center; flex-shrink: 0; box-sizing: border-box; opacity: 0; }
+#in-evidenza[hidden], #mainGrid .action-bar-container[hidden] { display: none !important; }
+#in-evidenza::after { content: ''; width: 34px; height: 1px; margin: 14px 0; background: var(--theme-border, rgba(255, 255, 255, 0.5)); }
+.mqt-evidenza, .app-container #mainGrid .room-link:not(.exit-prompt) {
+    display: flex; align-items: center; justify-content: center; box-sizing: border-box; min-height: 46px; max-width: 100%; padding: 8px 6px !important; flex-shrink: 0;
+    border: none !important; background: none; font-family: inherit; font-size: 0.76rem !important; letter-spacing: 3px !important; line-height: 1.5;
+    text-transform: uppercase; text-align: center; text-decoration: none; cursor: pointer;
 }
-.mqt-evidenza:active { transform: scale(0.98); background: rgba(255, 255, 255, 0.09); }
-.mqt-evidenza i { width: 22px; text-align: center; font-size: 1.05rem; color: var(--theme-border, #ffffff); flex-shrink: 0; }
-.mqt-evidenza span { flex: 1; min-width: 0; font-size: 0.88rem; font-weight: 500; line-height: 1.35; letter-spacing: 0.3px; overflow-wrap: anywhere; }
-.mqt-evidenza .mqt-evidenza-freccia { width: auto; font-size: 0.72rem; color: rgba(255, 255, 255, 0.45); }
-/* Con i link in evidenza gli ambienti stanno un po' più vicini, così la schermata resta raccolta */
-.app-container #mainGrid:has(#in-evidenza:not([hidden])) { gap: 9px !important; padding-top: 12px !important; }
-.app-container #mainGrid:has(#in-evidenza:not([hidden])) .action-bar-container { margin-bottom: 4px; padding-top: 0; padding-bottom: 14px; }
-.app-container #mainGrid:has(#in-evidenza:not([hidden])) .exit-prompt { padding-top: 12px; }
-
-/* RIGHE SOTTO GLI AMBIENTI (27/12/2026): cosa c'è dentro, scritto da session.js → descriviAmbienti */
-.app-container #mainGrid .room-link { flex-direction: column; gap: 6px; max-width: 100%; }
-.app-container #mainGrid .ambiente-riga {
-    max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; line-height: 1.35;
-    font-size: 0.76rem; font-weight: 400; letter-spacing: 0.2px; text-transform: none; color: rgba(255, 255, 255, 0.58);
+.mqt-evidenza { color: #ffffff; font-weight: 600; overflow-wrap: anywhere; transition: opacity 0.2s ease; }
+.mqt-evidenza:active, .mqt-social:active { opacity: 0.55; }
+#mainGrid .action-bar-container {
+    display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: 6px; width: 100%; flex-shrink: 0;
+    margin: 0 !important; padding: 14px 0 0 !important; border: none;
 }
-.app-container #mainGrid .ambiente-riga[hidden] { display: none; }
-.app-container #mainGrid { gap: 14px !important; }
-.app-container #mainGrid:has(#in-evidenza:not([hidden])) { gap: 4px !important; }
-.app-container #mainGrid:has(#in-evidenza:not([hidden])) #in-evidenza { margin-bottom: 8px; }
-.app-container #mainGrid:has(#in-evidenza:not([hidden])) .room-link { padding: 7px 0 !important; }
-
-/* SOCIAL COME ICONE (27/12/2026), al posto della pillola del Live Status */
-#mainGrid .action-bar-container[hidden] { display: none !important; }
 .mqt-social {
-    width: 46px; height: 46px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; padding: 0;
-    border: 1px solid var(--theme-border, rgba(255, 255, 255, 0.35)); background: rgba(255, 255, 255, 0.04); color: #ffffff; text-decoration: none; cursor: pointer;
-    transition: transform 0.2s ease, background 0.2s ease;
+    width: 46px; height: 46px; padding: 0; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
+    background: none; border: none; color: rgba(255, 255, 255, 0.75); text-decoration: none; cursor: pointer; transition: opacity 0.2s ease;
 }
-.mqt-social:active { transform: scale(0.94); background: rgba(255, 255, 255, 0.1); }
-.mqt-social i { font-size: 1.15rem; }
+.mqt-social i { font-size: 1.2rem; }
+
 /* STATO IN COPERTINA (27/12/2026) */
 #copertina-stato {
     display: inline-flex; align-items: center; gap: 9px; max-width: calc(100% - 44px); padding: 2px 6px; background: none; border: none; cursor: pointer;

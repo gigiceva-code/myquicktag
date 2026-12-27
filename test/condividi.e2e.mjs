@@ -60,7 +60,7 @@ p = await telefono();
 await p.goto(`${B}/tag.html?u=pizzeriadamario&sezione=network.contatti`); await p.waitForTimeout(3500);
 ok(await p.evaluate(() => document.getElementById('overlaySezione').classList.contains('attiva') && location.hash === '#dettaglio'), 'link condiviso: la tag si apre direttamente sulla sezione');
 await p.evaluate(() => history.back()); await p.waitForTimeout(1000);
-ok(await p.evaluate(() => document.getElementById('titoloSezione').textContent === 'NETWORK'), 'link condiviso: INDIETRO torna alla stanza');
+ok(await p.evaluate(() => document.getElementById('titoloSezione').textContent === 'CONTATTI'), 'link condiviso: INDIETRO torna alla stanza');
 
 p = await telefono();
 await p.goto(`${B}/tag.html?u=pizzeriadamario&sezione=business.inventata`); await p.waitForTimeout(2500);

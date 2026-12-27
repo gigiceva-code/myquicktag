@@ -778,7 +778,7 @@
         return (!Array.isArray(d) && String(d.titolo || '').trim().slice(0, 24)) || 'Listino prezzi';
     }
     // IN EVIDENZA (26-27/12/2026): i canali con la stella; mai quelli chiusi con il PIN. I social diventano icone (al massimo 5),
-    // le pagine proprie riquadri con il nome (al massimo 3). Tutti gli altri restano in NETWORK.
+    // le pagine proprie voci con il nome (al massimo 3). Tutti gli altri restano in CONTATTI.
     const MAX_EVIDENZA = 3, MAX_SOCIAL = 5;
     function vero(x) { return x === true || x === 'true'; }
     function eSocial(c) { return /^fab fa-/.test((c && c.iconClass) || '') && !/paypal/.test(c.iconClass); }
@@ -796,9 +796,8 @@
             const a = el(opzioni.anteprima ? 'button' : 'a', social ? 'mqt-social' : 'mqt-evidenza');
             if (opzioni.anteprima) a.type = 'button';
             else { a.href = indirizzo; a.target = '_blank'; a.rel = 'noopener noreferrer'; }
-            a.appendChild(icona(/^[a-z0-9 -]{3,60}$/i.test(c.iconClass || '') ? c.iconClass : 'fas fa-link'));
-            if (social) { a.setAttribute('aria-label', String(c.nome).trim()); a.title = String(c.nome).trim(); }
-            else { a.appendChild(el('span', '', String(c.nome).trim())); a.appendChild(icona('fas fa-chevron-right mqt-evidenza-freccia')); }
+            if (social) { a.appendChild(icona(/^[a-z0-9 -]{3,60}$/i.test(c.iconClass || '') ? c.iconClass : 'fas fa-link')); a.setAttribute('aria-label', String(c.nome).trim()); a.title = String(c.nome).trim(); }
+            else { a.appendChild(el('span', '', String(c.nome).trim())); }
             a.onclick = () => { if (opzioni.alClic) opzioni.alClic(c); };
             box.appendChild(a);
         });
@@ -817,38 +816,5 @@
         b.append(punto, el('span', '', String(f.live_status_micro || '').trim() || String(f.live_status_text || '').trim() || t[1]));
         return true;
     }
-    // RIGHE SOTTO GLI AMBIENTI (27/12/2026): cosa c'è dentro davvero, in base a quello che il titolare ha compilato.
-    // Al massimo 3 cose, le più utili prima. I nomi degli ambienti restano quelli (scelta del titolare).
-    function pieno(v) { return String(v === undefined || v === null ? '' : v).trim() !== ''; }
-    function elenco(v) { const l = leggi(v, []); return Array.isArray(l) ? l : []; }
-    function contenutiAmbienti(f) {
-        const vcf = leggi(f.modulo_vcf, {});
-        const canali = elenco(f.config_canali).filter(c => c && pieno(c.nome));
-        const breve = (t, max) => { t = String(t).trim(); return t.length > max ? t.slice(0, max - 1).trim() + '…' : t; };
-        const scaduto = d => pieno(d) && new Date(d) < new Date();
-        const righe = {
-            identity: [pieno(f.bio) && 'Biografia', pieno(f.cv) && 'Curriculum', 'QR'],
-            business: [haListino(f.listino_data) && titoloListino(f.listino_data), vero(f.lead_capture_attivo) && 'Fatti ricontattare', pieno(f.review_url) && 'Recensioni', haPagamenti(f.pagamenti_data) && 'Pagamenti'],
-            media: [elenco(f.gallery_data).length && 'Foto', pieno(f.video_url) && 'Video', pieno(f.pdf_url) && breve(f.pdf_label || 'Documento PDF', 22)],
-            network: [(['telefono1', 'telefono2', 'indirizzo', 'email1', 'email2'].some(k => pieno(vcf[k])) || pieno(f.email)) && 'Contatti',
-                canali.length && (canali.length === 1 ? breve(canali[0].nome, 22) : 'Social e link'), pieno(f.sito_web) && 'Sito web', elenco(f.partners_data).length && 'Partner'],
-            action_center: [pieno(f.quick_action_tipo) && pieno(f.quick_action_url) && !vero(f.quick_action_copertina) && breve(f.quick_action_label || 'Azione rapida', 22),
-                pieno(f.flash_text) && !scaduto(f.flash_expiry) && breve(f.flash_micro || 'Promo', 22),
-                pieno(f.quickpass_premio_a) && pieno(f.quickpass_premio_b) && !scaduto(f.quickpass_scadenza) && !(pieno(f.quickpass_limite) && parseInt(f.quickpass_limite) <= 0) && 'Un regalo']
-        };
-        Object.keys(righe).forEach(k => { righe[k] = righe[k].filter(Boolean).slice(0, 3).join(' · '); });
-        return righe;
-    }
-    function descriviAmbienti(f) {
-        const righe = contenutiAmbienti(f || {});
-        Object.keys(righe).forEach(k => {
-            const stanza = document.getElementById('room-' + k.replace('_', '-'));
-            if (!stanza) return;
-            let riga = stanza.querySelector('.ambiente-riga');
-            if (!riga) { riga = el('small', 'ambiente-riga'); stanza.appendChild(riga); }
-            riga.textContent = righe[k];
-            riga.hidden = !righe[k];
-        });
-    }
-    window.mqtSezioni = { contenutiAmbienti, descriviAmbienti, disegnaPagamenti, disegnaListino, haPagamenti, haListino, titoloListino, eSocial, disegnaEvidenza, disegnaSocial, disegnaStato, MAX_EVIDENZA, MAX_SOCIAL };
+    window.mqtSezioni = { disegnaPagamenti, disegnaListino, haPagamenti, haListino, titoloListino, eSocial, disegnaEvidenza, disegnaSocial, disegnaStato, MAX_EVIDENZA, MAX_SOCIAL };
 })();

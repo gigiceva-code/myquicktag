@@ -32,14 +32,13 @@ ok(await p.evaluate(() => document.getElementById('feature-bottom-sheet').classL
 await p.reload(); await p.waitForTimeout(2200);
 await p.click('#entrance-prompt'); await p.waitForTimeout(1800);
 const soc = await p.$$eval('#action-bar-features .mqt-social', x => x.map(a => a.getAttribute('aria-label')));
+ok(await p.$$eval('#mainGrid .room-link', x => x.filter(e => e.offsetHeight).map(e => e.textContent.trim()).join()) === 'PROFILO,SERVIZI,CONTATTI,HOME', 'ambienti: nomi in italiano, senza righe sotto');
+ok(await p.evaluate(() => { const y = i => document.getElementById(i).getBoundingClientRect().top; return y('in-evidenza') < y('room-identity') && y('room-network') < y('action-bar-features') && y('action-bar-features') < y('exit-prompt'); }), 'tag: prima i link scelti, poi gli ambienti, i social in fondo');
 ok(soc.join() === 'instagram,facebook-f,tiktok,youtube,linkedin-in', 'tag: al massimo 5 social come icone, solo quelli con la stella');
 const v = await p.$$eval('#in-evidenza .mqt-evidenza', x => x.map(a => ({ t: a.textContent, h: a.href, rel: a.rel })));
 ok(v.length === 2 && v[0].t === 'I miei lavori' && v[0].h === 'https://www.example.com/lavori' && /noopener/.test(v[0].rel), 'tag: i link con la stella si vedono subito dopo «Esplora tag»');
 ok(!(await p.evaluate(() => window.violato)) && !v.some(x => /^javascript/i.test(x.h) || x.t === 'Riservato'), 'tag: mai link pericolosi né riservati (PIN)');
 ok(await p.evaluate(() => document.getElementById('in-evidenza').compareDocumentPosition(document.getElementById('room-identity')) === 4 && getComputedStyle(document.getElementById('in-evidenza')).opacity === '1'), 'tag: stanno prima degli ambienti e sono visibili');
-const riga = (pg, k) => pg.$eval('#room-' + k, e => { const r = e.querySelector('.ambiente-riga'); return r && !r.hidden ? r.textContent : ''; });
-ok(await riga(p, 'business') === '‹img src=x onerror=”wind · Fatti ricontattare · Recensioni' && !(await p.$('#mainGrid img')), 'ambienti: sotto BUSINESS le prime 3 cose che ci sono davvero, come testo');
-ok(await riga(p, 'identity') === 'Biografia · QR' && await riga(p, 'network') === 'Social e link', 'ambienti: IDENTITY e NETWORK dicono cosa contengono');
 const [richiesta] = await Promise.all([p.waitForRequest(/track-click/), p.click('#in-evidenza .mqt-evidenza')]);
 ok(JSON.parse(richiesta.postData()).sezione === 'LINK I MIEI LAVORI', 'tag: il clic sul link si conta nelle statistiche');
 for (const h of [560, 700, 892]) {
@@ -54,7 +53,6 @@ await p.close();
 p = await ctx.newPage();
 await p.goto(B + '/tag.html?u=comeprima'); await p.waitForTimeout(2200);
 await p.click('#entrance-prompt'); await p.waitForTimeout(1000);
-ok(await riga(p, 'business') === 'Listino prezzi' && await riga(p, 'network') === 'Uno', 'ambienti: con un solo link si legge il suo nome');
 ok(!(await p.isVisible('#in-evidenza')), 'tag senza stelle: nessun link in evidenza');
 await p.click('#room-business'); await p.waitForTimeout(900);
 ok(await p.isVisible('#corpoSezione >> text=LISTINO PREZZI'), 'tag senza nome del listino: resta «Listino prezzi»');
@@ -107,7 +105,6 @@ await p.evaluate(() => { chiudiSenzaSalvare(); chiudiGuidaAttiva && chiudiGuidaA
 ok((await p.$$eval('#in-evidenza .mqt-evidenza', x => x.map(e => e.textContent))).join() === 'I miei lavori,Prenota,Negozio', 'editor: l\'anteprima mostra i link in evidenza');
 await p.evaluate(() => { sbloccaTagPreview(); }); await p.waitForTimeout(1200);
 if (FOTO) await p.screenshot({ path: `${FOTO}/editor-anteprima.png` });
-ok(await riga(p, 'business') === 'Trattamenti' && await riga(p, 'network') === 'Social e link', 'editor: le stesse righe nell\'anteprima');
 await p.evaluate(() => apriMacroAreaAnteprima('business')); await p.waitForTimeout(400);
 ok(await p.isVisible('#corpoSezione >> text=TRATTAMENTI'), 'editor: l\'anteprima usa il nome scelto per il listino');
 await p.evaluate(() => { chiudiSezioneAnteprima(); apriDrawer('drawer-contatti'); }); await p.waitForTimeout(600);

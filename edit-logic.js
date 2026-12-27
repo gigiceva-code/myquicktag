@@ -209,7 +209,6 @@
             const hasShop = document.getElementById('input-shop-attivo') && document.getElementById('input-shop-attivo').checked;
             roomAction.style.display = (hasQuickPass || hasShop || hasActionInRoom || flashText !== "") ? 'flex' : 'none';
             roomAction.onclick = () => apriMacroAreaAnteprima('action_center');
-            if (window.mqtSezioni) mqtSezioni.descriviAmbienti(raccogliDatiDalForm());
         }
 
        let anteprimaMacroAreaCorrente = '';
@@ -231,7 +230,7 @@
             const iconBase = "font-size: 1.6rem; opacity: 0.9;";
 
             if(area === 'identity') {
-                titolo.textContent = 'IDENTITY';
+                titolo.textContent = 'PROFILO';
                 html += `<div style="${btnStyle}" onclick="apriSezioneAnteprima('qr')"><i class="fas fa-qrcode" style="${iconBase} color: #d4af37;"></i><span style="${spanStyle}">IL MIO QR</span></div>`;
                 
                 const bio = document.getElementById('field-bio') ? document.getElementById('field-bio').value.trim() : "";
@@ -242,7 +241,7 @@
                 if(cv) html += `<div style="${btnStyle}" onclick="apriSezioneAnteprima('cv')"><i class="fas fa-file-alt" style="${iconBase} color: #fff;"></i><span style="${spanStyle}">CURRICULUM VITAE</span></div>`;
             }
             else if(area === 'business') {
-                titolo.textContent = 'BUSINESS';
+                titolo.textContent = 'SERVIZI';
                 const review = document.getElementById('field-review-url') ? document.getElementById('field-review-url').value.trim() : "";
                 if(review) html += `<div style="${btnStyle}" onclick="apriSezioneAnteprima('review')"><i class="fas fa-star" style="${iconBase} color: #e5c158;"></i><span style="${spanStyle}">LASCIA UN FEEDBACK</span></div>`;
                 if (window.mqtSezioni && mqtSezioni.haListino(leggiListinoEditor())) html += `<div style="${btnStyle}" onclick="apriSezioneAnteprima('listino')"><i class="fas fa-list-ul" style="${iconBase} color: #e5c158;"></i><span style="${spanStyle}">${escListino(mqtSezioni.titoloListino(leggiListinoEditor()).toUpperCase())}</span></div>`;
@@ -268,7 +267,7 @@
                 if(arrayFoto.length > 0) html += `<div style="${btnStyle}" onclick="apriSezioneAnteprima('gallery')"><i class="fas fa-images" style="${iconBase} color: #fff;"></i><span style="${spanStyle}">GALLERIA IMMAGINI</span></div>`;
             }
             else if(area === 'network') {
-                titolo.textContent = 'NETWORK';
+                titolo.textContent = 'CONTATTI';
                 const sito = document.getElementById('field-sito') ? document.getElementById('field-sito').value.trim() : "";
                 if(sito) html += `<div style="${btnStyle}" onclick="apriSezioneAnteprima('sito')"><i class="fas fa-globe" style="${iconBase} color: #fff;"></i><span style="${spanStyle}">SITO WEB UFFICIALE</span></div>`;
                 

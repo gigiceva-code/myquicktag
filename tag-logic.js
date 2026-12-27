@@ -490,8 +490,6 @@ function gestisciVisibilitaCaselle(fields) {
         hasActionCenter = true;
     }
 
-    if (window.mqtSezioni) mqtSezioni.descriviAmbienti(fields);
-
     // Accensione Action Center
     const elActionCenter = document.getElementById('room-action-center');
     if (elActionCenter) elActionCenter.style.display = hasActionCenter ? 'flex' : 'none';
@@ -1199,7 +1197,7 @@ function apriMacroArea(area, skipHistory = false) {
     let sottomenuHTML = '';
 
     if (area === 'identity') {
-        titolo.textContent = 'IDENTITY';
+        titolo.textContent = 'PROFILO';
         sottomenuHTML += `<button class="btn-social cascade-item" onclick="apriSezione('qr')"><i class="fas fa-qrcode" style="font-size:1.2rem; width:25px; color:var(--accent-gold);"></i> <span style="flex:1; text-align:left;">IL MIO QR</span></button>`;
         if (cacheDatiUtente.bio) {
             sottomenuHTML += `<button class="btn-social cascade-item" onclick="apriSezione('bio')"><i class="fas fa-pen-nib" style="font-size:1.2rem; width:25px; color:#fff;"></i> <span style="flex:1; text-align:left;">BIOGRAFIA</span></button>`;
@@ -1210,7 +1208,7 @@ function apriMacroArea(area, skipHistory = false) {
         }
     }
     else if (area === 'business') {
-        titolo.textContent = 'BUSINESS';
+        titolo.textContent = 'SERVIZI';
         
         if (cacheDatiUtente.review_url) {
             sottomenuHTML += `<button class="btn-social cascade-item" onclick="apriScudoReputazione()"><i class="fas fa-star" style="font-size:1.2rem; width:25px; color:#e5c158;"></i> <span style="flex:1; text-align:left;">LASCIA UN FEEDBACK</span></button>`;
@@ -1271,7 +1269,7 @@ function apriMacroArea(area, skipHistory = false) {
         }
     }
     else if (area === 'network') {
-        titolo.textContent = 'NETWORK';
+        titolo.textContent = 'CONTATTI';
         if (cacheDatiUtente.sito_web) {
             sottomenuHTML += `<button class="btn-social cascade-item" onclick="apriSezione('sito')"><i class="fas fa-globe" style="font-size:1.2rem; width:25px; color:#fff;"></i> <span style="flex:1; text-align:left;">SITO WEB UFFICIALE</span></button>`;
         }
@@ -2037,7 +2035,7 @@ function condividiProfilo(event) {
     _condividi(`@${nome} · myquicktag`, url, `@${nome}: contatti, social e servizi in un solo clic.`, 'CONDIVISIONE TAG');
 }
 
-// Condivide la stanza (es. NETWORK) o la sezione aperta (es. NETWORK → Rubrica & contatti):
+// Condivide la stanza (es. CONTATTI) o la sezione aperta (es. CONTATTI → Rubrica & contatti):
 // il link /u/<nome>?sezione=network.contatti riapre la tag direttamente lì (apriSezioneDaLink)
 function condividiSezione() {
     if (!tagAttiva()) { mostraToast('Attiva la tua tag per condividerla'); return; }
