@@ -58,6 +58,22 @@ await p.click('#room-business'); await p.waitForTimeout(900);
 ok(await p.isVisible('#corpoSezione >> text=LISTINO PREZZI'), 'tag senza nome del listino: resta «Listino prezzi»');
 await p.close();
 
+// UN SOLO COLORE (27/12/2026): in una tag smeraldo non resta niente di dorato, in nessun ambiente
+await fetch(B + '/__seed', { method: 'POST', body: JSON.stringify({ username_system: 'provacolori', username_display: 'Colori', stato: 'attivo', data_scadenza: '2099-01-01', digital_style: 'emerald', bio: 'Testo.', cv: 'https://example.com/cv.pdf', email: 'a@example.com', sito_web: 'https://example.com',
+  review_url: 'https://example.com', lead_capture_attivo: 'true', listino_data: JSON.stringify([{ nome: 'Uno', prezzo: '€ 5' }]), pagamenti_data: JSON.stringify({ intestatario: 'A', iban: 'IT60X0542811101000000123456', paypal: 'https://paypal.me/a' }),
+  pdf_url: 'https://example.com/a.pdf', video_url: 'https://www.youtube.com/watch?v=abc123', gallery_data: '["/icons/home/a1.jpg"]', partners_data: JSON.stringify([{ nome: 'P', url: 'https://example.com', ruolo: 'Amico' }]),
+  quick_action_tipo: 'calling', quick_action_url: '+390000000000', quickpass_premio_a: 'A', quickpass_premio_b: 'B', flash_text: 'Promo', modulo_vcf: JSON.stringify({ telefono1: '+390000000000' }) }) });
+p = await ctx.newPage(); await p.goto(B + '/tag.html?u=provacolori'); await p.waitForTimeout(2200); await p.click('#entrance-prompt'); await p.waitForTimeout(1500);
+const oro = [];
+const cercaOro = dove => p.evaluate(() => { const t = []; for (const e of document.querySelectorAll('#corpoSezione *, #feature-bottom-sheet *, #mainGrid *, #vip-vault-modal *')) { const c = getComputedStyle(e); for (const k of ['color', 'backgroundColor', 'borderTopColor']) if (/229, 193, 88|212, 175, 55/.test(c[k])) { t.push(e.tagName + ' ' + k + ' ' + e.textContent.trim().slice(0, 20)); break; } } return t; }).then(t => t.forEach(x => oro.push(dove + ': ' + x)));
+let guardati = 0;
+for (const [a, sez] of Object.entries({ identity: ['bio'], business: ['listino', 'pagamenti'], media: ['pdf'], network: ['contatti'], action_center: ['quickpass', 'flash'] })) {
+  await p.evaluate(a => apriMacroArea(a), a); await p.waitForTimeout(350); await cercaOro(a); guardati += await p.$$eval('#corpoSezione *', x => x.length);
+  for (const x of sez) { await p.evaluate(x => apriSezione(x), x); await p.waitForTimeout(350); await cercaOro(x); }
+}
+await p.evaluate(() => apriScudoReputazione()); await p.waitForTimeout(300); await cercaOro('feedback');
+ok(!oro.length && guardati > 40, 'colori: in una tag smeraldo nessun dorato' + (oro.length ? ' → ' + oro.slice(0, 6).join(' | ') : ''));
+await p.close();
 // «Chiama» in copertina: solo se scelto, mai al posto dell'Azione rapida, anche nel piano Base
 const tel = (chiama, altro = {}) => ({ modulo_vcf: JSON.stringify({ telefono1: '+39 333 1234567', ...(chiama ? { chiama: 'true' } : {}) }), ...altro });
 await seme({ username_system: 'chiamasi', ...tel(true), plan: 'BASE', data_scadenza: '2020-01-01' });
@@ -118,5 +134,6 @@ ok(!(await p.isChecked('#input-chiama')), 'editor: ricaricando resta spento');
 ok(await p.evaluate(() => { const d = raccogliDatiDalForm(), l = JSON.parse(d.listino_data); return l.titolo === 'Trattamenti' && l.voci.length === 1 && JSON.parse(d.config_canali).filter(c => c.evidenza).length === 8; }), 'editor: ricaricando la pagina stelle e nome restano');
 await p.evaluate(() => eliminaAsset('listino')); await p.waitForTimeout(300);
 ok(await p.evaluate(() => raccogliDatiDalForm().listino_data === '[]' && !document.getElementById('field-listino-titolo').value), 'editor: «Elimina listino» toglie anche il nome');
+ok(await p.evaluate(() => { applicaTemaLive(); const prima = getComputedStyle(document.body).getPropertyValue('--mqt-rgb').trim(); const em = document.querySelector('input[name="digital_style"][value="emerald"]'), old = document.querySelector('input[name="digital_style"]:checked'); em.checked = true; applicaTemaLive(); const verde = getComputedStyle(document.body).getPropertyValue('--mqt-rgb').trim(); apriMacroAreaAnteprima('identity'); const c = getComputedStyle(document.querySelector('#corpoSezione i')).color; chiudiSezioneAnteprima(); old.checked = true; applicaTemaLive(); return !!prima && verde === '0, 200, 112' && c === 'rgb(0, 200, 112)'; }), 'editor: l\'anteprima usa il colore dello stile scelto');
 ok(errori.length === 0, 'editor: nessun errore nella pagina' + (errori.length ? ' → ' + errori.join(' | ') : ''));
 await browser.close();

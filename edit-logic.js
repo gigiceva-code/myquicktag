@@ -231,59 +231,59 @@
 
             if(area === 'identity') {
                 titolo.textContent = 'PROFILO';
-                html += `<div style="${btnStyle}" onclick="apriSezioneAnteprima('qr')"><i class="fas fa-qrcode" style="${iconBase} color: #d4af37;"></i><span style="${spanStyle}">IL MIO QR</span></div>`;
+                html += `<div style="${btnStyle}" onclick="apriSezioneAnteprima('qr')"><i class="fas fa-qrcode" style="${iconBase} color: rgb(var(--mqt-rgb, 229, 193, 88));"></i><span style="${spanStyle}">IL MIO QR</span></div>`;
                 
                 const bio = document.getElementById('field-bio') ? document.getElementById('field-bio').value.trim() : "";
                 if(bio) {
-                    html += `<div style="${btnStyle}" onclick="apriSezioneAnteprima('bio')"><i class="fas fa-pen-nib" style="${iconBase} color: #fff;"></i><span style="${spanStyle}">BIOGRAFIA</span></div>`;
+                    html += `<div style="${btnStyle}" onclick="apriSezioneAnteprima('bio')"><i class="fas fa-pen-nib" style="${iconBase} color: rgb(var(--mqt-rgb, 229, 193, 88));"></i><span style="${spanStyle}">BIOGRAFIA</span></div>`;
                 }
                 const cv = document.getElementById('field-cv') ? document.getElementById('field-cv').value.trim() : "";
-                if(cv) html += `<div style="${btnStyle}" onclick="apriSezioneAnteprima('cv')"><i class="fas fa-file-alt" style="${iconBase} color: #fff;"></i><span style="${spanStyle}">CURRICULUM VITAE</span></div>`;
+                if(cv) html += `<div style="${btnStyle}" onclick="apriSezioneAnteprima('cv')"><i class="fas fa-file-alt" style="${iconBase} color: rgb(var(--mqt-rgb, 229, 193, 88));"></i><span style="${spanStyle}">CURRICULUM VITAE</span></div>`;
             }
             else if(area === 'business') {
                 titolo.textContent = 'SERVIZI';
                 const review = document.getElementById('field-review-url') ? document.getElementById('field-review-url').value.trim() : "";
-                if(review) html += `<div style="${btnStyle}" onclick="apriSezioneAnteprima('review')"><i class="fas fa-star" style="${iconBase} color: #e5c158;"></i><span style="${spanStyle}">LASCIA UN FEEDBACK</span></div>`;
-                if (window.mqtSezioni && mqtSezioni.haListino(leggiListinoEditor())) html += `<div style="${btnStyle}" onclick="apriSezioneAnteprima('listino')"><i class="fas fa-list-ul" style="${iconBase} color: #e5c158;"></i><span style="${spanStyle}">${escListino(mqtSezioni.titoloListino(leggiListinoEditor()).toUpperCase())}</span></div>`;
-                if (window.mqtSezioni && mqtSezioni.haPagamenti(pagamentiPerAnteprima())) html += `<div style="${btnStyle}" onclick="apriSezioneAnteprima('pagamenti')"><i class="fas fa-credit-card" style="${iconBase} color: #e5c158;"></i><span style="${spanStyle}">PAGAMENTI</span></div>`;
+                if(review) html += `<div style="${btnStyle}" onclick="apriSezioneAnteprima('review')"><i class="fas fa-star" style="${iconBase} color: rgb(var(--mqt-rgb, 229, 193, 88));"></i><span style="${spanStyle}">LASCIA UN FEEDBACK</span></div>`;
+                if (window.mqtSezioni && mqtSezioni.haListino(leggiListinoEditor())) html += `<div style="${btnStyle}" onclick="apriSezioneAnteprima('listino')"><i class="fas fa-list-ul" style="${iconBase} color: rgb(var(--mqt-rgb, 229, 193, 88));"></i><span style="${spanStyle}">${escListino(mqtSezioni.titoloListino(leggiListinoEditor()).toUpperCase())}</span></div>`;
+                if (window.mqtSezioni && mqtSezioni.haPagamenti(pagamentiPerAnteprima())) html += `<div style="${btnStyle}" onclick="apriSezioneAnteprima('pagamenti')"><i class="fas fa-credit-card" style="${iconBase} color: rgb(var(--mqt-rgb, 229, 193, 88));"></i><span style="${spanStyle}">PAGAMENTI</span></div>`;
                 
                 const leadAttivo = document.getElementById('input-lead-attivo') && document.getElementById('input-lead-attivo').checked;
                 if(leadAttivo) {
                     const leadTitolo = document.getElementById('input-lead-titolo') ? document.getElementById('input-lead-titolo').value.trim() : "Lascia il tuo contatto";
-                    html += `<div style="margin-top: 25px; background: rgba(229, 193, 88, 0.05); border: 1px solid rgba(229, 193, 88, 0.3); padding: 20px; border-radius: 16px; text-align: left; width: 100%; box-sizing: border-box;"><div style="color: #e5c158; font-size: 0.85rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1.5px; margin-bottom: 10px;"><i class="fas fa-bullseye"></i> Richiesta Contatto</div><div style="font-size: 0.8rem; color: #fff; margin-bottom: 16px;">${leadTitolo}</div><div style="background: rgba(0,0,0,0.6); border: 1px solid rgba(255,255,255,0.15); padding: 14px; border-radius: 10px; color: rgba(255,255,255,0.5); font-size: 0.8rem; margin-bottom: 10px;">Il tuo Nome</div><div style="background: rgba(0,0,0,0.6); border: 1px solid rgba(255,255,255,0.15); padding: 14px; border-radius: 10px; color: rgba(255,255,255,0.5); font-size: 0.8rem; margin-bottom: 10px;">Email o Telefono</div><div style="background: #e5c158; color: #000; padding: 14px; border-radius: 10px; font-weight: 800; font-size: 0.8rem; text-align: center;">INVIA ORA</div></div>`;
+                    html += `<div style="margin-top: 25px; background: rgba(var(--mqt-rgb, 229, 193, 88), 0.05); border: 1px solid rgba(var(--mqt-rgb, 229, 193, 88), 0.3); padding: 20px; border-radius: 16px; text-align: left; width: 100%; box-sizing: border-box;"><div style="color: rgb(var(--mqt-rgb, 229, 193, 88)); font-size: 0.85rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1.5px; margin-bottom: 10px;"><i class="fas fa-bullseye"></i> Richiesta Contatto</div><div style="font-size: 0.8rem; color: #fff; margin-bottom: 16px;">${leadTitolo}</div><div style="background: rgba(0,0,0,0.6); border: 1px solid rgba(255,255,255,0.15); padding: 14px; border-radius: 10px; color: rgba(255,255,255,0.5); font-size: 0.8rem; margin-bottom: 10px;">Il tuo Nome</div><div style="background: rgba(0,0,0,0.6); border: 1px solid rgba(255,255,255,0.15); padding: 14px; border-radius: 10px; color: rgba(255,255,255,0.5); font-size: 0.8rem; margin-bottom: 10px;">Email o Telefono</div><div style="background: rgb(var(--mqt-rgb, 229, 193, 88)); color: #000; padding: 14px; border-radius: 10px; font-weight: 800; font-size: 0.8rem; text-align: center;">INVIA ORA</div></div>`;
                 }
             }
             else if(area === 'media') {
                 titolo.textContent = 'VETRINA';
                 const pdfLabel = document.getElementById('field-pdf-label') ? document.getElementById('field-pdf-label').value.trim() : "DOCUMENTO PDF";
                 const pdfUrl = document.getElementById('field-pdf-url') ? document.getElementById('field-pdf-url').value.trim() : "";
-                if(pdfUrl) html += `<div style="${btnStyle}" onclick="apriSezioneAnteprima('pdf')"><i class="fas fa-file-pdf" style="${iconBase} color: #e5c158;"></i><span style="${spanStyle}">${pdfLabel}</span></div>`;
+                if(pdfUrl) html += `<div style="${btnStyle}" onclick="apriSezioneAnteprima('pdf')"><i class="fas fa-file-pdf" style="${iconBase} color: rgb(var(--mqt-rgb, 229, 193, 88));"></i><span style="${spanStyle}">${pdfLabel}</span></div>`;
                 
                 const videoUrl = document.getElementById('field-video-url') ? document.getElementById('field-video-url').value.trim() : "";
-                if(videoUrl) html += `<div style="${btnStyle} border: 1px solid rgba(229, 193, 88, 0.3); background: rgba(229, 193, 88, 0.05); border-radius: 14px; margin-bottom: 15px;" onclick="apriSezioneAnteprima('video')"><i class="fas fa-play-circle" style="${iconBase} color: #e5c158;"></i><span style="${spanStyle} color: #e5c158; font-weight: 600;">GUARDA IL VIDEO</span></div>`;
+                if(videoUrl) html += `<div style="${btnStyle} border: 1px solid rgba(var(--mqt-rgb, 229, 193, 88), 0.3); background: rgba(var(--mqt-rgb, 229, 193, 88), 0.05); border-radius: 14px; margin-bottom: 15px;" onclick="apriSezioneAnteprima('video')"><i class="fas fa-play-circle" style="${iconBase} color: rgb(var(--mqt-rgb, 229, 193, 88));"></i><span style="${spanStyle} color: rgb(var(--mqt-rgb, 229, 193, 88)); font-weight: 600;">GUARDA IL VIDEO</span></div>`;
                 
                 const galleryData = document.getElementById('field-gallery-data') ? document.getElementById('field-gallery-data').value : "[]";
                 let arrayFoto = []; try { arrayFoto = JSON.parse(galleryData); } catch(e){}
-                if(arrayFoto.length > 0) html += `<div style="${btnStyle}" onclick="apriSezioneAnteprima('gallery')"><i class="fas fa-images" style="${iconBase} color: #fff;"></i><span style="${spanStyle}">GALLERIA IMMAGINI</span></div>`;
+                if(arrayFoto.length > 0) html += `<div style="${btnStyle}" onclick="apriSezioneAnteprima('gallery')"><i class="fas fa-images" style="${iconBase} color: rgb(var(--mqt-rgb, 229, 193, 88));"></i><span style="${spanStyle}">GALLERIA IMMAGINI</span></div>`;
             }
             else if(area === 'network') {
                 titolo.textContent = 'CONTATTI';
                 const sito = document.getElementById('field-sito') ? document.getElementById('field-sito').value.trim() : "";
-                if(sito) html += `<div style="${btnStyle}" onclick="apriSezioneAnteprima('sito')"><i class="fas fa-globe" style="${iconBase} color: #fff;"></i><span style="${spanStyle}">SITO WEB UFFICIALE</span></div>`;
+                if(sito) html += `<div style="${btnStyle}" onclick="apriSezioneAnteprima('sito')"><i class="fas fa-globe" style="${iconBase} color: rgb(var(--mqt-rgb, 229, 193, 88));"></i><span style="${spanStyle}">SITO WEB UFFICIALE</span></div>`;
                 
                 const trackSocial = document.getElementById('social-internal-track');
-                if(trackSocial && trackSocial.children.length > 0) html += `<div style="${btnStyle}" onclick="apriSezioneAnteprima('social')"><i class="fas fa-share-nodes" style="${iconBase} color: #fff;"></i><span style="${spanStyle}">SOCIAL & LINK</span></div>`;
+                if(trackSocial && trackSocial.children.length > 0) html += `<div style="${btnStyle}" onclick="apriSezioneAnteprima('social')"><i class="fas fa-share-nodes" style="${iconBase} color: rgb(var(--mqt-rgb, 229, 193, 88));"></i><span style="${spanStyle}">SOCIAL & LINK</span></div>`;
                 
                 const tel = document.getElementById('field-tel1') ? document.getElementById('field-tel1').value.trim() : "";
                 const email = document.getElementById('field-email') ? document.getElementById('field-email').value.trim() : "";
-                if(tel || email) html += `<div style="${btnStyle}" onclick="apriSezioneAnteprima('contatti')"><i class="fas fa-address-card" style="${iconBase} color: #fff;"></i><span style="${spanStyle}">RUBRICA & CONTATTI</span></div>`;
+                if(tel || email) html += `<div style="${btnStyle}" onclick="apriSezioneAnteprima('contatti')"><i class="fas fa-address-card" style="${iconBase} color: rgb(var(--mqt-rgb, 229, 193, 88));"></i><span style="${spanStyle}">RUBRICA & CONTATTI</span></div>`;
                 
                 const partnersData = document.getElementById('field-partners-data') ? document.getElementById('field-partners-data').value : "[]";
                 let partners = []; try { partners = JSON.parse(partnersData); } catch(e){}
                 if(partners.length > 0) {
-                    html += `<div style="margin: 20px 0 8px 0; font-size: 0.65rem; color: #e5c158; letter-spacing: 2px; text-transform: uppercase; font-weight: 600; text-align: left; width: 100%;">Cerchia di Fiducia</div>`;
+                    html += `<div style="margin: 20px 0 8px 0; font-size: 0.65rem; color: rgb(var(--mqt-rgb, 229, 193, 88)); letter-spacing: 2px; text-transform: uppercase; font-weight: 600; text-align: left; width: 100%;">Cerchia di Fiducia</div>`;
                     partners.forEach(p => {
-                        html += `<div style="${btnStyle} border: 1px solid rgba(229, 193, 88, 0.3); background: rgba(229, 193, 88, 0.05); border-radius: 14px; margin-bottom: 10px; cursor: default;"><i class="fas fa-handshake" style="${iconBase} color: #e5c158; margin-bottom: 8px;"></i><span style="font-weight: 600; font-size: 0.85rem; color: #fff; letter-spacing: 0.5px;">${p.nome}</span><span style="font-size: 0.6rem; color: rgba(229, 193, 88, 0.7); margin-top: 4px; letter-spacing: 1px; text-transform: uppercase;">Visita Partner ↗</span></div>`;
+                        html += `<div style="${btnStyle} border: 1px solid rgba(var(--mqt-rgb, 229, 193, 88), 0.3); background: rgba(var(--mqt-rgb, 229, 193, 88), 0.05); border-radius: 14px; margin-bottom: 10px; cursor: default;"><i class="fas fa-handshake" style="${iconBase} color: rgb(var(--mqt-rgb, 229, 193, 88)); margin-bottom: 8px;"></i><span style="font-weight: 600; font-size: 0.85rem; color: #fff; letter-spacing: 0.5px;">${p.nome}</span><span style="font-size: 0.6rem; color: rgba(var(--mqt-rgb, 229, 193, 88), 0.7); margin-top: 4px; letter-spacing: 1px; text-transform: uppercase;">Visita Partner ↗</span></div>`;
                     });
                 }
             }
@@ -292,15 +292,15 @@
                 const qaInput = document.getElementById('field-qa-label');
                 const qaCopertina = document.getElementById('input-qa-copertina') && document.getElementById('input-qa-copertina').checked;
                 if(qaInput && qaInput.value.trim() !== "" && !qaCopertina) {
-                    html += `<div style="${btnStyle}"><i class="fas fa-bolt" style="${iconBase} color: #d4af37;"></i><span style="${spanStyle}">${qaInput.value.toUpperCase()}</span></div>`;
+                    html += `<div style="${btnStyle}"><i class="fas fa-bolt" style="${iconBase} color: rgb(var(--mqt-rgb, 229, 193, 88));"></i><span style="${spanStyle}">${qaInput.value.toUpperCase()}</span></div>`;
                 }
                 const qpA = document.getElementById('field-qp-premio-a') ? document.getElementById('field-qp-premio-a').value.trim() : "";
-                if(qpA) html += `<div style="${btnStyle}" onclick="apriSezioneAnteprima('quickpass')"><i class="fas fa-gift" style="${iconBase} color: #d4af37;"></i><span style="${spanStyle}">CONDIVIDI UN REGALO</span></div>`;
+                if(qpA) html += `<div style="${btnStyle}" onclick="apriSezioneAnteprima('quickpass')"><i class="fas fa-gift" style="${iconBase} color: rgb(var(--mqt-rgb, 229, 193, 88));"></i><span style="${spanStyle}">CONDIVIDI UN REGALO</span></div>`;
                 
                 const shopAttivo = document.getElementById('input-shop-attivo') && document.getElementById('input-shop-attivo').checked;
-                if(shopAttivo) html += `<div style="${btnStyle} border: 1px solid rgba(229, 193, 88, 0.3); background: rgba(229, 193, 88, 0.05); border-radius: 14px;"><i class="fas fa-shopping-cart" style="${iconBase} color: #e5c158;"></i><span style="${spanStyle} color: #e5c158;">ACQUISTO ISTANTANEO</span></div>`;
+                if(shopAttivo) html += `<div style="${btnStyle} border: 1px solid rgba(var(--mqt-rgb, 229, 193, 88), 0.3); background: rgba(var(--mqt-rgb, 229, 193, 88), 0.05); border-radius: 14px;"><i class="fas fa-shopping-cart" style="${iconBase} color: rgb(var(--mqt-rgb, 229, 193, 88));"></i><span style="${spanStyle} color: rgb(var(--mqt-rgb, 229, 193, 88));">ACQUISTO ISTANTANEO</span></div>`;
                 const flash = document.getElementById('field-flash-text') ? document.getElementById('field-flash-text').value.trim() : "";
-                if(flash) html += `<div style="${btnStyle}" onclick="apriDrawer('drawer-flash')"><i class="fas fa-bolt" style="${iconBase} color: #e5c158;"></i><span style="${spanStyle}">PROMO FLASH</span></div>`;
+                if(flash) html += `<div style="${btnStyle}" onclick="apriDrawer('drawer-flash')"><i class="fas fa-bolt" style="${iconBase} color: rgb(var(--mqt-rgb, 229, 193, 88));"></i><span style="${spanStyle}">PROMO FLASH</span></div>`;
             }
 
             corpo.innerHTML = html;
@@ -423,7 +423,7 @@
                         const nome = block.getAttribute('data-nome');
                         const icona = block.getAttribute('data-icon') || "fas fa-link";
                         const isVip = block.getAttribute('data-vip') === 'true';
-                        const lockHtml = isVip ? `<i class="fas fa-lock" style="color: #e5c158; font-size: 0.8rem; margin-left: 8px;"></i>` : '';
+                        const lockHtml = isVip ? `<i class="fas fa-lock" style="color: rgb(var(--mqt-rgb, 229, 193, 88)); font-size: 0.8rem; margin-left: 8px;"></i>` : '';
 
                         html += `
                         <div style="display:flex; align-items:center; gap:12px; padding:14px 0; border-bottom:1px solid rgba(255,255,255,0.06); width: 100%;">
@@ -483,17 +483,17 @@
                 // Stessa schermata della tag pubblica (quickpass-tag.js, sezione prima del link), con il pulsante solo dimostrativo
                 const escQ = t => String(t || '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
                 const nAmici = parseInt(document.getElementById('field-qp-amici')?.value, 10) || 1;
-                const passoQ = (k, t) => `<div style="display: flex; gap: 12px; align-items: flex-start; text-align: left;"><div style="flex-shrink: 0; width: 24px; height: 24px; border-radius: 50%; border: 1px solid #e5c158; color: #e5c158; font-size: 0.72rem; font-weight: 700; display: flex; align-items: center; justify-content: center;">${k}</div><div style="font-size: 0.86rem; color: #e8e8ed; line-height: 1.5; padding-top: 2px;">${t}</div></div>`;
+                const passoQ = (k, t) => `<div style="display: flex; gap: 12px; align-items: flex-start; text-align: left;"><div style="flex-shrink: 0; width: 24px; height: 24px; border-radius: 50%; border: 1px solid rgb(var(--mqt-rgb, 229, 193, 88)); color: rgb(var(--mqt-rgb, 229, 193, 88)); font-size: 0.72rem; font-weight: 700; display: flex; align-items: center; justify-content: center;">${k}</div><div style="font-size: 0.86rem; color: #e8e8ed; line-height: 1.5; padding-top: 2px;">${t}</div></div>`;
                 corpo.innerHTML = `<div style="text-align: center; padding: 6px 4px 0; width: 100%;">
-                    <i class="fas fa-gift" style="font-size: 2.8rem; color: #e5c158; filter: drop-shadow(0 0 20px rgba(212,175,55,0.2)); margin-bottom: 14px;"></i>
-                    <div style="font-size: 1.05rem; color: #fff; font-weight: 500; line-height: 1.45;">Un regalo da condividere.<br><span style="color: #e5c158;">Un premio da guadagnare.</span></div>
+                    <i class="fas fa-gift" style="font-size: 2.8rem; color: rgb(var(--mqt-rgb, 229, 193, 88)); filter: drop-shadow(0 0 20px rgba(var(--mqt-rgb, 229, 193, 88), 0.2)); margin-bottom: 14px;"></i>
+                    <div style="font-size: 1.05rem; color: #fff; font-weight: 500; line-height: 1.45;">Un regalo da condividere.<br><span style="color: rgb(var(--mqt-rgb, 229, 193, 88));">Un premio da guadagnare.</span></div>
                     <div style="display: flex; flex-direction: column; gap: 12px; margin: 18px 0;">
                         ${passoQ(1, 'Mandi il regalo a chi vuoi, con un clic')}
                         ${passoQ(2, `Chi lo riceve ottiene <strong style="color: #fff;">${escQ(pB)}</strong>`)}
-                        ${passoQ(3, `${nAmici > 1 ? `Ogni ${nAmici} persone che lo usano` : 'Quando viene usato'}, tu guadagni <strong style="color: #e5c158;">${escQ(pA)}</strong>`)}
+                        ${passoQ(3, `${nAmici > 1 ? `Ogni ${nAmici} persone che lo usano` : 'Quando viene usato'}, tu guadagni <strong style="color: rgb(var(--mqt-rgb, 229, 193, 88));">${escQ(pA)}</strong>`)}
                     </div>
                     <div style="width: 100%; box-sizing: border-box; background: rgba(0,0,0,0.6); border: 1px solid rgba(255,255,255,0.15); color: rgba(255,255,255,0.4); padding: 14px 16px; border-radius: 12px; text-align: left; margin-bottom: 16px;">Il tuo nome</div>
-                    <div style="width: 100%; padding: 16px; background: #e5c158; color: #000; border-radius: 12px; font-weight: 800; font-size: 0.85rem; letter-spacing: 1.5px; text-transform: uppercase; box-sizing: border-box;">Crea il tuo link regalo</div>
+                    <div style="width: 100%; padding: 16px; background: rgb(var(--mqt-rgb, 229, 193, 88)); color: #000; border-radius: 12px; font-weight: 800; font-size: 0.85rem; letter-spacing: 1.5px; text-transform: uppercase; box-sizing: border-box;">Crea il tuo link regalo</div>
                     <div style="font-size: 0.7rem; color: rgba(255,255,255,0.45); margin-top: 12px; line-height: 1.5;">Anteprima: sulla tag pubblica chi ti segue scrive il nome, crea il suo link regalo e lo condivide con chi vuole.</div>
                 </div>`;
             }
@@ -989,7 +989,7 @@
             const layoutInput = document.querySelector('input[name="digital_layout"]:checked');
             const profileContent = document.getElementById('profile-content');
 
-            if(temaInput && profileContent) { profileContent.setAttribute('data-theme', temaInput.value); }
+            if(temaInput && profileContent) { profileContent.setAttribute('data-theme', temaInput.value); document.body.setAttribute('data-qr-theme', temaInput.value); }
             if(layoutInput && profileContent) { profileContent.setAttribute('data-layout', layoutInput.value); }
             
             const fieldDisplay = document.getElementById('field-username_display');

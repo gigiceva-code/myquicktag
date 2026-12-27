@@ -39,7 +39,7 @@ const voci = await p.$$eval('#corpoSezione .mqt-voce', r => r.map(x => ({ nome: 
 ok(voci.length === 3 && voci[0].nome === 'Taglio uomo' && voci[0].info === '30 min' && voci[0].prezzo === '€ 20' && voci[2].info === 'Su appuntamento', 'tag: listino con servizio, durata e prezzo');
 ok(await p.evaluate(() => !document.querySelector('#corpoSezione img') && !window.violato) && /img src=x.*Colore/.test(voci[2].nome), 'tag: un testo con HTML si mostra come testo, senza eseguirlo');
 const prezzoColore = await p.$eval('#corpoSezione .mqt-voce-prezzo', e => getComputedStyle(e).color);
-ok(prezzoColore === 'rgb(229, 193, 88)', 'tag: prezzi in oro');
+ok(prezzoColore === 'rgb(229, 193, 88)', 'tag: prezzi nel colore dello stile (qui Obsidian Gold)');
 const alto = await p.$eval('#corpoSezione .mqt-sez', e => e.getBoundingClientRect().top - document.getElementById('corpoSezione').getBoundingClientRect().top);
 ok(alto < 40, `tag: il listino parte dall'alto (${Math.round(alto)}px)`);
 if (FOTO) await p.screenshot({ path: `${FOTO}/listino.png` });

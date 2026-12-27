@@ -11,7 +11,7 @@
 // Sul telefono restano solo codici casuali (localStorage "mqt_qp_<tag>"): nessun dato personale.
 (function () {
     // Oro pieno per i pulsanti e i dettagli: il colore del tema (grigio sul Black DNA) non basta a un invito all'azione
-    const ORO = '#e5c158';
+    const ORO = 'rgb(var(--mqt-rgb, 229, 193, 88))'; // il colore dello stile della tag (27/12/2026); senza stile resta l'oro
 
     function esc(t) {
         return String(t ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -181,9 +181,9 @@
         const dove = modo === 'online' ? 'Lo usi online, con il tuo codice personale.' : modo === 'entrambi' ? 'Lo usi di persona o online, con un codice personale.' : 'Lo usi di persona: basta mostrare il tuo codice personale.';
         const titolo = info.da ? `${esc(info.da)} ti ha fatto un regalo` : 'Hai ricevuto un regalo';
         overlay(`<div style="padding: 32px 22px 22px; text-align: center;">
-            <i class="fas fa-gift" style="font-size: 2.6rem; color: ${ORO}; margin-bottom: 14px; filter: drop-shadow(0 0 14px rgba(212,175,55,0.4));"></i>
+            <i class="fas fa-gift" style="font-size: 2.6rem; color: ${ORO}; margin-bottom: 14px; filter: drop-shadow(0 0 14px rgba(var(--mqt-rgb, 229, 193, 88), 0.4));"></i>
             <div style="font-size: 0.75rem; color: rgba(255,255,255,0.65); letter-spacing: 2px; text-transform: uppercase;">${titolo}</div>
-            <div style="margin: 16px 0 10px; padding: 22px 16px; border: 1px solid ${ORO}; border-radius: 18px; background: rgba(229,193,88,0.06);">
+            <div style="margin: 16px 0 10px; padding: 22px 16px; border: 1px solid ${ORO}; border-radius: 18px; background: rgba(var(--mqt-rgb, 229, 193, 88), 0.06);">
                 <div style="font-size: 1.4rem; color: #fff; font-weight: 600; line-height: 1.35;">${esc(info.premio)}</div>
                 <div style="font-size: 0.8rem; color: rgba(255,255,255,0.6); margin-top: 8px;">da ${esc(nomeVisibile())}${info.posti_rimasti ? ` · ultimi ${info.posti_rimasti} regali` : ''}</div>
             </div>
@@ -196,7 +196,7 @@
                     <div style="font-size: 0.6rem; color: rgba(255,255,255,0.4); letter-spacing: 2px;">FACOLTATIVO</div>
                     <input type="text" id="qp-contatto" maxlength="120" placeholder="Telefono o email" autocomplete="tel" style="${stileCampo}">
                     <label style="display: flex; align-items: flex-start; gap: 10px; font-size: 0.72rem; color: rgba(255,255,255,0.75); line-height: 1.45; cursor: pointer;">
-                        <input type="checkbox" id="qp-consenso" style="margin-top: 2px; width: 16px; height: 16px; accent-color: #e5c158; flex-shrink: 0;">
+                        <input type="checkbox" id="qp-consenso" style="margin-top: 2px; width: 16px; height: 16px; accent-color: rgb(var(--mqt-rgb, 229, 193, 88)); flex-shrink: 0;">
                         <span id="qp-consenso-testo">Accetto di ricevere offerte e novità da ${esc(nomeVisibile())}</span>
                     </label>
                 </div>
@@ -320,7 +320,7 @@
             </div>`;
         } else if (s.attiva) {
             html += `<div style="text-align: center; padding: 6px 4px 0;">
-                <i class="fas fa-gift" style="font-size: 2.8rem; color: ${ORO}; filter: drop-shadow(0 0 20px rgba(212,175,55,0.2)); margin-bottom: 14px;"></i>
+                <i class="fas fa-gift" style="font-size: 2.8rem; color: ${ORO}; filter: drop-shadow(0 0 20px rgba(var(--mqt-rgb, 229, 193, 88), 0.2)); margin-bottom: 14px;"></i>
                 <div style="font-size: 1.05rem; color: #fff; font-weight: 500; line-height: 1.45;">Un regalo da condividere.<br><span style="color: ${ORO};">Un premio da guadagnare.</span></div>
                 ${htmlTrePassi(premioB, premioA, perPremio)}
                 <input type="text" id="qp-mio-nome" maxlength="40" placeholder="Il tuo nome" autocomplete="given-name" style="${stileCampo} margin-bottom: 10px;">
@@ -417,7 +417,7 @@
                 <input type="text" id="qp-cassa-codice" maxlength="6" placeholder="CODICE" autocapitalize="characters" value="${esc(codiceIniziale || '')}" style="${stileCampo} text-transform: uppercase; letter-spacing: 4px; font-family: monospace; text-align: center;">
                 <div id="qp-cassa-pin-box" style="display: none;">
                     <input type="password" id="qp-cassa-pin" inputmode="numeric" maxlength="6" placeholder="PIN di cassa" style="${stileCampo} text-align: center; letter-spacing: 6px;">
-                    <label style="display: flex; align-items: center; gap: 8px; margin-top: 8px; font-size: 0.72rem; color: rgba(255,255,255,0.6);"><input type="checkbox" id="qp-cassa-ricorda" checked style="accent-color: #e5c158;"> Ricorda il PIN su questo telefono</label>
+                    <label style="display: flex; align-items: center; gap: 8px; margin-top: 8px; font-size: 0.72rem; color: rgba(255,255,255,0.6);"><input type="checkbox" id="qp-cassa-ricorda" checked style="accent-color: rgb(var(--mqt-rgb, 229, 193, 88));"> Ricorda il PIN su questo telefono</label>
                 </div>
                 <div id="qp-cassa-esito" role="status" style="min-height: 1em; font-size: 0.85rem; text-align: center;"></div>
                 <button type="button" id="qp-cassa-azione" onclick="mqtQuickPass.verifica()" style="${stileBottone}">Verifica il codice</button>

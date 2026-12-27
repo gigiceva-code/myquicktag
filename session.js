@@ -662,17 +662,17 @@
 .mqt-voce-testi { flex: 1; min-width: 0; }
 .mqt-voce-nome { color: #f5f5f7; font-size: 0.95rem; font-weight: 400; line-height: 1.35; overflow-wrap: anywhere; }
 .mqt-voce-info { color: #86868b; font-size: 0.75rem; margin-top: 4px; line-height: 1.4; overflow-wrap: anywhere; }
-.mqt-voce-prezzo { color: #e5c158; font-size: 0.95rem; font-weight: 500; white-space: nowrap; letter-spacing: 0.3px; }
-.mqt-iban { background: rgba(229,193,88,0.05); border: 1px solid rgba(229,193,88,0.3); border-radius: 16px; padding: 18px; margin-bottom: 18px; }
-.mqt-etichetta { color: #e5c158; font-size: 0.68rem; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 10px; }
+.mqt-voce-prezzo { color: rgb(var(--mqt-rgb, 229, 193, 88)); font-size: 0.95rem; font-weight: 500; white-space: nowrap; letter-spacing: 0.3px; }
+.mqt-iban { background: rgba(var(--mqt-rgb, 229, 193, 88), 0.05); border: 1px solid rgba(var(--mqt-rgb, 229, 193, 88), 0.3); border-radius: 16px; padding: 18px; margin-bottom: 18px; }
+.mqt-etichetta { color: rgb(var(--mqt-rgb, 229, 193, 88)); font-size: 0.68rem; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 10px; }
 .mqt-iban-nome { color: #f5f5f7; font-size: 0.9rem; margin-bottom: 6px; overflow-wrap: anywhere; }
 .mqt-iban-codice { color: #f5f5f7; font-size: 0.95rem; letter-spacing: 1.2px; word-spacing: 4px; line-height: 1.6; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
-.mqt-copia { margin-top: 14px; width: 100%; display: flex; align-items: center; justify-content: center; gap: 8px; background: transparent; border: 1px solid #e5c158; color: #e5c158; border-radius: 10px; padding: 13px; font-size: 0.75rem; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; cursor: pointer; font-family: inherit; }
-.mqt-copia:active { transform: scale(0.98); background: rgba(229,193,88,0.1); }
+.mqt-copia { margin-top: 14px; width: 100%; display: flex; align-items: center; justify-content: center; gap: 8px; background: transparent; border: 1px solid rgb(var(--mqt-rgb, 229, 193, 88)); color: rgb(var(--mqt-rgb, 229, 193, 88)); border-radius: 10px; padding: 13px; font-size: 0.75rem; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; cursor: pointer; font-family: inherit; }
+.mqt-copia:active { transform: scale(0.98); background: rgba(var(--mqt-rgb, 229, 193, 88), 0.1); }
 .mqt-paga { display: flex; align-items: center; gap: 14px; padding: 16px 4px; border-bottom: 1px solid rgba(255,255,255,0.06); color: #f5f5f7; text-decoration: none; font-size: 0.95rem; }
 .mqt-paga:last-of-type { border-bottom: none; }
 .mqt-paga .mqt-freccia { margin-left: auto !important; color: #86868b; font-size: 0.8rem !important; }
-.mqt-paga-icona { width: 22px; text-align: center; color: #e5c158; }
+.mqt-paga-icona { width: 22px; text-align: center; color: rgb(var(--mqt-rgb, 229, 193, 88)); }
 .mqt-sez-nota { color: #6e6e73; font-size: 0.72rem; line-height: 1.5; margin-top: 18px; text-align: center; }
 @media (prefers-reduced-motion: reduce) { #corpoSezione .mqt-sez { animation: none; } }`;
     function stile() {

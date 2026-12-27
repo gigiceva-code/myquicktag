@@ -551,8 +551,10 @@ Da leggere all'inizio di ogni nuova sessione di lavoro, insieme a `PRE-LANCIO.md
   riquadri né testi piccoli. Le righe descrittive sotto gli ambienti le ha **bocciate** («fanno disordine»): non riproporle.
   Ordine: link con la stella, lineetta, ambienti, social come icone (al massimo 5, con la stella), HOME. Ambienti in italiano:
   PROFILO, SERVIZI, VETRINA, CONTATTI, PER TE (gli id interni restano identity, business, media, network, action-center).
+  **Un solo colore d'accento:** icone, riquadri, prezzi e pulsanti dentro la tag (regalo, video, PIN compresi) seguono lo stile scelto
+  tramite `--mqt-rgb` (style.css, edit-style.css); non scrivere più l'oro a mano. I comandi dell'editor restano dorati.
   Il Live Status sta in copertina. Corrette le icone di X, Threads e TripAdvisor (vuote) e il riconoscimento dei social dal dominio.
-- `test/link-evidenza.e2e.mjs` → 35 prove di link in evidenza, link propri, nome del listino, elenchi lunghi e «Chiama». **Approvato dal
+- `test/link-evidenza.e2e.mjs` → 37 prove di link in evidenza, link propri, nome del listino, elenchi lunghi e «Chiama». **Approvato dal
   titolare il 26/12/2026, per tutti i piani** (regola: struttura uguale per tutte le attività, parole e priorità le sceglie chi usa la tag):
   - fino a 3 link con la stella (`config_canali[].evidenza`), subito dopo «Esplora tag» e prima degli ambienti (`mqtSezioni.disegnaEvidenza`);
   - in «Social e link» si aggiunge qualsiasi pagina web con un nome, non solo i social riconosciuti;

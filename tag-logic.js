@@ -53,7 +53,7 @@ function apriVipVault(indice, event) {
     if (overlay && input) {
         input.value = "";
         input.placeholder = "****";
-        input.style.borderColor = "rgba(229, 193, 88, 0.3)";
+        input.style.borderColor = "rgba(var(--mqt-rgb, 229, 193, 88), 0.3)";
         overlay.style.display = 'flex';
         setTimeout(() => input.focus(), 100);
     }
@@ -72,7 +72,7 @@ function erroreVip(testo) {
     input.value = "";
     input.placeholder = testo;
     setTimeout(() => {
-        input.style.borderColor = "rgba(229, 193, 88, 0.3)";
+        input.style.borderColor = "rgba(var(--mqt-rgb, 229, 193, 88), 0.3)";
         input.placeholder = "****";
     }, 1800);
 }
@@ -566,14 +566,14 @@ function apriDettaglio(tipo) {
         `;
     } 
     else if (tipo === 'flash') {
-        icon.style.background = 'rgba(229, 193, 88, 0.1)';
-        icon.innerHTML = `<i class="fas fa-bolt" style="color: #e5c158;"></i>`;
+        icon.style.background = 'rgba(var(--mqt-rgb, 229, 193, 88), 0.1)';
+        icon.innerHTML = `<i class="fas fa-bolt" style="color: rgb(var(--mqt-rgb, 229, 193, 88));"></i>`;
         title.innerText = cacheDatiUtente.flash_micro || 'PROMO';
-        title.style.color = '#e5c158';
+        title.style.color = 'rgb(var(--mqt-rgb, 229, 193, 88))';
 
         const testoEsteso = cacheDatiUtente.flash_text || '';
         body.innerHTML = `
-            <div style="text-align:center; padding:20px 15px; background:rgba(229,193,88,0.05); border:1px solid rgba(229,193,88,0.2); border-radius:16px; color:#e5c158; font-weight:400; font-size:1.05rem; line-height:1.5;">
+            <div style="text-align:center; padding:20px 15px; background:rgba(var(--mqt-rgb, 229, 193, 88), 0.05); border:1px solid rgba(var(--mqt-rgb, 229, 193, 88), 0.2); border-radius:16px; color:rgb(var(--mqt-rgb, 229, 193, 88)); font-weight:400; font-size:1.05rem; line-height:1.5;">
                 ${testoEsteso}
             </div>
         `;
@@ -922,7 +922,7 @@ function mostraMessaggioPersuasivo(fields) {
                 <div style="font-size: 1.1rem; font-weight: 300; letter-spacing: 2px; color: #ffffff; margin-bottom: 24px;">
                     BENVENUTO IN <span style="font-weight: 600;">MYQUICKTAG</span>
                 </div>
-                <div style="width: 30px; height: 1px; background: rgba(212, 175, 55, 0.5); margin-bottom: 24px;"></div>
+                <div style="width: 30px; height: 1px; background: rgba(var(--mqt-rgb, 229, 193, 88), 0.5); margin-bottom: 24px;"></div>
                 <div style="font-size: 0.95rem; color: #86868b; line-height: 1.8;">
                     La tag <span style="color: #ffffff; font-weight: 500;">@${nomeBrand.replace('@', '')}</span> non è ancora attiva.<br><br>
                     Completa la configurazione per sfruttare tutta la potenza del tuo ecosistema.
@@ -1198,27 +1198,27 @@ function apriMacroArea(area, skipHistory = false) {
 
     if (area === 'identity') {
         titolo.textContent = 'PROFILO';
-        sottomenuHTML += `<button class="btn-social cascade-item" onclick="apriSezione('qr')"><i class="fas fa-qrcode" style="font-size:1.2rem; width:25px; color:var(--accent-gold);"></i> <span style="flex:1; text-align:left;">IL MIO QR</span></button>`;
+        sottomenuHTML += `<button class="btn-social cascade-item" onclick="apriSezione('qr')"><i class="fas fa-qrcode" style="font-size:1.2rem; width:25px; color:rgb(var(--mqt-rgb, 229, 193, 88));"></i> <span style="flex:1; text-align:left;">IL MIO QR</span></button>`;
         if (cacheDatiUtente.bio) {
-            sottomenuHTML += `<button class="btn-social cascade-item" onclick="apriSezione('bio')"><i class="fas fa-pen-nib" style="font-size:1.2rem; width:25px; color:#fff;"></i> <span style="flex:1; text-align:left;">BIOGRAFIA</span></button>`;
+            sottomenuHTML += `<button class="btn-social cascade-item" onclick="apriSezione('bio')"><i class="fas fa-pen-nib" style="font-size:1.2rem; width:25px; color:rgb(var(--mqt-rgb, 229, 193, 88));"></i> <span style="flex:1; text-align:left;">BIOGRAFIA</span></button>`;
         }
         // --- SPOSTATO QUI: CV ---
         if (cacheDatiUtente.cv) {
-            sottomenuHTML += `<button class="btn-social cascade-item" onclick="apriSezione('cv')"><i class="fas fa-file-alt" style="font-size:1.2rem; width:25px; color:#fff;"></i> <span style="flex:1; text-align:left;">CURRICULUM VITAE</span></button>`;
+            sottomenuHTML += `<button class="btn-social cascade-item" onclick="apriSezione('cv')"><i class="fas fa-file-alt" style="font-size:1.2rem; width:25px; color:rgb(var(--mqt-rgb, 229, 193, 88));"></i> <span style="flex:1; text-align:left;">CURRICULUM VITAE</span></button>`;
         }
     }
     else if (area === 'business') {
         titolo.textContent = 'SERVIZI';
         
         if (cacheDatiUtente.review_url) {
-            sottomenuHTML += `<button class="btn-social cascade-item" onclick="apriScudoReputazione()"><i class="fas fa-star" style="font-size:1.2rem; width:25px; color:#e5c158;"></i> <span style="flex:1; text-align:left;">LASCIA UN FEEDBACK</span></button>`;
+            sottomenuHTML += `<button class="btn-social cascade-item" onclick="apriScudoReputazione()"><i class="fas fa-star" style="font-size:1.2rem; width:25px; color:rgb(var(--mqt-rgb, 229, 193, 88));"></i> <span style="flex:1; text-align:left;">LASCIA UN FEEDBACK</span></button>`;
         }
         // Listino prezzi e Pagamenti (10/12/2026, Premium e Gold): li disegna session.js → mqtSezioni
         if (window.mqtSezioni && mqtSezioni.haListino(cacheDatiUtente.listino_data)) {
-            sottomenuHTML += `<button class="btn-social cascade-item" onclick="apriSezione('listino')"><i class="fas fa-list-ul" style="font-size:1.2rem; width:25px; color:#e5c158;"></i> <span style="flex:1; text-align:left;">${testoSicuro(mqtSezioni.titoloListino(cacheDatiUtente.listino_data).toUpperCase())}</span></button>`;
+            sottomenuHTML += `<button class="btn-social cascade-item" onclick="apriSezione('listino')"><i class="fas fa-list-ul" style="font-size:1.2rem; width:25px; color:rgb(var(--mqt-rgb, 229, 193, 88));"></i> <span style="flex:1; text-align:left;">${testoSicuro(mqtSezioni.titoloListino(cacheDatiUtente.listino_data).toUpperCase())}</span></button>`;
         }
         if (window.mqtSezioni && mqtSezioni.haPagamenti(cacheDatiUtente.pagamenti_data)) {
-            sottomenuHTML += `<button class="btn-social cascade-item" onclick="apriSezione('pagamenti')"><i class="fas fa-credit-card" style="font-size:1.2rem; width:25px; color:#e5c158;"></i> <span style="flex:1; text-align:left;">PAGAMENTI</span></button>`;
+            sottomenuHTML += `<button class="btn-social cascade-item" onclick="apriSezione('pagamenti')"><i class="fas fa-credit-card" style="font-size:1.2rem; width:25px; color:rgb(var(--mqt-rgb, 229, 193, 88));"></i> <span style="flex:1; text-align:left;">PAGAMENTI</span></button>`;
         }
    
       // --- LEAD CAPTURE (IL VASETTO PUBBLICO) ---
@@ -1226,8 +1226,8 @@ function apriMacroArea(area, skipHistory = false) {
             const titoloVasetto = cacheDatiUtente.lead_capture_titolo || "Lascia il tuo contatto per essere ricontattato";
             const nomeVasetto = '@' + String(cacheDatiUtente.username_display || cacheDatiUtente.username_system || '').replace(/^@+/, '');
             sottomenuHTML += `
-                <div style="margin-top: 25px; background: rgba(229, 193, 88, 0.05); border: 1px solid rgba(229, 193, 88, 0.3); padding: 20px; border-radius: 16px; text-align: left; box-shadow: inset 0 0 20px rgba(229, 193, 88, 0.02);">
-                    <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 10px; color: #e5c158; font-size: 0.85rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1.5px;">
+                <div style="margin-top: 25px; background: rgba(var(--mqt-rgb, 229, 193, 88), 0.05); border: 1px solid rgba(var(--mqt-rgb, 229, 193, 88), 0.3); padding: 20px; border-radius: 16px; text-align: left; box-shadow: inset 0 0 20px rgba(var(--mqt-rgb, 229, 193, 88), 0.02);">
+                    <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 10px; color: rgb(var(--mqt-rgb, 229, 193, 88)); font-size: 0.85rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1.5px;">
                         <i class="fas fa-bullseye"></i> Richiesta Contatto
                     </div>
                     <div style="font-size: 0.8rem; color: #fff; margin-bottom: 16px; line-height: 1.5;">${titoloVasetto}</div>
@@ -1236,11 +1236,11 @@ function apriMacroArea(area, skipHistory = false) {
                         <input type="text" id="visitor-lead-contatto" placeholder="Email o Telefono" style="width: 100%; background: rgba(0,0,0,0.6); border: 1px solid rgba(255,255,255,0.15); color: #fff; padding: 14px 16px; border-radius: 10px; font-family: 'Inter', sans-serif; font-size: 0.85rem; outline: none;">
                         <!-- Consenso alle offerte: facoltativo e MAI già spuntato (GDPR); il testo esatto viene salvato con il contatto -->
                         <label style="display: flex; align-items: flex-start; gap: 10px; margin-top: 2px; font-size: 0.75rem; font-weight: 400; letter-spacing: normal; text-transform: none; text-align: left; color: rgba(255,255,255,0.8); line-height: 1.45; cursor: pointer;">
-                            <input type="checkbox" id="visitor-lead-consenso" style="margin-top: 2px; width: 16px; height: 16px; accent-color: #e5c158; flex-shrink: 0;">
+                            <input type="checkbox" id="visitor-lead-consenso" style="margin-top: 2px; width: 16px; height: 16px; accent-color: rgb(var(--mqt-rgb, 229, 193, 88)); flex-shrink: 0;">
                             <span id="visitor-lead-consenso-testo" style="font-size: 0.75rem !important; letter-spacing: normal !important;">Accetto di ricevere offerte e novità da ${nomeVasetto}</span>
                         </label>
                         <div style="font-size: 0.65rem; letter-spacing: normal; text-transform: none; color: rgba(255,255,255,0.4); line-height: 1.4;">Facoltativo. I tuoi dati arrivano solo a ${nomeVasetto}, che li usa per ricontattarti. <a href="/privacy.html" target="_blank" rel="noopener" style="color: inherit;">Privacy</a></div>
-                        <button type="button" onclick="inviaLeadVisitatore()" style="margin-top: 5px; background: #e5c158; color: #000; border: none; padding: 14px; border-radius: 10px; font-weight: 800; font-size: 0.8rem; letter-spacing: 1px; text-transform: uppercase; cursor: pointer; transition: all 0.2s;" onmousedown="this.style.transform='scale(0.98)'" onmouseup="this.style.transform='scale(1)'">INVIA ORA</button>
+                        <button type="button" onclick="inviaLeadVisitatore()" style="margin-top: 5px; background: rgb(var(--mqt-rgb, 229, 193, 88)); color: #000; border: none; padding: 14px; border-radius: 10px; font-weight: 800; font-size: 0.8rem; letter-spacing: 1px; text-transform: uppercase; cursor: pointer; transition: all 0.2s;" onmousedown="this.style.transform='scale(0.98)'" onmouseup="this.style.transform='scale(1)'">INVIA ORA</button>
                     </div>
                 </div>
             `;
@@ -1252,12 +1252,12 @@ function apriMacroArea(area, skipHistory = false) {
         // --- SPOSTATO QUI: PDF ---
         if (cacheDatiUtente.pdf_url) {
             const label = (cacheDatiUtente.pdf_label || 'DOCUMENTO PDF').toUpperCase();
-            sottomenuHTML += `<button class="btn-social cascade-item" onclick="apriSezione('pdf')"><i class="fas fa-file-pdf" style="font-size:1.2rem; width:25px; color:#e5c158;"></i> <span style="flex:1; text-align:left;">${label}</span></button>`;
+            sottomenuHTML += `<button class="btn-social cascade-item" onclick="apriSezione('pdf')"><i class="fas fa-file-pdf" style="font-size:1.2rem; width:25px; color:rgb(var(--mqt-rgb, 229, 193, 88));"></i> <span style="flex:1; text-align:left;">${label}</span></button>`;
         }
 
         // NUOVO: SMART VIDEO VAULT
         if (cacheDatiUtente.video_url) {
-            sottomenuHTML += `<button class="btn-social cascade-item" onclick="apriSmartVideo()" style="border: 1px solid rgba(229, 193, 88, 0.3); background: rgba(229, 193, 88, 0.05); margin-bottom: 15px;"><i class="fas fa-play-circle" style="font-size:1.2rem; width:25px; color:#e5c158;"></i> <span style="flex:1; text-align:left; color:#e5c158; font-weight:600;">GUARDA IL VIDEO</span></button>`;
+            sottomenuHTML += `<button class="btn-social cascade-item" onclick="apriSmartVideo()" style="border: 1px solid rgba(var(--mqt-rgb, 229, 193, 88), 0.3); background: rgba(var(--mqt-rgb, 229, 193, 88), 0.05); margin-bottom: 15px;"><i class="fas fa-play-circle" style="font-size:1.2rem; width:25px; color:rgb(var(--mqt-rgb, 229, 193, 88));"></i> <span style="flex:1; text-align:left; color:rgb(var(--mqt-rgb, 229, 193, 88)); font-weight:600;">GUARDA IL VIDEO</span></button>`;
         }
 
         const galleryDataStr = cacheDatiUtente.gallery_data || "[]";
@@ -1265,21 +1265,21 @@ function apriMacroArea(area, skipHistory = false) {
         try { arrayGalleria = JSON.parse(galleryDataStr); } catch(e) {}
         
         if (arrayGalleria.length > 0) {
-            sottomenuHTML += `<button class="btn-social cascade-item" onclick="apriSezione('gallery')"><i class="fas fa-images" style="font-size:1.2rem; width:25px; color:#fff;"></i> <span style="flex:1; text-align:left;">GALLERIA IMMAGINI</span></button>`;
+            sottomenuHTML += `<button class="btn-social cascade-item" onclick="apriSezione('gallery')"><i class="fas fa-images" style="font-size:1.2rem; width:25px; color:rgb(var(--mqt-rgb, 229, 193, 88));"></i> <span style="flex:1; text-align:left;">GALLERIA IMMAGINI</span></button>`;
         }
     }
     else if (area === 'network') {
         titolo.textContent = 'CONTATTI';
         if (cacheDatiUtente.sito_web) {
-            sottomenuHTML += `<button class="btn-social cascade-item" onclick="apriSezione('sito')"><i class="fas fa-globe" style="font-size:1.2rem; width:25px; color:#fff;"></i> <span style="flex:1; text-align:left;">SITO WEB UFFICIALE</span></button>`;
+            sottomenuHTML += `<button class="btn-social cascade-item" onclick="apriSezione('sito')"><i class="fas fa-globe" style="font-size:1.2rem; width:25px; color:rgb(var(--mqt-rgb, 229, 193, 88));"></i> <span style="flex:1; text-align:left;">SITO WEB UFFICIALE</span></button>`;
         }
         let canali = [];
         try { canali = JSON.parse(cacheDatiUtente.config_canali || '[]'); } catch(e) {}
         if (canali.length > 0) {
-            sottomenuHTML += `<button class="btn-social cascade-item" onclick="apriSezione('social')"><i class="fas fa-share-nodes" style="font-size:1.2rem; width:25px; color:#fff;"></i> <span style="flex:1; text-align:left;">SOCIAL & LINK</span></button>`;
+            sottomenuHTML += `<button class="btn-social cascade-item" onclick="apriSezione('social')"><i class="fas fa-share-nodes" style="font-size:1.2rem; width:25px; color:rgb(var(--mqt-rgb, 229, 193, 88));"></i> <span style="flex:1; text-align:left;">SOCIAL & LINK</span></button>`;
         }
         if (cacheDatiUtente.email || cacheDatiUtente.modulo_vcf) {
-            sottomenuHTML += `<button class="btn-social cascade-item" onclick="apriSezione('contatti')"><i class="fas fa-address-card" style="font-size:1.2rem; width:25px; color:#fff;"></i> <span style="flex:1; text-align:left;">RUBRICA & CONTATTI</span></button>`;
+            sottomenuHTML += `<button class="btn-social cascade-item" onclick="apriSezione('contatti')"><i class="fas fa-address-card" style="font-size:1.2rem; width:25px; color:rgb(var(--mqt-rgb, 229, 193, 88));"></i> <span style="flex:1; text-align:left;">RUBRICA & CONTATTI</span></button>`;
         }
 
        // --- CERCHIA DI FIDUCIA (PARTNERS) ---
@@ -1288,9 +1288,9 @@ function apriMacroArea(area, skipHistory = false) {
         try { arrayPartners = JSON.parse(partnersStr); } catch(e) {}
         
         if (arrayPartners.length > 0) {
-            sottomenuHTML += `<div style="margin: 20px 0 8px 0; font-size: 0.65rem; color: #e5c158; letter-spacing: 2px; text-transform: uppercase; font-weight: 600; text-align: left;">Cerchia di Fiducia</div>`;
+            sottomenuHTML += `<div style="margin: 20px 0 8px 0; font-size: 0.65rem; color: rgb(var(--mqt-rgb, 229, 193, 88)); letter-spacing: 2px; text-transform: uppercase; font-weight: 600; text-align: left;">Cerchia di Fiducia</div>`;
             arrayPartners.forEach(p => {
-                sottomenuHTML += `<a href="${p.url}" target="_blank" rel="noopener noreferrer" class="btn-social cascade-item" style="border: 1px solid rgba(229, 193, 88, 0.3); background: rgba(229, 193, 88, 0.05); text-decoration: none; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 16px; border-radius: 14px; margin-bottom: 10px;"><i class="fas fa-handshake" style="font-size: 1.3rem; color: #e5c158; margin-bottom: 8px;"></i><span style="color: #fff; font-weight: 600; font-size: 0.85rem; text-align: center; letter-spacing: 0.5px;">${p.nome}</span><span style="font-size: 0.6rem; color: rgba(229, 193, 88, 0.7); margin-top: 4px; letter-spacing: 1px; text-transform: uppercase;">Visita Partner ↗</span></a>`;
+                sottomenuHTML += `<a href="${p.url}" target="_blank" rel="noopener noreferrer" class="btn-social cascade-item" style="border: 1px solid rgba(var(--mqt-rgb, 229, 193, 88), 0.3); background: rgba(var(--mqt-rgb, 229, 193, 88), 0.05); text-decoration: none; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 16px; border-radius: 14px; margin-bottom: 10px;"><i class="fas fa-handshake" style="font-size: 1.3rem; color: rgb(var(--mqt-rgb, 229, 193, 88)); margin-bottom: 8px;"></i><span style="color: #fff; font-weight: 600; font-size: 0.85rem; text-align: center; letter-spacing: 0.5px;">${p.nome}</span><span style="font-size: 0.6rem; color: rgba(var(--mqt-rgb, 229, 193, 88), 0.7); margin-top: 4px; letter-spacing: 1px; text-transform: uppercase;">Visita Partner ↗</span></a>`;
             });
         }
         // -------------------------------------
@@ -1305,7 +1305,7 @@ function apriMacroArea(area, skipHistory = false) {
             const qaTipo = cacheDatiUtente.quick_action_tipo.toLowerCase();
             const cfg = quickActionConfig[qaTipo] || { icon: '<i class="fas fa-bolt"></i>', label: 'Azione Rapida' };
             const label = cacheDatiUtente.quick_action_label || cfg.label;
-            sottomenuHTML += `<button class="btn-social cascade-item" onclick="eseguiQuickAction()"><span style="font-size:1.2rem; width:25px; text-align:center; color:var(--theme-border, #d4af37);">${cfg.icon}</span> <span style="flex:1; text-align:left;">${label.toUpperCase()}</span></button>`;
+            sottomenuHTML += `<button class="btn-social cascade-item" onclick="eseguiQuickAction()"><span style="font-size:1.2rem; width:25px; text-align:center; color:rgb(var(--mqt-rgb, 229, 193, 88));">${cfg.icon}</span> <span style="flex:1; text-align:left;">${label.toUpperCase()}</span></button>`;
         }
 
         // 2. Inserimento Quick Pass
@@ -1320,7 +1320,7 @@ function apriMacroArea(area, skipHistory = false) {
                 quickPassValido = false;
             }
             if (quickPassValido) {
-                sottomenuHTML += `<button class="btn-social cascade-item" onclick="apriSezione('quickpass')"><i class="fas fa-gift" style="font-size:1.2rem; width:25px; text-align:center; color:var(--theme-border, #d4af37);"></i> <span style="flex:1; text-align:left;">CONDIVIDI UN REGALO</span></button>`;
+                sottomenuHTML += `<button class="btn-social cascade-item" onclick="apriSezione('quickpass')"><i class="fas fa-gift" style="font-size:1.2rem; width:25px; text-align:center; color:rgb(var(--mqt-rgb, 229, 193, 88));"></i> <span style="flex:1; text-align:left;">CONDIVIDI UN REGALO</span></button>`;
             }
         }
 
@@ -1328,7 +1328,7 @@ function apriMacroArea(area, skipHistory = false) {
         const isFlashExpired = cacheDatiUtente.flash_expiry && new Date(cacheDatiUtente.flash_expiry) < new Date();
         if (cacheDatiUtente.flash_text && !isFlashExpired) {
             const flashLabel = (cacheDatiUtente.flash_micro || 'PROMO FLASH').toUpperCase();
-            sottomenuHTML += `<button class="btn-social cascade-item" onclick="apriSezione('flash')"><i class="fas fa-bolt" style="font-size:1.2rem; width:25px; text-align:center; color:#e5c158;"></i> <span style="flex:1; text-align:left;">${flashLabel}</span></button>`;
+            sottomenuHTML += `<button class="btn-social cascade-item" onclick="apriSezione('flash')"><i class="fas fa-bolt" style="font-size:1.2rem; width:25px; text-align:center; color:rgb(var(--mqt-rgb, 229, 193, 88));"></i> <span style="flex:1; text-align:left;">${flashLabel}</span></button>`;
         }
     }
 
@@ -1431,8 +1431,8 @@ function apriSezione(tipo) {
         titolo.textContent = 'ANNUNCIO FLASH';
         corpo.innerHTML = `
             <div style="display:flex; flex-direction:column; align-items:center; gap:20px; padding-top: 20px; text-align:center;">
-                <i class="fas fa-bolt" style="font-size: 3rem; color: #e5c158; margin-bottom: 10px;"></i>
-                <div style="font-size: 1.05rem; color: #e5c158; font-weight: 600; line-height: 1.6; padding: 25px 20px; background: rgba(229,193,88,0.1); border: 1px solid rgba(229,193,88,0.3); border-radius: 16px; width: 100%;">
+                <i class="fas fa-bolt" style="font-size: 3rem; color: rgb(var(--mqt-rgb, 229, 193, 88)); margin-bottom: 10px;"></i>
+                <div style="font-size: 1.05rem; color: rgb(var(--mqt-rgb, 229, 193, 88)); font-weight: 600; line-height: 1.6; padding: 25px 20px; background: rgba(var(--mqt-rgb, 229, 193, 88), 0.1); border: 1px solid rgba(var(--mqt-rgb, 229, 193, 88), 0.3); border-radius: 16px; width: 100%;">
                     ${cacheDatiUtente.flash_text}
                 </div>
             </div>
@@ -1596,7 +1596,7 @@ function apriSezione(tipo) {
                 const nomeLower = canale.nome.toLowerCase();
                 const iconClass = socialIcons[nomeLower] || socialIcons["default"];
                 const isVip = (canale.vip === true || canale.vip === 'true');
-                const lockHtml = isVip ? `<i class="fas fa-lock" style="color: #e5c158; font-size: 0.8rem; margin-left: 8px;"></i>` : '';
+                const lockHtml = isVip ? `<i class="fas fa-lock" style="color: rgb(var(--mqt-rgb, 229, 193, 88)); font-size: 0.8rem; margin-left: 8px;"></i>` : '';
 
                 const riga = document.createElement('div');
                 riga.style.cssText = 'display:flex; align-items:center; gap:12px; padding:14px 0; border-bottom:1px solid rgba(255,255,255,0.06); width: 100%;';
@@ -1757,7 +1757,7 @@ function mostraTastoAccedi() {
     btn.setAttribute('role', 'button');
     btn.setAttribute('aria-label', 'Accedi al tuo account');
     testo.textContent = 'ACCEDI';
-    if (dot) { dot.style.animation = 'none'; dot.style.backgroundColor = '#e5c158'; }
+    if (dot) { dot.style.animation = 'none'; dot.style.backgroundColor = 'rgb(var(--mqt-rgb, 229, 193, 88))'; }
     btn.style.display = 'flex';
 }
 
@@ -1771,7 +1771,7 @@ function mostraTastoGestisci() {
     btn.setAttribute('role', 'button');
     btn.setAttribute('aria-label', 'Gestisci la tua tag: apri la Identity Console');
     testo.textContent = 'GESTISCI';
-    if (dot) { dot.style.animation = 'none'; dot.style.backgroundColor = '#e5c158'; dot.style.boxShadow = '0 0 8px #e5c158'; }
+    if (dot) { dot.style.animation = 'none'; dot.style.backgroundColor = 'rgb(var(--mqt-rgb, 229, 193, 88))'; dot.style.boxShadow = '0 0 8px rgb(var(--mqt-rgb, 229, 193, 88))'; }
     btn.style.display = 'flex';
     tagDelTitolare = true;
 }
@@ -1793,7 +1793,7 @@ function apriMenuTag() {
         document.body.appendChild(menu);
     }
     const voce = (id, icona, titolo, sotto) => `<button type="button" id="${id}" style="width:100%; display:flex; align-items:center; gap:14px; padding:16px; margin-bottom:8px; background:rgba(255,255,255,0.04); border:1px solid rgba(255,255,255,0.08); border-radius:14px; color:#fff; text-align:left; cursor:pointer; font-family:inherit;">${icona}<span style="flex:1;"><span style="display:block; font-size:0.9rem; font-weight:600;">${titolo}</span><span style="display:block; font-size:0.72rem; color:#8e8e93; margin-top:3px;">${sotto}</span></span></button>`;
-    const ico = d => `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#e5c158" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+    const ico = d => `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" style="stroke: rgb(var(--mqt-rgb, 229, 193, 88))" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
     menu.innerHTML = `<div style="width:100%; max-width:440px; background:#111; border:1px solid rgba(255,255,255,0.1); border-bottom:none; border-radius:22px 22px 0 0; padding:18px 16px calc(18px + env(safe-area-inset-bottom));">
         <div style="width:40px; height:4px; background:rgba(255,255,255,0.2); border-radius:2px; margin:0 auto 16px;"></div>
         ${tagDelTitolare ? '' : voce('menu-salva', ico('<path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/>'), 'Salva questa tag', 'La ritrovi nel tuo Pocket, insieme alle altre')}
@@ -1985,7 +1985,7 @@ function mostraPromptPocket(titolo, messaggio) {
         prompt.style.cssText = 'position: fixed; top: 0; left: 0; width: 100%; height: 100vh; background: rgba(0, 0, 0, 0.85); display: flex; justify-content: center; align-items: center; z-index: 99999; opacity: 0; transition: opacity 0.3s ease; padding: 20px; box-sizing: border-box;';
         prompt.innerHTML = `
             <div style="background: rgba(15, 15, 18, 0.95); border: 1px solid var(--theme-border, #d4af37); border-radius: 24px; padding: 32px 24px; text-align: center; width: 100%; max-width: 340px; box-shadow: 0 25px 50px rgba(0,0,0,0.6); transform: scale(0.95); transition: transform 0.3s ease; display: flex; flex-direction: column; align-items: center;">
-                <i class="far fa-address-book" style="font-size: 3rem; color: var(--theme-border, #d4af37); margin-bottom: 20px; filter: drop-shadow(0 0 10px rgba(212, 175, 55, 0.2));"></i>
+                <i class="far fa-address-book" style="font-size: 3rem; color: var(--theme-border, #d4af37); margin-bottom: 20px; filter: drop-shadow(0 0 10px rgba(var(--mqt-rgb, 229, 193, 88), 0.2));"></i>
                 <h3 id="pocket-prompt-titolo" style="color: #fff; font-size: 1.05rem; font-weight: 500; margin-bottom: 12px; letter-spacing: 2px; text-transform: uppercase;"></h3>
                 <p id="pocket-prompt-msg" style="color: #86868b; font-size: 0.95rem; font-weight: 300; line-height: 1.6; margin-bottom: 28px;"></p>
                 <div style="display: flex; gap: 12px; width: 100%;">
@@ -2308,10 +2308,10 @@ function apriScudoReputazione() {
     tracciaClickSezione('SCUDO REPUTAZIONE');
     if (navigator.vibrate) navigator.vibrate(20);
 
-    icon.style.background = 'rgba(229, 193, 88, 0.1)';
-    icon.innerHTML = `<i class="fas fa-star" style="color: #e5c158;"></i>`;
+    icon.style.background = 'rgba(var(--mqt-rgb, 229, 193, 88), 0.1)';
+    icon.innerHTML = `<i class="fas fa-star" style="color: rgb(var(--mqt-rgb, 229, 193, 88));"></i>`;
     title.innerText = 'IL TUO FEEDBACK';
-    title.style.color = '#e5c158';
+    title.style.color = 'rgb(var(--mqt-rgb, 229, 193, 88))';
 
     // Generiamo l'interfaccia a 5 stelle vergini
     let htmlStelle = `
@@ -2339,7 +2339,7 @@ function selezionaStelle(valore) {
     stars.forEach((s, index) => {
         if(index < valore) {
             s.className = 'fas fa-star star-rating'; // Stella piena
-            s.style.color = '#e5c158';
+            s.style.color = 'rgb(var(--mqt-rgb, 229, 193, 88))';
             s.style.transform = 'scale(1.15)';
         } else {
             s.className = 'far fa-star star-rating'; // Stella vuota
@@ -2436,7 +2436,7 @@ function lettoreIncorporato(url) {
         if (parti.length < 2) return null;
         const lista = parti[1] === 'sets';
         const pulito = 'https://soundcloud.com/' + parti.map(encodeURIComponent).join('/');
-        return { src: `https://w.soundcloud.com/player/?url=${encodeURIComponent(pulito)}&color=%23e5c158&auto_play=true&visual=false&show_comments=false`, altezza: lista ? 380 : 166, servizio: 'SoundCloud' };
+        return { src: `https://w.soundcloud.com/player/?url=${encodeURIComponent(pulito)}&color=%23${coloreTagHex()}&auto_play=true&visual=false&show_comments=false`, altezza: lista ? 380 : 166, servizio: 'SoundCloud' };
     }
     if (host === 'music.apple.com') {
         const brano = u.searchParams.has('i') || parti.includes('song');
@@ -2463,6 +2463,11 @@ function apriLettore(url) {
     return true;
 }
 
+// Il colore dello stile per il player di SoundCloud, che vuole un codice e non una variabile CSS (27/12/2026)
+function coloreTagHex() {
+    const v = getComputedStyle(document.body).getPropertyValue('--mqt-rgb').split(',').map(n => parseInt(n));
+    return v.length === 3 && v.every(n => n >= 0) ? v.map(n => n.toString(16).padStart(2, '0')).join('') : 'e5c158';
+}
 function apriSmartVideo(brano) {
     // brano (10/12/2026): { src, altezza, verticale, originale, servizio } per il lettore musicale dell'azione rapida;
     // senza argomento è il video della tag (cacheDatiUtente.video_url) come prima
@@ -2601,7 +2606,7 @@ tracciaClickSezione('LEAD ACQUISITO');
             if (casella) casella.checked = false;
             setTimeout(() => {
                 btn.innerText = testoOriginale;
-                btn.style.background = "#e5c158";
+                btn.style.background = "rgb(var(--mqt-rgb, 229, 193, 88))";
                 btn.style.color = "#000";
                 btn.style.pointerEvents = "auto";
                 btn.style.opacity = "1";
@@ -2647,10 +2652,10 @@ function controllaAcquistoIstantaneo() {
     const link = linkEsterno(cacheDatiUtente.shop_link) || "#";
 
     overlay.innerHTML = `
-        <i class="fas fa-bolt" style="color: #e5c158; font-size: 3rem; margin-bottom: 20px; filter: drop-shadow(0 0 15px rgba(229, 193, 88, 0.5));"></i>
-        <div style="color: #e5c158; font-size: 0.75rem; font-weight: 800; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 10px;">VENDITA FLASH IN CORSO</div>
+        <i class="fas fa-bolt" style="color: rgb(var(--mqt-rgb, 229, 193, 88)); font-size: 3rem; margin-bottom: 20px; filter: drop-shadow(0 0 15px rgba(var(--mqt-rgb, 229, 193, 88), 0.5));"></i>
+        <div style="color: rgb(var(--mqt-rgb, 229, 193, 88)); font-size: 0.75rem; font-weight: 800; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 10px;">VENDITA FLASH IN CORSO</div>
         <h1 style="color: #fff; font-size: 1.8rem; font-weight: 800; margin-bottom: 15px; line-height: 1.2;">${titolo}</h1>
-        <div style="background: rgba(229, 193, 88, 0.1); border: 1px solid rgba(229, 193, 88, 0.4); color: #e5c158; font-size: 1.4rem; font-weight: 800; padding: 12px 24px; border-radius: 12px; margin-bottom: 30px;">
+        <div style="background: rgba(var(--mqt-rgb, 229, 193, 88), 0.1); border: 1px solid rgba(var(--mqt-rgb, 229, 193, 88), 0.4); color: rgb(var(--mqt-rgb, 229, 193, 88)); font-size: 1.4rem; font-weight: 800; padding: 12px 24px; border-radius: 12px; margin-bottom: 30px;">
             ${prezzo}
         </div>
         <div style="color: rgba(255,255,255,0.5); font-size: 0.75rem; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 10px;">L'offerta scade tra:</div>
@@ -2659,7 +2664,7 @@ function controllaAcquistoIstantaneo() {
             <!-- Il timer verrà iniettato qui -->
         </div>
         
-        <a href="${link}" target="_blank" rel="noopener noreferrer" onclick="tracciaClickSezione('ACQUISTO FOMO')" style="background: #e5c158; color: #000; width: 100%; max-width: 320px; padding: 18px; border-radius: 14px; text-decoration: none; font-weight: 800; font-size: 1.1rem; letter-spacing: 1px; text-transform: uppercase; box-shadow: 0 10px 30px rgba(229, 193, 88, 0.3); transition: transform 0.2s;">
+        <a href="${link}" target="_blank" rel="noopener noreferrer" onclick="tracciaClickSezione('ACQUISTO FOMO')" style="background: rgb(var(--mqt-rgb, 229, 193, 88)); color: #000; width: 100%; max-width: 320px; padding: 18px; border-radius: 14px; text-decoration: none; font-weight: 800; font-size: 1.1rem; letter-spacing: 1px; text-transform: uppercase; box-shadow: 0 10px 30px rgba(var(--mqt-rgb, 229, 193, 88), 0.3); transition: transform 0.2s;">
             ACQUISTA ORA
         </a>
         <div style="margin-top: 30px; color: rgba(255,255,255,0.3); font-size: 0.65rem; text-decoration: underline; cursor: pointer; letter-spacing: 0.5px;" onclick="chiudiGateShop()">
@@ -2702,8 +2707,8 @@ function controllaAcquistoIstantaneo() {
                 </div>
                 <div style="color: rgba(255,255,255,0.2); font-size: 2.2rem; font-weight: 800;">:</div>
                 <div style="display: flex; flex-direction: column; align-items: center;">
-                    <div style="color: #e5c158; font-size: 2.5rem; font-weight: 800; font-variant-numeric: tabular-nums;">${secondi.toString().padStart(2, '0')}</div>
-                    <div style="color: rgba(229, 193, 88, 0.4); font-size: 0.6rem; letter-spacing: 1px;">SEC</div>
+                    <div style="color: rgb(var(--mqt-rgb, 229, 193, 88)); font-size: 2.5rem; font-weight: 800; font-variant-numeric: tabular-nums;">${secondi.toString().padStart(2, '0')}</div>
+                    <div style="color: rgba(var(--mqt-rgb, 229, 193, 88), 0.4); font-size: 0.6rem; letter-spacing: 1px;">SEC</div>
                 </div>
             `;
         }
