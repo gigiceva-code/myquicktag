@@ -14,7 +14,7 @@ const esiti = [], errori = [];
 const ok = (c, m) => esiti.push((c ? 'OK  ' : 'FAIL') + ' ' + m);
 const campi = { success: true, fields: { username_system: 'sofia', stato: 'attivo', piano_effettivo: 'GOLD', views: 42,
   analytics_data: JSON.stringify({ os: { iOS: 3, Android: 1 }, geo: { Milano: 4 } }),
-  analytics_log: JSON.stringify([{ sezione: 'CONTATTI', ora: '21:10' }, { sezione: 'CONTATTI', ora: '21:40' }]) } };
+  analytics_log: JSON.stringify([{ sezione: 'CONTATTI', ora: '21:10', timestamp: Date.now() }, { sezione: 'CONTATTI', ora: '21:40', timestamp: Date.now() }]) } };
 
 async function apri(risposta, ritardo) {
   const c = await browser.newContext({ viewport: { width: 390, height: 844 }, locale: 'it-IT' });
@@ -30,26 +30,26 @@ async function apri(risposta, ritardo) {
 // 1. Mentre carica: niente zeri
 let { p, c, sblocca } = await apri(campi, 600);
 const visibili = await p.evaluate(() => ({ stato: document.getElementById('stato-caricamento').innerText, vis: document.getElementById('counter-views').innerText,
-  perc: document.getElementById('os-apple-perc').innerText, carica: document.querySelectorAll('.carica').length }));
+  carica: document.querySelectorAll('.carica').length, dettaglio: document.getElementById('dettaglio').offsetHeight }));
 ok(/Caricamento/i.test(visibili.stato), 'in caricamento: compare «Caricamento delle tue statistiche…»');
-ok(visibili.vis !== '0' && visibili.perc !== '0%' && visibili.carica >= 5, 'in caricamento: nessuno «0» o «0%», solo segnaposto (' + visibili.carica + ')');
+ok(visibili.vis !== '0' && visibili.carica === 1 && visibili.dettaglio === 0, 'in caricamento: nessuno «0» o «0%», solo il segnaposto');
 if (process.env.SCHERMATE) await p.screenshot({ path: process.env.SCHERMATE + '/stat-caricamento.png' });
 
 // 2. Dati arrivati: i numeri veri, via il caricamento
 sblocca(); await p.waitForTimeout(1600);
-const dopo = await p.evaluate(() => ({ nascosto: document.getElementById('stato-caricamento').hidden, vis: document.getElementById('counter-views').innerText,
-  perc: document.getElementById('os-apple-perc').innerText, geo: document.getElementById('geo-list-container').innerText,
-  top: document.getElementById('top-section-name').innerText, carica: document.querySelectorAll('.carica').length }));
-ok(dopo.nascosto && dopo.carica === 0, 'dati arrivati: il «Caricamento…» sparisce');
-ok(dopo.vis === '42' && dopo.perc === '75%' && /Milano/.test(dopo.geo) && dopo.top === 'CONTATTI', 'dati arrivati: visite 42, iOS 75%, Milano, sezione CONTATTI');
+const dopo = await p.evaluate(() => ({ stato: document.getElementById('stato-caricamento').offsetHeight, vis: document.getElementById('counter-views').innerText,
+  disp: document.getElementById('dispositivi').innerText, geo: document.getElementById('geo-list-container').innerText,
+  clic: document.getElementById('internal-list-container').innerText, carica: document.querySelectorAll('.carica').length }));
+ok(dopo.stato === 0 && dopo.carica === 0, 'dati arrivati: il «Caricamento…» sparisce davvero dallo schermo');
+ok(dopo.vis === '42' && /iPhone e iPad\s*75%/.test(dopo.disp) && /Milano/.test(dopo.geo) && /Contatti\s*2/.test(dopo.clic), 'dati arrivati: visite 42, iPhone 75%, Milano, Contatti 2');
 if (process.env.SCHERMATE) await p.screenshot({ path: process.env.SCHERMATE + '/stat-caricate.png' });
 await c.close();
 
 // 3. Tag senza dati: nessuno "0%" finto, frasi chiare
 ({ p, c, sblocca } = await apri({ success: true, fields: { username_system: 'sofia', stato: 'attivo', piano_effettivo: 'GOLD', views: 3 } }, 100));
 sblocca(); await p.waitForTimeout(1500);
-const vuota = await p.evaluate(() => ({ perc: document.getElementById('os-android-perc').innerText, clic: document.getElementById('internal-list-container').innerText, orari: (document.querySelector('.vuoto-nota') || {}).innerText }));
-ok(vuota.perc === '—' && /nessun clic/i.test(vuota.clic) && /primi clic/i.test(vuota.orari || ''), 'senza dati: «—» e frasi chiare al posto degli zeri');
+const vuota = await p.evaluate(() => document.getElementById('dettaglio').innerText);
+ok(!/0%/.test(vuota) && /nessun clic/i.test(vuota) && /prime visite/i.test(vuota), 'senza dati: frasi chiare al posto degli zeri');
 await c.close();
 
 // 4. Server non raggiungibile: messaggio e "Riprova"

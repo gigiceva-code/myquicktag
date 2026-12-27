@@ -164,6 +164,18 @@ Da leggere all'inizio di ogni nuova sessione di lavoro, insieme a `PRE-LANCIO.md
   Nel Pocket le linguette scelgono quale Pocket guardare; «Scollega» toglie l'account solo dal telefono; uscendo dal
   principale si scollegano tutti. Nessuna tabella o funzione nuova (RLS della tabella `pocket`). Prova:
   `test/pocket-account.e2e.mjs` (15). Lista e riquadri del Pocket ora scorrono insieme (`.area-scorrevole`). **Provato dal titolare sul telefono il 28/11: salva su entrambi gli account.**
+- **Statistiche rifatte (27/12/2026, richiesta del titolare: «gli orari sono poco chiari»; approvata il 27/12/2026):**
+  piano Base = visite, clic, andamento e orari degli ultimi 30 giorni; il resto è Premium e Gold (deciso dal titolare).
+  `analytics.html` in un solo stile (nero, bianco, smeraldo solo per il valore più alto; niente più Chart.js da CDN): periodo
+  7/30/90 giorni/tutto, andamento, frase sugli orari (solo da 20 dati in su), ore, fasce del giorno, settimana, azioni con nomi
+  in italiano, provenienza, città, dispositivi. Il server (`lib/visite.js`, da `api/track-view.js`) salva in `analytics_data.giorni`
+  ore e provenienza di ogni giorno (ore per 92 giorni, totali per un anno); prima esisteva solo il totale, quindi lo storico delle
+  visite parte da quando va online, i clic hanno già la data. I QR nuovi portano `?da=qr` (i vecchi funzionano, ma risultano
+  «link diretto»). Nuovi clic contati: ESPLORA (chi entra dopo la copertina), telefono, WhatsApp, email, mappa, sito e canali
+  dentro le sezioni. Corretti: iPhone mai riconosciuti, «Caricamento…» che restava visibile, ore fuori ordine. Le visite dai
+  centri dati (elenco di piccole città in `lib/visite.js`, copiato in `analytics.html`) non si contano più. Limite noto: il registro
+  dei clic tiene 1000 voci per tag; con molte visite al giorno servirà un conteggio per giorno anche lì.
+  Prove: `test/statistiche-pagina.e2e.mjs`, `test/statistiche-caricamento.e2e.mjs`, `test/api.test.mjs`.
 - **Statistiche senza il titolare (02/12/2026, dubbio del titolare, confermato):** prima il titolare era riconosciuto solo
   dal telefono (`mqt_keys` + sessione), quindi le sue visite si contavano quando apriva la tag da un browser senza accesso
   (QR dalla fotocamera, browser interni di Instagram/WhatsApp, app su iPhone, dopo «Esci»). Ora: 1) sul server
@@ -547,7 +559,7 @@ Da leggere all'inizio di ogni nuova sessione di lavoro, insieme a `PRE-LANCIO.md
 - `test/video.e2e.mjs` → 7 prove del video (link YouTube/Shorts/Vimeo, riquadro verticale per gli Shorts, rotellina).
 - `test/home.e2e.mjs` → 12 prove della home nuova (pulsante visibile senza scorrere, testi, nome sulla tag, barra che segue, contatore `nome_digitato`).
 - `test/guida-attiva.e2e.mjs` → 10 prove di «Attiva gratis» nel cassetto e della mini guida (caso Edoardo).
-- **Dentro la tag, layout «centrata» (27/12/2026, scelto dal titolare tra due; BOZZA, non ancora online):** un solo stile, niente
+- **Dentro la tag, layout «centrata» (27/12/2026, scelto dal titolare tra due; online dalla PR #119):** un solo stile, niente
   riquadri né testi piccoli. Le righe descrittive sotto gli ambienti le ha **bocciate** («fanno disordine»): non riproporle.
   Ordine: link con la stella, lineetta, ambienti, social come icone (al massimo 5, con la stella), HOME. Ambienti in italiano:
   PROFILO, SERVIZI, VETRINA, CONTATTI, PER TE (gli id interni restano identity, business, media, network, action-center).

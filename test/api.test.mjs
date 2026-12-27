@@ -937,9 +937,10 @@ delete process.env.RINNOVO_GRATUITO;
   await call('track-view.js',{method:'POST',query:{evento:'home'},ip:'9.9.9.61',headers:{'user-agent':'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/120.0 Safari/537.36'}});
   ok(conta('home_visita')===h0,'contatori: i robot (Google, browser senza schermo) non contano come visite');
   rows.push({id:'ct2',username_system:'visitecitta',stato:'attivo',data_scadenza:'2099-01-01',created_at:new Date().toISOString(),views:0});
-  await call('track-view.js',{method:'POST',query:{u:'visitecitta'},ip:'9.9.9.62',headers:{'user-agent':'Mozilla/5.0 (Linux; Android 14) Mobile','x-vercel-ip-city':'Council%20Bluffs','x-vercel-ip-country':'US'}});
+  await call('track-view.js',{method:'POST',query:{u:'visitecitta'},ip:'9.9.9.62',headers:{'user-agent':'Mozilla/5.0 (Linux; Android 14) Mobile','x-vercel-ip-city':'La%20Spezia','x-vercel-ip-country':'IT'}});
+  await call('track-view.js',{method:'POST',query:{u:'visitecitta'},ip:'9.9.9.64',headers:{'user-agent':'Mozilla/5.0 (Linux; Android 14) Mobile','x-vercel-ip-city':'Council%20Bluffs','x-vercel-ip-country':'US'}});
   await call('track-view.js',{method:'POST',query:{u:'visitecitta'},ip:'9.9.9.63',headers:{'user-agent':'Googlebot/2.1'}});
-  ok(riga('visitecitta').views===1 && Object.keys(JSON.parse(riga('visitecitta').analytics_data).geo).includes('Council Bluffs, US'),'statistiche: città in chiaro (niente %20) e i robot non contano come visite');
+  ok(riga('visitecitta').views===1 && Object.keys(JSON.parse(riga('visitecitta').analytics_data).geo).includes('La Spezia, IT'),'statistiche: città in chiaro (niente %20); robot e centri dati non contano come visite');
   // +1 visita iniziale, +2 delle prove sulla provenienza, +20 al massimo dallo stesso indirizzo
   ok(conta('home_visita')<=prima.home_visita+23,'contatori: le visite della home a raffica dallo stesso indirizzo non gonfiano i numeri');
   let r=await call('account.js',{method:'POST',headers:conSessione(jwtAnna),body:{azione:'numeri'}});
@@ -1044,6 +1045,26 @@ delete process.env.RINNOVO_GRATUITO;
   ok(r.body.titolare===true && !String(riga('statpulite').analytics_log||'').includes('NETWORK'),'statistiche: i clic del titolare non finiscono nel registro');
   r=await call('track-click.js',{method:'POST',body:{u:'statpulite',sezione:'NETWORK'},ip:'10.9.9.4'});
   ok(r.code===200 && String(riga('statpulite').analytics_log||'').includes('NETWORK'),'statistiche: i clic dei visitatori sì');
+}
+{
+  // STATISTICHE PER GIORNO, ORA E PROVENIENZA (27/12/2026, lib/visite.js)
+  const {aggiungiVisita,giornoEOra,provenienza,dispositivo}=await import('../lib/visite.js');
+  rows.push({id:'gio1',username_system:'statgiorni',stato:'attivo',views:5,data_scadenza:'2099-01-01',created_at:new Date().toISOString(),analytics_data:JSON.stringify({os:{iOS:0,Android:4,Other:1},geo:{'Turin, IT':5}})});
+  const iph={'user-agent':'Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) Mobile Instagram 350','x-vercel-ip-city':'Cuneo','x-vercel-ip-country':'IT'};
+  await call('track-view.js',{method:'POST',query:{u:'statgiorni'},headers:iph,ip:'10.8.1.1'});
+  await call('track-view.js',{method:'POST',query:{u:'statgiorni',da:'qr'},headers:iph,ip:'10.8.1.2'});
+  await call('track-view.js',{method:'POST',query:{u:'statgiorni',r:'mario<b>'},headers:{'user-agent':'Mozilla/5.0 (Linux; Android 14)'},ip:'10.8.1.3'});
+  const d=JSON.parse(riga('statgiorni').analytics_data),{giorno,ora}=giornoEOra();
+  ok(riga('statgiorni').views===8 && d.os.iOS===2 && d.os.Android===5,'statistiche: gli iPhone si contano come iOS e i totali vecchi restano');
+  ok(d.geo['Turin, IT']===5 && d.geo['Cuneo, IT']===2,'statistiche: le città vecchie restano');
+  ok(d.giorni[giorno] && Object.values(d.giorni[giorno].h).reduce((a,b)=>a+b,0)===3 && ora in d.giorni[giorno].h,'statistiche: visite con giorno e ora di Roma');
+  ok(d.giorni[giorno].f.ig===1 && d.giorni[giorno].f.qr===1 && d.giorni[giorno].f.diretto===1 && Object.keys(d.giorni[giorno].f).length===3,'statistiche: provenienza da app, QR e link diretto (solo sigle note)');
+  ok(giornoEOra(new Date('2026-12-31T23:30:00Z')).giorno==='2027-01-01' && giornoEOra(new Date('2026-12-31T23:30:00Z')).ora==='0' && giornoEOra(new Date('2026-07-01T10:00:00Z')).ora==='12','statistiche: mezzanotte e ora legale giuste');
+  ok(provenienza('IG')==='ig' && provenienza('','google')==='google' && provenienza('','','x FBAN')==='fb' && dispositivo('Windows NT')==='Desktop','statistiche: provenienza e dispositivo riconosciuti');
+  let v={}; for(let i=0;i<500;i++) v=aggiungiVisita(v,{os:'iOS',luogo:'C'+i+', IT',fonte:'ig',adesso:new Date(Date.UTC(2026,0,1,12)+i*86400000)});
+  const g=Object.values(v.giorni);
+  ok(g.length===367 && g.filter(x=>x.h).length===93 && g.filter(x=>x.n===1).length===274 && Object.keys(v.geo).length===41 && v.geo.Altre===460,'statistiche: il registro resta piccolo (un anno, ore per 92 giorni, 40 città)');
+  ok(aggiungiVisita([1],{os:'iOS',luogo:'X',fonte:'ig'}).os.iOS===1,'statistiche: dati rovinati non fermano il conteggio');
 }
 {
   // PAGAMENTI E LISTINO PREZZI (10/12/2026): valori in ordine, niente codice, solo Premium e Gold per i visitatori
