@@ -30,7 +30,7 @@ for (const [st, colore] of Object.entries(stili)) {
   await p.goto(B + '/tag.html?u=bio' + st.replace('_', '')); await p.waitForTimeout(2200);
   await p.click('#entrance-prompt'); await p.waitForTimeout(1000);
   await p.click('#room-identity'); await p.waitForTimeout(1000);
-  await p.click('text=BIOGRAFIA'); await p.waitForTimeout(1400);
+  await p.click('#corpoSezione >> text=BIOGRAFIA'); await p.waitForTimeout(1400);
   const m = await misura(p);
   if (st === 'obsidian_gold') {
     ok(m.ls < 0.5 && m.fs >= 16 && m.ta === 'left', `tag: testo leggibile (spaziatura ${m.ls}px, ${m.fs}px, a sinistra)`);

@@ -1,0 +1,12 @@
+import { createRequire } from 'module';
+const [,,S,O]=process.argv,B='http://localhost:8961',NM=S+'/nm/node_modules',{chromium}=createRequire(NM+'/')('playwright');
+const l=(nome)=>({nome,url:'https://example.com',iconClass:nome.startsWith('Ins')?'fab fa-instagram':'fas fa-link',vip:false,official:false,evidenza:true});
+await fetch(B+'/__seed',{method:'POST',body:JSON.stringify({username_system:'marcoferri',stato:'attivo',plan:'GOLD',data_scadenza:'2099-01-01',username_display:'@Marco Ferri',sottotitolo:'Barbiere',digital_style:'emerald',digital_layout:'divider',avatar_url:'/icons/home/a4.jpg',bio:'x',quick_action_tipo:'appointment',quick_action_label:'Prenota',quick_action_url:'https://example.com',quick_action_copertina:'true',modulo_vcf:'{"telefono1":"+390000000000"}',config_canali:JSON.stringify(['I miei lavori','Prodotti per la barba','Instagram'].map(l)),gallery_data:'["/a.jpg"]',listino_data:'[{"nome":"Taglio"}]'})});
+const b=await chromium.launch();
+const rotte=c=>c.route(u=>!u.href.startsWith(B),r=>{const m=r.request().url().match(/font-awesome\/[^/]+\/(css|webfonts)\/([^?]+)/);return m?r.fulfill({path:NM+'/@fortawesome/fontawesome-free/'+m[1]+'/'+m[2]}):r.abort()});
+let c=await b.newContext({viewport:{width:390,height:780},deviceScaleFactor:2,isMobile:true,hasTouch:true});await c.addInitScript(()=>{window.__mqtOggi='2027-01-20'});await rotte(c);let p=await c.newPage();
+await p.goto(B+'/tag.html?u=marcoferri');await p.waitForTimeout(4000);await p.screenshot({path:O+'/copertina.png'});await p.click('#entrance-prompt');await p.waitForTimeout(2500);await p.screenshot({path:O+'/esplora.png'});
+c=await b.newContext({viewport:{width:1080,height:1350},deviceScaleFactor:2});await rotte(c);p=await c.newPage();
+for(const f of ['copertina.png','esplora.png'])await p.route('**/'+f,r=>r.fulfill({path:O+'/'+f}));
+await p.route(B+'/riassunto.html',r=>r.fulfill({path:O+'/riassunto.html'}));
+await p.goto(B+'/riassunto.html');await p.waitForTimeout(800);await p.evaluate(()=>document.fonts.ready);await p.screenshot({path:O+'/riassunto-myquicktag.png'});await b.close();

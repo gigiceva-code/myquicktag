@@ -662,17 +662,17 @@
 .mqt-voce-testi { flex: 1; min-width: 0; }
 .mqt-voce-nome { color: #f5f5f7; font-size: 0.95rem; font-weight: 400; line-height: 1.35; overflow-wrap: anywhere; }
 .mqt-voce-info { color: #86868b; font-size: 0.75rem; margin-top: 4px; line-height: 1.4; overflow-wrap: anywhere; }
-.mqt-voce-prezzo { color: #e5c158; font-size: 0.95rem; font-weight: 500; white-space: nowrap; letter-spacing: 0.3px; }
-.mqt-iban { background: rgba(229,193,88,0.05); border: 1px solid rgba(229,193,88,0.3); border-radius: 16px; padding: 18px; margin-bottom: 18px; }
-.mqt-etichetta { color: #e5c158; font-size: 0.68rem; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 10px; }
+.mqt-voce-prezzo { color: rgb(var(--mqt-rgb, 229, 193, 88)); font-size: 0.95rem; font-weight: 500; white-space: nowrap; letter-spacing: 0.3px; }
+.mqt-iban { background: rgba(var(--mqt-rgb, 229, 193, 88), 0.05); border: 1px solid rgba(var(--mqt-rgb, 229, 193, 88), 0.3); border-radius: 16px; padding: 18px; margin-bottom: 18px; }
+.mqt-etichetta { color: rgb(var(--mqt-rgb, 229, 193, 88)); font-size: 0.68rem; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 10px; }
 .mqt-iban-nome { color: #f5f5f7; font-size: 0.9rem; margin-bottom: 6px; overflow-wrap: anywhere; }
 .mqt-iban-codice { color: #f5f5f7; font-size: 0.95rem; letter-spacing: 1.2px; word-spacing: 4px; line-height: 1.6; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
-.mqt-copia { margin-top: 14px; width: 100%; display: flex; align-items: center; justify-content: center; gap: 8px; background: transparent; border: 1px solid #e5c158; color: #e5c158; border-radius: 10px; padding: 13px; font-size: 0.75rem; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; cursor: pointer; font-family: inherit; }
-.mqt-copia:active { transform: scale(0.98); background: rgba(229,193,88,0.1); }
+.mqt-copia { margin-top: 14px; width: 100%; display: flex; align-items: center; justify-content: center; gap: 8px; background: transparent; border: 1px solid rgb(var(--mqt-rgb, 229, 193, 88)); color: rgb(var(--mqt-rgb, 229, 193, 88)); border-radius: 10px; padding: 13px; font-size: 0.75rem; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; cursor: pointer; font-family: inherit; }
+.mqt-copia:active { transform: scale(0.98); background: rgba(var(--mqt-rgb, 229, 193, 88), 0.1); }
 .mqt-paga { display: flex; align-items: center; gap: 14px; padding: 16px 4px; border-bottom: 1px solid rgba(255,255,255,0.06); color: #f5f5f7; text-decoration: none; font-size: 0.95rem; }
 .mqt-paga:last-of-type { border-bottom: none; }
 .mqt-paga .mqt-freccia { margin-left: auto !important; color: #86868b; font-size: 0.8rem !important; }
-.mqt-paga-icona { width: 22px; text-align: center; color: #e5c158; }
+.mqt-paga-icona { width: 22px; text-align: center; color: rgb(var(--mqt-rgb, 229, 193, 88)); }
 .mqt-sez-nota { color: #6e6e73; font-size: 0.72rem; line-height: 1.5; margin-top: 18px; text-align: center; }
 @media (prefers-reduced-motion: reduce) { #corpoSezione .mqt-sez { animation: none; } }`;
     function stile() {
@@ -777,30 +777,44 @@
         const d = leggi(dati, []);
         return (!Array.isArray(d) && String(d.titolo || '').trim().slice(0, 24)) || 'Listino prezzi';
     }
-    // LINK IN EVIDENZA (26/12/2026): i primi 3 con la stella; mai quelli chiusi con il PIN
-    const MAX_EVIDENZA = 3;
+    // IN EVIDENZA (26-27/12/2026): i canali con la stella; mai quelli chiusi con il PIN. I social diventano icone (al massimo 5),
+    // le pagine proprie voci con il nome (al massimo 3). Tutti gli altri restano in CONTATTI.
+    const MAX_EVIDENZA = 3, MAX_SOCIAL = 5;
     function vero(x) { return x === true || x === 'true'; }
-    function inEvidenza(canali) {
+    function eSocial(c) { return /^fab fa-/.test((c && c.iconClass) || '') && !/paypal/.test(c.iconClass); }
+    function scelti(canali, social) {
         const l = leggi(canali, []);
-        return Array.isArray(l) ? l.filter(c => c && vero(c.evidenza) && !vero(c.vip) && String(c.nome || '').trim() && c.url).slice(0, MAX_EVIDENZA) : [];
+        return Array.isArray(l) ? l.filter(c => c && vero(c.evidenza) && !vero(c.vip) && String(c.nome || '').trim() && c.url && eSocial(c) === social).slice(0, social ? MAX_SOCIAL : MAX_EVIDENZA) : [];
     }
     // opzioni: { link: fn(url) → indirizzo sicuro, alClic: fn(canale), anteprima: true = non si apre il link }
-    function disegnaEvidenza(box, canali, opzioni = {}) {
+    function disegnaScelti(box, canali, opzioni, social) {
         if (!box) return;
         box.textContent = '';
-        inEvidenza(canali).forEach(c => {
+        scelti(canali, social).forEach(c => {
             const indirizzo = opzioni.anteprima ? '' : (opzioni.link ? opzioni.link(c.url) : linkSicuro(c.url));
             if (!indirizzo && !opzioni.anteprima) return;
-            const a = el(opzioni.anteprima ? 'button' : 'a', 'mqt-evidenza');
+            const a = el(opzioni.anteprima ? 'button' : 'a', social ? 'mqt-social' : 'mqt-evidenza');
             if (opzioni.anteprima) a.type = 'button';
             else { a.href = indirizzo; a.target = '_blank'; a.rel = 'noopener noreferrer'; }
-            a.appendChild(icona(/^[a-z0-9 -]{3,60}$/i.test(c.iconClass || '') ? c.iconClass : 'fas fa-link'));
-            a.appendChild(el('span', '', String(c.nome).trim()));
-            a.appendChild(icona('fas fa-chevron-right mqt-evidenza-freccia'));
+            if (social) { a.appendChild(icona(/^[a-z0-9 -]{3,60}$/i.test(c.iconClass || '') ? c.iconClass : 'fas fa-link')); a.setAttribute('aria-label', String(c.nome).trim()); a.title = String(c.nome).trim(); }
+            else { a.appendChild(el('span', '', String(c.nome).trim())); }
             a.onclick = () => { if (opzioni.alClic) opzioni.alClic(c); };
             box.appendChild(a);
         });
         box.hidden = !box.children.length;
     }
-    window.mqtSezioni = { disegnaPagamenti, disegnaListino, haPagamenti, haListino, titoloListino, inEvidenza, disegnaEvidenza, MAX_EVIDENZA };
+    function disegnaEvidenza(box, canali, opzioni = {}) { disegnaScelti(box, canali, opzioni, false); }
+    function disegnaSocial(box, canali, opzioni = {}) { disegnaScelti(box, canali, opzioni, true); }
+    // STATO IN COPERTINA (27/12/2026): pallino e parole del titolare («In cantiere, lasciami un vocale»); senza parole ONLINE/BUSY/OFFLINE
+    function disegnaStato(b, f) {
+        if (!b) return false;
+        const tipi = { green: ['#10b981', 'Online'], yellow: ['#f59e0b', 'Busy'], red: ['#ef4444', 'Offline'] }, t = tipi[f.live_status_color];
+        b.textContent = '';
+        b.hidden = !t;
+        if (!t) return false;
+        const punto = el('i', 'mqt-stato-punto'); punto.style.background = t[0]; punto.style.boxShadow = '0 0 8px ' + t[0];
+        b.append(punto, el('span', '', String(f.live_status_micro || '').trim() || String(f.live_status_text || '').trim() || t[1]));
+        return true;
+    }
+    window.mqtSezioni = { disegnaPagamenti, disegnaListino, haPagamenti, haListino, titoloListino, eSocial, disegnaEvidenza, disegnaSocial, disegnaStato, MAX_EVIDENZA, MAX_SOCIAL };
 })();

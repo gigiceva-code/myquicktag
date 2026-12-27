@@ -33,19 +33,19 @@ await p.click('#entrance-prompt'); await p.waitForTimeout(1000);
 ok(await p.isVisible('#room-business'), 'tag: la stanza BUSINESS si accende anche solo con listino e pagamenti');
 await p.click('#room-business'); await p.waitForTimeout(1000);
 if (FOTO) await p.screenshot({ path: `${FOTO}/business.png` });
-ok(await p.isVisible('text=LISTINO PREZZI') && await p.isVisible('text=PAGAMENTI'), 'tag: in BUSINESS i pulsanti LISTINO PREZZI e PAGAMENTI');
-await p.click('text=LISTINO PREZZI'); await p.waitForTimeout(1200);
+ok(await p.isVisible('#corpoSezione >> text=LISTINO PREZZI') && await p.isVisible('#corpoSezione >> text=PAGAMENTI'), 'tag: in BUSINESS i pulsanti LISTINO PREZZI e PAGAMENTI');
+await p.click('#corpoSezione >> text=LISTINO PREZZI'); await p.waitForTimeout(1200);
 const voci = await p.$$eval('#corpoSezione .mqt-voce', r => r.map(x => ({ nome: x.querySelector('.mqt-voce-nome')?.textContent, info: x.querySelector('.mqt-voce-info')?.textContent || '', prezzo: x.querySelector('.mqt-voce-prezzo')?.textContent })));
 ok(voci.length === 3 && voci[0].nome === 'Taglio uomo' && voci[0].info === '30 min' && voci[0].prezzo === '€ 20' && voci[2].info === 'Su appuntamento', 'tag: listino con servizio, durata e prezzo');
 ok(await p.evaluate(() => !document.querySelector('#corpoSezione img') && !window.violato) && /img src=x.*Colore/.test(voci[2].nome), 'tag: un testo con HTML si mostra come testo, senza eseguirlo');
 const prezzoColore = await p.$eval('#corpoSezione .mqt-voce-prezzo', e => getComputedStyle(e).color);
-ok(prezzoColore === 'rgb(229, 193, 88)', 'tag: prezzi in oro');
+ok(prezzoColore === 'rgb(229, 193, 88)', 'tag: prezzi nel colore dello stile (qui Obsidian Gold)');
 const alto = await p.$eval('#corpoSezione .mqt-sez', e => e.getBoundingClientRect().top - document.getElementById('corpoSezione').getBoundingClientRect().top);
 ok(alto < 40, `tag: il listino parte dall'alto (${Math.round(alto)}px)`);
 if (FOTO) await p.screenshot({ path: `${FOTO}/listino.png` });
 await p.click('#btn-chiudi-sezione, text=INDIETRO').catch(() => p.goBack()); await p.waitForTimeout(900);
-if (!(await p.isVisible('text=PAGAMENTI'))) { await p.goBack(); await p.waitForTimeout(900); }
-await p.click('text=PAGAMENTI'); await p.waitForTimeout(1200);
+if (!(await p.isVisible('#corpoSezione >> text=PAGAMENTI'))) { await p.goBack(); await p.waitForTimeout(900); }
+await p.click('#corpoSezione >> text=PAGAMENTI'); await p.waitForTimeout(1200);
 ok((await p.textContent('#corpoSezione .mqt-iban-codice')) === 'IT60 X054 2811 1010 0000 0123 456' && (await p.textContent('#corpoSezione .mqt-iban-nome')) === 'Mario Rossi', 'tag: IBAN a gruppi di 4 e intestatario');
 const link = await p.$$eval('#corpoSezione a.mqt-paga', a => a.map(x => ({ href: x.href, t: x.textContent.trim(), target: x.target, rel: x.rel })));
 ok(link.length === 2 && link[0].href === 'https://paypal.me/mariorossi' && link[0].t === 'Paga con PayPal' && link[1].t === 'Paga con Revolut' && link.every(l => l.target === '_blank' && /noopener/.test(l.rel)), 'tag: PayPal e Revolut sì, un link «javascript:» no');
