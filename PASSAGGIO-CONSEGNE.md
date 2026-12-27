@@ -547,7 +547,7 @@ Da leggere all'inizio di ogni nuova sessione di lavoro, insieme a `PRE-LANCIO.md
 - `test/video.e2e.mjs` → 7 prove del video (link YouTube/Shorts/Vimeo, riquadro verticale per gli Shorts, rotellina).
 - `test/home.e2e.mjs` → 12 prove della home nuova (pulsante visibile senza scorrere, testi, nome sulla tag, barra che segue, contatore `nome_digitato`).
 - `test/guida-attiva.e2e.mjs` → 10 prove di «Attiva gratis» nel cassetto e della mini guida (caso Edoardo).
-- **Dentro la tag, layout «centrata» (27/12/2026, scelto dal titolare tra due; BOZZA, non ancora online):** un solo stile, niente
+- **Dentro la tag, layout «centrata» (27/12/2026, scelto dal titolare tra due; online dalla PR #119):** un solo stile, niente
   riquadri né testi piccoli. Le righe descrittive sotto gli ambienti le ha **bocciate** («fanno disordine»): non riproporle.
   Ordine: link con la stella, lineetta, ambienti, social come icone (al massimo 5, con la stella), HOME. Ambienti in italiano:
   PROFILO, SERVIZI, VETRINA, CONTATTI, PER TE (gli id interni restano identity, business, media, network, action-center).
