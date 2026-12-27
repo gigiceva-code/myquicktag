@@ -191,27 +191,10 @@
         .note-fiducia .rassicura { display: block; color: #374151; font-weight: 500; margin-bottom: 4px; }
         .note-fiducia a { color: inherit; }
 
-        /* Ultimo passo: la tag sulla schermata Home */
-        .box-home {
-            display: flex;
-            gap: 14px;
-            align-items: flex-start;
-            text-align: left;
-            background: #f0fdf4;
-            border: 1px solid #bbf7d0;
-            border-radius: 8px;
-            padding: 16px;
-            margin-bottom: 24px;
+        .configura-dopo {
+            display: block; width: 100%; min-height: 48px; margin-top: 8px; border: 0; background: none;
+            font: inherit; font-size: 0.95rem; color: var(--text-dark); cursor: pointer;
         }
-        .box-home .icona {
-            flex: 0 0 auto;
-            width: 36px; height: 36px; border-radius: 9px;
-            background: #000; color: #fff;
-            display: flex; align-items: center; justify-content: center;
-            font-size: 1rem;
-        }
-        .box-home b { display: block; font-size: 0.9rem; margin-bottom: 4px; }
-        .box-home p { margin: 0; font-size: 0.82rem; color: #374151; line-height: 1.45; }
 
         /* Bottoni Standard Internazionali */
         .action-button {
@@ -421,18 +404,10 @@
                 </div>
             </div>
 
-            <!-- Invito a installare: la tag installata si apre a tutto schermo, senza le barre del browser -->
-            <div class="box-home" id="box-home">
-                <div class="icona"><i class="fas fa-mobile-screen-button"></i></div>
-                <div>
-                    <b>Ultimo passo: mettila sulla schermata Home</b>
-                    <p>Così si apre con un clic, a tutto schermo come un'app: è il modo più bello per farla vedere a chi vuoi.</p>
-                </div>
-            </div>
-
-            <button class="action-button" id="btn-vai-alla-tag" onclick="vaiAllaTag()">
-                Vai alla tua tag e installala
-            </button>
+            <!-- Dopo l'attivazione (27/12/2026): la guida, oppure subito la tag (che propone di metterla sulla schermata Home).
+                 Il rinnovo usa solo il secondo pulsante, con il suo testo (eseguiRinnovo). -->
+            <button class="action-button" id="btn-configura" onclick="configuraTag()">Configura la tua tag</button>
+            <button class="configura-dopo" id="btn-vai-alla-tag" onclick="vaiAllaTag()">La configuro dopo</button>
         </div>
 
     </div>
@@ -612,8 +587,9 @@
                 document.querySelector("#step-success .main-title").innerText = "Rinnovo completato";
                 document.querySelector("#step-success .subtitle").innerText = `La tua tag è attiva fino al ${nuovaScadenza}.`;
                 document.getElementById("receipt-scadenza").innerText = nuovaScadenza;
-                document.getElementById("box-home").style.display = "none";
-                document.getElementById("btn-vai-alla-tag").innerText = "Torna alla dashboard";
+                document.getElementById("btn-configura").style.display = "none";
+                const btnTorna = document.getElementById("btn-vai-alla-tag");
+                btnTorna.className = "action-button"; btnTorna.innerText = "Torna alla dashboard";
                 document.getElementById("step-payment").style.display = "none";
                 document.getElementById("step-success").style.display = "block";
             } catch (e) {
@@ -674,11 +650,6 @@
                     delete tokens[targetUserClean];
                     localStorage.setItem('mqt_session_tokens', JSON.stringify(tokens));
                     document.getElementById("receipt-scadenza").innerText = resData.data_scadenza ? dataEstesa(resData.data_scadenza) : scadenzaSeAttiviOggi;
-                    // Già dentro l'app installata (raro): niente invito a installare
-                    if (window.matchMedia('(display-mode: standalone)').matches || navigator.standalone) {
-                        document.getElementById("box-home").style.display = "none";
-                        document.getElementById("btn-vai-alla-tag").innerText = "Vai alla tua tag";
-                    }
                     document.getElementById("step-password").style.display = "none";
                     document.getElementById("step-success").style.display = "block";
                     return;
@@ -693,6 +664,9 @@
         }
 
      // 4. REINDIRIZZAMENTO FINALE ALLA TAG ORA ATTIVA (Corretto per tag.html)
+        function configuraTag() {
+            if (targetUserClean) window.location.href = `/guida.html?u=${targetUserClean}`;
+        }
         function vaiAllaTag() {
             if (!targetUserClean) return;
             if (modalitaRinnovo) { window.location.href = '/dashboard.html'; return; }

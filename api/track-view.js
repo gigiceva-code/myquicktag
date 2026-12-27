@@ -40,7 +40,7 @@ export default async function handler(req, res) {
     }
     return res.status(200).json({ success: true });
   }
-  const PASSI = { digitato: 'nome_digitato', attiva: 'attiva_premuto' };
+  const PASSI = { digitato: 'nome_digitato', attiva: 'attiva_premuto', guida: 'guida_aperta', guidafine: 'guida_finita' };
   if (PASSI[req.query.evento]) {
     if (await entroILimiti(req, 'passo-' + req.query.evento, [{ nome: 'passo-' + req.query.evento, per: 'ip', max: 20, finestra: 3600 }])) await contaEvento(PASSI[req.query.evento]);
     return res.status(200).json({ success: true });

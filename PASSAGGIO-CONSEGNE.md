@@ -634,6 +634,14 @@ Da leggere all'inizio di ogni nuova sessione di lavoro, insieme a `PRE-LANCIO.md
   spiegata dal punto di vista dell'attività e dei **suoi** clienti; l'immagine con la tag dell'attività si intitola «Ecco un
   esempio di come potrebbe essere la vostra tag» (mai «bozza»: penserebbero che la configuri lui). Non si vende: si chiede
   un parere. Gli esempi con nomi e foto di attività vere restano privati, **mai nel progetto né online** senza permesso.
+- **Configurazione guidata (`guida.html`, 27/12, chiesta e approvata dal titolare; online quando scrive «unisci»):** dopo
+  l'attivazione, «Configura la tua tag» (o «La configuro dopo»): cinque domande (mestiere, frase, foto, azione principale,
+  social), salvate una per una; «Salta» non cancella niente. **Solo per il titolare di una tag attiva: per chi è in attesa
+  non cambia nulla** (regola del titolare). In Numeri: guida iniziata e finita. Prova: `test/guida-configura.e2e.mjs`.
+  Il mestiere non si salva nel database. Il pulsante WhatsApp della tag aggiunge da solo il 39 ai cellulari senza prefisso.
+- **Google Search Console (mail del 27/12, «Pagina con reindirizzamento»):** myquicktag.it rimanda a www.myquicktag.it, ma
+  canonical, sitemap e robots indicano l'indirizzo senza www. Da allineare **a www** (non il contrario: accessi e Pocket
+  sono salvati nel browser sull'indirizzo con www). Proposto al titolare, in attesa della sua risposta.
 - **Primo contatto fuori dagli amici:** il titolare ha scritto il 27/12 a un'attività conosciuta di persona; **si aspetta la
   risposta** (guardarla insieme prima che risponda). Proposta di Claude, non ancora confermata: altre 4 attività di mestieri
   diversi, conosciute o raggiungibili di persona, e intanto niente funzioni nuove. Per ognuna il titolare manda nome,
