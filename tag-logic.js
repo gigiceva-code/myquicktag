@@ -1443,7 +1443,7 @@ function apriSezione(tipo) {
     }
 
     if (tipo === 'gallery') {
-        titolo.textContent = 'GALLERY';
+        titolo.textContent = 'GALLERIA';
         corpo.innerHTML = '';
         let arrayFoto = [];
         try { arrayFoto = JSON.parse(cacheDatiUtente.gallery_data || '[]'); } catch(e) {}

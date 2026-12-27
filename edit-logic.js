@@ -461,7 +461,7 @@
                 corpo.innerHTML = `<div style="padding: 40px; text-align: center;"><i class="fas fa-play-circle" style="font-size: 3rem; color: #10b981; margin-bottom: 15px;"></i><br><span style="color: #fff; font-size: 0.9rem;">Player Video attivo solo nella versione live.</span></div>`;
             }
             else if (tipo === 'gallery') {
-                titolo.textContent = 'GALLERY';
+                titolo.textContent = 'GALLERIA';
                 const galleryData = document.getElementById('field-gallery-data') ? document.getElementById('field-gallery-data').value : "[]";
                 let arrayFoto = []; try { arrayFoto = JSON.parse(galleryData); } catch(e){}
                 // Come sulla tag pubblica: fino a 4 foto due per riga, poi tre; miniature verticali 4:5
