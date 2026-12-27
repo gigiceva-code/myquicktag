@@ -616,10 +616,15 @@ Da leggere all'inizio di ogni nuova sessione di lavoro, insieme a `PRE-LANCIO.md
 - «Gratis per sempre» compare ancora in `dashboard.html` (domande frequenti) e `edit-logic.js` (scelta del piano): chiedere
   al titolare se la regola «mai gratis per sempre» vale anche lì.
 
-**Stato al 27/12/2026:** online fino alla PR #123.
+**Stato al 27/12/2026 (sera):** online fino alla PR #124 (`main` = `sviluppo-v2`).
 - **Fatto il 26–27/12:** accessi (#116), home nuova (#115), link in evidenza per tutti, interno della tag «centrata» (#119),
   statistiche rifatte (#120, #121), tolto l'invito «Crea anche tu la tua tag» sotto le tag su computer e tablet (#122),
   @myquicktag rifatta e nuova galleria (#123, provata dal titolare sul telefono).
+- **PDF sulla tag @myquicktag (27/12, caricato dal titolare da solo dall'editor, verificato):** Vetrina → «Funzioni di
+  myquicktag». È una copia su Cloudinary: se si rifà il PDF, il titolare deve ricaricarlo (VETRINA → VETRINA PDF → Pubblica).
+- **Il titolare conosce poco l'editor** (non sapeva in quale ambiente andasse il PDF): dargli i passaggi uno per uno, con i
+  nomi scritti come sullo schermo. Con i passaggi non ha avuto problemi; resta da vedere come se la cava, **senza
+  istruzioni**, chi si iscrive.
 - **Niente spiegazioni tecniche o scuse nelle pagine dei titolari** (27/12: una nota su un errore passato gli è sembrata
   «poco professionale»). Numeri e testi si correggono in silenzio, a lui si spiega in chat.
 - **Materiale per presentarsi, in `materiali-social/scheda-tecnica/`:** `scheda.png` (una sola immagine verticale, per i
@@ -631,7 +636,9 @@ Da leggere all'inizio di ogni nuova sessione di lavoro, insieme a `PRE-LANCIO.md
   un parere. Gli esempi con nomi e foto di attività vere restano privati, **mai nel progetto né online** senza permesso.
 - **Primo contatto fuori dagli amici:** il titolare ha scritto il 27/12 a un'attività conosciuta di persona; **si aspetta la
   risposta** (guardarla insieme prima che risponda). Proposta di Claude, non ancora confermata: altre 4 attività di mestieri
-  diversi, conosciute o raggiungibili di persona, e intanto niente funzioni nuove.
+  diversi, conosciute o raggiungibili di persona, e intanto niente funzioni nuove. Per ognuna il titolare manda nome,
+  mestiere, come si conoscono e link; Claude prepara l'esempio privato e il messaggio. Se il primo contatto non risponde
+  entro il 31/12–01/01, preparare un breve messaggio di ripresa.
 - **Home:** non toccarla finché non ci sono circa 50 visite nuove.
 
 **Stato al 25/12/2026:** online fino alla PR #113 (`main` = `sviluppo-v2`).
