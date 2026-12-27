@@ -257,7 +257,7 @@ const response = await fetch(`/api/get-profile?u=${username}&_cb=${cacheBuster}$
                         // (memoria del telefono, anche dopo "Esci"), né sul server (sessione del proprietario)
                         if (!isOwner && !(window.mqtSessione && mqtSessione.eMiaTag && mqtSessione.eMiaTag(username))) {
                 // Spara il ping al server in background senza usare await (Zero lag per l'utente)
-                fetch(`/api/track-view?u=${usernameCorrente}` + daLink(), { method: 'POST' })
+                fetch(`/api/track-view?u=${usernameCorrente}` + daLink() + daSito(), { method: 'POST' })
                     .catch(e => console.error("Tracking invisibile fallito:", e));
             }
 
@@ -375,7 +375,7 @@ function renderizzaTagCompleta(fields) {
         liveContainer.style.display = 'none';
     }
 
-    const urlPubblico = `${window.location.origin}/u/${fields.username_system}`;
+    const urlPubblico = `${window.location.origin}/u/${fields.username_system}?da=qr`; // ?da=qr: nelle statistiche si vede chi arriva dal QR
     generaQR(urlPubblico);
     renderizzaSitoWeb(fields.sito_web);
     gestisciVisibilitaCaselle(fields);
@@ -704,6 +704,8 @@ function sbloccaTag() {
     const container = document.getElementById('profile-content');
     if (!container || !container.classList.contains('locked')) return;
     if (navigator.vibrate) navigator.vibrate(30);
+    // Statistiche: quanti, dopo la copertina, entrano nella tag (una volta per visita)
+    if (!sbloccaTag.contato) { sbloccaTag.contato = true; tracciaClickSezione('ESPLORA'); }
 
     history.pushState(null, null, '#ecosistema');
     document.documentElement.classList.add('no-pull-refresh');
@@ -1394,7 +1396,7 @@ function apriSezione(tipo) {
             corpo.innerHTML = QR_SIMULATO_HTML;
             return;
         }
-        const url = `${window.location.origin}/u/${cacheDatiUtente.username_system}`;
+        const url = `${window.location.origin}/u/${cacheDatiUtente.username_system}?da=qr`;
         corpo.innerHTML = `
             <div style="display:flex; flex-direction:column; align-items:center; gap:20px; padding-top: 20px;">
                 <div class="qr-wrapper" id="qr-container-interno" style="width:190px !important; height:190px !important; border-radius: 20px !important; padding:10px !important; background:#fff !important;"></div>
@@ -2781,3 +2783,26 @@ function daLink() {
     return _daMemo;
 }
 daLink();
+// Senza ?da= si guarda da quale sito si arriva; al server va solo una sigla di un elenco chiuso, mai l'indirizzo
+function daSito() {
+    try {
+        if (!document.referrer) return '';
+        const h = new URL(document.referrer).hostname.toLowerCase();
+        if (h === location.hostname || /(^|\.)myquicktag\.it$/.test(h)) return '';
+        const siti = [['ig', /(^|\.)instagram\.com$/], ['threads', /(^|\.)threads\.(net|com)$/], ['tiktok', /(^|\.)tiktok\.com$/], ['fb', /(^|\.)(facebook|fb)\.com$/],
+            ['linkedin', /(^|\.)(linkedin\.com|lnkd\.in)$/], ['yt', /(^|\.)(youtube\.com|youtu\.be)$/], ['wa', /(^|\.)(whatsapp\.com|wa\.me)$/], ['x', /(^|\.)(x\.com|twitter\.com|t\.co)$/], ['google', /(^|\.)google\.[a-z.]+$/]];
+        const t = siti.find(([, re]) => re.test(h));
+        return '&r=' + (t ? t[0] : 'altro');
+    } catch (e) { return ''; }
+}
+// STATISTICHE (27/12/2026): dentro Contatti, Sito e Social si conta anche il clic vero su telefono, WhatsApp, email, mappa e canali
+document.addEventListener('click', e => {
+    const a = e.target.closest && e.target.closest('#overlaySezione a[href]');
+    if (!a || !['contatti', 'sito', 'social'].includes(sezioneCorrente)) return;
+    const h = a.getAttribute('href') || '';
+    if (/^tel:/i.test(h)) tracciaClickSezione('CHIAMA');
+    else if (/^mailto:/i.test(h)) tracciaClickSezione('EMAIL');
+    else if (/^https:\/\/(wa\.me|api\.whatsapp\.com)/i.test(h)) tracciaClickSezione('WHATSAPP');
+    else if (sezioneCorrente === 'contatti' && /^https:\/\/maps\.google/i.test(h)) tracciaClickSezione('MAPPA');
+    else if (/^https?:/i.test(h)) tracciaClickSezione(sezioneCorrente === 'sito' ? 'LINK SITO WEB' : 'LINK ' + a.textContent.trim().toUpperCase());
+}, true);

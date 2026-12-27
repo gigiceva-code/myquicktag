@@ -4,344 +4,394 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>Le tue statistiche - myquicktag</title>
-    
     <link href="/fonts/inter.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script> <style>
-        :root {
-            --bg-color: #000000;
-            --card-bg: rgba(255, 255, 255, 0.02);
-            --border-light: rgba(255, 255, 255, 0.05);
-            --accent-smeraldo: #50C878;
-            --accent-gold: #e5c158;
-            --text-main: #ffffff;
-            --text-sec: #6c6c70; 
-        }
-
+    <style>
+        /* STATISTICHE (rifatte il 27/12/2026): nero, bianco e un solo colore. Lo smeraldo indica soltanto il valore più alto. */
+        :root { --smeraldo: #50C878; --testo: #ffffff; --secondo: #98989f; --barra: #55555c; --riga: rgba(255, 255, 255, 0.09); }
         * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+        [hidden] { display: none !important; }
+        html, body { background: #000; color: var(--testo); font-family: 'Inter', sans-serif; }
+        .pagina { width: 100%; max-width: 480px; margin: 0 auto; padding: 20px 24px 70px; }
 
-        body, html {
-            background-color: var(--bg-color);
-            color: var(--text-main);
-            font-family: 'Inter', sans-serif;
-            height: 100%;
-            width: 100%;
-            display: flex;
-            justify-content: center;
-        }
+        .testata { display: flex; justify-content: space-between; align-items: center; padding-bottom: 8px; }
+        .indietro { color: var(--secondo); text-decoration: none; display: flex; align-items: center; gap: 8px; font-size: 0.85rem; min-height: 44px; }
+        .testata span.nome { font-size: 0.85rem; color: var(--secondo); }
 
-        /* Ora permettiamo lo scroll perché ci sono molti dati */
-        .dashboard-container {
-            width: 100%;
-            max-width: 450px;
-            height: 100%;
-            display: flex;
-            flex-direction: column;
-            padding: 20px 24px;
-            overflow-y: auto;
-            overflow-x: hidden;
-            padding-bottom: 50px;
-        }
+        .totale { padding: 34px 0 30px; }
+        .totale strong { display: inline-block; font-size: 4.6rem; font-weight: 300; line-height: 1; letter-spacing: -3px; font-variant-numeric: tabular-nums; }
+        .totale span { display: block; margin-top: 8px; font-size: 0.95rem; color: var(--secondo); }
 
-        /* HEADER */
-        .nav-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            width: 100%;
-            padding-bottom: 15px;
-            border-bottom: 1px solid var(--border-light);
-            margin-bottom: 20px;
-            flex-shrink: 0;
-        }
+        .periodi { display: flex; justify-content: space-between; border-bottom: 1px solid var(--riga); }
+        .periodi button { flex: 1; min-height: 46px; background: none; border: none; border-bottom: 2px solid transparent; margin-bottom: -1px; color: var(--secondo); font: 500 0.88rem 'Inter', sans-serif; cursor: pointer; }
+        .periodi button[aria-pressed="true"] { color: var(--testo); border-bottom-color: var(--smeraldo); }
 
-        .btn-back {
-            color: var(--text-sec);
-            font-size: 1rem;
-            cursor: pointer;
-            text-decoration: none;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            transition: color 0.2s ease;
-        }
-        .btn-back:active { color: var(--text-main); }
-        .btn-back span { font-size: 0.75rem; font-weight: 500; text-transform: uppercase; letter-spacing: 2px; }
+        .numeri { display: flex; padding: 28px 0 0; }
+        .numeri > div { flex: 1; }
+        .numeri strong { display: block; font-size: 1.9rem; font-weight: 400; letter-spacing: -0.5px; font-variant-numeric: tabular-nums; }
+        .numeri span { font-size: 0.82rem; color: var(--secondo); }
+        .confronto { padding-top: 16px; font-size: 0.88rem; line-height: 1.5; color: var(--secondo); }
 
-        .brand-logo { font-size: 0.65rem; font-weight: 600; letter-spacing: 3px; color: var(--accent-smeraldo); }
+        .blocco { padding-top: 54px; }
+        .blocco h2 { font-size: 1.15rem; font-weight: 600; letter-spacing: -0.2px; }
+        .frase { margin-top: 10px; font-size: 1rem; line-height: 1.55; color: #d6d6db; }
+        .frase b { color: var(--testo); font-weight: 600; }
+        .nota { margin-top: 14px; font-size: 0.82rem; line-height: 1.5; color: var(--secondo); }
 
-        /* NUMERO GIGANTE E PICCO (Flex Row) */
-        .hero-stats-row {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 25px;
-            background: var(--card-bg);
-            border: 1px solid var(--border-light);
-            border-radius: 16px;
-            padding: 25px 20px;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
-        }
+        /* Grafici a colonne: si fa clic su una colonna e la riga sopra dice il valore */
+        .lettura { min-height: 1.4em; margin-top: 20px; font-size: 0.88rem; color: var(--secondo); font-variant-numeric: tabular-nums; }
+        .colonne { display: flex; align-items: flex-end; height: 130px; border-bottom: 1px solid var(--riga); margin-top: 8px; }
+        .colonne.basse { height: 90px; }
+        .colonne button { flex: 1; min-width: 0; height: 100%; display: flex; align-items: flex-end; justify-content: center; background: none; border: none; padding: 0 1px; cursor: pointer; }
+        .colonne i { display: block; width: 100%; max-width: 22px; background: var(--barra); border-radius: 4px 4px 0 0; }
+        .colonne .alta i { background: var(--smeraldo); }
+        .colonne .scelta i { background: #fff; }
+        .colonne button:focus-visible { outline: 2px solid var(--smeraldo); outline-offset: 2px; }
+        .etichette { display: flex; justify-content: space-between; padding-top: 8px; font-size: 0.78rem; color: var(--secondo); }
+        .etichette.pari > span { flex: 1; text-align: center; }
+        .etichette .alta { color: #fff; font-weight: 600; }
+        .fasce { display: flex; padding-top: 18px; }
+        .fasce > div { flex: 1; text-align: center; }
+        .fasce strong { display: block; font-size: 1.15rem; font-weight: 500; }
+        .fasce span { font-size: 0.8rem; color: var(--secondo); }
+        .fasce .alta strong { color: var(--smeraldo); }
 
-        .hero-stat-box { display: flex; flex-direction: column; }
-        .hero-stat-box.right { align-items: flex-end; text-align: right; }
-        
-        .stat-title { font-size: 0.65rem; font-weight: 500; text-transform: uppercase; letter-spacing: 3px; color: var(--text-sec); margin-bottom: 5px; }
-        .stat-big { font-size: 3rem; font-weight: 300; color: var(--text-main); line-height: 1; letter-spacing: -1px; }
-        .stat-medium { font-size: 1.5rem; font-weight: 600; color: var(--accent-gold); line-height: 1; margin-top: 10px;}
+        .elenco { margin-top: 16px; list-style: none; }
+        .elenco li { padding: 13px 0; }
+        .elenco .voce { display: flex; justify-content: space-between; gap: 16px; font-size: 0.95rem; }
+        .elenco .voce span { overflow-wrap: anywhere; }
+        .elenco .voce b { font-weight: 500; font-variant-numeric: tabular-nums; }
+        .elenco .linea { height: 3px; margin-top: 9px; }
+        .elenco .linea i { display: block; height: 100%; min-width: 3px; border-radius: 0 3px 3px 0; background: var(--barra); }
+        .elenco li:first-child .linea i { background: var(--smeraldo); }
+        .altro { min-height: 44px; margin-top: 4px; background: none; border: none; color: var(--smeraldo); font: 500 0.9rem 'Inter', sans-serif; cursor: pointer; }
 
-        /* CARDS (Sottili e chirurgiche) */
-        .analytics-card {
-            background: var(--card-bg);
-            border: 1px solid var(--border-light);
-            border-radius: 16px;
-            padding: 20px;
-            margin-bottom: 15px;
-            display: flex;
-            flex-direction: column;
-            gap: 12px;
-        }
+        .azione { display: block; width: 100%; margin-top: 22px; padding: 16px; border: none; border-radius: 12px; background: #fff; color: #000; font: 600 0.95rem 'Inter', sans-serif; text-align: center; text-decoration: none; cursor: pointer; }
 
-        #primi-passi[hidden] { display: none; }
-        .card-header { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
-        .card-header i { color: var(--accent-smeraldo); font-size: 0.95rem; opacity: 0.9; }
-        .card-header h3 { font-size: 0.75rem; font-weight: 500; letter-spacing: 2px; color: var(--text-main); text-transform: uppercase; }
-
-        /* PROGRESS BARS (Dispositivi) */
-        .bar-group { display: flex; flex-direction: column; gap: 5px; margin-bottom: 8px;}
-        .bar-group:last-child { margin-bottom: 0;}
-        .bar-labels { display: flex; justify-content: space-between; font-size: 0.7rem; color: var(--text-sec); letter-spacing: 1px;}
-        .bar-labels strong { color: var(--text-main); font-weight: 500; }
-        
-        .bar-track { width: 100%; height: 4px; background: rgba(255, 255, 255, 0.04); border-radius: 10px; overflow: hidden; }
-        .bar-fill { height: 100%; border-radius: 10px; transition: width 1s cubic-bezier(0.16, 1, 0.3, 1); width: 0%; }
-        
-        .bar-fill.apple { background: #ffffff; } 
-        .bar-fill.android { background: var(--accent-smeraldo); }
-        .bar-fill.desktop { background: #d4af37; }
-
-        /* LISTA LOCALITÀ */
-        .geo-list { display: flex; flex-direction: column; gap: 10px; }
-        .geo-item { display: flex; justify-content: space-between; align-items: center; padding-bottom: 10px; border-bottom: 1px solid var(--border-light); }
-        .geo-item:last-child { border-bottom: none; padding-bottom: 0; }
-        .geo-city { font-size: 0.8rem; color: #e8e8ed; display: flex; align-items: center; gap: 8px; font-weight: 300; letter-spacing: 0.5px;}
-        .geo-views { font-size: 0.8rem; font-weight: 600; color: var(--accent-smeraldo); }
-
-        /* GRAFICO ORARI */
-        .chart-wrapper { width: 100%; height: 200px; position: relative; margin-top: 10px;}
-
-        /* LISTA CLICK INTERNI */
-        .internal-list { display: flex; flex-direction: column; gap: 15px; }
-        .internal-item { display: flex; flex-direction: column; gap: 5px; padding-bottom: 15px; border-bottom: 1px solid var(--border-light); }
-        .internal-item:last-child { border-bottom: none; padding-bottom: 0; }
-        .internal-top { display: flex; justify-content: space-between; align-items: center; }
-        .internal-name { font-size: 0.8rem; font-weight: 600; color: var(--text-main); letter-spacing: 0.5px;}
-        .internal-count { font-size: 0.9rem; font-weight: 600; color: var(--accent-gold); }
-        /* CARICAMENTO (19/12/2026, audit): mentre arrivano i dati niente zeri finti, solo segnaposto che luccicano */
-        .stato-caricamento { display: flex; align-items: center; justify-content: center; gap: 10px; margin: 0 0 18px; font-size: 0.72rem; letter-spacing: 1.5px; text-transform: uppercase; color: var(--text-sec); }
-        .stato-caricamento i { color: var(--accent-smeraldo); }
-        .stato-caricamento.errore { flex-direction: column; text-transform: none; letter-spacing: 0.3px; font-size: 0.85rem; color: #b8b8bd; text-align: center; }
-        .stato-caricamento.errore button { padding: 12px 22px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.15); background: transparent; color: #fff; font-family: inherit; font-weight: 700; font-size: 0.72rem; letter-spacing: 2px; text-transform: uppercase; cursor: pointer; }
-        .carica { color: transparent !important; border-radius: 8px; background: linear-gradient(90deg, rgba(255,255,255,0.03) 0%, rgba(255,255,255,0.09) 50%, rgba(255,255,255,0.03) 100%); background-size: 200% 100%; animation: luccica 1.4s ease-in-out infinite; }
-        .stat-big.carica { display: inline-block; min-width: 1.6em; }
-        .stat-medium.carica { display: inline-block; min-width: 5em; }
-        @keyframes luccica { 0% { background-position: 100% 0; } 100% { background-position: -100% 0; } }
+        /* Mentre arrivano i dati niente zeri finti */
+        .stato-caricamento { display: flex; align-items: center; justify-content: center; gap: 10px; padding: 12px 0; font-size: 0.88rem; color: var(--secondo); }
+        .stato-caricamento.errore { flex-direction: column; color: #d6d6db; text-align: center; padding-top: 50px; line-height: 1.5; }
+        .carica { color: transparent !important; border-radius: 10px; min-width: 2em; background: rgba(255, 255, 255, 0.07); animation: respira 1.4s ease-in-out infinite; }
+        @keyframes respira { 50% { opacity: 0.45; } }
         @media (prefers-reduced-motion: reduce) { .carica { animation: none; } }
-        .vuoto-nota { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 0.75rem; color: var(--text-sec); text-align: center; }
     </style>
 </head>
 <body>
-
-<div class="dashboard-container">
-
-    <header class="nav-header">
-        <a href="#" id="btn-back-console" class="btn-back">
-            <i class="fas fa-chevron-left"></i>
-            <span>Console</span>
-        </a>
-        <div class="brand-logo">LE TUE STATISTICHE</div>
+<main class="pagina">
+    <header class="testata">
+        <a href="/dashboard.html" class="indietro"><i class="fas fa-chevron-left" aria-hidden="true"></i> Console</a>
+        <span class="nome" id="nome-tag"></span>
     </header>
 
-    <div class="stato-caricamento" id="stato-caricamento" role="status"><i class="fas fa-circle-notch fa-spin" aria-hidden="true"></i> Caricamento delle tue statistiche…</div>
+    <div class="stato-caricamento" id="stato-caricamento" role="status">Caricamento delle tue statistiche…</div>
 
-    <section class="hero-stats-row">
-        <div class="hero-stat-box">
-            <span class="stat-title">Visite</span>
-            <div class="stat-big carica" id="counter-views">—</div>
-        </div>
-        <div class="hero-stat-box right">
-            <span class="stat-title">Sezione più vista</span>
-            <div class="stat-medium carica" id="top-section-name">—</div>
-            <div style="font-size: 0.65rem; color: var(--text-sec); margin-top: 4px;" id="top-section-time">Picco orario: —</div>
-        </div>
+    <section class="totale" id="totale">
+        <strong class="carica" id="counter-views">—</strong>
+        <span id="totale-testo">visite dall'inizio</span>
     </section>
 
-    <!-- STATISTICHE VUOTE CHE AIUTANO (audit 22/11/2026): con 0 visite, un invito a condividere invece di una pagina di zeri -->
-    <section class="analytics-card" id="primi-passi" hidden>
-        <div class="card-header">
-            <i class="fas fa-paper-plane"></i>
-            <h3 id="primi-passi-titolo">Ancora nessuna visita</h3>
-        </div>
-        <p id="primi-passi-testo" style="margin: 4px 0 18px; font-size: 0.85rem; line-height: 1.55; color: #b8b8bd;">Le statistiche si accendono alla prima visita. Condividi la tua tag su WhatsApp, Instagram o con il QR: chi la apre comparirà qui.</p>
-        <button type="button" id="primi-passi-btn" style="width: 100%; padding: 15px; border-radius: 12px; border: none; background: var(--accent-smeraldo); color: #000; font-family: inherit; font-weight: 800; font-size: 0.78rem; letter-spacing: 2px; text-transform: uppercase; cursor: pointer;">Condividi la tua tag</button>
+    <!-- Nessuna visita: un invito a condividere (o ad attivare) invece di una pagina di zeri -->
+    <section id="primi-passi" hidden>
+        <h2 id="primi-passi-titolo">Ancora nessuna visita</h2>
+        <p class="frase" id="primi-passi-testo">Le statistiche si accendono alla prima visita. Condividi la tua tag su WhatsApp, Instagram o con il QR: chi la apre comparirà qui.</p>
+        <button type="button" class="azione" id="primi-passi-btn">Condividi la tua tag</button>
     </section>
 
-    <section class="analytics-card">
-        <div class="card-header">
-            <i class="fas fa-clock" style="color: var(--accent-gold);"></i>
-            <h3 style="color: var(--accent-gold);">Orari di Interazione</h3>
-        </div>
-        <div class="chart-wrapper">
-            <canvas id="timeChart"></canvas>
-        </div>
+    <section id="invito-piano" hidden>
+        <h2>Statistiche complete</h2>
+        <p class="frase">Giorni, orari, provenienza, città e clic su ogni sezione sono inclusi nei piani Premium e Gold.</p>
+        <a class="azione" id="invito-piano-btn">Scopri i piani</a>
     </section>
 
-    <section class="analytics-card">
-        <div class="card-header">
-            <i class="fas fa-mobile-alt"></i>
-            <h3>Dispositivi</h3>
-        </div>
-        <div class="bar-group">
-            <div class="bar-labels"><span>iOS (Apple)</span><strong class="carica" id="os-apple-perc">00%</strong></div>
-            <div class="bar-track"><div class="bar-fill apple" id="os-apple-bar"></div></div>
-        </div>
-        <div class="bar-group">
-            <div class="bar-labels"><span>Android</span><strong class="carica" id="os-android-perc">00%</strong></div>
-            <div class="bar-track"><div class="bar-fill android" id="os-android-bar"></div></div>
-        </div>
-        <div class="bar-group">
-            <div class="bar-labels"><span>Desktop / Altri</span><strong class="carica" id="os-desktop-perc">00%</strong></div>
-            <div class="bar-track"><div class="bar-fill desktop" id="os-desktop-bar"></div></div>
-        </div>
-    </section>
+    <div id="dettaglio" hidden>
+        <nav class="periodi" id="periodi" aria-label="Periodo">
+            <button type="button" data-giorni="7">7 giorni</button>
+            <button type="button" data-giorni="30">30 giorni</button>
+            <button type="button" data-giorni="90">90 giorni</button>
+            <button type="button" data-giorni="0">Tutto</button>
+        </nav>
 
-    <section class="analytics-card">
-        <div class="card-header">
-            <i class="fas fa-bullseye" style="color: var(--accent-gold);"></i>
-            <h3 style="color: var(--accent-gold);">Dettaglio Click</h3>
+        <div class="numeri">
+            <div><strong id="n-visite">—</strong><span>visite</span></div>
+            <div><strong id="n-clic">—</strong><span>clic</span></div>
+            <div><strong id="n-contatti">—</strong><span>contatti</span></div>
         </div>
-        <div class="internal-list" id="internal-list-container">
-            <div style="font-size:0.75rem; color:var(--text-sec); text-align:center;">Caricamento…</div>
-        </div>
-    </section>
+        <p class="confronto" id="confronto" hidden></p>
 
-    <section class="analytics-card">
-        <div class="card-header">
-            <i class="fas fa-map-marker-alt"></i>
-            <h3>Località Rilevate</h3>
-        </div>
-        <div class="geo-list" id="geo-list-container">
-            <div style="font-size:0.75rem; color:var(--text-sec); text-align:center;">Caricamento…</div>
-        </div>
-    </section>
+        <section class="blocco" id="b-andamento">
+            <h2>Andamento</h2>
+            <div class="lettura" id="l-andamento" aria-live="polite"></div>
+            <div class="colonne" id="g-andamento"></div>
+            <div class="etichette" id="e-andamento"></div>
+        </section>
 
-</div>
+        <section class="blocco" id="b-orari">
+            <h2>Quando ti cercano</h2>
+            <p class="frase" id="frase-orari"></p>
+            <div id="orari-grafici">
+                <div class="lettura" id="l-ore" aria-live="polite"></div>
+                <div class="colonne" id="g-ore"></div>
+                <div class="etichette"><span>0</span><span>6</span><span>12</span><span>18</span><span>24</span></div>
+                <div class="fasce" id="fasce"></div>
+                <div class="lettura" id="l-settimana" aria-live="polite" style="margin-top: 34px;"></div>
+                <div class="colonne basse" id="g-settimana"></div>
+                <div class="etichette pari" id="e-settimana"></div>
+            </div>
+        </section>
+
+        <section class="blocco">
+            <h2>Cosa fanno sulla tua tag</h2>
+            <p class="frase" id="frase-azioni" hidden></p>
+            <div id="internal-list-container"></div>
+        </section>
+
+        <section class="blocco">
+            <h2>Da dove arrivano</h2>
+            <div id="fonti"></div>
+        </section>
+
+        <section class="blocco">
+            <h2>Città</h2>
+            <div id="geo-list-container"></div>
+        </section>
+
+        <section class="blocco">
+            <h2>Con quale telefono</h2>
+            <div id="dispositivi"></div>
+        </section>
+    </div>
+</main>
 <script src="migrate-storage.js"></script>
 <script src="/session.js"></script>
 <script>
-    // --- ANIMAZIONE CONTATORI ---
-    function animaContatore(idElemento, valoreFinale) {
-        const el = document.getElementById(idElemento);
-        if (!el) return;
-        let start = 0;
-        const duration = 1000; 
-        const frameRate = 30;
-        const increment = valoreFinale / (duration / frameRate);
-        const timer = setInterval(() => {
-            start += increment;
-            if (start >= valoreFinale) {
-                clearInterval(timer);
-                el.innerText = valoreFinale;
-            } else {
-                el.innerText = Math.floor(start);
-            }
-        }, frameRate);
+    const $ = id => document.getElementById(id);
+    const GIORNO = 86400000;
+    const SETTIMANA = ['lunedì', 'martedì', 'mercoledì', 'giovedì', 'venerdì', 'sabato', 'domenica'];
+    const intero = n => Number(n).toLocaleString('it-IT');
+    const quanti = (n, uno, molti) => intero(n) + ' ' + (n === 1 ? uno : molti);
+    const crea = (tag, classe, testo) => { const e = document.createElement(tag); if (classe) e.className = classe; if (testo !== undefined) e.textContent = testo; return e; };
+
+    // I giorni si trattano come numero di giorni interi (fuso di Roma), senza sorprese con l'ora legale
+    const giornoN = testo => Math.round(Date.parse(testo) / GIORNO);
+    const OGGI = giornoN(new Date().toLocaleDateString('sv-SE', { timeZone: 'Europe/Rome' }));
+    const dataBreve = n => new Date(n * GIORNO).toLocaleDateString('it-IT', { day: 'numeric', month: 'short', timeZone: 'UTC' });
+    const dataLunga = n => new Date(n * GIORNO).toLocaleDateString('it-IT', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC' });
+    const giornoSettimana = n => (new Date(n * GIORNO).getUTCDay() + 6) % 7; // 0 = lunedì
+
+    // --- I DATI ---
+    // visite: [{ giorno, ora | null, n }] da analytics_data.giorni (dal 27/12/2026); clic: [{ giorno, ora, sezione }] da analytics_log
+    let visite = [], fonti = [], clic = [], dati = {}, periodo = 30;
+
+    function leggiVisite(giorni) {
+        visite = []; fonti = [];
+        Object.entries(giorni || {}).forEach(([k, g]) => {
+            const giorno = giornoN(k); if (!Number.isFinite(giorno) || !g) return;
+            if (g.h) Object.entries(g.h).forEach(([ora, n]) => visite.push({ giorno, ora: Number(ora), n: Number(n) || 0 }));
+            else visite.push({ giorno, ora: null, n: Number(g.n) || 0 });
+            Object.entries(g.f || {}).forEach(([f, n]) => fonti.push({ giorno, f, n: Number(n) || 0 }));
+        });
+    }
+    function leggiClic(registro) {
+        clic = (Array.isArray(registro) ? registro : []).map(c => {
+            const d = String(c.data || '').split('/');
+            const giorno = d.length === 3 ? giornoN(`${d[2]}-${d[1].padStart(2, '0')}-${d[0].padStart(2, '0')}`)
+                : c.timestamp ? giornoN(new Date(c.timestamp).toLocaleDateString('sv-SE', { timeZone: 'Europe/Rome' })) : NaN;
+            const ora = parseInt(c.ora, 10);
+            return { giorno, ora: ora >= 0 && ora < 24 ? ora : null, n: 1, sezione: String(c.sezione || '').toUpperCase().trim() };
+        }).filter(c => c.sezione && Number.isFinite(c.giorno));
     }
 
-    // --- CARICAMENTO DATI ---
-    document.addEventListener("DOMContentLoaded", async () => {
-        const urlParams = new URLSearchParams(window.location.search);
-        let usernameCorrente = urlParams.get("u") || localStorage.getItem("mqt_logged_user");
-
-        const btnBack = document.getElementById('btn-back-console');
-        if(btnBack) {
-            btnBack.addEventListener('click', (e) => {
-                e.preventDefault();
-                setTimeout(() => window.location.href = '/dashboard.html', 150);
-            });
-        }
-
-        if (!usernameCorrente) { window.location.replace('/dashboard.html'); return; }
-
-        try {
-            const response = await fetch(`/api/get-profile?u=${usernameCorrente}&_cb=${Date.now()}&token=${encodeURIComponent(mqtSessione.token(usernameCorrente))}`);
-            const data = await response.json();
-
-            if (data.success && data.fields) {
-                if (!mqtSessione.proprietarioOppureEsci(data.fields, usernameCorrente)) return;
-
-                fineCaricamento();
-                // 1. SCANSIONI (Macro)
-                const viewsReali = data.fields.views || 0;
-                animaContatore('counter-views', viewsReali);
-                if (!viewsReali) mostraPrimiPassi(data.fields, usernameCorrente);
-                // Piano Base: le visite si vedono, il dettaglio è di Premium e Gold (prima lo filtrava Gestione tag)
-                const piano = String(data.fields.piano_effettivo || 'BASE').toUpperCase();
-                if (piano === 'BASE' && String(data.fields.stato || '').toLowerCase().trim() === 'attivo') { mostraInvitoPiano(usernameCorrente); return; }
-
-                // 2. DISPOSITIVI E LOCALITÀ (Macro - da analytics_data)
-                if (data.fields.analytics_data) {
-                    try {
-                        const macroAnalytics = mqtPulisci.valore(JSON.parse(data.fields.analytics_data));
-                        elaboraMacroAnalytics(macroAnalytics);
-                    } catch(e) { console.error("Errore macro analytics", e); }
-                } else {
-                    document.getElementById('geo-list-container').innerHTML = '<div style="font-size:0.7rem; color:var(--text-sec); text-align:center;">Dati non sufficienti.</div>';
-                }
-
-                // 3. CLICK E ORARI (Micro - dal nuovo analytics_log)
-                if (data.fields.analytics_log) {
-                    try {
-                        const microLog = mqtPulisci.valore(JSON.parse(data.fields.analytics_log));
-                        if (microLog.length > 0) elaboraMicroLog(microLog);
-                    } catch(e) { console.error("Errore micro log", e); }
-                }
-            } else if (!data.success) {
-                erroreCaricamento();
-            }
-        } catch (error) {
-            erroreCaricamento();
-        }
-    });
-
-    // I dati sono arrivati: via i segnaposto; dove non c'è niente si dice "ancora nessun dato", non "0"
-    function fineCaricamento() {
-        document.getElementById('stato-caricamento').hidden = true;
-        document.querySelectorAll('.carica').forEach(el => el.classList.remove('carica'));
-        ['apple', 'android', 'desktop'].forEach(k => { document.getElementById('os-' + k + '-perc').innerText = '—'; });
-        document.getElementById('internal-list-container').innerHTML = '<div style="font-size:0.75rem; color:var(--text-sec); text-align:center;">Ancora nessun clic sulle sezioni.</div>';
-        document.getElementById('geo-list-container').innerHTML = '<div style="font-size:0.75rem; color:var(--text-sec); text-align:center;">Dati non sufficienti.</div>';
-        const grafico = document.querySelector('.chart-wrapper');
-        if (grafico && !grafico.querySelector('.vuoto-nota')) grafico.insertAdjacentHTML('beforeend', '<div class="vuoto-nota">Gli orari compaiono con i primi clic.</div>');
+    // I nomi del registro sono interni: qui diventano parole che capisce chiunque
+    const NOMI = { CONTATTI: 'Contatti', BIO: 'Biografia', BIOGRAFIA: 'Biografia', QR: 'QR della tag', GALLERY: 'Galleria foto', SOCIAL: 'Canali social', SITO: 'Sito web', 'LINK SITO WEB': 'Sito web aperto',
+        CV: 'Curriculum', PDF: 'Documento PDF', LISTINO: 'Listino', PAGAMENTI: 'Pagamenti', FLASH: 'Annuncio', 'SMART VIDEO': 'Video', 'QUICK ACTION': 'Pulsante principale',
+        'SALVA RUBRICA': 'Salvato in rubrica', CHIAMA: 'Chiamate', WHATSAPP: 'WhatsApp', EMAIL: 'Email', MAPPA: 'Indicazioni stradali', 'LEAD ACQUISITO': 'Recapito lasciato', 'SCUDO REPUTAZIONE': 'Recensione',
+        'ACQUISTO FOMO': 'Offerta a tempo', 'COPIA IBAN': 'IBAN copiato', QUICKPASS: 'QuickGift' };
+    function nomeSezione(s) {
+        if (NOMI[s]) return NOMI[s];
+        if (/^CONDIVISIONE/.test(s)) return 'Tag condivisa';
+        if (/^QUICKGIFT/.test(s)) return 'QuickGift';
+        const t = s.replace(/^LINK /, '').toLowerCase();
+        return t.charAt(0).toUpperCase() + t.slice(1);
     }
-    // Connessione assente o server non raggiungibile: lo si dice chiaramente, con un tasto per riprovare
+    const CONTATTO = /^(CHIAMA|WHATSAPP|EMAIL|SALVA RUBRICA|LEAD ACQUISITO|MAPPA|LINK WHATSAPP)$/;
+
+    // --- GRAFICO A COLONNE ---
+    // valori: [{ n, dice }]; solo il più alto è smeraldo. Con un clic su una colonna, la riga sopra dice il suo valore.
+    function colonne(idGrafico, idLettura, valori) {
+        const box = $(idGrafico), riga = $(idLettura), max = Math.max(...valori.map(v => v.n), 0);
+        const alta = max > 0 ? valori.findIndex(v => v.n === max) : -1;
+        box.textContent = '';
+        riga.textContent = alta >= 0 ? 'Il massimo: ' + valori[alta].dice : '';
+        valori.forEach((v, i) => {
+            const b = crea('button', i === alta ? 'alta' : ''); b.type = 'button'; b.setAttribute('aria-label', v.dice);
+            const c = crea('i'); c.style.height = v.n ? Math.max(3, v.n / max * 100) + '%' : '0'; b.appendChild(c);
+            const mostra = () => { box.querySelectorAll('.scelta').forEach(x => x.classList.remove('scelta')); b.classList.add('scelta'); riga.textContent = v.dice; };
+            b.onclick = mostra; b.onmouseenter = mostra;
+            box.appendChild(b);
+        });
+        box.onmouseleave = () => { box.querySelectorAll('.scelta').forEach(x => x.classList.remove('scelta')); riga.textContent = alta >= 0 ? 'Il massimo: ' + valori[alta].dice : ''; };
+        return alta;
+    }
+
+    // --- ELENCO CON LINEE ---
+    function elenco(id, voci, vuoto, { percento = false, max = 6, nota = '' } = {}) {
+        const box = $(id); box.textContent = '';
+        if (!voci.length) { box.appendChild(crea('p', 'frase', vuoto)); return; }
+        const ordinate = [...voci].sort((a, b) => (a.nome === 'Altre città') - (b.nome === 'Altre città') || b.n - a.n);
+        const tot = voci.reduce((s, v) => s + v.n, 0), alto = Math.max(...voci.map(v => v.n));
+        const ul = crea('ul', 'elenco');
+        ordinate.forEach((v, i) => {
+            const li = crea('li'); li.hidden = i >= max;
+            const riga = crea('div', 'voce'); riga.append(crea('span', '', v.nome), crea('b', '', percento ? percentuale(v.n, tot) : intero(v.n)));
+            const linea = crea('div', 'linea'), l = crea('i'); l.style.width = (v.n / alto * 100) + '%'; linea.appendChild(l);
+            li.append(riga, linea); ul.appendChild(li);
+        });
+        box.appendChild(ul);
+        if (ordinate.length > max) {
+            const b = crea('button', 'altro', 'Mostra tutto'); b.type = 'button';
+            b.onclick = () => { ul.querySelectorAll('li').forEach(li => { li.hidden = false; }); b.remove(); };
+            box.appendChild(b);
+        }
+        if (nota) box.appendChild(crea('p', 'nota', nota));
+    }
+    const percentuale = (n, tot) => { const p = n / tot * 100; return p > 0 && p < 1 ? 'meno di 1%' : Math.round(p) + '%'; };
+    const somma = (lista, chiave) => { const m = {}; lista.forEach(v => { const k = chiave(v); m[k] = (m[k] || 0) + v.n; }); return m; };
+    const totale = lista => lista.reduce((s, v) => s + v.n, 0);
+
+    // --- LA PAGINA PER IL PERIODO SCELTO ---
+    function disegna() {
+        document.querySelectorAll('#periodi button').forEach(b => b.setAttribute('aria-pressed', String(Number(b.dataset.giorni) === periodo)));
+        const da = periodo ? OGGI - periodo + 1 : -Infinity;
+        const nel = lista => lista.filter(v => v.giorno >= da && v.giorno <= OGGI);
+        const vis = nel(visite), cli = nel(clic), azioni = cli.filter(c => c.sezione !== 'ESPLORA');
+
+        $('n-visite').textContent = intero(totale(vis));
+        $('n-visite').parentElement.hidden = !visite.length; // finché nessuna visita ha una data non si mostra uno zero falso
+        $('n-clic').textContent = intero(azioni.length);
+        $('n-contatti').textContent = intero(azioni.filter(c => CONTATTO.test(c.sezione)).length);
+
+        // Orari e andamento parlano di visite appena ce ne sono abbastanza con data e ora; prima parlano dei clic
+        const conVisite = totale(vis) >= 10 || !azioni.length;
+        const base = conVisite ? vis : azioni, tutta = conVisite ? visite : clic.filter(c => c.sezione !== 'ESPLORA');
+        const dice = n => conVisite ? quanti(n, 'visita', 'visite') : intero(n) + ' clic';
+        const primo = tutta.length ? Math.min(...tutta.map(v => v.giorno)) : OGGI;
+
+        confronta(tutta, primo, da, dice);
+        andamento(base, Math.max(da, primo), dice);
+        orari(base, dice, conVisite);
+        elencoAzioni(azioni, cli, vis);
+        const F = { ig: 'Instagram', threads: 'Threads', tiktok: 'TikTok', fb: 'Facebook', linkedin: 'LinkedIn', yt: 'YouTube', wa: 'WhatsApp', email: 'Email', x: 'X', qr: 'QR', google: 'Google', altro: 'Altri siti', diretto: 'Link diretto' };
+        elenco('fonti', Object.entries(somma(nel(fonti), v => v.f)).map(([f, n]) => ({ nome: F[f] || 'Altri siti', n })),
+            'La provenienza si conta dal 27 dicembre 2026: comparirà qui con le prossime visite.',
+            { nota: '«Link diretto» è chi apre un link ricevuto in chat, salvato o scritto a mano.' });
+    }
+
+    function confronta(tutta, primo, da, dice) {
+        const p = $('confronto'); p.hidden = true;
+        const primaVisita = visite.length ? Math.min(...visite.map(v => v.giorno)) : null;
+        if (primaVisita > da && clic.some(c => c.giorno >= da && c.giorno < primaVisita)) {
+            p.textContent = `Le visite si contano giorno per giorno dal ${dataBreve(primaVisita)}; prima c'era solo il totale.`; p.hidden = false; return;
+        }
+        if (!periodo || primo > da - periodo) return; // il periodo prima non è coperto per intero: nessun confronto
+        const ora = totale(tutta.filter(v => v.giorno >= da)), prima = totale(tutta.filter(v => v.giorno >= da - periodo && v.giorno < da));
+        if (!prima && !ora) return;
+        const diff = ora - prima;
+        p.textContent = diff === 0 ? `Come nei ${periodo} giorni prima.` : `${dice(Math.abs(diff))} in ${diff > 0 ? 'più' : 'meno'} rispetto ai ${periodo} giorni prima.`;
+        p.hidden = false;
+    }
+
+    function andamento(base, inizio, dice) {
+        $('b-andamento').hidden = !base.length;
+        if (!base.length) return;
+        const giorni = OGGI - inizio + 1, passo = giorni <= 31 ? 1 : giorni <= 182 ? 7 : 30;
+        const n = Math.ceil(giorni / passo), da = OGGI - n * passo + 1, valori = [];
+        for (let i = 0; i < n; i++) {
+            const a = da + i * passo, b = a + passo - 1, t = totale(base.filter(v => v.giorno >= a && v.giorno <= b));
+            valori.push({ n: t, dice: (passo === 1 ? dataLunga(a) : `dal ${dataBreve(Math.max(a, inizio))} al ${dataBreve(b)}`) + ', ' + dice(t) });
+        }
+        colonne('g-andamento', 'l-andamento', valori);
+        $('e-andamento').replaceChildren(crea('span', '', dataBreve(inizio)), crea('span', '', 'oggi'));
+        $('e-andamento').hidden = n < 2;
+    }
+
+    function orari(base, dice, conVisite) {
+        const conOra = base.filter(v => v.ora !== null), tot = totale(conOra), frase = $('frase-orari');
+        $('orari-grafici').hidden = !tot;
+        frase.textContent = '';
+        if (!tot) { frase.textContent = 'Gli orari compaiono con le prime visite.'; return; }
+
+        const ore = Array.from({ length: 24 }, (_, h) => totale(conOra.filter(v => v.ora === h)));
+        const giorni = Array.from({ length: 7 }, (_, g) => totale(base.filter(v => giornoSettimana(v.giorno) === g)));
+        colonne('g-ore', 'l-ore', ore.map((n, h) => ({ n, dice: `tra le ${h} e le ${h + 1}, ${dice(n)}` })));
+
+        const nomi = ['Notte', 'Mattina', 'Pomeriggio', 'Sera'], fasce = nomi.map((_, i) => ore.slice(i * 6, i * 6 + 6).reduce((s, n) => s + n, 0));
+        const altaF = fasce.indexOf(Math.max(...fasce));
+        $('fasce').replaceChildren(...nomi.map((nome, i) => { const d = crea('div', i === altaF ? 'alta' : ''); d.append(crea('strong', '', percentuale(fasce[i], tot)), crea('span', '', nome)); return d; }));
+
+        const altaG = colonne('g-settimana', 'l-settimana', giorni.map((n, g) => ({ n, dice: SETTIMANA[g] + ', ' + dice(n) })));
+        $('e-settimana').replaceChildren(...SETTIMANA.map((s, i) => crea('span', i === altaG ? 'alta' : '', s.slice(0, 3))));
+
+        // La frase arriva solo con abbastanza dati: con pochi sarebbe un caso, non un'abitudine
+        if (tot < 20) { frase.textContent = `Per ora ${dice(tot)}: servono ancora un po' di dati per dirti il momento migliore.`; return; }
+        let inizio = 0, meglio = -1;
+        for (let h = 0; h <= 21; h++) { const t = ore[h] + ore[h + 1] + ore[h + 2] + ore[h + 1] / 1e6; if (t > meglio) { meglio = t; inizio = h; } }
+        const spanGiorni = Math.max(...base.map(v => v.giorno)) - Math.min(...base.map(v => v.giorno)) + 1;
+        const spicca = spanGiorni >= 14 && giorni[altaG] / totale(base) >= 0.2 && giorni.filter(n => n === giorni[altaG]).length === 1;
+        frase.append('Soprattutto ', crea('b', '', `tra le ${inizio} e le ${inizio + 3}`));
+        if (spicca) frase.append(', e il giorno più forte è ', crea('b', '', SETTIMANA[altaG]));
+        frase.append(`. Se devi dire qualcosa, un annuncio o una storia, fallo poco prima.`);
+        if (!conVisite) frase.append(' Per ora contiamo gli orari dei clic; con le prossime visite conteremo quelli delle visite.');
+    }
+
+    function elencoAzioni(azioni, cli, vis) {
+        const frase = $('frase-azioni'); frase.hidden = true;
+        // Quanti entrano: solo nei giorni in cui sia le visite sia gli ingressi sono contati
+        const ingressi = cli.filter(c => c.sezione === 'ESPLORA');
+        if (ingressi.length) {
+            const daQui = Math.min(...clic.filter(c => c.sezione === 'ESPLORA').map(c => c.giorno)), v = totale(vis.filter(x => x.giorno >= daQui));
+            if (v >= 20) { frase.replaceChildren('Dopo la copertina ', crea('b', '', `entrano ${Math.min(100, Math.round(ingressi.length / v * 100))} visitatori su 100`), '.'); frase.hidden = false; }
+        }
+        elenco('internal-list-container', Object.entries(somma(azioni, c => nomeSezione(c.sezione))).map(([nome, n]) => ({ nome, n })),
+            clic.length ? 'Nessun clic in questo periodo.' : 'Ancora nessun clic sulle sezioni.');
+    }
+
+    // --- CITTÀ E DISPOSITIVI: totali dall'inizio ---
+    const ITALIANO = { Turin: 'Torino', Milan: 'Milano', Rome: 'Roma', Naples: 'Napoli', Florence: 'Firenze', Venice: 'Venezia', Genoa: 'Genova', Padua: 'Padova', Mantua: 'Mantova', Syracuse: 'Siracusa', Leghorn: 'Livorno' };
+    // Piccole città con i grandi centri dati: sono controlli automatici, non persone (lib/visite.js non li conta più)
+    const CENTRI_DATI = ['hamina, fi', 'luleå, se', 'oudeschip, nl', 'clonee, ie', 'council bluffs, us', 'altoona, us', 'prineville, us', 'moncks corner, us', 'boardman, us', 'forest city, us', 'ashburn, us'];
+    function citta(geo) {
+        let automatici = 0; const m = {};
+        Object.entries(geo || {}).forEach(([k, n]) => {
+            let c = k; try { c = decodeURIComponent(k); } catch (e) {} // quelle vecchie erano salvate come "Council%20Bluffs"
+            n = Number(n) || 0;
+            if (CENTRI_DATI.includes(c.toLowerCase())) { automatici += n; return; }
+            const [, nome, stato] = c.match(/^(.*?)(?:, ([A-Z]{2}))?$/) || [null, c];
+            let mostra = c === 'Altre' ? 'Altre città' : c === 'Sconosciuta' ? 'Non rilevata' : ITALIANO[nome] && stato !== 'US' ? ITALIANO[nome] : nome;
+            if (stato && stato !== 'IT') { try { mostra += ', ' + new Intl.DisplayNames(['it'], { type: 'region' }).of(stato); } catch (e) {} }
+            m[mostra] = (m[mostra] || 0) + n;
+        });
+        elenco('geo-list-container', Object.entries(m).map(([nome, n]) => ({ nome, n })), 'Le città compaiono con le prime visite.',
+            { nota: 'Dall\'inizio. La città è approssimativa: con la rete del telefono può risultarne una vicina.' + (automatici ? ` ${automatici === 1 ? 'Una visita del totale è' : intero(automatici) + ' visite del totale sono'} probabilmente controlli automatici dei motori di ricerca e dei social: dal 27 dicembre 2026 non si contano più.` : '') });
+    }
+    function dispositivi(os) {
+        os = os || {};
+        elenco('dispositivi', [['iPhone e iPad', os.iOS], ['Android', os.Android], ['Computer', os.Desktop], ['Altri', os.Other]].filter(([, n]) => n > 0).map(([nome, n]) => ({ nome, n })),
+            'I dispositivi compaiono con le prime visite.', { percento: true, nota: os.Other > 0 ? 'Dall\'inizio. Fino al 27 dicembre 2026 gli iPhone finivano per errore in «Altri».' : 'Dall\'inizio.' });
+    }
+
+    // --- STATI DELLA PAGINA ---
     function erroreCaricamento() {
-        const st = document.getElementById('stato-caricamento');
-        st.classList.add('errore');
-        st.innerHTML = '<span>Non riesco a caricare le statistiche. Controlla la connessione e riprova.</span><button type="button">Riprova</button>';
-        st.querySelector('button').addEventListener('click', () => window.location.reload());
-        document.querySelectorAll('.carica').forEach(el => { el.classList.remove('carica'); });
-        document.querySelectorAll('.analytics-card').forEach(c => { if (c.id !== 'primi-passi') c.style.display = 'none'; });
+        const st = $('stato-caricamento');
+        st.classList.add('errore'); st.hidden = false;
+        const b = crea('button', 'azione', 'Riprova'); b.type = 'button'; b.onclick = () => window.location.reload();
+        st.replaceChildren(crea('span', '', 'Non riesco a caricare le statistiche. Controlla la connessione e riprova.'), b);
+        $('totale').hidden = true; $('dettaglio').hidden = true;
     }
-
-    // Nessuna visita ancora: tag attiva → invito a condividerla; tag non attiva → invito ad attivarla
     function mostraPrimiPassi(fields, nome) {
-        const box = document.getElementById('primi-passi');
-        const btn = document.getElementById('primi-passi-btn');
-        const attiva = String(fields.stato || '').toLowerCase().trim() === 'attivo';
-        if (!attiva) {
-            document.getElementById('primi-passi-titolo').textContent = 'La tua tag non è ancora online';
-            document.getElementById('primi-passi-testo').textContent = 'Attivala gratis: da quel momento ogni visita comparirà qui, con orari, dispositivi e clic.';
+        const btn = $('primi-passi-btn');
+        if (String(fields.stato || '').toLowerCase().trim() !== 'attivo') {
+            $('primi-passi-titolo').textContent = 'La tua tag non è ancora online';
+            $('primi-passi-testo').textContent = 'Attivala gratis: da quel momento ogni visita comparirà qui, con orari, provenienza e clic.';
             btn.textContent = 'Attiva la tua tag';
             btn.onclick = () => { window.location.href = '/edit.html?u=' + encodeURIComponent(nome); };
         } else {
@@ -352,163 +402,41 @@
                 catch (e) { window.prompt('Copia il link della tua tag', link); }
             };
         }
-        box.hidden = false;
+        $('primi-passi').hidden = false;
     }
+    const leggi = testo => { try { return mqtPulisci.valore(JSON.parse(testo)) || null; } catch (e) { return null; } };
 
-    function mostraInvitoPiano(nome) {
-        document.querySelectorAll('.analytics-card').forEach(c => { if (c.id !== 'primi-passi') c.style.display = 'none'; });
-        const card = document.createElement('section');
-        card.className = 'analytics-card';
-        card.innerHTML = '<div class="card-header"><i class="fas fa-chart-line"></i><h3>Statistiche complete</h3></div>' +
-            '<p style="margin: 4px 0 18px; font-size: 0.85rem; line-height: 1.55; color: #b8b8bd;">Orari, dispositivi, città e clic su ogni sezione sono inclusi nei piani Premium e Gold.</p>' +
-            '<a style="display:block; text-align:center; padding: 15px; border-radius: 12px; background: #fff; color: #000; font-weight: 800; font-size: 0.78rem; letter-spacing: 2px; text-transform: uppercase; text-decoration: none;"></a>';
-        const a = card.querySelector('a'); a.textContent = 'Scopri i piani'; a.href = '/checkout.html?u=' + encodeURIComponent(nome);
-        document.querySelector('.hero-stats-row').after(card);
-    }
+    document.addEventListener('DOMContentLoaded', async () => {
+        const nome = new URLSearchParams(window.location.search).get('u') || localStorage.getItem('mqt_logged_user');
+        if (!nome) { window.location.replace('/dashboard.html'); return; }
+        try {
+            const risposta = await fetch(`/api/get-profile?u=${encodeURIComponent(nome)}&_cb=${Date.now()}&token=${encodeURIComponent(mqtSessione.token(nome))}`);
+            const data = await risposta.json();
+            if (!data.success || !data.fields) { erroreCaricamento(); return; }
+            const f = data.fields;
+            if (!mqtSessione.proprietarioOppureEsci(f, nome)) return;
 
-    // --- ELABORAZIONE DATI VECCHI (DISPOSITIVI/GEO) ---
-    function elaboraMacroAnalytics(analytics) {
-        const os = analytics.os || {};
-        const appleViews = os.iOS || 0;
-        const androidViews = os.Android || 0;
-        const desktopViews = (os.Desktop || 0) + (os.Other || 0);
-        const totalOsViews = appleViews + androidViews + desktopViews;
+            $('stato-caricamento').hidden = true;
+            $('nome-tag').textContent = '@' + nome;
+            const viste = Number(f.views) || 0;
+            $('counter-views').classList.remove('carica');
+            $('counter-views').textContent = intero(viste);
+            $('totale-testo').textContent = viste === 1 ? 'visita dall\'inizio' : 'visite dall\'inizio';
+            if (!viste) { mostraPrimiPassi(f, nome); return; }
 
-        if (totalOsViews > 0) {
-            const applePerc = Math.round((appleViews / totalOsViews) * 100);
-            const androidPerc = Math.round((androidViews / totalOsViews) * 100);
-            const desktopPerc = Math.round((desktopViews / totalOsViews) * 100);
-            
-            document.getElementById('os-apple-perc').innerText = applePerc + '%';
-            document.getElementById('os-android-perc').innerText = androidPerc + '%';
-            document.getElementById('os-desktop-perc').innerText = desktopPerc + '%';
-            
-            setTimeout(() => {
-                document.getElementById('os-apple-bar').style.width = applePerc + '%';
-                document.getElementById('os-android-bar').style.width = androidPerc + '%';
-                document.getElementById('os-desktop-bar').style.width = desktopPerc + '%';
-            }, 200);
-        }
-
-        const geo = analytics.geo || {};
-        // I nomi delle città arrivavano codificati (es. "Council%20Bluffs"): si leggono in chiaro, anche quelli già salvati
-        const leggibile = c => { try { return decodeURIComponent(c); } catch (e) { return c; } };
-        const unite = {};
-        Object.entries(geo).forEach(([city, count]) => { const k = leggibile(city); unite[k] = (unite[k] || 0) + count; });
-        const geoArray = Object.entries(unite).map(([city, count]) => ({ city, count }));
-        geoArray.sort((a, b) => b.count - a.count);
-        const topGeo = geoArray.slice(0, 4); // Mostriamo le top 4
-        
-        const geoListEl = document.getElementById('geo-list-container');
-        if (topGeo.length > 0) {
-            geoListEl.innerHTML = topGeo.map(item => `
-                <div class="geo-item">
-                    <div class="geo-city"><i class="fas fa-location-arrow" style="color: #444; font-size: 0.65rem;"></i> ${item.city}</div>
-                    <div class="geo-views">${item.count}</div>
-                </div>
-            `).join('');
-        } else {
-            geoListEl.innerHTML = '<div style="font-size:0.75rem; color:var(--text-sec); text-align:center;">Dati non sufficienti.</div>';
-        }
-    }
-
-    // --- ELABORAZIONE NUOVI CLICK (SEZIONI/ORARI) ---
-    function elaboraMicroLog(logArray) {
-        const mappaSezioni = {};
-        const mappaOrari = {};
-        for (let i = 0; i < 24; i++) mappaOrari[i.toString().padStart(2, '0')] = 0;
-
-        logArray.forEach(click => {
-            const sez = click.sezione || "SCONOSCIUTA";
-            mappaSezioni[sez] = (mappaSezioni[sez] || 0) + 1;
-
-            if (click.ora && click.ora.includes(':')) {
-                const oraEstratta = click.ora.split(':')[0];
-                if (mappaOrari[oraEstratta] !== undefined) mappaOrari[oraEstratta]++;
+            // Piano Base: le visite si vedono, il dettaglio è di Premium e Gold
+            if (String(f.piano_effettivo || 'BASE').toUpperCase() === 'BASE' && String(f.stato || '').toLowerCase().trim() === 'attivo') {
+                $('invito-piano-btn').href = '/checkout.html?u=' + encodeURIComponent(nome);
+                $('invito-piano').hidden = false; return;
             }
-        });
-
-        // Trova Top Sezione
-        let topSezione = "—";
-        let maxSezClick = 0;
-        for (const [sez, count] of Object.entries(mappaSezioni)) {
-            if (count > maxSezClick) { maxSezClick = count; topSezione = sez; }
-        }
-        if(topSezione.length > 15) topSezione = topSezione.substring(0, 15) + '...';
-        document.getElementById('top-section-name').innerText = topSezione;
-
-        // Trova Picco Orario
-        let topOra = "00";
-        let maxOraClick = 0;
-        for (const [ora, count] of Object.entries(mappaOrari)) {
-            if (count > maxOraClick) { maxOraClick = count; topOra = ora; }
-        }
-        if (maxOraClick > 0) document.getElementById('top-section-time').innerText = `Picco orario: ${topOra}:00`;
-
-        // Disegna Lista
-        const containerLista = document.getElementById('internal-list-container');
-        const arraySezioni = Object.entries(mappaSezioni).sort((a, b) => b[1] - a[1]);
-        
-        containerLista.innerHTML = arraySezioni.map(([nome, click]) => {
-            const perc = Math.round((click / maxSezClick) * 100);
-            let colorBar = 'var(--accent-smeraldo)';
-            if (nome.includes('ACQUISTO') || nome.includes('LEAD') || nome.includes('QUICK ACTION')) colorBar = 'var(--accent-gold)';
-            
-            return `
-                <div class="internal-item">
-                    <div class="internal-top">
-                        <span class="internal-name">${nome}</span>
-                        <span class="internal-count">${click}</span>
-                    </div>
-                    <div class="bar-track"><div class="bar-fill" style="width: ${perc}%; background: ${colorBar};"></div></div>
-                </div>
-            `;
-        }).join('');
-
-        // Disegna Grafico
-        setTimeout(() => { disegnaGrafico(mappaOrari); }, 300);
-    }
-
-    // --- CHART.JS GRAFICO ORARI ---
-    function disegnaGrafico(mappaOrari) {
-        const ctx = document.getElementById('timeChart');
-        if(!ctx || typeof Chart === 'undefined') return; // grafico da CDN non arrivato: la pagina resta comunque leggibile
-
-        const labels = Object.keys(mappaOrari).map(h => `${h}:00`);
-        const data = Object.values(mappaOrari);
-
-        // Se tutti i valori sono 0, non disegnare (evita grafico piatto)
-        if (data.every(val => val === 0)) return;
-        const nota = ctx.parentElement.querySelector('.vuoto-nota'); if (nota) nota.remove();
-
-        const gradient = ctx.getContext('2d').createLinearGradient(0, 0, 0, 200);
-        gradient.addColorStop(0, 'rgba(229, 193, 88, 1)');
-        gradient.addColorStop(1, 'rgba(229, 193, 88, 0.1)');
-
-        new Chart(ctx, {
-            type: 'bar',
-            data: {
-                labels: labels,
-                datasets: [{
-                    data: data,
-                    backgroundColor: gradient,
-                    borderRadius: 4,
-                    borderSkipped: false,
-                    barPercentage: 0.7
-                }]
-            },
-            options: {
-                responsive: true,
-                maintainAspectRatio: false,
-                plugins: { legend: { display: false }, tooltip: { enabled: true } },
-                scales: {
-                    y: { beginAtZero: true, grid: { color: 'rgba(255, 255, 255, 0.05)' }, ticks: { color: '#6c6c70', stepSize: 1, font: { size: 9 } } },
-                    x: { grid: { display: false }, ticks: { color: '#6c6c70', font: { size: 9 }, maxTicksLimit: 6 } }
-                }
-            }
-        });
-    }
+            dati = leggi(f.analytics_data) || {};
+            leggiVisite(dati.giorni);
+            leggiClic(leggi(f.analytics_log));
+            $('periodi').onclick = e => { const b = e.target.closest('button'); if (b) { periodo = Number(b.dataset.giorni); disegna(); } };
+            $('dettaglio').hidden = false;
+            disegna(); citta(dati.geo); dispositivi(dati.os);
+        } catch (e) { console.error('Statistiche:', e); erroreCaricamento(); }
+    });
 </script>
-
 </body>
 </html>

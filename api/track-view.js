@@ -3,6 +3,7 @@ import { contaEvento, eventoFonte } from '../lib/contatori.js';
 import { nomeTag } from '../lib/nome-canonico.js';
 import { entroILimiti } from '../lib/limiti.js';
 import { richiestaDelTitolare } from '../lib/sessione.js';
+import { aggiungiVisita, daCentroDati, dispositivo, provenienza } from '../lib/visite.js';
 export default async function handler(req, res) {
   // Accetta solo richieste POST
   if (req.method !== 'POST') return res.status(405).send('Metodo non consentito');
@@ -73,18 +74,13 @@ export default async function handler(req, res) {
     try { city = decodeURIComponent(city); } catch (e) { /* nome non decodificabile: resta com'è */ }
     const country = req.headers['x-vercel-ip-country'] || 'XX';
 
-   // Riconoscimento Dispositivo Avanzato
-    let os = 'Other';
-    if (/windows|macintosh|linux/i.test(userAgent) && !/ipad|iphone|ipod/i.test(userAgent) && !/android/i.test(userAgent)) {
-        os = 'Desktop'; // Computer fissi o portatili
-    } else if (/ipad|iphone|ipod/.test(userAgent)) {
-        os = 'iOS'; // Ecosistema mobile Apple
-    } else if (/android/i.test(userAgent)) {
-        os = 'Android'; // Ecosistema mobile Google
-    }
+    const os = dispositivo(userAgent);
 
     // Formattazione stringa località (Es. "Milano, IT")
     const locationKey = city !== 'Sconosciuta' ? `${city}, ${country}` : 'Sconosciuta';
+
+    // Controlli automatici dai centri dati (lib/visite.js): non sono persone, non si contano (27/12/2026)
+    if (daCentroDati(locationKey)) return res.status(200).json({ success: true, contata: false, automatica: true });
 
     // ====================================================
     // 2. RECUPERA I DATI ATTUALI DAL DATABASE
@@ -104,7 +100,7 @@ export default async function handler(req, res) {
     const currentViews = record.fields.views || 0;
     
     // Inizializza o recupera il pallottoliere JSON
-    let analyticsData = { os: { iOS: 0, Android: 0, Other: 0 }, geo: {} };
+    let analyticsData = {};
     if (record.fields.analytics_data) {
         try {
             analyticsData = JSON.parse(record.fields.analytics_data);
@@ -113,34 +109,9 @@ export default async function handler(req, res) {
         }
     }
 
-    // ====================================================
-    // 3. AGGIORNA IL PALLOTTOLIERE
-    // ====================================================
-    // Assicuriamoci che l'oggetto abbia la struttura corretta
-    if (!analyticsData.os) analyticsData.os = { iOS: 0, Android: 0, Other: 0 };
-    if (!analyticsData.geo) analyticsData.geo = {};
+    // 3. AGGIORNA IL PALLOTTOLIERE (dispositivo, città, giorno, ora e provenienza: lib/visite.js)
+    analyticsData = aggiungiVisita(analyticsData, { os, luogo: locationKey, fonte: provenienza(req.query.da, req.query.r, userAgent) });
 
-    // Aggiungi 1 al sistema operativo corretto
-    if (analyticsData.os[os] !== undefined) {
-        analyticsData.os[os]++;
-    } else {
-        analyticsData.os[os] = 1;
-    }
-
-     // Aggiungi 1 alla città corretta, con limite di dimensione (top 15 città)
-    const MAX_CITIES = 15;
-    const existingKeys = Object.keys(analyticsData.geo).filter(k => k !== 'Altre');
-
-    if (analyticsData.geo[locationKey] !== undefined) {
-        // Città già tracciata: incrementa normalmente
-        analyticsData.geo[locationKey]++;
-    } else if (existingKeys.length < MAX_CITIES) {
-        // Non c'è ancora, ma c'è spazio: la aggiungiamo come nuova voce
-        analyticsData.geo[locationKey] = 1;
-    } else {
-        // Non c'è spazio: confluisce nel bucket generico
-        analyticsData.geo['Altre'] = (analyticsData.geo['Altre'] || 0) + 1;
-    }
     // ====================================================
     // 4. SALVA IL PACCHETTO COMPRESSO NEL DATABASE
     // ====================================================
