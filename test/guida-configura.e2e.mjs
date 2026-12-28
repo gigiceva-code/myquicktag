@@ -125,7 +125,35 @@ ok(c.map(x => x.nome).join() === 'Facebook,Riservato,Menù,TikTok' && c[1].pin =
 const boz = JSON.parse(r.draft_json), loc = await L.evaluate(() => JSON.parse(localStorage.getItem('mqt_draft_full_barprova')));
 ok(boz.sottotitolo === 'Pizza e cucina' && boz.bio === 'Bio in bozza' && loc.sottotitolo === 'Pizza e cucina' && loc.cv === 'x', 'bozze dell\'editor: aggiornate le risposte, il resto rimane');
 
-// 5. CHI NON È IL TITOLARE
+// 5. DALLA CONSOLE (28/12/2026): la guida si ritrova; per una tag in attesa la voce non c'è
+await L.goto(B + '/dashboard.html'); await L.waitForSelector('#tag-barprova'); await scatto(L, '8-console');
+const voce = '#tag-barprova a[href="/guida.html?u=barprova"]';
+if (SCATTI) { await L.evaluate(v => document.querySelector(v).scrollIntoView({ block: 'center' }), voce); await scatto(L, '8-voce'); }
+ok(/La tua tag è completa/.test(await L.textContent('#tag-barprova')) && await L.isVisible('[data-condividi="barprova"]'), 'finita la guida: tag al 100% e «Condividi la tua tag»');
+ok(await L.isVisible(voce) && await nessunoSborda(L), 'Console: «Configurazione guidata» sulla tag attiva');
+await L.click(voce); ok(await titolo(L, T[0]), 'Console: si apre la guida');
+await L.click('#dopo'); await L.waitForURL(/\/u\/barprova/); await L.waitForTimeout(1500);
+ok(!(await L.evaluate(() => { const o = document.getElementById('tag-welcome-overlay'); return o && getComputedStyle(o).display !== 'none' && o.offsetHeight > 0; })), 'dalla Console: niente seconda volta «è attiva, installala»');
+await L.route(/\/api\/account/, async r => { const x = await r.fetch(); r.fulfill({ response: x, body: (await x.text()).replaceAll('"stato":"attivo"', '"stato":"in attesa"') }); });
+await L.goto(B + '/dashboard.html'); await L.waitForSelector('#tag-barprova');
+const htmlAttesa = await L.innerHTML('#tag-barprova'); await L.unroute(/\/api\/account/);
+ok(/Attiva gratis/.test(htmlAttesa) && !/guida\.html/.test(htmlAttesa), 'Console: su una tag in attesa la voce non c\'è');
+
+// 6. ALTRO ACCOUNT: lo si dice, non si finisce sulla tag come un visitatore
+const X = await telefono();
+await X.goto(B + '/accesso.html?modo=registrati'); await X.waitForTimeout(700);
+await X.fill('#r-email', 'altro@esempio.it'); await X.fill('#r-pwd', 'Password123'); await X.fill('#r-pwd2', 'Password123');
+await X.click('#f-registrati button[type=submit]'); await X.waitForTimeout(900);
+await fetch(B + '/__conferma?email=altro@esempio.it'); await X.click('#c-confermato'); await X.waitForURL(/dashboard/, { timeout: 8000 }).catch(() => {});
+await X.goto(B + '/guida.html?u=barprova'); await X.waitForURL(/dashboard\.html\?avviso=non-tua/, { timeout: 8000 }).catch(() => {});
+await X.waitForSelector('#avviso-non-tua', { state: 'visible', timeout: 5000 }).catch(() => {}); await scatto(X, '9-altro-account');
+ok(await X.isVisible('#avviso-non-tua') && await X.isVisible('#btn-altro-account'), 'altro account: Console con l\'avviso e «Entra con un altro account»');
+await X.click('#btn-altro-account'); await X.waitForURL(/accesso/); await X.waitForTimeout(900);
+await X.fill('#a-email', 'bar@esempio.it').catch(() => {}); await X.fill('#a-pwd', 'Password123').catch(() => {});
+await X.click('#f-accedi button[type=submit]').catch(() => {});
+ok(await titolo(X, T[0]) && /guida\.html\?u=barprova/.test(X.url()), 'altro account: entrando con quello giusto si apre la guida');
+
+// 7. CHI NON HA FATTO L'ACCESSO
 const V = await telefono(); await V.goto(B + '/guida.html?u=barprova'); await V.waitForURL(/accesso/, { timeout: 5000 }).catch(() => {});
 ok(/accesso\.html\?torna=/.test(V.url()), 'senza accesso: si chiede di entrare');
 await V.goto(B + '/guida.html?u=nonesiste'); await V.waitForTimeout(1200); ok(new URL(V.url()).pathname === '/', 'tag inesistente: home');

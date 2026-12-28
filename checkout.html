@@ -665,7 +665,9 @@
 
      // 4. REINDIRIZZAMENTO FINALE ALLA TAG ORA ATTIVA (Corretto per tag.html)
         function configuraTag() {
-            if (targetUserClean) window.location.href = `/guida.html?u=${targetUserClean}`;
+            if (!targetUserClean) return;
+            try { sessionStorage.setItem('mqt_benvenuto', targetUserClean); } catch (e) {} // come vaiAllaTag: invito a installare, alla prima apertura della tag
+            window.location.href = `/guida.html?u=${targetUserClean}`;
         }
         function vaiAllaTag() {
             if (!targetUserClean) return;

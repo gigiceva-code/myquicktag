@@ -99,7 +99,7 @@
             const track = document.getElementById('social-internal-track');
             const fatte = {
                 foto: !!val('field-avatar-url'),
-                bio: !!val('field-bio'),
+                bio: !!(val('field-bio') || val('field-sottotitolo')),
                 contatto: !!(val('field-tel1') || val('field-tel2') || val('field-email') || (track && track.children.length > 0))
             };
             let n = 0;
@@ -2585,7 +2585,7 @@ document.addEventListener('input', e => {
     if (id === 'field-qp-premio-a' || id === 'field-qp-premio-b') qpFrase();
     if (id === 'field-qp-limite') qpSoglie();
     if (['field-sottotitolo', 'field-qa-label', 'field-qa-url', 'field-tel1', 'field-tel2', 'field-email'].includes(id)) aggiornaCopertinaAnteprima();
-    if (['field-bio', 'field-tel1', 'field-tel2', 'field-email', 'field-avatar-url'].includes(id)) aggiornaGuida();
+    if (['field-bio', 'field-sottotitolo', 'field-tel1', 'field-tel2', 'field-email', 'field-avatar-url'].includes(id)) aggiornaGuida();
 });
 document.addEventListener('change', e => { if (e.target && e.target.id === 'field-qa-tipo') aggiornaCopertinaAnteprima(); });
 // Musicisti: sotto il link, quali piattaforme suonano dentro la tag
