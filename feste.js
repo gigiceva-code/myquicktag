@@ -1,5 +1,5 @@
 // ============================================================
-// TOCCO DELLE FESTE (01/12/2026, idea del titolare): Broccato di luce, Filigrana, Notte d'inverno
+// TOCCO DELLE FESTE (01/12/2026, idea del titolare): Broccato di luce, Filigrana, Notte d'inverno; Capodanno: Fuochi, Bollicine, Mezzanotte
 // ============================================================
 // Sfondo animato DENTRO la cornice della tag, sotto i contenuti, nel colore dello stile scelto (oro, rosa, smeraldo,
 // titanio…). Con la forma "divider" il rombo del nome diventa un ornamento che pulsa e sulla linea passa una scia di luce.
@@ -185,6 +185,9 @@
             for (let i = 0; i < 22; i++) cose.push({ p: 1, x: caso(0, W), y: caso(0, H), r: caso(0.4, 1.1), f: caso(0, 6.28), v: caso(2, 5) });
         }
         if (tema === 'broccato') preparaTrama();
+        if (tema === 'perlage') { // fili di bollicine finissime ai lati del bicchiere, qualcuna più grande sparsa
+            for (const x of [0.05, 0.11, 0.17, 0.3, 0.71, 0.84, 0.9, 0.96]) { const alto = caso(0.45, 1), v = caso(0.09, 0.14) / alto; for (let i = 0; i < 22; i++) cose.push({ x: x + caso(-0.006, 0.006), v, f: caso(0, 1), alto, r: caso(0.7, 1.7), o: caso(1, 1.6), a: caso(0.45, 0.85) }); }
+            for (let i = 0; i < 26; i++) cose.push({ x: caso(0.03, 0.97), v: caso(0.05, 0.11), f: caso(0, 1), alto: caso(0.35, 1), r: caso(1.6, 4.2), o: caso(0.6, 1.2), a: caso(0.25, 0.5) }); }
         if (tema === 'inciso') { const r = Math.min(W * 0.46, H * 0.3); sprite.inciso = spriteInciso(r); }
         if (tema === 'filigrana') { sprite.fil = preparaFiligrana(); sprite.inizio = -1; }
         if (tema === 'notte') { sprite.pini = spritePini(); sprite.scia = [];
@@ -193,7 +196,7 @@
 
     function disegna(dt, t) {
         ctx.clearRect(0, 0, W, H);
-        disegnaNuovi(dt, t);
+        disegnaNuovi(dt, t); disegnaCapodanno(t);
         if (tema === 'cristalli') {
             const alone = ctx.createRadialGradient(W / 2, H * 0.42, 0, W / 2, H * 0.42, H * 0.6);
             alone.addColorStop(0, rgba(colore, 0.07)); alone.addColorStop(1, rgba(colore, 0)); ctx.fillStyle = alone; ctx.fillRect(0, 0, W, H);
@@ -281,9 +284,77 @@
         }
     }
 
+    // ---------- CAPODANNO (28/12/2026): fuochi, perlage, mezzanotte. Disegni in funzione del tempo, senza stato ----------
+    const sorte = n => { const v = Math.sin(n * 127.1 + 11.7) * 43758.5453; return v - Math.floor(v); };
+    function fuoco(n, eta) { // un fuoco: sale (0-0,9 s), si apre a filamenti sottili e si spegne ricadendo
+        const x = W * (n % 2 ? 0.62 + sorte(n) * 0.26 : 0.12 + sorte(n) * 0.26), y = H * (0.1 + sorte(n + 50) * 0.17), R = Math.min(W * 0.36, 150) * (0.8 + sorte(n + 90) * 0.4);
+        if (eta < 0.9) {
+            const u = 1 - Math.pow(1 - eta / 0.9, 2), py = H + (y - H) * u, coda = 34 * (1 - u) + 5;
+            const g = ctx.createLinearGradient(0, py, 0, py + coda); g.addColorStop(0, rgba(chiaro, 0.75)); g.addColorStop(1, rgba(colore, 0));
+            ctx.strokeStyle = g; ctx.lineWidth = 1.2; ctx.beginPath(); ctx.moveTo(x, py); ctx.lineTo(x, py + coda); ctx.stroke(); return;
+        }
+        const e = eta - 0.9, dura = 2.9; if (e > dura) return;
+        const vita = 1 - e / dura, posto = (a, k, q) => { const d = R * k * (1 - Math.exp(-q * 2.6)); return [x + Math.cos(a) * d, y + Math.sin(a) * d + 11 * q * q]; };
+        if (e < 0.35) { const g = ctx.createRadialGradient(x, y, 0, x, y, R * 0.8), f = 1 - e / 0.35; g.addColorStop(0, rgba(chiaro, 0.3 * f)); g.addColorStop(1, rgba(colore, 0)); ctx.fillStyle = g; ctx.fillRect(x - R, y - R, R * 2, R * 2); }
+        const raggi = 84;
+        for (let i = 0; i < raggi; i++) {
+            const a = i / raggi * 6.283 + sorte(n * 31 + i) * 0.16, k = i % 3 === 2 ? 0.3 + sorte(n + i) * 0.36 : 0.7 + sorte(n * 7 + i) * 0.38;
+            const p = posto(a, k, e), c = posto(a, k, Math.max(0, e - 0.42 - e * 0.32)), g = ctx.createLinearGradient(c[0], c[1], p[0], p[1]);
+            const luce = Math.pow(vita, 1.3); g.addColorStop(0, rgba(colore, 0)); g.addColorStop(1, rgba(i % 3 === 2 ? chiaro : colore, 0.95 * luce));
+            ctx.strokeStyle = g; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(c[0], c[1]); ctx.lineTo(p[0], p[1]); ctx.stroke();
+            const brilla = e > 1 ? 0.35 + 0.65 * Math.abs(Math.sin(e * 9 + i * 2.4)) : 1;
+            ctx.fillStyle = rgba(chiaro, luce * brilla); ctx.beginPath(); ctx.arc(p[0], p[1], 0.95, 0, 6.283); ctx.fill();
+        }
+    }
+    function postoOrologio(t) { // attorno alla foto in copertina; senza foto, un orologio piccolo sopra il nome; dentro la tag, grande e appena visibile
+        if (sprite.posa && t - sprite.vista < 0.4 && t >= sprite.vista) return sprite.posa;
+        const q = cont.getBoundingClientRect(), k = q.width / W || 1, foto = cont.querySelector('#live-avatar-container'), nome = cont.querySelector('.username-capsule-wrapper');
+        const f = foto && foto.getBoundingClientRect(), n = nome && nome.getBoundingClientRect(), chiusa = cont.classList.contains('locked');
+        let p = { x: W / 2, y: H * 0.5, r: Math.min(W * 0.43, H * 0.3), a: 0.3, lancette: false };
+        if (chiusa && f && f.height > 40) { const img = foto.querySelector('.orbital-sphere') || foto, m = img.getBoundingClientRect(); p = { x: (m.left + m.width / 2 - q.left) / k, y: (m.top + m.height / 2 - q.top) / k, r: Math.min(m.width, m.height) / k * 0.86, a: 1, lancette: false }; }
+        else if (chiusa && n) p = { x: W / 2, y: (n.top - q.top) / k - 92, r: 66, a: 1, lancette: true };
+        sprite.vista = t; return sprite.posa = p;
+    }
+    function disegnaCapodanno(t) {
+        if (tema === 'fuochi') {
+            ctx.save(); ctx.globalCompositeOperation = 'lighter'; ctx.lineCap = 'round';
+            const passo = 1.7, ora = Math.floor((t + 1.6) / passo);
+            for (let n = Math.max(0, ora - 3); n <= ora; n++) fuoco(n + 3, t + 1.6 - n * passo);
+            ctx.restore();
+        }
+        if (tema === 'perlage') {
+            const alone = ctx.createRadialGradient(W / 2, H * 1.05, 0, W / 2, H * 1.05, H * 0.62); alone.addColorStop(0, rgba(colore, 0.2)); alone.addColorStop(1, rgba(colore, 0));
+            ctx.fillStyle = alone; ctx.fillRect(0, 0, W, H); ctx.save(); ctx.globalCompositeOperation = 'lighter';
+            for (const b of cose) {
+                const u = (t * b.v + b.f) % 1, su = Math.pow(u, 1.25), y = H + 6 - su * (H + 12) * b.alto, r = b.r * (0.45 + u * 0.75);
+                const x = b.x * W + Math.sin(t * b.o + b.f * 20) * (1.5 + u * 5), a = Math.min(1, u * 9) * Math.min(1, (1 - u) * 5) * b.a;
+                ctx.strokeStyle = rgba(colore, a); ctx.lineWidth = 0.8; ctx.beginPath(); ctx.arc(x, y, r, 0, 6.283); ctx.stroke();
+                ctx.fillStyle = rgba(colore, a * 0.16); ctx.fill();
+                ctx.fillStyle = rgba([255, 255, 255], a); ctx.beginPath(); ctx.arc(x - r * 0.35, y - r * 0.38, Math.max(0.45, r * 0.24), 0, 6.283); ctx.fill();
+            }
+            ctx.restore();
+        }
+        if (tema === 'mezzanotte') { // il quadrante: gli ultimi secondi, le lancette si uniscono alle 12 e la luce si apre
+            const posa = postoOrologio(t), cx = posa.x, cy = posa.y, R = posa.r, giroDi = 14, c = ridotte ? 9 : t % giroDi, dopo = Math.max(0, c - 9), u = Math.min(1, c / 9);
+            const vis = posa.a * Math.min(1, c * 1.2) * Math.min(1, (giroDi - c) * 1.2), batte = dopo > 0 ? Math.exp(-dopo * 1.1) : 0;
+            const linea = (a, r1, r2, w, col, al) => { ctx.strokeStyle = rgba(col, al * vis); ctx.lineWidth = w; ctx.beginPath(); ctx.moveTo(cx + Math.sin(a) * r1, cy - Math.cos(a) * r1); ctx.lineTo(cx + Math.sin(a) * r2, cy - Math.cos(a) * r2); ctx.stroke(); };
+            ctx.save(); ctx.globalCompositeOperation = 'lighter'; ctx.lineCap = 'round';
+            const g = ctx.createRadialGradient(cx, cy, 0, cx, cy, R * 1.5); g.addColorStop(0, rgba(colore, (0.05 + 0.2 * batte) * vis)); g.addColorStop(1, rgba(colore, 0)); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+            for (const [r, w, al] of [[R, 1.1, 0.55], [R * 0.955, 0.6, 0.28]]) { ctx.strokeStyle = rgba(colore, (al + 0.4 * batte) * vis); ctx.lineWidth = w; ctx.beginPath(); ctx.arc(cx, cy, r, 0, 6.283); ctx.stroke(); }
+            const sec = Math.floor(u * 15) / 15 * 15 + 45; // dai 45 ai 60 secondi, uno scatto alla volta
+            for (let i = 0; i < 60; i++) { const ora5 = i % 5 === 0, acceso = i >= 45 && i <= sec || dopo > 0; linea(i / 60 * 6.283, R * (ora5 ? 0.84 : 0.9), R * 0.93, ora5 ? 1.5 : 0.8, acceso ? chiaro : colore, acceso ? 0.9 : ora5 ? 0.5 : 0.26); }
+            if (posa.lancette) { linea(-0.42 * (1 - u), 0, R * 0.74, 1.3, chiaro, 0.6 + 0.4 * batte); linea(-0.035 * (1 - u), 0, R * 0.48, 2, chiaro, 0.6 + 0.4 * batte); }
+            if (dopo > 0) { for (let i = 0; i < 60; i++) { const a = (i + sorte(i) * 0.6) / 60 * 6.283, d = R * (1.02 + (0.25 + sorte(i + 9) * 0.75) * (1 - Math.exp(-dopo * 1.5))), l = Math.max(0, 1 - dopo / (2.4 + sorte(i + 4) * 1.8));
+                linea(a, d - 13 * l, d, 1, colore, 0.75 * l); ctx.fillStyle = rgba(chiaro, l * vis); ctx.beginPath(); ctx.arc(cx + Math.sin(a) * d, cy - Math.cos(a) * d, 1, 0, 6.283); ctx.fill(); } }
+            ctx.restore(); if (dopo > 0) scintilla(cx, cy - R, 8 + 16 * batte, Math.min(1, 0.35 + batte) * vis);
+        }
+    }
+
     // ---------- Ornamento del divider: il rombo diventa un cristallo che pulsa, sulla linea passa la luce ----------
     const ORNAMENTO = '<svg viewBox="-12 -12 24 24" width="24" height="24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round">' +
         [0, 60, 120, 180, 240, 300].map(a => `<g transform="rotate(${a})"><path d="M0 0V-10M0-4l-3-3M0-4l3-3M0-7l-2-2M0-7l2-2"/></g>`).join('') + '</g><circle r="1.6" fill="currentColor"/></svg>';
+    const ORNAMENTO_CAPODANNO = '<svg viewBox="-12 -12 24 24" width="24" height="24" aria-hidden="true"><g stroke="currentColor" stroke-width="1" stroke-linecap="round">' +
+        Array.from({ length: 16 }, (_, i) => `<path transform="rotate(${i * 22.5})" d="M0 -3.4V${i % 2 ? -6.4 : -10}"/>`).join('') + '</g><circle r="1.5" fill="currentColor"/></svg>'; // piccolo scoppio di luce
     function stile() {
         if (document.getElementById('mqt-feste-stile')) return;
         const s = document.createElement('style'); s.id = 'mqt-feste-stile';
@@ -303,7 +374,7 @@
     function decoraDivider() {
         const w = cont.querySelector('.username-capsule-wrapper'); if (!w) return;
         stile(); cont.classList.add('feste-on');
-        const o = document.createElement('span'); o.className = 'feste-ornamento'; o.innerHTML = ORNAMENTO; w.appendChild(o);
+        const o = document.createElement('span'); o.className = 'feste-ornamento'; o.innerHTML = ['fuochi', 'perlage', 'mezzanotte'].includes(tema) ? ORNAMENTO_CAPODANNO : ORNAMENTO; w.appendChild(o);
         const s = document.createElement('span'); s.className = 'feste-scia'; w.appendChild(s);
     }
 
@@ -322,11 +393,12 @@
     }
 
     window.mqtFeste = {
-        TEMI: { broccato: 'Broccato di luce', filigrana: 'Filigrana', notte: 'Notte d\'inverno' },
-        // Periodi (mese-giorno, ora italiana). Capodanno ed Epifania si aggiungeranno qui con i loro temi.
-        PERIODI: [{ nome: 'Natale', dal: '12-01', al: '12-26', temi: ['broccato', 'filigrana', 'notte'] }],
+        TEMI: { broccato: 'Broccato di luce', filigrana: 'Filigrana', notte: 'Notte d\'inverno', fuochi: 'Fuochi', perlage: 'Bollicine', mezzanotte: 'Mezzanotte' },
+        // Periodi (mese-giorno, ora italiana). Capodanno (28/12/2026) passa da un anno all'altro e arriva all'Epifania.
+        PERIODI: [{ nome: 'Natale', dal: '12-01', al: '12-26', temi: ['broccato', 'filigrana', 'notte'] },
+            { nome: 'Capodanno', dal: '12-27', al: '01-06', temi: ['fuochi', 'perlage', 'mezzanotte'] }],
         oggi: function () { return window.__mqtOggi || new Date().toLocaleDateString('sv-SE', { timeZone: 'Europe/Rome' }); },
-        periodo: function () { const md = this.oggi().slice(5); return this.PERIODI.find(p => md >= p.dal && md <= p.al) || null; },
+        periodo: function () { const md = this.oggi().slice(5); return this.PERIODI.find(p => p.dal <= p.al ? md >= p.dal && md <= p.al : md >= p.dal || md <= p.al) || null; },
         attivo: function (tocco) { const p = this.periodo(); return !!(p && p.temi.includes(tocco)); },
         applica: function (contenitore, tocco) { if (this.attivo(tocco)) this.avvia(contenitore, tocco); else this.ferma(); },
         avvia: function (contenitore, nuovoTema) {

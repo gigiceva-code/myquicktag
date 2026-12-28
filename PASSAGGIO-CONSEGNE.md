@@ -205,7 +205,8 @@ Da leggere all'inizio di ogni nuova sessione di lavoro, insieme a `PRE-LANCIO.md
   immagine; fermo per chi riduce le animazioni; restano nel file i disegni scartati: cristalli, boutique, inciso). Scelta in
   Modifica la tag → Colori e stile → «Stile festivo» (visibile solo nel periodo), colonna `tocco_feste` (migrazione
   `20261201000000_tocco_feste.sql`; valori ammessi in `api/update-profile.js` → `TOCCHI_FESTE`, pubblica in `get-profile`).
-  Migrazione applicata alla produzione il 01/12 (non alla prova, irraggiungibile). Periodi in `mqtFeste.PERIODI` (ora italiana): Natale 1–26 dicembre; **Capodanno ed Epifania da aggiungere**. Fuori
+  Migrazione applicata alla produzione il 01/12 (non alla prova, irraggiungibile). Periodi in `mqtFeste.PERIODI` (ora italiana): Natale 1–26 dicembre; **Capodanno 27 dicembre–6 gennaio** (28/12/2026: `fuochi`,
+  `perlage` = «Bollicine», `mezzanotte` = anello di secondi attorno alla foto; nell'editor si vedono solo gli stili della festa in corso). Fuori
   periodo la tag torna normale da sola. Disponibile in tutti i piani. Scartate dal titolare: Cristalli di ghiaccio,
   Boutique, Cristallo inciso, e la prima serie (neve, filo di luci, luci dorate) «troppo home made». Anteprime: `_studio/feste.html`.
   Prova: `test/feste.e2e.mjs` (10).

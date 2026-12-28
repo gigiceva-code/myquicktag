@@ -29,7 +29,7 @@ const CAMPI_SVUOTABILI = ['sottotitolo', 'bio', 'cv', 'email', 'sito_web', 'quic
   'review_url', 'review_contact', 'video_url', 'video_cta_text', 'video_cta_url',
   'lead_capture_titolo', 'shop_titolo', 'shop_prezzo', 'shop_link', 'shop_scadenza'];
 
-const TOCCHI_FESTE = ['nessuno', 'broccato', 'filigrana', 'notte'];
+const TOCCHI_FESTE = ['nessuno', 'broccato', 'filigrana', 'notte', 'fuochi', 'perlage', 'mezzanotte'];
 
 // Campi che si possono scrivere da qui, letti da un oggetto (la richiesta o la bozza), ripuliti
 function estraiCampi(sorgente) {
