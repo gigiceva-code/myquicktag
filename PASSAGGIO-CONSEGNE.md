@@ -679,6 +679,8 @@ Da leggere all'inizio di ogni nuova sessione di lavoro, insieme a `PRE-LANCIO.md
     44 s, in tre formati: 9:16 Reel/TikTok, **4:5 Facebook/LinkedIn**, **Storie** (testi fuori dalle zone coperte).
     Il titolare l'ha trovato «bellissimo e commovente» e sta facendo molte visualizzazioni. Hashtag consigliati per
     Facebook: #BuonNatale #Natale2026 #Condividere #UnaLuceInPiù #myquicktag.
+  - **Capodanno «Di' solo il tuo nome»** (28/12): 22 s, 9:16, con la tag @myquicktag e lo stile «Mezzanotte»; da pubblicare
+    il 30 o 31 dicembre. Non usare @luigimicelli nei video: ha il logo dell'azienda del titolare.
 - **Come si fanno i video (metodo usato a dicembre):** pagina HTML con `prepara()`/`disegna(t)` → fotogrammi con
   Playwright (Chromium in `/opt/pw-browsers/chromium`) → ffmpeg (libx264 crf 17, aac 192k, `+faststart`). La tag vera
   si registra dal finto server (`test/finto-supabase.mjs`, porta 8788) con dati di esempio. La musica si sintetizza in
