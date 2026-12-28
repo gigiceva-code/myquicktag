@@ -219,8 +219,8 @@ async function continua() {
     occupato = false; stato();
     if (fatto) { riempi(); avanti(); }
 }
-function allaTag() {   // come il pulsante finale dell'attivazione (checkout.html → vaiAllaTag)
-    try { localStorage.setItem('mqt_logged_user', TAG); sessionStorage.setItem('mqt_benvenuto', TAG); } catch (e) {}
+function allaTag() {   // l'invito a installare lo prepara l'attivazione (checkout.html → configuraTag), non la Console
+    try { localStorage.setItem('mqt_logged_user', TAG); } catch (e) {}
     location.href = '/u/' + TAG;
 }
 
@@ -264,7 +264,8 @@ async function avvia() {
     const stato = String(d.fields.stato || 'in attesa').toLowerCase().trim();
     if (stato === 'in attesa') { location.replace('/edit.html?u=' + TAG); return; }
     if (!d.fields.sei_proprietario) {
-        location.replace(mqtSessione.haAccount() ? '/u/' + TAG : '/accesso.html?torna=' + encodeURIComponent('/guida.html?u=' + TAG)); return;
+        // Accesso scaduto: si entra di nuovo. Account sbagliato: accesso.html (motivo=sessione) porta alla Console, che lo spiega (28/12/2026)
+        location.replace('/accesso.html?' + (mqtSessione.haAccount() ? 'motivo=sessione&' : '') + 'torna=' + encodeURIComponent('/guida.html?u=' + TAG)); return;
     }
     if (stato !== 'attivo') { location.replace('/dashboard.html'); return; }
     F = d.fields; if (F.modulo_vcf && typeof F.modulo_vcf === 'object') F.modulo_vcf = JSON.stringify(F.modulo_vcf);
