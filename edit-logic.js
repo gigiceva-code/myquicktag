@@ -1005,6 +1005,7 @@
             const periodo = mqtFeste.periodo();
             const sezione = document.getElementById('sezione-feste');
             if (sezione) sezione.hidden = !periodo;
+            if (periodo) document.querySelectorAll('input[name="tocco_feste"]').forEach(r => { const v = r.closest('label'); if (v) v.style.display = r.value === 'nessuno' || periodo.temi.includes(r.value) ? '' : 'none'; }); // solo gli stili della festa in corso
             const nota = document.getElementById('nota-feste');
             if (nota && periodo) {
                 const fine = new Date('2000-' + periodo.al + 'T12:00:00').toLocaleDateString('it-IT', { day: 'numeric', month: 'long' });

@@ -72,4 +72,25 @@ await p.click('#btn-entra-spazio'); await p.waitForURL(/edit/); await p.waitForT
 await p.evaluate(() => apriDrawer('drawer-style')); await p.waitForTimeout(500);
 ok(!(await p.isVisible('#sezione-feste')), 'editor fuori periodo: la sezione non compare');
 
+await c.close();
+
+// 6. Capodanno (28/12/2026): il periodo passa da un anno all'altro; quelli di Natale non si vedono più, nell'editor solo i nuovi
+for (const t of ['fuochi', 'perlage', 'mezzanotte']) await fetch(B + '/__seed', { method: 'POST', body: JSON.stringify({ ...base, username_system: 'capo' + t, username_display: 'Capo', tocco_feste: t }) });
+for (const [giorno, si] of [['2026-12-26', false], ['2026-12-27', true], ['2027-01-06', true], ['2027-01-07', false]]) {
+  c = await telefono(giorno); p = await c.newPage(); let errori = 0; p.on('pageerror', e => { errori++; console.log('ERR', e.message); });
+  let bene = true;
+  for (const t of ['fuochi', 'perlage', 'mezzanotte']) { await p.goto(B + '/tag.html?u=capo' + t); await p.waitForTimeout(1500); s = await stato(p); if (s.tela !== si || s.orn !== si) bene = false; }
+  ok(bene && !errori, giorno + ': i tre stili di Capodanno ' + (si ? 'si vedono' : 'sono spenti'));
+  if (giorno === '2026-12-27') { await p.goto(B + '/tag.html?u=natalina'); await p.waitForTimeout(1500); ok(!(await stato(p)).tela, '27 dicembre: lo stile di Natale si è spento da solo'); }
+  await c.close();
+}
+c = await telefono('2026-12-31'); p = await c.newPage(); p.on('dialog', d => d.accept());
+await p.goto(B + '/'); await p.fill('#tag-input', 'Festa Tre'); await p.click('#btn-verifica-principale'); await p.waitForTimeout(900);
+await p.click('#btn-entra-spazio'); await p.waitForURL(/edit/); await p.waitForTimeout(2200);
+await p.evaluate(() => apriDrawer('drawer-style')); await p.waitForTimeout(500);
+const voci = await p.$$eval('input[name=tocco_feste]', l => l.filter(r => r.closest('label').offsetParent).map(r => r.value).join());
+ok(voci === 'nessuno,fuochi,perlage,mezzanotte' && /6 gennaio/.test(await p.textContent('#nota-feste')), 'editor a Capodanno: solo i tre stili nuovi, fino al 6 gennaio');
+await p.click('label:has(input[name=tocco_feste][value=mezzanotte])'); await p.waitForTimeout(500);
+ok((await stato(p)).tela, 'editor: «Mezzanotte» si vede nell\'anteprima');
+
 await browser.close();

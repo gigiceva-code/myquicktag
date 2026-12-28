@@ -1030,7 +1030,8 @@ delete process.env.RINNOVO_GRATUITO;
   r=await call('get-profile.js',{query:{u:'festetag'}});
   ok(riga('festetag').tocco_feste==='nessuno' && r.body.fields.tocco_feste==='nessuno','tocco delle feste: «nessuno» lo spegne e la tag pubblica lo riceve');
   const fj=fs.readFileSync(new URL('../feste.js', import.meta.url),'utf8');
-  ok(/PERIODI: \[\{ nome: 'Natale', dal: '12-01', al: '12-26', temi: \['broccato', 'filigrana', 'notte'\] \}\]/.test(fj),'tocco delle feste: Natale dal 1° al 26 dicembre con i tre temi scelti');
+  ok(/PERIODI: \[\{ nome: 'Natale', dal: '12-01', al: '12-26', temi: \['broccato', 'filigrana', 'notte'\] \}/.test(fj),'tocco delle feste: Natale dal 1° al 26 dicembre con i tre temi scelti');
+  for (const v of ['fuochi','perlage','mezzanotte']) { await call('update-profile.js',{method:'POST',headers:conSessione(jwtAnna),body:{username_system:'festetag',tocco_feste:v}}); ok(riga('festetag').tocco_feste===v,'tocco delle feste, Capodanno: «'+v+'» salvato'); }
 }
 {
   // STATISTICHE SENZA IL TITOLARE (02/12/2026): visite e clic del proprietario non si contano, anche se il telefono
