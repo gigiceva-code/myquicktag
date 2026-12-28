@@ -499,6 +499,7 @@ delete process.env.RINNOVO_GRATUITO;
   process.env.RESEND_API_KEY='re_test'; emailInviate.length=0;
   const { partiMancanti, emailBenvenuto, emailPromemoria } = await import(new URL('../lib/email.js', import.meta.url).href);
   ok(JSON.stringify(partiMancanti({}))==='["foto","bio","contatto"]' && partiMancanti({avatar_url:'x',bio:'y',modulo_vcf:'{"telefono1":"333"}'}).length===0 && partiMancanti({avatar_url:'x',bio:'y',config_canali:'[{"nome":"Instagram"}]'}).length===0,'email: riconosce foto, bio e contatto mancanti');
+  ok(partiMancanti({avatar_url:'x',sottotitolo:'Colazioni e aperitivi',modulo_vcf:'{"telefono1":"333"}'}).length===0,'tag completa anche con la sola frase sotto il nome');
   const b=emailBenvenuto({tag:'bar<x>',nome:'@BAR',mancanti:['foto'],scadenza:'2027-02-20'});
   ok(b.subject==='@BAR è online' && b.html.includes('Completa la tua tag') && !b.html.includes('<x>') && b.html.includes('20 febbraio 2027'),'benvenuto: oggetto, bottone giusto, testo protetto, data della prova');
   ok(emailPromemoria({tag:'bar',nome:'@BAR',mancanti:['foto']}).subject==='@BAR: ti manca solo la foto o il logo','promemoria: oggetto con la parte mancante');

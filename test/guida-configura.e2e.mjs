@@ -129,6 +129,7 @@ ok(boz.sottotitolo === 'Pizza e cucina' && boz.bio === 'Bio in bozza' && loc.sot
 await L.goto(B + '/dashboard.html'); await L.waitForSelector('#tag-barprova'); await scatto(L, '8-console');
 const voce = '#tag-barprova a[href="/guida.html?u=barprova"]';
 if (SCATTI) { await L.evaluate(v => document.querySelector(v).scrollIntoView({ block: 'center' }), voce); await scatto(L, '8-voce'); }
+ok(/La tua tag è completa/.test(await L.textContent('#tag-barprova')) && await L.isVisible('[data-condividi="barprova"]'), 'finita la guida: tag al 100% e «Condividi la tua tag»');
 ok(await L.isVisible(voce) && await nessunoSborda(L), 'Console: «Configurazione guidata» sulla tag attiva');
 await L.click(voce); ok(await titolo(L, T[0]), 'Console: si apre la guida');
 await L.click('#dopo'); await L.waitForURL(/\/u\/barprova/); await L.waitForTimeout(1500);

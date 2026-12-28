@@ -640,6 +640,7 @@ Da leggere all'inizio di ogni nuova sessione di lavoro, insieme a `PRE-LANCIO.md
   non cambia nulla** (regola del titolare). In Numeri: guida iniziata e finita. Prova: `test/guida-configura.e2e.mjs`.
   Dal 28/12 si ritrova nella Identity Console (voce «Configurazione guidata», solo per le tag attive) e chi è entrato con un
   altro account trova l'avviso nella Console invece della tag da visitatore. Caricamento della foto provato dal titolare: funziona.
+  Per arrivare al 100% vale anche la frase sotto il nome, non solo la bio (Console, editor, email e Numeri).
   Il mestiere non si salva nel database. Il pulsante WhatsApp della tag aggiunge da solo il 39 ai cellulari senza prefisso.
 - **Google Search Console (mail del 27/12, «Pagina con reindirizzamento»):** myquicktag.it rimanda a www.myquicktag.it, ma
   canonical, sitemap e robots indicavano l'indirizzo senza www. Allineati **a www** (non il contrario: accessi e Pocket sono
