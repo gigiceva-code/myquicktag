@@ -681,6 +681,9 @@ Da leggere all'inizio di ogni nuova sessione di lavoro, insieme a `PRE-LANCIO.md
     Facebook: #BuonNatale #Natale2026 #Condividere #UnaLuceInPiù #myquicktag.
   - **Capodanno «Di' solo il tuo nome»** (28/12): 22 s, 9:16, con la tag @myquicktag e lo stile «Mezzanotte»; da pubblicare
     il 30 o 31 dicembre. Non usare @luigimicelli nei video: ha il logo dell'azienda del titolare.
+- **Logo vettoriale e merchandising (29/12/2026):** `materiali-social/logo-per-stampa/` (`definitivo/` = file per il laboratorio).
+  Maglietta nera con il logo intero sul cuore (8 cm), niente dietro; cappellino invernale nero, stesso logo sul risvolto (5,5 cm).
+  Il marchio è sempre lente sopra, nome sotto e lineetta verde: non toglierla e non affiancare lente e nome.
 - **Come si fanno i video (metodo usato a dicembre):** pagina HTML con `prepara()`/`disegna(t)` → fotogrammi con
   Playwright (Chromium in `/opt/pw-browsers/chromium`) → ffmpeg (libx264 crf 17, aac 192k, `+faststart`). La tag vera
   si registra dal finto server (`test/finto-supabase.mjs`, porta 8788) con dati di esempio. La musica si sintetizza in
