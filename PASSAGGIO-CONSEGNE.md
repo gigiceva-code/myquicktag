@@ -683,7 +683,15 @@ Da leggere all'inizio di ogni nuova sessione di lavoro, insieme a `PRE-LANCIO.md
     il 30 o 31 dicembre. Non usare @luigimicelli nei video: ha il logo dell'azienda del titolare.
 - **Nuova serie di reel (29/12/2026):** devono incuriosire e portare sulla **home**, non spiegare tutto. Finale fisso: «Se è ancora
   libero» (il nome si controlla solo sulla home) + frase madre «Ognuno ha qualcosa da condividere.» Primo: «Questo non è un link»
-  (`materiali-social/reel-questo-non-e-un-link-*`), da pubblicare dopo il 2 gennaio. Link in bio: `https://www.myquicktag.it/?da=ig`.
+  (`materiali-social/reel-questo-non-e-un-link-*`), 25,5 secondi, telefoni veri in 3D. Link in bio: `https://www.myquicktag.it/?da=ig`.
+- **Reel di auguri «Falla.» (pubblicato il 31/12/2026):** `materiali-social/reel-buon-2027-falla-*`. Motivante, myquicktag solo come firma.
+  Dopo circa 7 ore: X 736 visualizzazioni, YouTube 156, Instagram 23 (28 follower), Threads 14, TikTok 4; 3 like in tutto.
+- **Bio di Instagram:** il titolare ha già messo la home come link (`?da=ig`). Il 31/12 da Instagram: 4 visite alla home (prima una sola
+  dal 15/12) e il titolare conferma di non averlo aperto lui. Quel giorno nessuno ha provato un nome.
+- **Prossimo reel:** «Questo non è un link», proposto per lunedì 4 gennaio tra le 19 e le 21 (video, copertina e testo pronti). Dopo 3 giorni
+  guardare in Numeri: visite alla home da Instagram, nomi digitati, nomi prenotati. Se dopo tre video le visite alla home da
+  Instagram sono meno di 20, cambiare idea invece di farne altri.
+- **Contatti con le attività:** nessun nuovo messaggio fino al 7 gennaio, poi un solo promemoria a chi non ha risposto.
 - **Logo vettoriale e merchandising (29/12/2026):** `materiali-social/logo-per-stampa/` (`definitivo/` = file per il laboratorio).
   Maglietta nera con il logo intero sul cuore (8 cm), niente dietro; cappellino invernale nero, stesso logo sul risvolto (5,5 cm).
   Il marchio è sempre lente sopra, nome sotto e lineetta verde: non toglierla e non affiancare lente e nome.
