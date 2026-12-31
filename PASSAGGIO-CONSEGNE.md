@@ -870,3 +870,7 @@ Da leggere all'inizio di ogni nuova sessione di lavoro, insieme a `PRE-LANCIO.md
    trova in Dashboard → I miei contatti.
 4. Decisioni di prodotto aperte (vedi `PRE-LANCIO.md`): modello dei piani e prezzi, pagamenti Stripe,
    aspetti fiscali (prima di incassare: commercialista).
+
+- **Idea per il futuro: più sedi nella stessa tag (31/12/2026, approvata dal titolare come idea, non da costruire adesso).** Per chi ha
+  più punti vendita: ogni sede con nome, indirizzo sulla mappa, telefono, WhatsApp e orari propri. Oggi la tag ha un solo
+  gruppo di contatti. Si costruisce quando la chiede un cliente vero. Vista in un altro servizio per attività locali.
