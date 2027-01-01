@@ -1,0 +1,5 @@
+import { createRequire } from 'module';import fs from 'fs';const {chromium}=createRequire(process.env.NODE_PATH+'/')('playwright');const b=await chromium.launch(),p=await b.newPage(),D=process.argv[2];
+let s=fs.readFileSync('out/svg/completo_per-tessuto-scuro.svg','utf8');const v=s.match(/viewBox="(\S+) (\S+) (\S+) ([^"]+)"/).slice(1).map(Number),n=[v[0]+12,v[1]+12,v[2]-24,v[3]-24],h=80*n[3]/n[2]; // 80 mm esatti, senza margini
+s=s.replace(/viewBox="[^"]+" width="[^"]+" height="[^"]+"/,`viewBox="${n.map(x=>x.toFixed(3)).join(' ')}" width="80mm" height="${h.toFixed(3)}mm"`);fs.writeFileSync(D+'/logo-maglietta.svg',s);
+await p.setContent('<style>*{margin:0}svg{display:block}</style>'+s);await p.pdf({path:D+'/logo-maglietta.pdf',width:'80mm',height:(h+.3)+'mm',printBackground:true});
+const q=await b.newPage({viewport:{width:1000,height:Math.ceil(1000*h/80)},deviceScaleFactor:4});await q.setContent('<style>*{margin:0}</style>'+s.replace(/width="80mm" height="[^"]+"/,'style="width:1000px;display:block"'));await q.screenshot({path:D+'/logo-maglietta.png',omitBackground:true});await b.close();

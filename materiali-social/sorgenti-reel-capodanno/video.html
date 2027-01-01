@@ -1,0 +1,37 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:I;src:url(inter-latin.woff2);font-weight:100 900}
+html,body{margin:0;background:#000;width:1080px;height:1920px;overflow:hidden;font-family:I;color:#fff}
+canvas{position:absolute;left:0;top:0}
+.f{position:absolute;left:190px;width:700px;top:897px;text-align:center;font-size:74px;line-height:1.16;letter-spacing:-2px;font-weight:600;opacity:0}
+.f.a{font-weight:500}.f b{color:#50C878;font-weight:600}
+#su{position:absolute;left:60px;right:60px;top:212px;text-align:center;font-size:84px;line-height:1.1;letter-spacing:-2.6px;font-weight:600;opacity:0}
+#su b,#nome b{color:#50C878;font-weight:inherit}
+#nome{position:absolute;left:0;right:0;top:838px;text-align:center;font-size:104px;letter-spacing:-3.5px;font-weight:700;opacity:0;line-height:1.15}
+#sito{position:absolute;left:0;right:0;top:1400px;text-align:center;font-size:56px;font-weight:600;letter-spacing:-1px;opacity:0}#sito b{color:#50C878;font-weight:600}
+#sito small{display:block;font-size:38px;font-weight:400;color:#b9b9bf;letter-spacing:0;margin-bottom:14px}
+</style></head><body><canvas id="c" width="1080" height="1920"></canvas>
+<div class="f a">Quest’anno<br>quante volte<br>hai detto:</div><div class="f">«Aspetta,<br>ti mando<br>il numero»</div><div class="f">«Cercami<br>su Instagram»</div><div class="f">«Il sito?<br>Lo sto<br>rifacendo»</div>
+<div id="su">Nel 2027<br>di’ solo il tuo <b>nome.</b></div><div id="nome"></div><div id="sito"><small>Prenota il tuo, prima di un altro.</small>my<b>quick</b>tag.it</div>
+<script>
+const FR=[[-1,2.9],[3.1,5.7],[5.9,8.5],[8.7,11.7]],MEZ=12,FINE=17.7,END=22,X=540,Y=897,G=document.getElementById('c').getContext('2d'),F=[...document.querySelectorAll('.f')],V=[80,200,120],B=[225,255,236],q=id=>document.getElementById(id);
+const sm=x=>x<=0?0:x>=1?1:x*x*(3-2*x),r=n=>{const v=Math.sin(n*127.1+11.7)*43758.5453;return v-Math.floor(v)},k=(c,a)=>`rgba(${c},${Math.max(0,a)})`;const tag=[];
+async function prepara(){await document.fonts.ready;for(let i=0;i<180;i++){const m=new Image();m.src='tag/'+i+'.jpg';tag.push(m)}await Promise.all(tag.map(m=>m.decode()))}
+function seg(a,r1,r2,w,c,al){G.strokeStyle=k(c,al);G.lineWidth=w;G.beginPath();G.moveTo(X+Math.sin(a)*r1,Y-Math.cos(a)*r1);G.lineTo(X+Math.sin(a)*r2,Y-Math.cos(a)*r2);G.stroke()}
+function anello(R,sec,al,batte){const z=R/430;for(const[p,w,a]of[[1,3,.6],[.965,1.6,.28]]){G.strokeStyle=k(V,(a+.4*batte)*al);G.lineWidth=w;G.beginPath();G.arc(X,Y,R*p,0,6.2832);G.stroke()}
+ for(let i=0;i<60;i++){const o=i%5===0,s=i<=sec,fr=s?Math.max(0,1-(sec-i)/1.2):0;seg(i/60*6.2832,R*(o?.885:.92),R*(.948+.03*fr),(o?5:3)*Math.max(.6,z)+4*fr,s?B:V,(s?.95:o?.45:.22)*al)}}
+function scoppio(t,R0,sp,n,seme,al){if(t<0||t>3)return;for(let i=0;i<n;i++){const a=(i+r(i+seme)*.7)/n*6.2832,dist=u=>R0+(sp*(.35+r(i+seme+9)*.75))*(1-Math.exp(-u*1.9)),l=Math.max(0,1-t/(1.6+r(i+seme+4)*1.4))*al,d=dist(t),e=dist(Math.max(0,t-.16-t*.1));seg(a,e,d,2.6,V,.85*l);G.fillStyle=k(B,l);G.beginPath();G.arc(X+Math.sin(a)*d,Y-Math.cos(a)*d,3,0,6.2832);G.fill()}}
+function disegna(t){
+ G.globalCompositeOperation='source-over';G.globalAlpha=1;G.fillStyle='#000';G.fillRect(0,0,1080,1920);
+ const chiuso=sm((t-MEZ-.05)/.85),apre=sm((t-FINE)/.9),R=430-267*chiuso+267*apre,batte=t>=MEZ?Math.exp(-(t-MEZ)*1.6):0;
+ const g=G.createRadialGradient(X,Y,0,X,Y,900);g.addColorStop(0,k(V,.07+.03*Math.max(0,t/MEZ)*(t<MEZ)+.42*batte+.05*apre));g.addColorStop(1,k(V,0));G.fillStyle=g;G.fillRect(0,0,1080,1920);
+ // la tag vera
+ const ta=sm((t-MEZ-.55)/.6)*(1-sm((t-FINE+.1)/.5));if(ta>0){const i=Math.min(179,Math.max(0,Math.round((t-MEZ)*30+6)));G.globalAlpha=ta;G.save();G.beginPath();G.roundRect(190+26,430+26,700-52,1436-52,46);G.clip();G.drawImage(tag[i],190,430,700,1436);G.restore();G.globalAlpha=1}
+ G.globalCompositeOperation='lighter';G.lineCap='round';
+ const sec=t<MEZ?45+Math.max(0,t/.8):60;const ra=t<MEZ?1:Math.max(1-sm((t-MEZ-.7)/.5),apre);if(ra>0)anello(R,sec,ra,batte);
+ scoppio(t-MEZ,430,700,150,3,1);scoppio(t-MEZ-.18,300,560,90,700,.8);scoppio(t-FINE-.5,430,420,110,40,.8);
+ FR.forEach(([a,b],i)=>{const e=sm((t-a)/.35)*(1-sm((t-b+.25)/.25)),y=(1-sm((t-a)/.45))*26;F[i].style.opacity=e;F[i].style.transform=`translateY(calc(-50% + ${y}px))`});
+ const s=sm((t-MEZ-1)/.5)*(1-sm((t-FINE+.2)/.35));q('su').style.opacity=s;q('su').style.transform=`translateY(${(1-sm((t-MEZ-1)/.6))*24}px)`;
+ const T='iltuonome',n=Math.max(0,Math.min(9,Math.floor((t-FINE-.6)/.085)));q('nome').style.opacity=sm((t-FINE-.35)/.25);q('nome').innerHTML='<b>@</b>'+T.slice(0,n)+(n<9||Math.floor(t*2)%2?'<span style="font-weight:200;color:#50C878'+'">|</span>':'<span style="font-weight:200;opacity:0">|</span>');
+ q('sito').style.opacity=sm((t-FINE-1.6)/.5);
+}
+</script></body></html>

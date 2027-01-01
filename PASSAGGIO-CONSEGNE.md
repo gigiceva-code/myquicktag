@@ -496,6 +496,10 @@ Da leggere all'inizio di ogni nuova sessione di lavoro, insieme a `PRE-LANCIO.md
   finestre sono quelli di prima. Barbiere aggiunto il 26/12 (sorgenti in
   `materiali-social/sorgenti-home-barbiere/`). Foto in `icons/home/` (persone generate con l'AI, detto in fondo alla pagina): il
   titolare vuole queste, non clienti veri. Bozza: `_studio/home-bozza/`. Prova: `test/home.e2e.mjs` (12).
+- **Bozza home «lusso» (01/01/2027, sul ramo, NON online: aspetta «unisci»):** per il titolare la home aveva perso il lusso. Tutta nera con
+  linee sottili (via blocchi bianchi e verdi), titoli leggeri; al posto della tag a mezzo busto un telefono intero che si sfoglia
+  (copertina → ESPLORA TAG → ambienti → menu → contatti; schermate vere in `icons/home/tag-daluigi-*.webp` e `tag-marcoferri-*.webp`,
+  attività inventate). Testo: la tag si può anche tenere sul proprio telefono. Pizzeria prima tra gli esempi.
 - **Cima della home (audit del 07/12/2026, PR #94):** su 35 visite della home solo 9 provavano un nome. Tolte le 3 spunte
   (ripetevano i 3 passi) per alzare il campo; testo «Il tuo biglietto da visita digitale: contatti, lavori e recensioni
   in un link e un QR…»; sopra il campo «Esiste un solo @tuonome. È ancora libero?» (`#solo-uno`); «3 mesi tutto
@@ -679,6 +683,22 @@ Da leggere all'inizio di ogni nuova sessione di lavoro, insieme a `PRE-LANCIO.md
     44 s, in tre formati: 9:16 Reel/TikTok, **4:5 Facebook/LinkedIn**, **Storie** (testi fuori dalle zone coperte).
     Il titolare l'ha trovato «bellissimo e commovente» e sta facendo molte visualizzazioni. Hashtag consigliati per
     Facebook: #BuonNatale #Natale2026 #Condividere #UnaLuceInPiù #myquicktag.
+  - **Capodanno «Di' solo il tuo nome»** (28/12): 22 s, 9:16, con la tag @myquicktag e lo stile «Mezzanotte»; da pubblicare
+    il 30 o 31 dicembre. Non usare @luigimicelli nei video: ha il logo dell'azienda del titolare.
+- **Nuova serie di reel (29/12/2026):** devono incuriosire e portare sulla **home**, non spiegare tutto. Finale fisso: «Se è ancora
+  libero» (il nome si controlla solo sulla home) + frase madre «Ognuno ha qualcosa da condividere.» Primo: «Questo non è un link»
+  (`materiali-social/reel-questo-non-e-un-link-*`), 25,5 secondi, telefoni veri in 3D. Link in bio: `https://www.myquicktag.it/?da=ig`.
+- **Reel di auguri «Falla.» (pubblicato il 31/12/2026):** `materiali-social/reel-buon-2027-falla-*`. Motivante, myquicktag solo come firma.
+  Dopo circa 7 ore: X 736 visualizzazioni, YouTube 156, Instagram 23 (28 follower), Threads 14, TikTok 4; 3 like in tutto.
+- **Bio di Instagram:** il titolare ha già messo la home come link (`?da=ig`). Il 31/12 da Instagram: 4 visite alla home (prima una sola
+  dal 15/12) e il titolare conferma di non averlo aperto lui. Quel giorno nessuno ha provato un nome.
+- **Prossimo reel:** «Questo non è un link», proposto per lunedì 4 gennaio tra le 19 e le 21 (video, copertina e testo pronti). Dopo 3 giorni
+  guardare in Numeri: visite alla home da Instagram, nomi digitati, nomi prenotati. Se dopo tre video le visite alla home da
+  Instagram sono meno di 20, cambiare idea invece di farne altri.
+- **Contatti con le attività:** nessun nuovo messaggio fino al 7 gennaio, poi un solo promemoria a chi non ha risposto.
+- **Logo vettoriale e merchandising (29/12/2026):** `materiali-social/logo-per-stampa/` (`definitivo/` = file per il laboratorio).
+  Maglietta nera con il logo intero sul cuore (8 cm), niente dietro; cappellino invernale nero, stesso logo sul risvolto (5,5 cm).
+  Il marchio è sempre lente sopra, nome sotto e lineetta verde: non toglierla e non affiancare lente e nome.
 - **Come si fanno i video (metodo usato a dicembre):** pagina HTML con `prepara()`/`disegna(t)` → fotogrammi con
   Playwright (Chromium in `/opt/pw-browsers/chromium`) → ffmpeg (libx264 crf 17, aac 192k, `+faststart`). La tag vera
   si registra dal finto server (`test/finto-supabase.mjs`, porta 8788) con dati di esempio. La musica si sintetizza in
@@ -862,3 +882,7 @@ Da leggere all'inizio di ogni nuova sessione di lavoro, insieme a `PRE-LANCIO.md
    trova in Dashboard → I miei contatti.
 4. Decisioni di prodotto aperte (vedi `PRE-LANCIO.md`): modello dei piani e prezzi, pagamenti Stripe,
    aspetti fiscali (prima di incassare: commercialista).
+
+- **Idea per il futuro: più sedi nella stessa tag (31/12/2026, approvata dal titolare come idea, non da costruire adesso).** Per chi ha
+  più punti vendita: ogni sede con nome, indirizzo sulla mappa, telefono, WhatsApp e orari propri. Oggi la tag ha un solo
+  gruppo di contatti. Si costruisce quando la chiede un cliente vero. Vista in un altro servizio per attività locali.

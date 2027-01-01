@@ -80,32 +80,49 @@
     .casa { --v: #50C878; width: 100%; font-size: 17px; line-height: 1.5; background: #000; color: #fff; }
     .casa *, .casa *::before, .casa *::after { box-sizing: border-box; min-width: 0; }
     .casa .w { max-width: 1040px; margin: auto; padding: 0 18px; }
-    #s1 { text-align: center; overflow: hidden; padding-top: 78px; }
-    #s1 h1 { margin: 18px auto 10px; font-size: clamp(35px, 10.2vw, 64px); line-height: 1.03; font-weight: 800; letter-spacing: -1.6px; max-width: 12.5em; text-wrap: balance; }
-    #s1 .sub { margin: 0 auto 18px; max-width: 33em; }
+    #s1 { text-align: center; overflow: hidden; padding-top: 78px; background: radial-gradient(90% 420px at 50% 760px, rgba(80,200,120,.13), transparent 70%); }
+    #s1 h1 { margin: 18px auto 10px; font-size: clamp(35px, 10.2vw, 64px); line-height: 1.08; font-weight: 500; letter-spacing: -1.4px; max-width: 12.5em; text-wrap: balance; }
+    #s1 .sub { margin: 0 auto 22px; max-width: 33em; color: #b9b9be; }
     #search-widget { max-width: 460px; margin: auto; scroll-margin-top: 70px; }
-    .campo, .finto { display: flex; align-items: center; background: #fff; color: #333; border-radius: 14px; padding: 0 16px; font-size: 18px; }
+    .campo, .finto { display: flex; align-items: center; background: #0b0d0c; color: #a9aaae; border: 1px solid rgba(80,200,120,.55); border-radius: 30px; padding: 0 20px; font-size: 17px; }
     #search-widget:focus-within .campo { outline: 3px solid var(--v); outline-offset: 2px; }
-    #tag-input { flex: 1; width: 100%; height: 60px; border: 0; background: none; color: #000; font: 700 18px Inter, sans-serif; outline: 0; padding: 0 0 0 1px; border-radius: 0; -webkit-appearance: none; }
-    #tag-input::placeholder { color: #777; font-weight: 500; opacity: 1; }
-    #btn-verifica-principale { width: 100%; min-height: 58px; margin-top: 10px; padding: 8px 14px; border: 0; border-radius: 14px; background: var(--v); color: #00140a; font: 700 18px Inter, sans-serif; cursor: pointer; overflow-wrap: anywhere; }
-    #s1 .micro { margin: 12px auto 22px; font-size: 15px; max-width: 30em; }
-    #tel { width: min(300px, 80vw); margin: 0 auto -90px; border: 9px solid #111; border-bottom: 0; border-radius: 44px 44px 0 0; background: #000; padding: 34px 16px 120px; box-shadow: 0 0 0 1px #3a3a3a; }
-    #tel-foto { width: 104px; height: 104px; margin: 0 auto 16px; border-radius: 26px; border: 1.5px solid var(--v); display: grid; place-items: center; font-size: 34px; font-weight: 700; color: #c9f5d7; background: #0c2415 center/cover; }
-    #tel-nome { font-weight: 600; font-size: 20px; letter-spacing: .8px; text-transform: uppercase; overflow-wrap: anywhere; line-height: 1.25; }
-    #tel-filo { display: flex; align-items: center; gap: 10px; width: 170px; margin: 12px auto; }
+    #tag-input { flex: 1; width: 100%; height: 58px; border: 0; background: none; color: #fff; font: 600 17px Inter, sans-serif; outline: 0; padding: 0 0 0 1px; border-radius: 0; -webkit-appearance: none; }
+    #tag-input::placeholder { color: #8b8d92; font-weight: 500; opacity: 1; }
+    #btn-verifica-principale { width: 100%; min-height: 58px; margin-top: 10px; padding: 8px 14px; border: 0; border-radius: 30px; background: linear-gradient(180deg, #62d68a, #42b86a); color: #00140a; font: 650 17px Inter, sans-serif; cursor: pointer; overflow-wrap: anywhere; }
+    #s1 .micro { margin: 14px auto 34px; font-size: 14px; max-width: 30em; color: #a8a8ad; }
+    #tel { display: block; position: relative; width: min(272px, 70vw); margin: 0 auto; padding: 8px; border: 0; border-radius: 46px; cursor: pointer; color: #fff; font: inherit; text-align: center;
+        background: linear-gradient(135deg, #6d7176, #1d1f21 22%, #0c0d0e 50%, #2b2e30 78%, #7d8286); box-shadow: 0 0 0 1px #000, 0 30px 80px rgba(80,200,120,.16), 0 0 0 1.5px #3b3e41; }
+    #tel::before, #tel::after { content: ""; position: absolute; width: 3px; border-radius: 2px; background: #4a4e52; }
+    #tel::before { right: -4px; top: 27%; height: 58px; } #tel::after { left: -4px; top: 22%; height: 34px; box-shadow: 0 46px #4a4e52; }
+    #tel-barra { position: absolute; z-index: 3; left: 8px; right: 8px; top: 8px; height: 30px; padding: 4px 22px 0 26px; display: flex; align-items: center; justify-content: space-between; font-size: 11px; background: #000; border-radius: 38px 38px 0 0; }
+    #tel-barra i { width: 11px; height: 11px; border-radius: 50%; background: #0b0e14; box-shadow: 0 0 0 1px #24282c; position: absolute; left: 50%; margin-left: -5px; }
+    #tel-schermo { display: block; position: relative; overflow: hidden; background: #000; border-radius: 38px; padding-top: 30px; aspect-ratio: 358 / 800; }
+    #tel-schermo img { position: absolute; left: 0; top: 30px; width: 100%; height: auto; display: block; background: #000; }
+    #tel-schermo img[hidden], #tel-tua[hidden] { display: none; }
+    #tel-b.entra { animation: telEntra .55s cubic-bezier(.2,.8,.2,1); } #tel-b.torna { animation: telTorna .55s cubic-bezier(.2,.8,.2,1); } #tel-b.sfuma { animation: telSfuma .7s ease; }
+    @keyframes telEntra { from { transform: translateX(100%); } } @keyframes telTorna { from { transform: translateX(-100%); } } @keyframes telSfuma { from { opacity: 0; } }
+    /* il dito: la punta sta sul punto premuto */
+    #tel-dito { position: absolute; z-index: 2; width: 38px; height: 38px; margin: 2px 0 0 -13px; transform-origin: 33% 8%; fill: #fff; stroke: #1b1d1f; stroke-width: .9; stroke-linecap: round; stroke-linejoin: round; filter: drop-shadow(0 5px 9px rgba(0,0,0,.75)); opacity: 0; pointer-events: none; }
+    #tel-dito path + path { fill: none; }
+    #tel-dito.su { animation: telDito 1.25s cubic-bezier(.3,.1,.2,1); } @keyframes telDito { 0% { opacity: 0; transform: translate(26px, 38px); } 42% { opacity: 1; transform: none; } 56% { opacity: 1; transform: scale(.84); } 64% { opacity: 1; transform: none; } 78%, 100% { opacity: 0; transform: translate(5px, 10px); } }
+    #tel-tua { position: absolute; inset: 30px 0 0; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 0 16px 40px; background: #000; border: 1px solid #0aa864; border-radius: 30px 30px 38px 38px; }
+    #tel-foto { width: 84px; height: 84px; margin: 0 auto 20px; border-radius: 24px; border: 1.5px solid var(--v); display: grid; place-items: center; font-size: 27px; font-weight: 700; color: #c9f5d7; background: #0c2415; box-shadow: 0 0 22px rgba(80,200,120,.25); }
+    #tel-nome { max-width: 100%; font-weight: 600; font-size: 16px; letter-spacing: 1px; text-transform: uppercase; overflow-wrap: anywhere; line-height: 1.25; }
+    #tel-filo { display: flex; align-items: center; gap: 10px; width: 150px; margin: 11px auto; }
     #tel-filo::before, #tel-filo::after { content: ""; flex: 1; height: 1px; background: var(--v); opacity: .5; }
-    #tel-filo i { width: 7px; height: 7px; background: var(--v); transform: rotate(45deg); }
-    #tel-lavoro { color: #c0c0c0; font-size: 14px; }
-    #tel-azione { display: inline-block; margin: 16px 0 12px; padding: 12px 22px; border: 1px solid var(--v); border-radius: 24px; font-weight: 600; font-size: 15px; }
-    #tel small { display: block; color: #aaa; font-size: 14px; }
+    #tel-filo i { width: 6px; height: 6px; background: var(--v); transform: rotate(45deg); }
+    #tel-lavoro { color: #c0c0c0; font-size: 12px; }
+    #tel-azione { margin: 16px 0 12px; padding: 11px 22px; border: 1px solid var(--v); border-radius: 24px; font-weight: 600; font-size: 13px; }
+    #tel small { color: #aaa; font-size: 12px; }
+    #tel-nota { margin: 20px auto 44px; font-size: 16px; color: #b9b9be; } #tel-nota b { color: #fff; font-weight: 600; }
     /* mentre si scrive (tastiera aperta) il nome sul telefono resta visibile sotto il pulsante */
     #s1:has(#tag-input:focus) .micro { display: none; }
-    #s1:has(#tag-input:focus) #tel { margin-top: 14px; padding-top: 16px; }
-    #s1:has(#tag-input:focus) #tel-foto { width: 62px; height: 62px; font-size: 22px; margin-bottom: 10px; border-radius: 17px; }
+    #s1:has(#tag-input:focus) #tel { margin-top: 16px; }
+    #s1:has(#tag-input:focus) #tel-tua { justify-content: flex-start; padding-top: 12px; }
+    #s1:has(#tag-input:focus) #tel-foto { width: 52px; height: 52px; font-size: 18px; margin-bottom: 8px; border-radius: 15px; }
     .casa section { padding: 60px 0; position: relative; scroll-margin-top: 58px; }
-    .casa .nero { background: #000; } .casa .bianco { background: #fff; color: #0a0a0a; }
-    .casa h2 { margin: 0 0 14px; font-size: clamp(31px, 8.4vw, 50px); line-height: 1.05; font-weight: 800; letter-spacing: -1.2px; text-wrap: balance; }
+    .casa .nero { background: #000; } .casa .bianco { background: #080a09; border-block: 1px solid rgba(80,200,120,.16); }
+    .casa h2 { margin: 0 0 14px; font-size: clamp(31px, 8.4vw, 50px); line-height: 1.1; font-weight: 500; letter-spacing: -1px; text-wrap: balance; }
     .due { display: grid; gap: 26px; align-items: center; }
     .due img { width: 100%; height: auto; display: block; border-radius: 24px; }
     .due p { margin: 0; color: #c9c9c9; }
@@ -113,35 +130,35 @@
     .casa ul li { padding: 13px 0; border-top: 1px solid #2a2a2a; color: #c0c0c0; }
     .casa ul b { display: block; color: #fff; font-size: 18px; }
     .casa ol { margin: 26px 0 0; padding: 0; list-style: none; counter-reset: p; display: grid; gap: 24px; }
-    .casa ol li { counter-increment: p; position: relative; padding-left: 62px; color: #444; }
-    .casa ol b { display: block; color: #000; font-size: 20px; }
-    .casa ol li::before { content: counter(p); position: absolute; left: 0; top: 2px; width: 46px; height: 46px; border-radius: 50%; background: var(--v); color: #00140a; display: grid; place-items: center; font-weight: 800; font-size: 20px; }
+    .casa ol li { counter-increment: p; position: relative; padding-left: 62px; color: #b0b0b5; }
+    .casa ol b { display: block; color: #fff; font-size: 19px; font-weight: 600; }
+    .casa ol li::before { content: counter(p); position: absolute; left: 0; top: 2px; width: 46px; height: 46px; border-radius: 50%; border: 1px solid var(--v); color: var(--v); display: grid; place-items: center; font-weight: 500; font-size: 18px; }
     .fascia { display: flex; gap: 18px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 12px calc(50% - 125px) 8px; scrollbar-width: none; }
     .fascia::-webkit-scrollbar { display: none; }
     .fascia figure { flex: 0 0 250px; margin: 0; scroll-snap-align: center; text-align: center; }
     .fascia img { width: 250px; height: auto; display: block; border-radius: 28px; }
     .fascia figcaption { margin-top: 12px; font-weight: 600; }
-    .casa details { border-bottom: 1px solid #ddd; }
-    .casa summary { padding: 17px 0; font-weight: 700; cursor: pointer; }
-    .casa details p { margin: 0 0 18px; color: #444; }
-    .finto { width: 100%; max-width: 460px; margin: auto; border: 0; padding: 6px 6px 6px 16px; font-family: inherit; cursor: pointer; font-size: 16px; text-align: left; }
+    .casa details { border-bottom: 1px solid #24282a; }
+    .casa summary { padding: 17px 0; font-weight: 600; cursor: pointer; }
+    .casa details p { margin: 0 0 18px; color: #b0b0b5; }
+    .finto { width: 100%; max-width: 460px; margin: auto; border: 1px solid rgba(80,200,120,.55); padding: 6px 6px 6px 20px; font-family: inherit; cursor: pointer; font-size: 16px; text-align: left; }
     .finto span { flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .finto b { padding: 13px 18px; font-size: 16px; border-radius: 14px; background: #000; color: #fff; }
-    #fine { background: var(--v); color: #04150b; text-align: center; }
-    #fine p { margin: 0 0 22px; }
+    .finto b { padding: 13px 18px; font-size: 16px; border-radius: 24px; background: linear-gradient(180deg, #62d68a, #42b86a); color: #00140a; font-weight: 650; }
+    #fine { background: radial-gradient(80% 90% at 50% 100%, rgba(80,200,120,.22), transparent 75%), #000; text-align: center; }
+    #fine p { margin: 0 0 22px; color: #b9b9be; }
     #piede { text-align: center; padding: 34px 18px 40px; font-size: 14px; color: #a0a0a5; }
     #piede p { margin: 0 0 16px; display: flex; flex-wrap: wrap; gap: 10px 20px; justify-content: center; }
     #piede a { color: #cfcfcf; }
     #fissa { position: fixed; left: 12px; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom)); z-index: 1500; transform: translateY(140%); transition: transform .25s, visibility .25s; visibility: hidden; }
     #fissa.su { transform: none; visibility: visible; }
-    #fissa .finto { box-shadow: 0 10px 34px #000a, 0 0 0 1px #0002; }
-    .casa button:focus-visible, .casa summary:focus-visible { outline: 3px solid #1a73e8; outline-offset: 2px; }
+    #fissa .finto { box-shadow: 0 10px 34px #000c; }
+    .casa button:focus-visible, .casa summary:focus-visible { outline: 2px solid #c9f5d7; outline-offset: 2px; }
     @media (min-width: 800px) {
         .due { grid-template-columns: 1fr 1fr; gap: 56px; } .due.inv img { order: 2; }
         .casa ol { grid-template-columns: repeat(3, 1fr); }
         .casa section { padding: 96px 0; }
     }
-    @media (prefers-reduced-motion: reduce) { #fissa { transition: none; } }
+    @media (prefers-reduced-motion: reduce) { #fissa { transition: none; } .casa #tel-b, .casa #tel-dito { animation: none; } }
 </style>
     </head>
 <body>
@@ -174,14 +191,20 @@
 <main class="casa">
 <div id="s1"><div class="w">
 <h1>Un solo link per tutto quello che fai.</h1>
-<p class="sub">Contatti, social, lavori e recensioni in una pagina tutta tua. Mettila nella bio o mostrala con il QR.</p>
+<p class="sub">Contatti, foto, prezzi e recensioni in una pagina tutta tua. Tienila sul telefono, mettila nella bio o mostrala con il QR.</p>
 <div id="search-widget">
 <label class="campo" for="tag-input">myquicktag.it/@<input type="text" id="tag-input" maxlength="30" placeholder="tuonome" autocomplete="off" autocapitalize="none" spellcheck="false" enterkeyhint="go"></label>
 <button type="button" id="btn-verifica-principale" onclick="vaiAllaVerifica()">Crea la mia tag gratis</button>
 </div>
 <p class="micro">Senza carta. Per 3 mesi hai tutte le funzioni sbloccate, poi decidi tu.</p>
-<!-- La tag di esempio cambia da sola; appena si scrive prende il nome di chi scrive -->
-<div id="tel" role="img" aria-label="Esempio di tag"><div id="tel-foto" style="background-image:url(/icons/home/a1.jpg)"></div><div id="tel-nome">@Sofia Ranieri</div><div id="tel-filo"><i></i></div><div id="tel-lavoro">Interior designer</div><div id="tel-azione">Fissa un appuntamento</div><small>Salva in rubrica</small></div>
+<!-- Un telefono vero con una tag vera che si sfoglia: copertina, ESPLORA TAG, ambienti, menu, contatti (01/01/2027).
+     Appena si scrive compare la copertina con il nome di chi scrive -->
+<button type="button" id="tel" aria-label="Esempio di tag: fai clic per sfogliarla">
+<span id="tel-barra"><b>9:41</b><i></i><svg viewBox="0 0 46 12" width="46" height="12" fill="currentColor" aria-hidden="true"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5" width="3" height="7" rx="1"/><rect x="10" y="2" width="3" height="10" rx="1"/><rect x="21.5" y="1.5" width="20" height="9" rx="2.5" fill="none" stroke="currentColor"/><rect x="23.5" y="3.5" width="14" height="5" rx="1"/><rect x="43" y="4.5" width="1.8" height="3" rx=".9"/></svg></span>
+<span id="tel-schermo"><img id="tel-a" src="/icons/home/tag-daluigi-1.webp" width="560" height="1201" alt=""><img id="tel-b" width="560" height="1201" alt="" hidden>
+<span id="tel-tua" hidden><span id="tel-foto"></span><span id="tel-nome"></span><span id="tel-filo"><i></i></span><span id="tel-lavoro">Quello che fai, in due parole</span><span id="tel-azione">Contattami</span><small>Salva in rubrica</small></span>
+<svg id="tel-dito" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 14V4a2 2 0 0 1 4 0v5a2 2 0 0 1 4 0v1a2 2 0 0 1 4 0v1a2 2 0 0 1 4 0v3a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82z"/><path d="M10 9v2.6M14 10v1.8M18 11v1.2"/></svg></span></button>
+<p id="tel-nota"><b>La copertina.</b> Chi sei e cosa fai.</p>
 </div></div>
 
 <section class="nero"><div class="w due"><img loading="lazy" decoding="async" src="/icons/home/tag-in-mano.jpg" width="860" height="996" alt="Una persona mostra la sua tag sul telefono durante un incontro"><div><h2>«Dove ti trovo?» Una risposta sola.</h2><p>Non più il numero, poi Instagram, poi il sito. Dai la tua tag e dentro c'è tutto.</p>
@@ -191,9 +214,9 @@
 
 <section class="nero"><div class="w due inv"><img loading="lazy" decoding="async" src="/icons/home/qr.jpg" width="860" height="876" alt="Un telefono inquadra il QR mostrato su un altro telefono"><div><h2>Dal vivo basta il QR.</h2><p>Sul bancone, in vetrina, sul furgone o sul tuo telefono. Chi lo inquadra apre la tua tag, senza scaricare nessuna app.</p></div></div></section>
 
-<section class="nero" id="s2" style="padding-top:0"><div class="w due" style="margin-bottom:34px"><img loading="lazy" decoding="async" src="/icons/home/barbiere.jpg" width="1000" height="1158" alt="Un barbiere mostra la sua tag a un cliente"><div><h2>Una tag per ogni mestiere.</h2><p>Il cliente la apre, vede chi sei e prenota. Che tu tagli capelli, progetti case o suoni la sera.</p></div></div><div class="fascia" tabindex="0" aria-label="Esempi di tag, scorri di lato">
-<figure><img src="/icons/esempi/parrucchiera.webp" alt="Esempio di tag: Parrucchiere" width="480" height="997" loading="lazy" decoding="async"><figcaption>Parrucchiere</figcaption></figure>
+<section class="nero" id="s2" style="padding-top:0"><div class="w due" style="margin-bottom:34px"><img loading="lazy" decoding="async" src="/icons/home/barbiere.jpg" width="1000" height="1158" alt="Un barbiere mostra la sua tag a un cliente"><div><h2>Una tag per ogni mestiere.</h2><p>Il cliente la apre, vede chi sei e prenota. Che tu abbia un ristorante, tagli capelli o progetti case.</p></div></div><div class="fascia" tabindex="0" aria-label="Esempi di tag, scorri di lato">
 <figure><img src="/icons/esempi/pizzeria.webp" alt="Esempio di tag: Pizzeria" width="480" height="997" loading="lazy" decoding="async"><figcaption>Pizzeria</figcaption></figure>
+<figure><img src="/icons/esempi/parrucchiera.webp" alt="Esempio di tag: Parrucchiere" width="480" height="997" loading="lazy" decoding="async"><figcaption>Parrucchiere</figcaption></figure>
 <figure><img src="/icons/esempi/studio.webp" alt="Esempio di tag: Studio di architettura" width="480" height="997" loading="lazy" decoding="async"><figcaption>Studio di architettura</figcaption></figure>
 <figure><img src="/icons/esempi/trainer.webp" alt="Esempio di tag: Personal trainer" width="480" height="997" loading="lazy" decoding="async"><figcaption>Personal trainer</figcaption></figure>
 <figure><img src="/icons/esempi/avvocato.webp" alt="Esempio di tag: Studio legale" width="480" height="997" loading="lazy" decoding="async"><figcaption>Studio legale</figcaption></figure>
@@ -214,7 +237,7 @@
 <p class="social-ufficiali"><a href="https://www.instagram.com/myquicktag.it/" target="_blank" rel="noopener">Instagram</a><a href="https://www.tiktok.com/@myquicktag" target="_blank" rel="noopener">TikTok</a><a href="https://www.facebook.com/share/18vkstt3DY/" target="_blank" rel="noopener">Facebook</a><a href="https://pin.it/1rAJ9491C" target="_blank" rel="noopener">Pinterest</a></p>
 <p><a href="/privacy.html">Privacy</a><a href="/cookie.html">Cookie</a><a href="/termini.html">Termini di servizio</a></p>
 <p>Nomi e attività sono esempi. Le persone nelle foto sono generate con l'AI.</p>
-<div>© 2026 myquicktag</div>
+<div>© 2027 myquicktag</div>
 </footer>
 <div id="fissa"><button type="button" class="finto" data-vai><span>myquicktag.it/@tuonome</span><b>Crea gratis</b></button></div>
 </main>
@@ -276,7 +299,7 @@
         </div>
     </div>
    <p style="margin-top: clamp(8px, 1.5vh, 25px); color: #ffffff; opacity: 0.9; font-size: 8px; letter-spacing: 2px; text-transform: uppercase; font-weight: 700;">
-    © 2026 myquicktag
+    © 2027 myquicktag
 </p>
  
 </div>  
@@ -591,23 +614,47 @@ function toggleMenu() {
 function avviaTagHome() {
     const $ = i => document.getElementById(i), campo = $('tag-input'), widget = $('search-widget');
     const calmo = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const esempi = [['Sofia Ranieri', 'Interior designer', 'Fissa un appuntamento', 'a1'], ['Marco Ferri', 'Barbiere', 'Prenota un taglio', 'a4'], ['Sofia Marino', 'DJ e producer', 'Prenota una serata', 'a2'], ['Vittoria Del Mar', 'Consulente', 'Chiedi una consulenza', 'a3']];
-    let k = 0;
+    // Il giro: copertina → ESPLORA TAG → ambienti → menu → indietro → contatti → un altro mestiere.
+    // [schermata, per quanto resta (ms), dove si preme (x%, y%), come arriva]
+    const giro = ['daluigi', 'marcoferri'].flatMap(u => [[u + '-1', 2600, 50, 92, 'sfuma'], [u + '-2', 2200, 50, 23.4, 'entra'], [u + '-3', 3000, 20, 92.7, 'entra'], [u + '-2', 1300, 50, 51, 'torna'], [u + '-4', 2300, 0, 0, 'entra']]);
+    let k = 0, timer = 0, inVista = false, sua = false;
+    const note = { 1: ['La copertina.', 'Chi sei e cosa fai.'], 2: ['Esplora tag.', 'Un clic e si apre tutto il resto.'], 3: ['Menu o listino.', 'Con i prezzi aggiornati.'], 4: ['I contatti.', 'Si salvano in rubrica con un clic.'] };
+    const scrivi = (a, b) => { const n = $('tel-nota'), g = document.createElement('b'); g.textContent = a; n.replaceChildren(g, ' ' + b); };
+    const foto = n => '/icons/home/tag-' + n + '.webp';
+    const vai = () => {
+        k = (k + 1) % giro.length;
+        const a = $('tel-a'), b = $('tel-b');
+        if (!b.hidden) a.src = b.src;
+        b.hidden = true; b.className = ''; b.src = foto(giro[k][0]);
+        const entra = () => { void b.offsetWidth; b.hidden = false; b.className = giro[k][4]; if (!sua) scrivi(...note[giro[k][0].slice(-1)]); };
+        (b.decode ? b.decode() : Promise.resolve()).then(entra, entra);
+        programma();
+    };
+    const premi = () => {
+        const [, , x, y] = giro[k], d = $('tel-dito');
+        if (!x) return vai();
+        d.style.left = x + '%'; d.style.top = 'calc(30px + (100% - 30px) * ' + y / 100 + ')';
+        d.classList.remove('su'); void d.getBoundingClientRect(); d.classList.add('su');
+        timer = setTimeout(vai, calmo ? 0 : 760);
+    };
+    const programma = () => { clearTimeout(timer); if (inVista && !sua && !calmo) timer = setTimeout(premi, giro[k][1]); };
+    $('tel').addEventListener('click', () => { if (!sua) { clearTimeout(timer); premi(); } });
+    new IntersectionObserver(v => { inVista = v[0].isIntersecting; programma(); }, { threshold: .35 }).observe($('tel'));
+    addEventListener('load', () => giro.forEach(g => { new Image().src = foto(g[0]); }));
     const iniziali = t => { const p = t.split(/[\s._-]+/).filter(Boolean); return (p.length > 1 ? p[0][0] + p[1][0] : (p[0] || '').slice(0, 2)).toUpperCase(); };
     const mostra = () => {
         const scritto = campo ? campo.value.trim() : '', nome = scritto ? (mqtNome.canonico(scritto).nome || '') : '';
         if (campo) $('btn-verifica-principale').textContent = nome ? 'Crea @' + nome : 'Crea la mia tag gratis';
         document.querySelectorAll('.finto span').forEach(s => { s.textContent = 'myquicktag.it/@' + (nome || 'tuonome'); });
-        const x = nome ? [scritto.replace(/^@+/, ''), 'Quello che fai, in due parole', 'Contattami'] : esempi[k];
-        $('tel-foto').style.backgroundImage = nome ? 'none' : 'url(/icons/home/' + x[3] + '.jpg)';
-        $('tel-foto').textContent = nome ? iniziali(x[0]) : '';
-        $('tel-nome').textContent = '@' + x[0]; $('tel-lavoro').textContent = x[1]; $('tel-azione').textContent = x[2];
+        sua = !!nome; $('tel-tua').hidden = !nome;
+        if (nome) { const n = scritto.replace(/^@+/, ''); $('tel-foto').textContent = iniziali(n); $('tel-nome').textContent = '@' + n; }
+        if (nome) scrivi('Così, con il tuo nome.', 'Poi la riempi come vuoi.'); else scrivi(...note[giro[k][0].slice(-1)]);
+        programma();
     };
     const inAlto = () => widget.scrollIntoView({ block: 'start', behavior: calmo ? 'auto' : 'smooth' });
-    const giro = calmo ? 0 : setInterval(() => { k = (k + 1) % esempi.length; mostra(); }, 3200);
     if (campo) {
         campo.addEventListener('input', mostra);
-        campo.addEventListener('focus', () => { clearInterval(giro); setTimeout(inAlto, 300); });
+        campo.addEventListener('focus', () => setTimeout(inAlto, 300));
         if (campo.value) mostra();
     }
     // Barra che segue e pulsante finale: portano al campo (o alla prenotazione in sospeso, se c'è)
