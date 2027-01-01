@@ -101,8 +101,10 @@
     #tel-schermo img[hidden], #tel-tua[hidden] { display: none; }
     #tel-b.entra { animation: telEntra .55s cubic-bezier(.2,.8,.2,1); } #tel-b.torna { animation: telTorna .55s cubic-bezier(.2,.8,.2,1); } #tel-b.sfuma { animation: telSfuma .7s ease; }
     @keyframes telEntra { from { transform: translateX(100%); } } @keyframes telTorna { from { transform: translateX(-100%); } } @keyframes telSfuma { from { opacity: 0; } }
-    #tel-dito { position: absolute; z-index: 2; width: 46px; height: 46px; margin: -23px; border-radius: 50%; border: 1.5px solid var(--v); background: rgba(80,200,120,.28); opacity: 0; pointer-events: none; }
-    #tel-dito.su { animation: telDito .8s ease; } @keyframes telDito { 0% { opacity: 0; transform: scale(1.7); } 45% { opacity: 1; transform: scale(.8); } 60% { opacity: 1; transform: scale(.8); } 100% { opacity: 0; transform: scale(1.9); } }
+    /* il dito: la punta sta sul punto premuto */
+    #tel-dito { position: absolute; z-index: 2; width: 38px; height: 38px; margin: 2px 0 0 -13px; transform-origin: 33% 8%; fill: #fff; stroke: #1b1d1f; stroke-width: .9; stroke-linecap: round; stroke-linejoin: round; filter: drop-shadow(0 5px 9px rgba(0,0,0,.75)); opacity: 0; pointer-events: none; }
+    #tel-dito path + path { fill: none; }
+    #tel-dito.su { animation: telDito 1.25s cubic-bezier(.3,.1,.2,1); } @keyframes telDito { 0% { opacity: 0; transform: translate(26px, 38px); } 42% { opacity: 1; transform: none; } 56% { opacity: 1; transform: scale(.84); } 64% { opacity: 1; transform: none; } 78%, 100% { opacity: 0; transform: translate(5px, 10px); } }
     #tel-tua { position: absolute; inset: 30px 0 0; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 0 16px 40px; background: #000; border: 1px solid #0aa864; border-radius: 30px 30px 38px 38px; }
     #tel-foto { width: 84px; height: 84px; margin: 0 auto 20px; border-radius: 24px; border: 1.5px solid var(--v); display: grid; place-items: center; font-size: 27px; font-weight: 700; color: #c9f5d7; background: #0c2415; box-shadow: 0 0 22px rgba(80,200,120,.25); }
     #tel-nome { max-width: 100%; font-weight: 600; font-size: 16px; letter-spacing: 1px; text-transform: uppercase; overflow-wrap: anywhere; line-height: 1.25; }
@@ -201,7 +203,7 @@
 <span id="tel-barra"><b>9:41</b><i></i><svg viewBox="0 0 46 12" width="46" height="12" fill="currentColor" aria-hidden="true"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5" width="3" height="7" rx="1"/><rect x="10" y="2" width="3" height="10" rx="1"/><rect x="21.5" y="1.5" width="20" height="9" rx="2.5" fill="none" stroke="currentColor"/><rect x="23.5" y="3.5" width="14" height="5" rx="1"/><rect x="43" y="4.5" width="1.8" height="3" rx=".9"/></svg></span>
 <span id="tel-schermo"><img id="tel-a" src="/icons/home/tag-daluigi-1.webp" width="560" height="1201" alt=""><img id="tel-b" width="560" height="1201" alt="" hidden>
 <span id="tel-tua" hidden><span id="tel-foto"></span><span id="tel-nome"></span><span id="tel-filo"><i></i></span><span id="tel-lavoro">Quello che fai, in due parole</span><span id="tel-azione">Contattami</span><small>Salva in rubrica</small></span>
-<span id="tel-dito"></span></span></button>
+<svg id="tel-dito" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 14V4a2 2 0 0 1 4 0v5a2 2 0 0 1 4 0v1a2 2 0 0 1 4 0v1a2 2 0 0 1 4 0v3a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82z"/><path d="M10 9v2.6M14 10v1.8M18 11v1.2"/></svg></span></button>
 <p id="tel-nota"><b>La copertina.</b> Chi sei e cosa fai.</p>
 </div></div>
 
@@ -632,8 +634,8 @@ function avviaTagHome() {
         const [, , x, y] = giro[k], d = $('tel-dito');
         if (!x) return vai();
         d.style.left = x + '%'; d.style.top = 'calc(30px + (100% - 30px) * ' + y / 100 + ')';
-        d.className = ''; void d.offsetWidth; d.className = 'su';
-        timer = setTimeout(vai, calmo ? 0 : 430);
+        d.classList.remove('su'); void d.getBoundingClientRect(); d.classList.add('su');
+        timer = setTimeout(vai, calmo ? 0 : 760);
     };
     const programma = () => { clearTimeout(timer); if (inVista && !sua && !calmo) timer = setTimeout(premi, giro[k][1]); };
     $('tel').addEventListener('click', () => { if (!sua) { clearTimeout(timer); premi(); } });
