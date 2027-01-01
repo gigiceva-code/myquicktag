@@ -496,9 +496,9 @@ Da leggere all'inizio di ogni nuova sessione di lavoro, insieme a `PRE-LANCIO.md
   finestre sono quelli di prima. Barbiere aggiunto il 26/12 (sorgenti in
   `materiali-social/sorgenti-home-barbiere/`). Foto in `icons/home/` (persone generate con l'AI, detto in fondo alla pagina): il
   titolare vuole queste, non clienti veri. Bozza: `_studio/home-bozza/`. Prova: `test/home.e2e.mjs` (12).
-- **Bozza home «lusso» (01/01/2027, sul ramo, NON online: aspetta «unisci»):** per il titolare la home aveva perso il lusso. Tutta nera con
+- **Home «lusso» (online dal 01/01/2027, PR #129; le 50 visite da aspettare ripartono da qui):** per il titolare la home aveva perso il lusso. Tutta nera con
   linee sottili (via blocchi bianchi e verdi), titoli leggeri; al posto della tag a mezzo busto un telefono intero che si sfoglia
-  (copertina → ESPLORA TAG → ambienti → menu → contatti; schermate vere in `icons/home/tag-daluigi-*.webp` e `tag-marcoferri-*.webp`,
+  (copertina → ESPLORA TAG → ambienti → menu → contatti, con un dito che preme: il cerchietto verde non piaceva; schermate vere in `icons/home/tag-daluigi-*.webp` e `tag-marcoferri-*.webp`,
   attività inventate). Testo: la tag si può anche tenere sul proprio telefono. Pizzeria prima tra gli esempi.
 - **Cima della home (audit del 07/12/2026, PR #94):** su 35 visite della home solo 9 provavano un nome. Tolte le 3 spunte
   (ripetevano i 3 passi) per alzare il campo; testo «Il tuo biglietto da visita digitale: contatti, lavori e recensioni
